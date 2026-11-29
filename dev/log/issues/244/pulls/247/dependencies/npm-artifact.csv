@@ -1,0 +1,225 @@
+dependency,location,baseline,latest,selected,reason,registry
+@actions/artifact,node_modules/@actions/artifact,6.3.1,6.3.1,6.3.1,Current npm dist-tag,https://registry.npmjs.org/%40actions%2Fartifact/latest
+@actions/core,node_modules/@actions/core,3.0.1,3.0.1,3.0.1,Current npm dist-tag,https://registry.npmjs.org/%40actions%2Fcore/latest
+@actions/exec,node_modules/@actions/exec,3.0.0,3.0.0,3.0.0,Current npm dist-tag,https://registry.npmjs.org/%40actions%2Fexec/latest
+@actions/github,node_modules/@actions/github,9.1.1,9.1.1,9.1.1,Current npm dist-tag,https://registry.npmjs.org/%40actions%2Fgithub/latest
+@actions/http-client,node_modules/@actions/github/node_modules/@actions/http-client,3.0.2,4.0.1,3.0.2,Published consumer ranges: @actions/github ^3.0.2,https://registry.npmjs.org/%40actions%2Fhttp-client/latest
+@actions/glob,node_modules/@actions/glob,0.7.0,0.7.0,0.7.0,Current npm dist-tag,https://registry.npmjs.org/%40actions%2Fglob/latest
+@actions/http-client,node_modules/@actions/http-client,4.0.1,4.0.1,4.0.1,Current npm dist-tag,https://registry.npmjs.org/%40actions%2Fhttp-client/latest
+@actions/io,node_modules/@actions/io,3.0.2,3.0.2,3.0.2,Current npm dist-tag,https://registry.npmjs.org/%40actions%2Fio/latest
+@azure/abort-controller,node_modules/@azure/abort-controller,2.2.0,2.2.0,2.2.0,Current npm dist-tag,https://registry.npmjs.org/%40azure%2Fabort-controller/latest
+@azure/core-auth,node_modules/@azure/core-auth,1.11.0,1.11.0,1.11.0,Current npm dist-tag,https://registry.npmjs.org/%40azure%2Fcore-auth/latest
+@azure/core-client,node_modules/@azure/core-client,1.11.2,1.11.2,1.11.2,Current npm dist-tag,https://registry.npmjs.org/%40azure%2Fcore-client/latest
+@azure/core-http-compat,node_modules/@azure/core-http-compat,2.5.0,2.5.0,2.5.0,Current npm dist-tag,https://registry.npmjs.org/%40azure%2Fcore-http-compat/latest
+@azure/core-lro,node_modules/@azure/core-lro,2.7.2,3.4.2,2.7.2,Published consumer ranges: @azure/storage-blob ^2.2.0,https://registry.npmjs.org/%40azure%2Fcore-lro/latest
+@azure/core-paging,node_modules/@azure/core-paging,1.7.0,1.7.0,1.7.0,Current npm dist-tag,https://registry.npmjs.org/%40azure%2Fcore-paging/latest
+@azure/core-rest-pipeline,node_modules/@azure/core-rest-pipeline,1.25.1,1.25.1,1.25.1,Current npm dist-tag,https://registry.npmjs.org/%40azure%2Fcore-rest-pipeline/latest
+@azure/core-tracing,node_modules/@azure/core-tracing,1.4.0,1.4.0,1.4.0,Current npm dist-tag,https://registry.npmjs.org/%40azure%2Fcore-tracing/latest
+@azure/core-util,node_modules/@azure/core-util,1.14.0,1.14.0,1.14.0,Current npm dist-tag,https://registry.npmjs.org/%40azure%2Fcore-util/latest
+@azure/core-xml,node_modules/@azure/core-xml,1.6.1,1.6.1,1.6.1,Current npm dist-tag,https://registry.npmjs.org/%40azure%2Fcore-xml/latest
+@azure/logger,node_modules/@azure/logger,1.4.0,1.4.0,1.4.0,Current npm dist-tag,https://registry.npmjs.org/%40azure%2Flogger/latest
+@azure/storage-blob,node_modules/@azure/storage-blob,12.34.0,12.34.0,12.34.0,Current npm dist-tag,https://registry.npmjs.org/%40azure%2Fstorage-blob/latest
+@azure/storage-common,node_modules/@azure/storage-common,12.5.0,12.5.0,12.5.0,Current npm dist-tag,https://registry.npmjs.org/%40azure%2Fstorage-common/latest
+@isaacs/nonrecursive-glob-match,node_modules/@isaacs/nonrecursive-glob-match,1.1.0,1.1.0,1.1.0,Current npm dist-tag,https://registry.npmjs.org/%40isaacs%2Fnonrecursive-glob-match/latest
+@nodable/entities,node_modules/@nodable/entities,3.1.0,3.1.0,3.1.0,Current npm dist-tag,https://registry.npmjs.org/%40nodable%2Fentities/latest
+@octokit/auth-token,node_modules/@octokit/auth-token,6.0.0,6.0.0,6.0.0,Current npm dist-tag,https://registry.npmjs.org/%40octokit%2Fauth-token/latest
+@octokit/core,node_modules/@octokit/core,7.0.8,7.0.8,7.0.8,Current npm dist-tag,https://registry.npmjs.org/%40octokit%2Fcore/latest
+@octokit/endpoint,node_modules/@octokit/endpoint,11.0.5,11.0.6,11.0.6,Current npm dist-tag,https://registry.npmjs.org/%40octokit%2Fendpoint/latest
+@octokit/graphql,node_modules/@octokit/graphql,9.0.5,9.0.6,9.0.6,Current npm dist-tag,https://registry.npmjs.org/%40octokit%2Fgraphql/latest
+@octokit/openapi-types,node_modules/@octokit/openapi-types,29.0.1,29.0.1,29.0.1,Current npm dist-tag,https://registry.npmjs.org/%40octokit%2Fopenapi-types/latest
+@octokit/plugin-paginate-rest,node_modules/@octokit/plugin-paginate-rest,14.0.0,16.0.0,14.0.0,Published consumer ranges: @actions/github ^14.0.0,https://registry.npmjs.org/%40octokit%2Fplugin-paginate-rest/latest
+@octokit/openapi-types,node_modules/@octokit/plugin-paginate-rest/node_modules/@octokit/openapi-types,27.0.0,29.0.1,27.0.0,Published consumer ranges: @octokit/types ^27.0.0,https://registry.npmjs.org/%40octokit%2Fopenapi-types/latest
+@octokit/types,node_modules/@octokit/plugin-paginate-rest/node_modules/@octokit/types,16.0.0,18.0.0,16.0.0,Published consumer ranges: @octokit/plugin-paginate-rest ^16.0.0,https://registry.npmjs.org/%40octokit%2Ftypes/latest
+@octokit/plugin-request-log,node_modules/@octokit/plugin-request-log,6.0.0,6.0.0,6.0.0,Current npm dist-tag,https://registry.npmjs.org/%40octokit%2Fplugin-request-log/latest
+@octokit/plugin-rest-endpoint-methods,node_modules/@octokit/plugin-rest-endpoint-methods,17.0.0,18.0.0,17.0.0,Published consumer ranges: @actions/github ^17.0.0,https://registry.npmjs.org/%40octokit%2Fplugin-rest-endpoint-methods/latest
+@octokit/openapi-types,node_modules/@octokit/plugin-rest-endpoint-methods/node_modules/@octokit/openapi-types,27.0.0,29.0.1,27.0.0,Published consumer ranges: @octokit/types ^27.0.0,https://registry.npmjs.org/%40octokit%2Fopenapi-types/latest
+@octokit/types,node_modules/@octokit/plugin-rest-endpoint-methods/node_modules/@octokit/types,16.0.0,18.0.0,16.0.0,Published consumer ranges: @octokit/plugin-rest-endpoint-methods ^16.0.0,https://registry.npmjs.org/%40octokit%2Ftypes/latest
+@octokit/plugin-retry,node_modules/@octokit/plugin-retry,8.1.1,8.1.1,8.1.1,Current npm dist-tag,https://registry.npmjs.org/%40octokit%2Fplugin-retry/latest
+@octokit/openapi-types,node_modules/@octokit/plugin-retry/node_modules/@octokit/openapi-types,28.0.0,29.0.1,28.0.0,Published consumer ranges: @octokit/types ^28.0.0,https://registry.npmjs.org/%40octokit%2Fopenapi-types/latest
+@octokit/types,node_modules/@octokit/plugin-retry/node_modules/@octokit/types,17.0.0,18.0.0,17.0.0,Published consumer ranges: @octokit/plugin-retry ^17.0.0,https://registry.npmjs.org/%40octokit%2Ftypes/latest
+@octokit/request,node_modules/@octokit/request,10.0.16,10.0.16,10.0.16,Current npm dist-tag,https://registry.npmjs.org/%40octokit%2Frequest/latest
+@octokit/request-error,node_modules/@octokit/request-error,7.1.2,7.1.2,7.1.2,Current npm dist-tag,https://registry.npmjs.org/%40octokit%2Frequest-error/latest
+@octokit/types,node_modules/@octokit/types,18.0.0,18.0.0,18.0.0,Current npm dist-tag,https://registry.npmjs.org/%40octokit%2Ftypes/latest
+@protobuf-ts/runtime,node_modules/@protobuf-ts/runtime,2.11.1,2.11.1,2.11.1,Current npm dist-tag,https://registry.npmjs.org/%40protobuf-ts%2Fruntime/latest
+@protobuf-ts/runtime-rpc,node_modules/@protobuf-ts/runtime-rpc,2.11.1,2.11.1,2.11.1,Current npm dist-tag,https://registry.npmjs.org/%40protobuf-ts%2Fruntime-rpc/latest
+@types/node,node_modules/@types/node,25.9.9,26.6.11,25.9.12,Published consumer ranges: apache-arrow ^25.2.0,https://registry.npmjs.org/%40types%2Fnode/latest
+@typespec/ts-http-runtime,node_modules/@typespec/ts-http-runtime,0.3.11,0.3.11,0.3.11,Current npm dist-tag,https://registry.npmjs.org/%40typespec%2Fts-http-runtime/latest
+@zip.js/zip.js,node_modules/@zip.js/zip.js,2.25.0,2.25.1,2.25.1,Current npm dist-tag,https://registry.npmjs.org/%40zip.js%2Fzip.js/latest
+abort-controller,node_modules/abort-controller,3.0.0,3.0.0,3.0.0,Current npm dist-tag,https://registry.npmjs.org/abort-controller/latest
+agent-base,node_modules/agent-base,7.1.4,9.0.0,7.1.4,"Published consumer ranges: http-proxy-agent ^7.1.0, https-proxy-agent ^7.1.2",https://registry.npmjs.org/agent-base/latest
+anynum,node_modules/anynum,1.0.1,1.0.1,1.0.1,Current npm dist-tag,https://registry.npmjs.org/anynum/latest
+apache-arrow,node_modules/apache-arrow,21.2.0,21.2.0,21.2.0,Current npm dist-tag,https://registry.npmjs.org/apache-arrow/latest
+archiver,node_modules/archiver,7.0.1,8.0.0,7.0.1,Published consumer ranges: @actions/artifact ^7.0.1,https://registry.npmjs.org/archiver/latest
+archiver-utils,node_modules/archiver-utils,5.0.2,5.0.2,5.0.2,Current npm dist-tag,https://registry.npmjs.org/archiver-utils/latest
+array-buffer-byte-length,node_modules/array-buffer-byte-length,1.0.2,1.0.2,1.0.2,Current npm dist-tag,https://registry.npmjs.org/array-buffer-byte-length/latest
+arraybuffer.prototype.slice,node_modules/arraybuffer.prototype.slice,1.0.4,1.0.4,1.0.4,Current npm dist-tag,https://registry.npmjs.org/arraybuffer.prototype.slice/latest
+async,node_modules/async,3.2.6,3.2.6,3.2.6,Current npm dist-tag,https://registry.npmjs.org/async/latest
+async-function,node_modules/async-function,1.0.0,1.0.0,1.0.0,Current npm dist-tag,https://registry.npmjs.org/async-function/latest
+available-typed-arrays,node_modules/available-typed-arrays,1.0.7,1.0.7,1.0.7,Current npm dist-tag,https://registry.npmjs.org/available-typed-arrays/latest
+b4a,node_modules/b4a,1.9.0,1.9.0,1.9.0,Current npm dist-tag,https://registry.npmjs.org/b4a/latest
+balanced-match,node_modules/balanced-match,4.0.4,5.0.0,4.0.4,Published consumer ranges: brace-expansion ^4.0.2,https://registry.npmjs.org/balanced-match/latest
+bare-buffer,node_modules/bare-buffer,3.7.3,3.7.3,3.7.3,Current npm dist-tag,https://registry.npmjs.org/bare-buffer/latest
+bare-events,node_modules/bare-events,2.9.2,2.9.2,2.9.2,Current npm dist-tag,https://registry.npmjs.org/bare-events/latest
+bare-fs,node_modules/bare-fs,4.8.5,4.8.7,4.8.7,Current npm dist-tag,https://registry.npmjs.org/bare-fs/latest
+bare-path,node_modules/bare-path,3.1.3,3.1.3,3.1.3,Current npm dist-tag,https://registry.npmjs.org/bare-path/latest
+bare-stream,node_modules/bare-stream,2.13.4,2.13.4,2.13.4,Current npm dist-tag,https://registry.npmjs.org/bare-stream/latest
+bare-url,node_modules/bare-url,2.5.8,2.5.8,2.5.8,Current npm dist-tag,https://registry.npmjs.org/bare-url/latest
+base64-js,node_modules/base64-js,1.5.1,1.5.1,1.5.1,Current npm dist-tag,https://registry.npmjs.org/base64-js/latest
+before-after-hook,node_modules/before-after-hook,4.0.0,4.0.0,4.0.0,Current npm dist-tag,https://registry.npmjs.org/before-after-hook/latest
+binary,node_modules/binary,0.3.0,0.3.0,0.3.0,Current npm dist-tag,https://registry.npmjs.org/binary/latest
+bottleneck,node_modules/bottleneck,2.19.5,2.19.5,2.19.5,Current npm dist-tag,https://registry.npmjs.org/bottleneck/latest
+brace-expansion,node_modules/brace-expansion,5.0.13,5.1.0,5.1.0,Current npm dist-tag,https://registry.npmjs.org/brace-expansion/latest
+buffer,node_modules/buffer,6.0.3,6.0.3,6.0.3,Current npm dist-tag,https://registry.npmjs.org/buffer/latest
+buffer-crc32,node_modules/buffer-crc32,1.0.0,1.0.0,1.0.0,Current npm dist-tag,https://registry.npmjs.org/buffer-crc32/latest
+buffers,node_modules/buffers,0.1.1,0.1.1,0.1.1,Current npm dist-tag,https://registry.npmjs.org/buffers/latest
+call-bind,node_modules/call-bind,1.0.9,1.0.9,1.0.9,Current npm dist-tag,https://registry.npmjs.org/call-bind/latest
+call-bind-apply-helpers,node_modules/call-bind-apply-helpers,1.0.2,1.0.2,1.0.2,Current npm dist-tag,https://registry.npmjs.org/call-bind-apply-helpers/latest
+call-bound,node_modules/call-bound,1.0.4,1.0.4,1.0.4,Current npm dist-tag,https://registry.npmjs.org/call-bound/latest
+chainsaw,node_modules/chainsaw,0.1.0,0.1.0,0.1.0,Current npm dist-tag,https://registry.npmjs.org/chainsaw/latest
+compress-commons,node_modules/compress-commons,6.0.2,7.0.1,6.0.2,Published consumer ranges: zip-stream ^6.0.2,https://registry.npmjs.org/compress-commons/latest
+content-type,node_modules/content-type,3.1.1,3.1.1,3.1.1,Current npm dist-tag,https://registry.npmjs.org/content-type/latest
+core-util-is,node_modules/core-util-is,1.0.3,1.0.3,1.0.3,Current npm dist-tag,https://registry.npmjs.org/core-util-is/latest
+crc-32,node_modules/crc-32,1.2.2,1.2.2,1.2.2,Current npm dist-tag,https://registry.npmjs.org/crc-32/latest
+crc32-stream,node_modules/crc32-stream,6.0.0,7.0.1,6.0.0,Published consumer ranges: compress-commons ^6.0.0,https://registry.npmjs.org/crc32-stream/latest
+data-view-buffer,node_modules/data-view-buffer,1.0.2,1.0.2,1.0.2,Current npm dist-tag,https://registry.npmjs.org/data-view-buffer/latest
+data-view-byte-length,node_modules/data-view-byte-length,1.0.2,1.0.2,1.0.2,Current npm dist-tag,https://registry.npmjs.org/data-view-byte-length/latest
+data-view-byte-offset,node_modules/data-view-byte-offset,1.0.1,1.0.1,1.0.1,Current npm dist-tag,https://registry.npmjs.org/data-view-byte-offset/latest
+debug,node_modules/debug,4.4.3,4.4.3,4.4.3,Current npm dist-tag,https://registry.npmjs.org/debug/latest
+define-data-property,node_modules/define-data-property,1.1.4,1.1.4,1.1.4,Current npm dist-tag,https://registry.npmjs.org/define-data-property/latest
+define-properties,node_modules/define-properties,1.2.1,1.2.1,1.2.1,Current npm dist-tag,https://registry.npmjs.org/define-properties/latest
+dunder-proto,node_modules/dunder-proto,1.0.1,1.0.1,1.0.1,Current npm dist-tag,https://registry.npmjs.org/dunder-proto/latest
+es-abstract,node_modules/es-abstract,1.24.2,1.24.2,1.24.2,Current npm dist-tag,https://registry.npmjs.org/es-abstract/latest
+es-abstract-get,node_modules/es-abstract-get,1.0.0,1.0.0,1.0.0,Current npm dist-tag,https://registry.npmjs.org/es-abstract-get/latest
+es-define-property,node_modules/es-define-property,1.0.1,1.0.1,1.0.1,Current npm dist-tag,https://registry.npmjs.org/es-define-property/latest
+es-errors,node_modules/es-errors,1.3.0,1.3.0,1.3.0,Current npm dist-tag,https://registry.npmjs.org/es-errors/latest
+es-object-atoms,node_modules/es-object-atoms,1.1.2,1.1.2,1.1.2,Current npm dist-tag,https://registry.npmjs.org/es-object-atoms/latest
+es-set-tostringtag,node_modules/es-set-tostringtag,2.1.0,2.1.0,2.1.0,Current npm dist-tag,https://registry.npmjs.org/es-set-tostringtag/latest
+es-to-primitive,node_modules/es-to-primitive,1.3.4,1.3.4,1.3.4,Current npm dist-tag,https://registry.npmjs.org/es-to-primitive/latest
+event-target-shim,node_modules/event-target-shim,5.0.1,6.0.2,5.0.1,Published consumer ranges: abort-controller ^5.0.0,https://registry.npmjs.org/event-target-shim/latest
+events,node_modules/events,3.3.0,3.3.0,3.3.0,Current npm dist-tag,https://registry.npmjs.org/events/latest
+events-universal,node_modules/events-universal,1.0.1,1.0.1,1.0.1,Current npm dist-tag,https://registry.npmjs.org/events-universal/latest
+fast-fifo,node_modules/fast-fifo,1.3.2,1.3.2,1.3.2,Current npm dist-tag,https://registry.npmjs.org/fast-fifo/latest
+fast-xml-builder,node_modules/fast-xml-builder,1.3.2,1.3.2,1.3.2,Current npm dist-tag,https://registry.npmjs.org/fast-xml-builder/latest
+fast-xml-parser,node_modules/fast-xml-parser,5.12.1,5.12.1,5.12.1,Current npm dist-tag,https://registry.npmjs.org/fast-xml-parser/latest
+flatbuffers,node_modules/flatbuffers,25.9.23,25.9.23,25.9.23,Current npm dist-tag,https://registry.npmjs.org/flatbuffers/latest
+for-each,node_modules/for-each,0.3.5,0.3.5,0.3.5,Current npm dist-tag,https://registry.npmjs.org/for-each/latest
+function-bind,node_modules/function-bind,1.1.2,1.1.2,1.1.2,Current npm dist-tag,https://registry.npmjs.org/function-bind/latest
+function.prototype.name,node_modules/function.prototype.name,1.2.0,1.2.0,1.2.0,Current npm dist-tag,https://registry.npmjs.org/function.prototype.name/latest
+functions-have-names,node_modules/functions-have-names,1.2.3,1.2.3,1.2.3,Current npm dist-tag,https://registry.npmjs.org/functions-have-names/latest
+generator-function,node_modules/generator-function,2.0.1,2.0.1,2.0.1,Current npm dist-tag,https://registry.npmjs.org/generator-function/latest
+get-intrinsic,node_modules/get-intrinsic,1.3.0,1.3.0,1.3.0,Current npm dist-tag,https://registry.npmjs.org/get-intrinsic/latest
+get-proto,node_modules/get-proto,1.0.1,1.0.1,1.0.1,Current npm dist-tag,https://registry.npmjs.org/get-proto/latest
+get-symbol-description,node_modules/get-symbol-description,1.1.0,1.1.0,1.1.0,Current npm dist-tag,https://registry.npmjs.org/get-symbol-description/latest
+glob,node_modules/glob,14.0.6,14.0.6,14.0.6,Current npm dist-tag,https://registry.npmjs.org/glob/latest
+globalthis,node_modules/globalthis,1.0.4,1.0.4,1.0.4,Current npm dist-tag,https://registry.npmjs.org/globalthis/latest
+gopd,node_modules/gopd,1.2.0,1.2.0,1.2.0,Current npm dist-tag,https://registry.npmjs.org/gopd/latest
+graceful-fs,node_modules/graceful-fs,4.2.12,4.2.12,4.2.12,Current npm dist-tag,https://registry.npmjs.org/graceful-fs/latest
+has-bigints,node_modules/has-bigints,1.1.0,1.1.0,1.1.0,Current npm dist-tag,https://registry.npmjs.org/has-bigints/latest
+has-property-descriptors,node_modules/has-property-descriptors,1.0.2,1.0.2,1.0.2,Current npm dist-tag,https://registry.npmjs.org/has-property-descriptors/latest
+has-proto,node_modules/has-proto,1.2.0,1.2.0,1.2.0,Current npm dist-tag,https://registry.npmjs.org/has-proto/latest
+has-symbols,node_modules/has-symbols,1.1.0,1.1.0,1.1.0,Current npm dist-tag,https://registry.npmjs.org/has-symbols/latest
+has-tostringtag,node_modules/has-tostringtag,1.0.2,1.0.2,1.0.2,Current npm dist-tag,https://registry.npmjs.org/has-tostringtag/latest
+hasown,node_modules/hasown,2.0.4,2.0.4,2.0.4,Current npm dist-tag,https://registry.npmjs.org/hasown/latest
+http-proxy-agent,node_modules/http-proxy-agent,7.0.2,9.1.0,7.0.2,Published consumer ranges: @typespec/ts-http-runtime ^7.0.0,https://registry.npmjs.org/http-proxy-agent/latest
+https-proxy-agent,node_modules/https-proxy-agent,7.0.6,9.1.0,7.0.6,Published consumer ranges: @typespec/ts-http-runtime ^7.0.0,https://registry.npmjs.org/https-proxy-agent/latest
+ieee754,node_modules/ieee754,1.2.1,1.2.1,1.2.1,Current npm dist-tag,https://registry.npmjs.org/ieee754/latest
+inherits,node_modules/inherits,2.0.4,2.0.4,2.0.4,Current npm dist-tag,https://registry.npmjs.org/inherits/latest
+internal-slot,node_modules/internal-slot,1.1.0,1.1.0,1.1.0,Current npm dist-tag,https://registry.npmjs.org/internal-slot/latest
+is-array-buffer,node_modules/is-array-buffer,3.0.5,3.0.5,3.0.5,Current npm dist-tag,https://registry.npmjs.org/is-array-buffer/latest
+is-async-function,node_modules/is-async-function,2.1.1,2.1.1,2.1.1,Current npm dist-tag,https://registry.npmjs.org/is-async-function/latest
+is-bigint,node_modules/is-bigint,1.1.0,1.1.0,1.1.0,Current npm dist-tag,https://registry.npmjs.org/is-bigint/latest
+is-boolean-object,node_modules/is-boolean-object,1.2.2,1.2.2,1.2.2,Current npm dist-tag,https://registry.npmjs.org/is-boolean-object/latest
+is-callable,node_modules/is-callable,1.2.7,1.2.7,1.2.7,Current npm dist-tag,https://registry.npmjs.org/is-callable/latest
+is-data-view,node_modules/is-data-view,1.0.2,1.0.2,1.0.2,Current npm dist-tag,https://registry.npmjs.org/is-data-view/latest
+is-date-object,node_modules/is-date-object,1.1.0,1.1.0,1.1.0,Current npm dist-tag,https://registry.npmjs.org/is-date-object/latest
+is-document.all,node_modules/is-document.all,1.0.0,1.0.0,1.0.0,Current npm dist-tag,https://registry.npmjs.org/is-document.all/latest
+is-finalizationregistry,node_modules/is-finalizationregistry,1.1.1,1.1.1,1.1.1,Current npm dist-tag,https://registry.npmjs.org/is-finalizationregistry/latest
+is-generator-function,node_modules/is-generator-function,1.1.2,1.1.2,1.1.2,Current npm dist-tag,https://registry.npmjs.org/is-generator-function/latest
+is-map,node_modules/is-map,2.0.3,2.0.3,2.0.3,Current npm dist-tag,https://registry.npmjs.org/is-map/latest
+is-negative-zero,node_modules/is-negative-zero,2.0.3,2.0.3,2.0.3,Current npm dist-tag,https://registry.npmjs.org/is-negative-zero/latest
+is-number-object,node_modules/is-number-object,1.1.1,1.1.1,1.1.1,Current npm dist-tag,https://registry.npmjs.org/is-number-object/latest
+is-regex,node_modules/is-regex,1.2.1,1.2.1,1.2.1,Current npm dist-tag,https://registry.npmjs.org/is-regex/latest
+is-set,node_modules/is-set,2.0.3,2.0.3,2.0.3,Current npm dist-tag,https://registry.npmjs.org/is-set/latest
+is-shared-array-buffer,node_modules/is-shared-array-buffer,1.0.4,1.0.4,1.0.4,Current npm dist-tag,https://registry.npmjs.org/is-shared-array-buffer/latest
+is-stream,node_modules/is-stream,2.0.1,4.0.1,2.0.1,"Published consumer ranges: archiver-utils ^2.0.1, compress-commons ^2.0.1",https://registry.npmjs.org/is-stream/latest
+is-string,node_modules/is-string,1.1.1,1.1.1,1.1.1,Current npm dist-tag,https://registry.npmjs.org/is-string/latest
+is-symbol,node_modules/is-symbol,1.1.1,1.1.1,1.1.1,Current npm dist-tag,https://registry.npmjs.org/is-symbol/latest
+is-typed-array,node_modules/is-typed-array,1.1.15,1.1.15,1.1.15,Current npm dist-tag,https://registry.npmjs.org/is-typed-array/latest
+is-unsafe,node_modules/is-unsafe,2.0.3,2.0.3,2.0.3,Current npm dist-tag,https://registry.npmjs.org/is-unsafe/latest
+is-weakmap,node_modules/is-weakmap,2.0.2,2.0.2,2.0.2,Current npm dist-tag,https://registry.npmjs.org/is-weakmap/latest
+is-weakref,node_modules/is-weakref,1.1.1,1.1.1,1.1.1,Current npm dist-tag,https://registry.npmjs.org/is-weakref/latest
+is-weakset,node_modules/is-weakset,2.0.4,2.0.4,2.0.4,Current npm dist-tag,https://registry.npmjs.org/is-weakset/latest
+isarray,node_modules/isarray,2.0.5,2.0.5,2.0.5,Current npm dist-tag,https://registry.npmjs.org/isarray/latest
+json-with-bigint,node_modules/json-with-bigint,3.5.12,3.5.12,3.5.12,Current npm dist-tag,https://registry.npmjs.org/json-with-bigint/latest
+jwt-decode,node_modules/jwt-decode,4.0.0,4.0.0,4.0.0,Current npm dist-tag,https://registry.npmjs.org/jwt-decode/latest
+lazystream,node_modules/lazystream,1.0.1,1.0.1,1.0.1,Current npm dist-tag,https://registry.npmjs.org/lazystream/latest
+isarray,node_modules/lazystream/node_modules/isarray,1.0.0,2.0.5,1.0.0,Published consumer ranges: readable-stream ~1.0.0,https://registry.npmjs.org/isarray/latest
+readable-stream,node_modules/lazystream/node_modules/readable-stream,2.3.8,4.8.0,2.3.8,Published consumer ranges: lazystream ^2.0.5,https://registry.npmjs.org/readable-stream/latest
+safe-buffer,node_modules/lazystream/node_modules/safe-buffer,5.1.2,5.2.1,5.1.2,"Published consumer ranges: readable-stream ~5.1.1, string_decoder ~5.1.0",https://registry.npmjs.org/safe-buffer/latest
+string_decoder,node_modules/lazystream/node_modules/string_decoder,1.1.1,1.4.0,1.1.1,Published consumer ranges: readable-stream ~1.1.1,https://registry.npmjs.org/string_decoder/latest
+lodash,node_modules/lodash,4.18.1,4.18.1,4.18.1,Current npm dist-tag,https://registry.npmjs.org/lodash/latest
+lru-cache,node_modules/lru-cache,11.5.3,11.5.4,11.5.4,Current npm dist-tag,https://registry.npmjs.org/lru-cache/latest
+math-intrinsics,node_modules/math-intrinsics,1.1.0,1.1.0,1.1.0,Current npm dist-tag,https://registry.npmjs.org/math-intrinsics/latest
+minimatch,node_modules/minimatch,11.0.9,11.0.9,11.0.9,Current npm dist-tag,https://registry.npmjs.org/minimatch/latest
+minimist,node_modules/minimist,1.2.8,1.2.8,1.2.8,Current npm dist-tag,https://registry.npmjs.org/minimist/latest
+minipass,node_modules/minipass,7.1.3,7.1.3,7.1.3,Current npm dist-tag,https://registry.npmjs.org/minipass/latest
+mkdirp,node_modules/mkdirp,0.5.6,3.0.1,0.5.6,Published consumer ranges: unzip-stream ^0.5.1,https://registry.npmjs.org/mkdirp/latest
+ms,node_modules/ms,2.1.3,2.1.3,2.1.3,Current npm dist-tag,https://registry.npmjs.org/ms/latest
+normalize-path,node_modules/normalize-path,3.0.0,3.0.0,3.0.0,Current npm dist-tag,https://registry.npmjs.org/normalize-path/latest
+object-inspect,node_modules/object-inspect,1.14.0,1.14.0,1.14.0,Current npm dist-tag,https://registry.npmjs.org/object-inspect/latest
+object-keys,node_modules/object-keys,1.1.1,1.1.1,1.1.1,Current npm dist-tag,https://registry.npmjs.org/object-keys/latest
+object.assign,node_modules/object.assign,4.1.7,4.1.7,4.1.7,Current npm dist-tag,https://registry.npmjs.org/object.assign/latest
+own-keys,node_modules/own-keys,1.0.2,1.0.2,1.0.2,Current npm dist-tag,https://registry.npmjs.org/own-keys/latest
+path-expression-matcher,node_modules/path-expression-matcher,1.6.2,1.6.2,1.6.2,Current npm dist-tag,https://registry.npmjs.org/path-expression-matcher/latest
+path-scurry,node_modules/path-scurry,3.0.0,4.0.0,3.0.3,Published consumer ranges: glob ^3.0.0,https://registry.npmjs.org/path-scurry/latest
+possible-typed-array-names,node_modules/possible-typed-array-names,1.1.0,1.1.0,1.1.0,Current npm dist-tag,https://registry.npmjs.org/possible-typed-array-names/latest
+process,node_modules/process,0.11.10,0.11.10,0.11.10,Current npm dist-tag,https://registry.npmjs.org/process/latest
+process-nextick-args,node_modules/process-nextick-args,2.0.1,2.0.1,2.0.1,Current npm dist-tag,https://registry.npmjs.org/process-nextick-args/latest
+readable-stream,node_modules/readable-stream,4.8.0,4.8.0,4.8.0,Current npm dist-tag,https://registry.npmjs.org/readable-stream/latest
+readdir-glob,node_modules/readdir-glob,1.1.3,4.0.0,1.1.3,Published consumer ranges: archiver ^1.1.2,https://registry.npmjs.org/readdir-glob/latest
+balanced-match,node_modules/readdir-glob/node_modules/balanced-match,1.0.2,5.0.0,1.0.2,Published consumer ranges: brace-expansion ^1.0.0,https://registry.npmjs.org/balanced-match/latest
+brace-expansion,node_modules/readdir-glob/node_modules/brace-expansion,2.1.8,5.1.0,2.1.8,Published consumer ranges: minimatch ^2.0.1,https://registry.npmjs.org/brace-expansion/latest
+minimatch,node_modules/readdir-glob/node_modules/minimatch,5.1.9,11.0.9,5.1.9,Published consumer ranges: readdir-glob ^5.1.0,https://registry.npmjs.org/minimatch/latest
+reflect.getprototypeof,node_modules/reflect.getprototypeof,1.0.10,1.0.10,1.0.10,Current npm dist-tag,https://registry.npmjs.org/reflect.getprototypeof/latest
+regexp.prototype.flags,node_modules/regexp.prototype.flags,1.5.4,1.5.4,1.5.4,Current npm dist-tag,https://registry.npmjs.org/regexp.prototype.flags/latest
+safe-array-concat,node_modules/safe-array-concat,1.1.4,1.1.4,1.1.4,Current npm dist-tag,https://registry.npmjs.org/safe-array-concat/latest
+safe-buffer,node_modules/safe-buffer,5.2.1,5.2.1,5.2.1,Current npm dist-tag,https://registry.npmjs.org/safe-buffer/latest
+safe-push-apply,node_modules/safe-push-apply,1.0.0,1.0.0,1.0.0,Current npm dist-tag,https://registry.npmjs.org/safe-push-apply/latest
+safe-regex-test,node_modules/safe-regex-test,1.1.0,1.1.0,1.1.0,Current npm dist-tag,https://registry.npmjs.org/safe-regex-test/latest
+set-function-length,node_modules/set-function-length,1.2.2,1.2.2,1.2.2,Current npm dist-tag,https://registry.npmjs.org/set-function-length/latest
+set-function-name,node_modules/set-function-name,2.0.2,2.0.2,2.0.2,Current npm dist-tag,https://registry.npmjs.org/set-function-name/latest
+set-proto,node_modules/set-proto,1.0.0,1.0.0,1.0.0,Current npm dist-tag,https://registry.npmjs.org/set-proto/latest
+side-channel,node_modules/side-channel,1.1.1,1.1.1,1.1.1,Current npm dist-tag,https://registry.npmjs.org/side-channel/latest
+side-channel-list,node_modules/side-channel-list,1.0.1,1.0.1,1.0.1,Current npm dist-tag,https://registry.npmjs.org/side-channel-list/latest
+side-channel-map,node_modules/side-channel-map,1.0.1,1.0.1,1.0.1,Current npm dist-tag,https://registry.npmjs.org/side-channel-map/latest
+side-channel-weakmap,node_modules/side-channel-weakmap,1.0.2,1.0.2,1.0.2,Current npm dist-tag,https://registry.npmjs.org/side-channel-weakmap/latest
+stop-iteration-iterator,node_modules/stop-iteration-iterator,1.1.0,1.1.0,1.1.0,Current npm dist-tag,https://registry.npmjs.org/stop-iteration-iterator/latest
+streamx,node_modules/streamx,2.28.1,2.28.1,2.28.1,Current npm dist-tag,https://registry.npmjs.org/streamx/latest
+string.prototype.trim,node_modules/string.prototype.trim,1.2.11,1.2.11,1.2.11,Current npm dist-tag,https://registry.npmjs.org/string.prototype.trim/latest
+string.prototype.trimend,node_modules/string.prototype.trimend,1.0.10,1.0.10,1.0.10,Current npm dist-tag,https://registry.npmjs.org/string.prototype.trimend/latest
+string.prototype.trimstart,node_modules/string.prototype.trimstart,1.0.8,1.0.8,1.0.8,Current npm dist-tag,https://registry.npmjs.org/string.prototype.trimstart/latest
+string_decoder,node_modules/string_decoder,1.3.0,1.4.0,1.4.0,Current npm dist-tag,https://registry.npmjs.org/string_decoder/latest
+strnum,node_modules/strnum,2.5.1,2.5.1,2.5.1,Current npm dist-tag,https://registry.npmjs.org/strnum/latest
+tar-stream,node_modules/tar-stream,3.2.2,3.3.0,3.3.0,Current npm dist-tag,https://registry.npmjs.org/tar-stream/latest
+teex,node_modules/teex,1.0.1,1.0.1,1.0.1,Current npm dist-tag,https://registry.npmjs.org/teex/latest
+text-decoder,node_modules/text-decoder,1.2.7,1.2.7,1.2.7,Current npm dist-tag,https://registry.npmjs.org/text-decoder/latest
+traverse,node_modules/traverse,0.3.10,0.6.14,0.3.10,Published consumer ranges: chainsaw >=0.3.0 <0.4,https://registry.npmjs.org/traverse/latest
+tslib,node_modules/tslib,2.9.1,2.9.1,2.9.1,Current npm dist-tag,https://registry.npmjs.org/tslib/latest
+tunnel,node_modules/tunnel,0.0.6,0.0.6,0.0.6,Current npm dist-tag,https://registry.npmjs.org/tunnel/latest
+typed-array-buffer,node_modules/typed-array-buffer,1.0.3,1.0.3,1.0.3,Current npm dist-tag,https://registry.npmjs.org/typed-array-buffer/latest
+typed-array-byte-length,node_modules/typed-array-byte-length,1.0.3,1.0.3,1.0.3,Current npm dist-tag,https://registry.npmjs.org/typed-array-byte-length/latest
+typed-array-byte-offset,node_modules/typed-array-byte-offset,1.0.5,1.0.5,1.0.5,Current npm dist-tag,https://registry.npmjs.org/typed-array-byte-offset/latest
+typed-array-length,node_modules/typed-array-length,1.0.8,1.0.8,1.0.8,Current npm dist-tag,https://registry.npmjs.org/typed-array-length/latest
+typedarray.prototype.slice,node_modules/typedarray.prototype.slice,1.0.6,1.0.6,1.0.6,Current npm dist-tag,https://registry.npmjs.org/typedarray.prototype.slice/latest
+unbox-primitive,node_modules/unbox-primitive,1.1.0,1.1.0,1.1.0,Current npm dist-tag,https://registry.npmjs.org/unbox-primitive/latest
+undici,node_modules/undici,6.29.1,8.14.0,6.29.1,"Published consumer ranges: @actions/github ^6.23.0, @actions/http-client ^6.23.0",https://registry.npmjs.org/undici/latest
+undici-types,node_modules/undici-types,7.24.6,8.14.0,7.24.6,Published consumer ranges: @types/node >=7.24.0 <7.24.7,https://registry.npmjs.org/undici-types/latest
+universal-user-agent,node_modules/universal-user-agent,7.0.3,7.0.3,7.0.3,Current npm dist-tag,https://registry.npmjs.org/universal-user-agent/latest
+unzip-stream,node_modules/unzip-stream,0.3.4,0.3.4,0.3.4,Current npm dist-tag,https://registry.npmjs.org/unzip-stream/latest
+util-deprecate,node_modules/util-deprecate,1.0.2,1.0.2,1.0.2,Current npm dist-tag,https://registry.npmjs.org/util-deprecate/latest
+which-boxed-primitive,node_modules/which-boxed-primitive,1.1.1,1.1.1,1.1.1,Current npm dist-tag,https://registry.npmjs.org/which-boxed-primitive/latest
+which-builtin-type,node_modules/which-builtin-type,1.2.1,1.2.1,1.2.1,Current npm dist-tag,https://registry.npmjs.org/which-builtin-type/latest
+which-collection,node_modules/which-collection,1.0.2,1.0.2,1.0.2,Current npm dist-tag,https://registry.npmjs.org/which-collection/latest
+which-typed-array,node_modules/which-typed-array,1.1.24,1.1.24,1.1.24,Current npm dist-tag,https://registry.npmjs.org/which-typed-array/latest
+xml-naming,node_modules/xml-naming,0.3.0,0.3.1,0.3.1,Current npm dist-tag,https://registry.npmjs.org/xml-naming/latest
+zip-stream,node_modules/zip-stream,6.0.1,7.0.5,6.0.1,Published consumer ranges: archiver ^6.0.1,https://registry.npmjs.org/zip-stream/latest
