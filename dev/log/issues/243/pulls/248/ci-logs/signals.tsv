@@ -156,3 +156,6 @@ archive	member	line	message
 46272250325-attempt-1.tar.gz	Pipeline Status/4_Fail the run when a required job was cancelled or failed.txt	98	2026-11-29T14:41:13.0589469Z ##[error]Process completed with exit code 1.
 46272250325-attempt-1.tar.gz	Test runtimes (macos-26-intel, node, 1_6, 22.23.5)/7_Run tests (Node.js).txt	4168	2026-11-29T14:31:39.2061820Z not ok 22 - tests/sanitizer-issue-172-async-engine.test.js
 46272250325-attempt-1.tar.gz	Test runtimes (macos-26-intel, node, 1_6, 22.23.5)/7_Run tests (Node.js).txt	6718	2026-11-29T14:31:49.0370700Z ##[error]Process completed with exit code 1.
+46274747273-attempt-1.tar.gz	Buildx registry recovery (recovered)/4_Exercise upstream retries and fallback.txt	180	2026-11-29T14:48:03.5188427Z ##[error]500 Internal Server Error: simulated canonical registry outage
+46274747273-attempt-1.tar.gz	Buildx registry recovery (exhausted)/4_Exercise upstream retries and fallback.txt	179	2026-11-29T14:47:57.4375737Z ##[error]500 Internal Server Error: simulated canonical registry outage
+46274747273-attempt-1.tar.gz	Buildx registry recovery (exhausted)/4_Exercise upstream retries and fallback.txt	338	2026-11-29T14:48:21.9257920Z ##[error]502 Bad Gateway: simulated mirror outage
