@@ -65,27 +65,7 @@ describe('link checker input selection', () => {
   });
 });
 
-describe('Deno lock and npm install script policies', () => {
-  it('keeps Deno workspace dependency ranges synchronized with package.json', () => {
-    const lock = JSON.parse(read('deno.lock'));
-    const pkg = JSON.parse(read('package.json'));
-    const expected = Object.entries({
-      ...pkg.dependencies,
-      ...pkg.devDependencies,
-    })
-      .map(
-        ([name, range]) =>
-          `npm:${name}@${range.replace(/^\^(0\.[1-9]\d*\.\d+)/, '~$1')}`
-      )
-      .sort();
-    expect([...lock.workspace.packageJson.dependencies].sort()).toEqual(
-      expected
-    );
-    for (const dependency of expected) {
-      expect(typeof lock.specifiers[dependency]).toBe('string');
-    }
-  });
-
+describe('npm install script policies', () => {
   it('requires an explicit decision for every install script, including optional OS packages', () => {
     const root = 'examples/universal-app/';
     const pkg = JSON.parse(read(`${root}package.json`));

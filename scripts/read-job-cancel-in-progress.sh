@@ -33,9 +33,14 @@ def is_blank(line):
 
 
 def normalise(raw):
+    raw = re.sub(r"\s+#.*$", "", raw).strip()
+    if raw == "${{ github.event_name == \x27pull_request\x27 && github.event.action == \x27synchronize\x27 }}":
+        event = os.environ.get("GITHUB_EVENT_NAME")
+        action = os.environ.get("PIPELINE_EVENT_ACTION")
+        return "true" if event == "pull_request" and action == "synchronize" else "false"
     if "${{" in raw:
         return "unknown"
-    raw = re.sub(r"\s+#.*$", "", raw).strip().strip("\x27\"").lower()
+    raw = raw.strip("\x27\"").lower()
     if raw in ("true", "false"):
         return raw
     return "unknown"

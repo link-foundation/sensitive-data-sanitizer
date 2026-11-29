@@ -111,6 +111,10 @@ function evaluateWorkflowIf(expression, context) {
     .replaceAll('github.event_name', 'context.github.event_name')
     .replaceAll('github.ref', "(context.github.ref || 'refs/heads/main')")
     .replaceAll(
+      'github.event.pull_request.draft',
+      'context.github.event.pull_request.draft'
+    )
+    .replaceAll(
       'github.event.inputs.release_mode',
       'context.github.event.inputs.release_mode'
     )
@@ -146,16 +150,18 @@ function expectMainWriterConcurrency(jobBlock) {
 function expectCancellableCheckConcurrency(
   jobBlock,
   jobName,
-  matrixSuffix = '',
-  cancelInProgress = 'true'
+  matrixSuffix = ''
 ) {
+  const sync =
+    "github.event_name == 'pull_request' && github.event.action == 'synchronize'";
   expect(jobBlock).toContain(
-    `    concurrency:\n      group: check-\${{ github.workflow }}-\${{ github.ref }}-${jobName}${matrixSuffix}\n      cancel-in-progress: ${cancelInProgress}`
+    `    concurrency:\n      group: check-\${{ github.workflow }}-\${{ github.ref }}-${jobName}${matrixSuffix}-\${{ (${sync} && 'latest') || github.run_id }}\n      cancel-in-progress: \${{ ${sync} }}`
   );
 }
 
 function createTestJobContext({
   eventName = 'pull_request',
+  draft = false,
   releaseMode,
   outputs = {},
   result = 'skipped',
@@ -165,6 +171,7 @@ function createTestJobContext({
     github: {
       event_name: eventName,
       event: {
+        pull_request: { draft },
         inputs: {
           release_mode: releaseMode,
         },
@@ -278,25 +285,19 @@ describe('workflow concurrency policy', () => {
     ]) {
       expectCancellableCheckConcurrency(
         getJobBlock(releaseWorkflow, jobName),
-        jobName,
-        '',
-        'true'
+        jobName
       );
     }
-    const scheduledSuffix =
-      "${{ github.event_name == 'schedule' && '-scheduled' || '' }}";
     for (const jobName of ['test-matrix', 'pipeline-status']) {
       expectCancellableCheckConcurrency(
         getJobBlock(releaseWorkflow, jobName),
-        jobName,
-        scheduledSuffix
+        jobName
       );
     }
     expectCancellableCheckConcurrency(
       getJobBlock(releaseWorkflow, 'test'),
       'test',
-      `-\${{ matrix.runtime }}-\${{ matrix.os }}-\${{ matrix.shard }}-\${{ matrix.node }}${scheduledSuffix}`,
-      'true'
+      '-${{ matrix.runtime }}-${{ matrix.os }}-${{ matrix.shard }}-${{ matrix.node }}'
     );
 
     for (const jobName of ['web-build', 'android-build', 'ios-build']) {
@@ -511,20 +512,32 @@ describe('release workflow change gates', () => {
     expect(evaluateWorkflowIf(testCondition, nonCodePullRequest)).toBe(false);
   });
 
-  it('resolves the test matrix for code changes, scheduled LTS checks and instant releases', () => {
+  it('resolves the test matrix on main, for testable PR changes and during validation dispatches', () => {
     const workflow = readWorkflow('.github/workflows/release.yml');
     const condition = getMultilineIfExpression(
       getJobBlock(workflow, 'test-matrix')
     );
     for (const options of [
       { outputs: { 'any-code-changed': 'true' } },
+      { outputs: { 'js-changed': 'true' } },
+      { eventName: 'push' },
       { eventName: 'schedule' },
+      { eventName: 'workflow_dispatch', releaseMode: 'check' },
       { eventName: 'workflow_dispatch', releaseMode: 'instant' },
     ]) {
       expect(evaluateWorkflowIf(condition, createTestJobContext(options))).toBe(
         true
       );
     }
+    expect(
+      evaluateWorkflowIf(
+        condition,
+        createTestJobContext({
+          draft: true,
+          outputs: { 'any-code-changed': 'true' },
+        })
+      )
+    ).toBe(false);
     expect(evaluateWorkflowIf(condition, createTestJobContext())).toBe(false);
     expect(
       evaluateWorkflowIf(
@@ -557,7 +570,6 @@ describe('release workflow change gates', () => {
     'test-compilation',
     'check-file-line-limits',
     'lint',
-    'test-matrix',
     'test',
     'validate-docs',
   ]) {

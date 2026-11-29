@@ -85,8 +85,9 @@ const rocket = `=>(?=[ \\t]*\\\\*["'])`;
 // A qualifier such as "for staging" stays on one logical line: it never
 // crosses an escaped line break, an escape sequence or an enclosing quote.
 // Verbs are whole words, so "request" does not end in the verb "est".
+const credentialVerb = `(?<![\\p{L}\\p{N}_])(?:${verbs})(?![\\p{L}\\p{N}_])`;
 const credentialPrefix = new RegExp(
-  `(?<![\\p{L}\\p{N}_])(?:\\\\*["'])?(${key})(?![\\p{L}\\p{N}_])(?:\\\\*["'])?(?:[ \\t]+(?:от|для|к|for|de|du|del)[ \\t]+[^:=\\r\\n"\\\\]{1,64})?[ \\t]*(${rocket}|[:=：]|(?<![\\p{L}\\p{N}_])(?:${verbs})(?![\\p{L}\\p{N}_]))[ \\t]*`,
+  `(?<![\\p{L}\\p{N}_])(?:\\\\*["'])?(${key})(?![\\p{L}\\p{N}_])(?:\\\\*["'])?(?:[ \\t]+(?:от|для|к|for|de|du|del)[ \\t]+[^:=\\r\\n"\\\\]{1,64})?[ \\t]*(${rocket}|[:=：]|${credentialVerb})[ \\t]*`,
   'giu'
 );
 // camelCase and PascalCase keys (`clientSecret`, `secretKey`, `dbPassword`,
@@ -714,11 +715,36 @@ const element = (name) =>
 const xmlElement = new RegExp(element(key), 'giu');
 const camelElement = new RegExp(element(camelKey), 'gu');
 
+const credentialMarker = new RegExp(`[:=：]|${credentialVerb}`, 'iu');
+
+function* credentialPrefixMatches(text, prefix) {
+  if (text.length < 32 * 1024 || !/[\r\n]/.test(text)) {
+    yield* text.matchAll(prefix);
+    return;
+  }
+  // Neither prefix can cross a line break. Skip long, unrelated lines before
+  // trying the credential-key patterns at every word boundary.
+  for (const line of text.matchAll(/[^\r\n]+/g)) {
+    if (credentialMarker.test(line[0])) {
+      for (const match of line[0].matchAll(prefix)) {
+        match.index += line.index;
+        yield match;
+      }
+    }
+  }
+}
+
 function detectCredentials(text, emit) {
   const details = { category: 'credential', type: 'SECRET', rule: 'context' };
   const matches = [
-    ...[...text.matchAll(credentialPrefix)].map((match) => [match, false]),
-    ...[...text.matchAll(camelPrefix)].map((match) => [match, true]),
+    ...[...credentialPrefixMatches(text, credentialPrefix)].map((match) => [
+      match,
+      false,
+    ]),
+    ...[...credentialPrefixMatches(text, camelPrefix)].map((match) => [
+      match,
+      true,
+    ]),
   ];
   for (const [match, camel] of matches) {
     // `https://x-access-token:…@host` is URL user info (`url-userinfo`).

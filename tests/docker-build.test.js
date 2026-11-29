@@ -118,4 +118,24 @@ describe('Docker build configuration', () => {
       'Docker context does not exist: does-not-exist',
     ]);
   });
+
+  it('fails for a missing or invalid configured Dockerfile or context', () => {
+    for (const [env, errors] of [
+      [
+        { DOCKERFILE: 'missing.Dockerfile' },
+        ['Dockerfile does not exist: missing.Dockerfile'],
+      ],
+      [
+        { DOCKERFILE: 'src', DOCKER_CONTEXT: 'package.json' },
+        [
+          'Docker context is not a directory: package.json',
+          'Dockerfile is not a regular file: src',
+        ],
+      ],
+    ]) {
+      const config = evaluateDockerBuildConfig({ cwd: '.', env });
+      expect(config.enabled).toBe(false);
+      expect(config.errors).toEqual(errors);
+    }
+  });
 });
