@@ -288,6 +288,12 @@ jobs:
           BUDGET_ATTEMPTS: '2'
         run: bash scripts/run-with-budget-warning.sh 60 "Dependency install" npm ci
 
+      - name: Check npm tarball size
+        run: node scripts/check-npm-tarball-size.mjs
+
+      - name: Check Deno workspace lock ranges
+        run: node --test --test-name-pattern='keeps Deno workspace dependency ranges' tests/issue-228-regressions.test.js
+
       # The locked devDependency, not `npx --yes`: an ad-hoc install resolves
       # secretlint's dependencies afresh, outside the lockfile, the audit and
       # any install budget (issue #208).
