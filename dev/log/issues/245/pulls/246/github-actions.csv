@@ -96,8 +96,8 @@ actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/security.yml:140,Current
 ./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/security.yml:144,Repository-owned composite.,./.github/actions/setup-node
 actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/security.yml:177,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
 actions/setup-python,v7.1.0,v7.1.0,v7.1.0,.github/workflows/security.yml:180,Current release pinned to its full version.,https://github.com/actions/setup-python/releases/tag/v7.1.0
-actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/security.yml:249,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
-./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/security.yml:254,Repository-owned composite.,./.github/actions/setup-node
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/security.yml:241,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/security.yml:246,Repository-owned composite.,./.github/actions/setup-node
 actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/workflows.yml:65,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
 docker://rhysd/actionlint,sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667,v1.7.12,sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667,.github/workflows/workflows.yml:80,Current release pinned to the container digest.,https://github.com/rhysd/actionlint/releases/latest
 actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/workflows.yml:93,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1

@@ -162,12 +162,19 @@ write("deno", rows)
 rows = []
 python = registry["python"]
 for path in (
+    "experiments/benchmark/requirements-build.txt",
     "experiments/benchmark/requirements.txt",
     "experiments/benchmark/requirements.lock",
     "dev/log/issues/102/pulls/103/research/requirements-python314.txt",
 ):
-    pattern = re.compile(r"^([\w.-]+)==([^\s]+)", re.M)
-    old = dict(pattern.findall(before(path)))
+    pattern = re.compile(r"^([\w.-]+)(?:==| @ )(\S+)", re.M)
+    old = dict(
+        pattern.findall(
+            subprocess.run(
+                ["git", "show", f"{base}:{path}"], capture_output=True, text=True
+            ).stdout
+        )
+    )
     new = dict(pattern.findall(Path(path).read_text()))
     for name in sorted(old.keys() | new.keys()):
         info = python[name]
@@ -186,6 +193,8 @@ for path in (
         reason = "Current PyPI release."
         if not version:
             reason = "Fresh resolution removed this dependency."
+        elif version.startswith("https://"):
+            reason = "Hash-pinned upstream source includes merged NumPy and preshed fixes pending a release."
         elif version != info["version"]:
             reason = "Resolved for Python 3.14. Requirements: " + " | ".join(consumers)
         rows.append(

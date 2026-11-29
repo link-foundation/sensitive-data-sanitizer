@@ -5,7 +5,7 @@ Changesets schema,4.0.1,4.1.0,4.1.0,.changeset/config.json,Matches the config pa
 npm-check-updates,not installed,23.1.1,not installed,registry research only,The registry inventory and native resolvers cover the same graphs.,https://registry.npmjs.org/npm-check-updates/latest
 Bun,1.4.5,1.4.5,1.4.5,.github/workflows/release.yml,Current.,https://github.com/oven-sh/bun/releases/tag/bun-v1.4.5
 Deno,2.9.8,2.9.8,2.9.8,.github/workflows/release.yml (primary and retry),Current and used to regenerate the lock.,https://github.com/denoland/deno/releases/tag/v2.9.8
-CPython,3.14.10,3.15.2,3.14.10,.python-version; setup-python; benchmark compile and install,Latest 3.14 security release. Presidio 2.2.366 excludes 3.15 and the previous model-load run documented a native failure.,https://www.python.org/downloads/
+CPython,3.14.10,3.15.2,3.14.10,.python-version; setup-python; benchmark compile and install,Latest 3.14 security release. The Presidio source snapshot still excludes 3.15.,https://www.python.org/downloads/
 Temurin Java,21.0.13.1+2,27.0.1.1+4,21.0.13.1+2,.github/workflows/example-app.yml; setup-java request syntax 21.0.13+2.1,Latest Temurin 21. Android template Gradle 8.14.3 cannot run on Java 27.,https://github.com/adoptium/temurin27-binaries/releases/latest
 Gradle,8.14.3,9.9.3,8.14.3,generated Capacitor 8.6.3 Android wrapper,Capacitor 8.6.3 supplies the generated wrapper.,https://services.gradle.org/versions/current
 Android Gradle Plugin,8.13.0,9.5.3 (stable),8.13.0,generated Capacitor 8.6.3 Android build.gradle,Capacitor 8.6.3 supplies the generated plugin version. AGP 9 needs a Gradle 9 migration.,https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/maven-metadata.xml

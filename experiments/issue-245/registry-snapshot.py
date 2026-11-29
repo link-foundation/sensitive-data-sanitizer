@@ -17,8 +17,10 @@ base, destination = sys.argv[1:]
 
 
 def versions_of(path):
-    old = subprocess.check_output(["git", "show", f"{base}:{path}"], text=True)
-    return [old, Path(path).read_text()]
+    old = subprocess.run(
+        ["git", "show", f"{base}:{path}"], capture_output=True, text=True
+    )
+    return [old.stdout, Path(path).read_text()]
 
 
 npm_names = {"npm", "npm-check-updates"}
@@ -54,12 +56,13 @@ python_names = {
     "zizmor",
 }
 for manifest in [
+    "experiments/benchmark/requirements-build.txt",
     "experiments/benchmark/requirements.txt",
     "experiments/benchmark/requirements.lock",
     "dev/log/issues/102/pulls/103/research/requirements-python314.txt",
 ]:
     for content in versions_of(manifest):
-        python_names.update(re.findall(r"^([\w.-]+)==", content, re.M))
+        python_names.update(re.findall(r"^([\w.-]+)(?:==| @ )", content, re.M))
 
 
 def pypi_metadata(name):

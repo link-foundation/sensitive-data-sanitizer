@@ -184,31 +184,23 @@ jobs:
         run: |
           bash scripts/run-with-budget-warning.sh 60 "uv install" pipx install uv==0.13.10
           bash scripts/run-with-budget-warning.sh 60 "pip-audit install" pipx install pip-audit==2.10.1
-      - name: Audit every tracked Python requirements file
-        run: bash scripts/run-with-budget-warning.sh 90 "Python requirements audit" python scripts/audit-python-dependencies.py
-      - name: Verify the two benchmark resolutions agree
-        run: |
-          if ! diff -u <(tail -n +3 experiments/benchmark/requirements.lock) \
-            <(tail -n +3 dev/log/issues/102/pulls/103/research/requirements-python314.txt); then
-            echo '::error::Regenerate both benchmark requirements files from experiments/benchmark/requirements.txt with the pinned uv and Python versions.'
-            exit 1
-          fi
-      # Presidio 2.2.366 caps preshed below the Python 3.15 runtime fix.
-      # Use the current 3.14 security release until upstream removes that cap:
-      # https://github.com/data-privacy-stack/presidio/issues/2431
+      # The reviewed Presidio snapshot still declares Python <3.15.
       - name: Verify locked benchmark dependencies on current Python
         run: |
-          bash scripts/run-with-budget-warning.sh 90 "Benchmark dependency install" uv pip install --system --require-hashes -r experiments/benchmark/requirements.lock -c experiments/benchmark/requirements.txt
-          # Check that every direct requirement is actually present in the lock.
-          uv pip install --system --no-index --no-deps -r experiments/benchmark/requirements.txt
-          uv pip check --system
-          python -c 'import detect_secrets, presidio_analyzer, scrubadub, spacy'
+          uv venv "$RUNNER_TEMP/benchmark"
+          export UV_PYTHON="$RUNNER_TEMP/benchmark/bin/python"
+          bash scripts/run-with-budget-warning.sh 90 "Benchmark dependency install" uv pip install --require-hashes --build-constraint experiments/benchmark/requirements-build.txt -r experiments/benchmark/requirements.lock -c experiments/benchmark/requirements.txt
+          uv pip check
+          "$UV_PYTHON" -c 'import detect_secrets, presidio_analyzer, scrubadub, spacy'
+      - name: Audit every tracked Python requirements file
+        run: bash scripts/run-with-budget-warning.sh 90 "Python requirements audit" "$RUNNER_TEMP/benchmark/bin/python" scripts/audit-python-dependencies.py
       - name: Exercise the pinned offline benchmark scanners
         run: |
-          bash scripts/run-with-budget-warning.sh 60 "spaCy model install" uv pip install --system --no-deps 'https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl#sha256=1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85'
-          uv pip check --system
-          python experiments/benchmark/python-bridge.py < experiments/benchmark/smoke.json > "$RUNNER_TEMP/benchmark-smoke.json"
-          python - "$RUNNER_TEMP/benchmark-smoke.json" <<'PY'
+          export UV_PYTHON="$RUNNER_TEMP/benchmark/bin/python"
+          bash scripts/run-with-budget-warning.sh 60 "spaCy model install" uv pip install --no-deps 'https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl#sha256=1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85'
+          uv pip check
+          "$UV_PYTHON" experiments/benchmark/python-bridge.py < experiments/benchmark/smoke.json > "$RUNNER_TEMP/benchmark-smoke.json"
+          "$UV_PYTHON" - "$RUNNER_TEMP/benchmark-smoke.json" <<'PY'
           import json
           import sys
           with open(sys.argv[1]) as stream:

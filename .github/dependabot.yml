@@ -36,7 +36,3 @@ updates:
     groups:
       benchmark:
         patterns: ['*']
-    # Presidio 2.2.366 requires numpy <2.5. Remove this after a compatible release.
-    ignore:
-      - dependency-name: numpy
-        versions: ['>=2.5']

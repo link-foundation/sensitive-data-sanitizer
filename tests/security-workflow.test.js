@@ -133,11 +133,14 @@ describe('security workflow', () => {
     expect(audit).toContain('AUDIT_LEVEL: high');
   });
 
-  it('audits every Python requirements surface without installing NLP packages', () => {
+  it('audits the hash-locked benchmark install alongside Python build dependencies', () => {
     const audit = getJobBlock('python-audit');
     expect(audit).toContain('pipx install uv==0.13.10');
     expect(audit).toContain('pipx install pip-audit==2.10.1');
-    expect(audit).toContain('python scripts/audit-python-dependencies.py');
+    expect(audit).toContain('--require-hashes --build-constraint');
+    expect(audit).toContain(
+      '"$RUNNER_TEMP/benchmark/bin/python" scripts/audit-python-dependencies.py'
+    );
     expect(getJobBlock('pipeline-status')).toContain('      - python-audit');
   });
 
