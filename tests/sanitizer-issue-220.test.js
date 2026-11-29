@@ -12,6 +12,7 @@ import { join } from 'node:path';
 import { Readable } from 'node:stream';
 import { gzipSync } from 'node:zlib';
 import { fileURLToPath, URL } from 'node:url';
+import { encodeCompact } from 'lino-objects-codec';
 import { runCli } from '../bin/sensitive-data-sanitizer.js';
 import { decodeLinoObject } from '../src/lino-object.js';
 
@@ -69,6 +70,21 @@ function git(root, args, env = {}) {
 }
 
 describe('CLI languages and Links Notation', () => {
+  it('uses the same bounded readable decoder for external Lino documents', () => {
+    const text = '(o: (label "строка (())"))';
+    expect(decodeLinoObject(text, Buffer.byteLength(text))).toEqual({
+      label: 'строка (())',
+    });
+    for (const [document, maxBytes] of [
+      [text, Buffer.byteLength(text) - 1],
+      [encodeCompact({ obj: { label: 'readable only' } }), 4096],
+      [`(o: (item ${'('.repeat(32)}1${')'.repeat(32)}))`, 4096],
+      ['(o: (label "unterminated))', 4096],
+    ]) {
+      expect(() => decodeLinoObject(document, maxBytes)).toThrow();
+    }
+  });
+
   it('provides localized help and diagnostics in the four requested languages', async () => {
     for (const [locale, help, error] of [
       ['en', 'Usage', 'Sanitization failed'],

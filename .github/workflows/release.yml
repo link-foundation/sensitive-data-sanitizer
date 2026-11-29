@@ -399,11 +399,31 @@ jobs:
           node-version: ${{ matrix.node }}
 
       - name: Install dependencies (Node.js)
+        id: runtime-dependencies
+        shell: bash
+        env:
+          BUDGET_ATTEMPTS: '2'
+          npm_config_engine_strict: 'true'
+          ALLOW_CODEC_INSTALL_FALLBACK: ${{ github.event_name == 'pull_request' && matrix.runtime == 'node' && (startsWith(matrix.node, '22.') || startsWith(matrix.node, '24.')) }}
+        run: bash scripts/install-runtime-dependencies.sh
+
+      - name: Set up reviewed Node.js for the codec install
+        if: steps.runtime-dependencies.outputs.install_with_reviewed_node == 'true'
+        uses: ./.github/actions/setup-node
+
+      - name: Install dependencies with the reviewed Node.js
+        if: steps.runtime-dependencies.outputs.install_with_reviewed_node == 'true'
         shell: bash
         env:
           BUDGET_ATTEMPTS: '2'
           npm_config_engine_strict: 'true'
         run: bash scripts/run-with-budget-warning.sh 60 "Dependency install" npm ci
+
+      - name: Restore the tested Node.js release
+        if: steps.runtime-dependencies.outputs.install_with_reviewed_node == 'true'
+        uses: ./.github/actions/setup-node
+        with:
+          node-version: ${{ matrix.node }}
 
       - name: Run tests (Node.js)
         if: matrix.runtime == 'node'

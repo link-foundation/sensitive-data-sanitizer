@@ -62,7 +62,7 @@ locations while keeping credentials out of logs.
 
 Security CI also audits every tracked `requirements*.txt` file, including the
 benchmark dependencies. It resolves transitive wheel metadata and hashes with
-`uv==0.13.9`, then checks that complete resolution with `pip-audit==2.10.1`.
+`uv==0.13.10`, then checks that complete resolution with `pip-audit==2.10.1`.
 The audit reads metadata without installing NLP packages or executing build
 hooks. A separate CI smoke check installs the hash-locked benchmark graph and
 model, then exercises the actual offline scanners. New Python manifest formats
