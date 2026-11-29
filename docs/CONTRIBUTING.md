@@ -8,7 +8,8 @@ Changesets 3 requires a supported Node.js 22.11, 24, or 26+ runtime.
 The library and CLI support all active and maintenance Node.js LTS lines. CI
 resolves their latest patches from the official release schedule and download
 index for code changes in ready pull requests, every push to main, and manual
-and weekly checks. Draft pull requests run the fast checks for their changes.
+and weekly checks. Every main revision also runs lint, syntax, size, session
+publication, and documentation checks. Drafts run fast checks for their changes.
 Mark a draft ready to start the full checks for that revision. In **Checks and
 release**, the default manual mode, **check**, runs validation without publishing.
 Scheduled runs test Node.js on Ubuntu, macOS and Windows. Changes to the LTS

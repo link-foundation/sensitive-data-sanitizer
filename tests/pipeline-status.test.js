@@ -252,18 +252,6 @@ describe('pipeline status gate', () => {
     }
   );
 
-  itUnless(sandboxed, noPosixShell)(
-    'fails when an event that requires the runtime matrix skipped it',
-    () => {
-      const result = runGate(
-        { test: { result: 'skipped' } },
-        { REQUIRE_RUNTIME_MATRIX: 'true' }
-      );
-      expect(result.status).toBe(1);
-      expect(result.stdout).toContain('Runtime matrix missing');
-    }
-  );
-
   itUnless(sandboxed, noPosixShell)('fails for a cancelled job on main', () => {
     const result = runGate({ release: { result: 'cancelled' } });
 
@@ -278,6 +266,37 @@ describe('pipeline status gate', () => {
 
       expect(result.status).toBe(1);
       expect(result.stdout).toContain('Pipeline has cancelled jobs::test');
+    }
+  );
+});
+
+describe('pipeline status required checks', () => {
+  itUnless(sandboxed, noPosixShell)(
+    'fails when an event that requires the runtime matrix skipped it',
+    () => {
+      const result = runGate(
+        { test: { result: 'skipped' } },
+        { REQUIRE_RUNTIME_MATRIX: 'true' }
+      );
+      expect(result.status).toBe(1);
+      expect(result.stdout).toContain('Runtime matrix missing');
+    }
+  );
+
+  itUnless(sandboxed, noPosixShell)(
+    'rejects skipped main checks even when all runtime tests pass',
+    () => {
+      const result = runGate(
+        {
+          lint: { result: 'skipped' },
+          'test-compilation': { result: 'success' },
+          test: { result: 'success' },
+        },
+        { REQUIRED_JOBS: 'test-compilation lint' }
+      );
+      expect(result.status).toBe(1);
+      expect(result.stdout).toContain('Required jobs skipped');
+      expect(result.stdout).toContain('must run on this revision: lint.');
     }
   );
 });

@@ -22,7 +22,7 @@ The numbered checks below map the [pinned Hive Mind guide](https://github.com/li
 
 | Guide practice | Applied policy and evidence |
 | --- | --- |
-| 1. Relevant paths and feedback cadence | `scripts/detect-code-changes.mjs` examines the actual merge diff or full push range. Drafts get fast checks. A code-bearing change gets the full matrix at ready time and on later PR commits. Each main revision gets a fresh runtime result. This repository does not have independent production workspaces that require a graph-based test selector. |
+| 1. Relevant paths and feedback cadence | `scripts/detect-code-changes.mjs` examines the actual merge diff or full push range. Drafts get fast checks. A code-bearing change gets the full matrix at ready time and on later PR commits. Each main revision gets fresh runtime, lint, compile, size, corpus, and documentation results. This repository does not have independent production workspaces that require a graph-based test selector. |
 | 2. File-size ceilings and ratchet | `scripts/check-file-line-limits.sh` warns near its code limit and rejects new oversized files. Resolve the observed warning by splitting the sanitizer’s options into their own module. Historical logs follow the evidence rules rather than source-file limits. |
 | 3. Automated formatting | Prettier and staged checks cover JS, Markdown, and workflow YAML. Ruff checks Python formatting using `ruff.toml`. Editor and hook configuration are in the tree inventory. |
 | 4. Static analysis and linting | Maintain ESLint, compilation/syntax checks, Python Ruff, ShellCheck, and CodeQL. Full main lint includes warnings from the entire tree. |

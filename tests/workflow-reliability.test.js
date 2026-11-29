@@ -570,18 +570,35 @@ describe('release workflow change gates', () => {
     'test-compilation',
     'check-file-line-limits',
     'lint',
-    'test',
+    'session-publication',
     'validate-docs',
   ]) {
-    it(`skips ${jobName} for excluded-only pushes`, () => {
+    it(`requires ${jobName} on main even when only excluded paths changed`, () => {
       const workflow = readWorkflow('.github/workflows/release.yml');
       const job = getJobBlock(workflow, jobName);
       const condition = getMultilineIfExpression(job);
       const excludedOnlyPush = createTestJobContext({ eventName: 'push' });
 
-      expect(evaluateWorkflowIf(condition, excludedOnlyPush)).toBe(false);
+      expect(evaluateWorkflowIf(condition, excludedOnlyPush)).toBe(true);
     });
   }
+
+  it('prevents publication when a required check on main did not run', () => {
+    const workflow = readWorkflow('.github/workflows/release.yml');
+    const condition = getMultilineIfExpression(
+      getJobBlock(workflow, 'release')
+    );
+    const context = createTestJobContext({
+      eventName: 'push',
+      result: 'success',
+    });
+    for (const name of ['test', 'session-publication', 'validate-docs']) {
+      context.needs[name] = { result: 'success' };
+    }
+    expect(evaluateWorkflowIf(condition, context)).toBe(true);
+    context.needs['validate-docs'].result = 'skipped';
+    expect(evaluateWorkflowIf(condition, context)).toBe(false);
+  });
 });
 
 describe('manual release quality gates', () => {

@@ -91,7 +91,8 @@ jobs:
     needs: [detect-changes]
     if: |
       !cancelled() &&
-      (needs.detect-changes.outputs.js-changed == 'true' || github.event_name == 'workflow_dispatch')
+      (needs.detect-changes.outputs.js-changed == 'true' ||
+       github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -115,7 +116,8 @@ jobs:
     if: |
       !cancelled() &&
       (needs.detect-changes.outputs.docs-changed == 'true' ||
-       needs.detect-changes.outputs.any-code-changed == 'true' || github.event_name == 'workflow_dispatch')
+       needs.detect-changes.outputs.any-code-changed == 'true' ||
+       github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -145,6 +147,7 @@ jobs:
     if: |
       !cancelled() &&
       (needs.detect-changes.outputs.any-code-changed == 'true' ||
+       github.event_name == 'push' ||
        (github.event_name == 'workflow_dispatch' && github.event.inputs.release_mode != 'changeset-pr'))
     steps:
       - uses: actions/checkout@v7.0.1
@@ -252,6 +255,7 @@ jobs:
     if: |
       !cancelled() &&
       (
+        github.event_name == 'push' ||
         github.event_name == 'workflow_dispatch' ||
         needs.detect-changes.outputs.docs-changed == 'true' ||
         needs.detect-changes.outputs.js-changed == 'true' ||
@@ -540,7 +544,7 @@ jobs:
           cache-to: type=gha,mode=max,scope=docker-image
 
   # === DOCUMENTATION VALIDATION ===
-  # Validate documentation files when docs change (hive-mind principle #12)
+  # Validate required documentation on main and when PR docs change.
   validate-docs:
     name: Validate Documentation
     runs-on: ubuntu-24.04
@@ -551,7 +555,8 @@ jobs:
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     needs: [detect-changes]
     if: |
-      needs.detect-changes.outputs.docs-changed == 'true'
+      !cancelled() &&
+      (needs.detect-changes.outputs.docs-changed == 'true' || github.event_name == 'push')
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -641,8 +646,12 @@ jobs:
       github.ref == 'refs/heads/main' &&
       github.event_name == 'push' &&
       needs.release-preflight.result == 'success' &&
+      needs.test-compilation.result == 'success' &&
+      needs.check-file-line-limits.result == 'success' &&
       needs.lint.result == 'success' &&
       needs.test.result == 'success' &&
+      needs.session-publication.result == 'success' &&
+      needs.validate-docs.result == 'success' &&
       !contains(needs.*.result, 'failure') &&
       !contains(needs.*.result, 'cancelled')
     runs-on: ubuntu-24.04
@@ -1188,6 +1197,7 @@ jobs:
           NEEDS_JSON: ${{ toJSON(needs) }}
           PIPELINE_EVENT_ACTION: ${{ github.event.action }}
           REQUIRE_RUNTIME_MATRIX: ${{ needs.test-matrix.result == 'success' || github.event_name == 'push' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.release_mode != 'changeset-pr') }}
+          REQUIRED_JOBS: ${{ github.event_name == 'push' && 'test-compilation check-file-line-limits lint session-publication validate-docs' || '' }}
           RUN_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           GH_TOKEN: ${{ github.token }}
           HEAD_REF: ${{ github.event_name == 'pull_request' && format('refs/pull/{0}/head', github.event.number) || github.ref }}

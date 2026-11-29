@@ -203,6 +203,13 @@ if [ "${status}" -eq 0 ]; then
     echo "::error title=Runtime matrix missing::This revision requires a full runtime check, but its test job was skipped."
     exit 1
   fi
+  if [ -n "${REQUIRED_JOBS:-}" ]; then
+    missing="$(grep -Fx -e "$(tr ' ' '\n' <<<"${REQUIRED_JOBS}")" <<<"${skipped}" || true)"
+    if [ -n "${missing}" ]; then
+      echo "::error title=Required jobs skipped::These jobs must run on this revision: $(join_names "${missing}")."
+      exit 1
+    fi
+  fi
   if [ -n "${skipped}" ]; then
     echo "::notice title=Skipped jobs::Event or changed-path conditions excluded: $(join_names "${skipped}")."
   fi
