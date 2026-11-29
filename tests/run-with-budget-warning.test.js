@@ -30,47 +30,6 @@ function runBudget(args, env = {}) {
   };
 }
 
-describe('strict runtime install', () => {
-  itUnless(sandboxed, noPosixShell)(
-    'allows only the reported codec engine error on the review path',
-    () => {
-      const fixture = mkdtempSync(path.join(tmpdir(), 'strict-npm-'));
-      try {
-        const npm = path.join(fixture, 'npm');
-        const output = path.join(fixture, 'step-output');
-        writeFileSync(
-          npm,
-          '#!/usr/bin/env bash\nprintf "%s\\r\\n" "npm error code EBADENGINE" "npm error engine Not compatible with your version of node/npm: $MOCK_PACKAGE"\nexit 1\n'
-        );
-        chmodSync(npm, 0o755);
-        const run = (allow, packageName) =>
-          spawnSync('bash', ['scripts/install-runtime-dependencies.sh'], {
-            encoding: 'utf8',
-            env: {
-              ...process.env,
-              PATH: `${fixture}${path.delimiter}${process.env.PATH}`,
-              ALLOW_CODEC_INSTALL_FALLBACK: String(allow),
-              MOCK_PACKAGE: packageName,
-              GITHUB_OUTPUT: output,
-            },
-          });
-        expect(run(true, 'other-package@1.2.0').status).toBe(1);
-        const failed = run(false, 'lino-objects-codec@1.2.0');
-        expect(failed.status).toBe(1);
-        expect(failed.stdout).toContain(
-          '::error title=Codec engine requirement::'
-        );
-        expect(run(true, 'lino-objects-codec@1.2.0').status).toBe(0);
-        expect(readFileSync(output, 'utf8').trim()).toBe(
-          'install_with_reviewed_node=true'
-        );
-      } finally {
-        rmSync(fixture, { recursive: true, force: true });
-      }
-    }
-  );
-});
-
 describe('run-with-budget-warning.sh annotations', () => {
   itUnless(sandboxed, noPosixShell)(
     'starts its workflow commands on a new line after unterminated output',

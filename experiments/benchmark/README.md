@@ -15,13 +15,14 @@ Every engine receives the same plain UTF-8 case files. Gitleaks uses its default
 
 Full-span recall requires the union of predicted ranges to cover the entire annotated sensitive span. Partial coverage is a miss for recall. Overlap precision counts a deduplicated prediction as true if it intersects any annotated span; it does not penalize excess characters in an overlapping prediction. Therefore neither precision nor these results prove absence of over-redaction. `predictions-*.json` retains UTF-16 ranges for independent review. `results.json` records corpus SHA256, source/lock fingerprint, version pins and counts; `corpus*.json` records the exact synthetic input and truth. Inspect per-case results when comparing secret and PII scopes.
 
-Run from the repository root with the Python version in `.python-version`, binary tools from their official release assets, and a finite Node heap. Presidio 2.2.366 caps Python below 3.15, NumPy below 2.5.0, and preshed below 3.0.14. The runnable scanner lock uses Python 3.14.10 and NumPy 2.4.6. [Python 3.15 support](https://github.com/data-privacy-stack/presidio/issues/2526) · [NumPy cap proposal](https://github.com/data-privacy-stack/presidio/pull/2330)
+Run from the repository root with the Python version in `experiments/benchmark/.python-version`, binary tools from their official release assets, and a finite Node heap. The benchmark pins an upstream Presidio commit by archive hash. It contains the NumPy and preshed fixes and still declares Python below 3.15. [NumPy change](https://github.com/data-privacy-stack/presidio/pull/2540) · [preshed change](https://github.com/data-privacy-stack/presidio/pull/2434) · [Python 3.15 support](https://github.com/data-privacy-stack/presidio/issues/2526)
 
 ```sh
 npm ci
-python3 -m venv /tmp/sanitizer-benchmark
-/tmp/sanitizer-benchmark/bin/pip install --require-hashes -r experiments/benchmark/requirements.lock
-/tmp/sanitizer-benchmark/bin/pip install https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+uv venv --python "$(cat experiments/benchmark/.python-version)" /tmp/sanitizer-benchmark
+export UV_PYTHON=/tmp/sanitizer-benchmark/bin/python
+uv pip install --require-hashes --build-constraint experiments/benchmark/requirements-build.txt -r experiments/benchmark/requirements.lock
+uv pip install --no-deps 'https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl#sha256=1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85'
 BENCHMARK_PYTHON=/tmp/sanitizer-benchmark/bin/python \
 BENCHMARK_GITLEAKS=/path/to/gitleaks \
 BENCHMARK_TRUFFLEHOG=/path/to/trufflehog \

@@ -355,12 +355,13 @@ function detectKnownValues(text, options, emit) {
     options.decode !== false,
     hasRecordKey(text) ? '' : inertCharacters(lists)
   );
+  const isDecoded = (start, end) =>
+    text.slice(view.starts[start], view.ends[end - 1]) !==
+    view.text.slice(start, end);
   const decoded = (finding) => {
     const start = view.starts[finding.start];
     const end = view.ends[finding.end - 1];
-    if (
-      text.slice(start, end) !== view.text.slice(finding.start, finding.end)
-    ) {
+    if (isDecoded(finding.start, finding.end)) {
       emit({ ...finding, start, end });
     }
   };
@@ -368,7 +369,14 @@ function detectKnownValues(text, options, emit) {
     detectKnownPersonal(text, entries, rule, emit, options);
     detectKnownRecords(text, entries, rule, emit, options);
     if (view) {
-      detectKnownPersonal(view.text, entries, rule, decoded, options);
+      detectKnownPersonal(
+        view.text,
+        entries,
+        rule,
+        decoded,
+        options,
+        isDecoded
+      );
       detectKnownRecords(view.text, entries, rule, decoded, options);
     }
   }

@@ -70,19 +70,27 @@ function git(root, args, env = {}) {
 }
 
 describe('CLI languages and Links Notation', () => {
-  it('uses the same bounded readable decoder for external Lino documents', () => {
-    const text = '(o: (label "строка (())"))';
-    expect(decodeLinoObject(text, Buffer.byteLength(text))).toEqual({
-      label: 'строка (())',
-    });
-    for (const [document, maxBytes] of [
-      [text, Buffer.byteLength(text) - 1],
-      [encodeCompact({ obj: { label: 'readable only' } }), 4096],
-      [`(o: (item ${'('.repeat(32)}1${')'.repeat(32)}))`, 4096],
-      ['(o: (label "unterminated))', 4096],
+  it('rejects compact graphs, duplicate keys, excessive nesting and excess bytes', () => {
+    const nested = `${'(a: '.repeat(33)}1${')'.repeat(33)}`;
+    const unicode = '(o: (key "строка (())"))';
+    for (const [text, maxBytes] of [
+      [encodeCompact({ obj: { key: 'value' } }), 4096],
+      ['(o: (key first) (key second))', 4096],
+      [`(o: (key ${nested}))`, 4096],
+      ['(o: (key "unterminated))', 4096],
+      [unicode, unicode.length],
     ]) {
-      expect(() => decodeLinoObject(document, maxBytes)).toThrow();
+      let code;
+      try {
+        decodeLinoObject(text, maxBytes);
+      } catch (error) {
+        code = error.code;
+      }
+      expect(code).toBe('ERR_CONFIG');
     }
+    expect(decodeLinoObject(unicode, Buffer.byteLength(unicode))).toEqual({
+      key: 'строка (())',
+    });
   });
 
   it('provides localized help and diagnostics in the four requested languages', async () => {

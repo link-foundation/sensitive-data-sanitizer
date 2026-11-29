@@ -8,7 +8,6 @@ import {
   validateOptions,
   validateInput,
   sanitizeFinding,
-  validatePublic,
   inspectFindingsOnly,
   reviewFindings,
   markFake,
@@ -16,6 +15,7 @@ import {
   fullRedactionOptions,
   knownOutputFindings,
 } from './sanitizer.js';
+import { validatePublic } from './public-verifier.js';
 import { failure, internalFailure, residualFailure } from './detection.js';
 import { projectText } from './projection.js';
 import { decodedRuns } from './encoded.js';

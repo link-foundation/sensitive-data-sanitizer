@@ -11,8 +11,21 @@ export const projectedKnown = (entries) => compiled.get(entries)?.projected;
 
 // Per-entry matching options, also accepted as compileKnown
 // defaults for entries that do not set them.
-export const entryFlags = ['properCase', 'identifiers', 'transliterate'];
+export const entryFlags = [
+  'properCase',
+  'identifiers',
+  'transliterate',
+  'opaqueTokens',
+];
 const compileOptions = new Set(['warm', ...entryFlags]);
+const validFlag = (flag, value) =>
+  flag === 'opaqueTokens'
+    ? value === 'scan' || value === 'skip'
+    : typeof value === 'boolean';
+export const validEntryFlags = (entry) =>
+  entryFlags.every(
+    (flag) => entry[flag] === undefined || validFlag(flag, entry[flag])
+  );
 
 const buildMatcher = (entries) =>
   createMatcher(
@@ -37,12 +50,32 @@ function readOptions(lists) {
     last === null ||
     typeof last !== 'object' ||
     Object.keys(last).some(
-      (key) => !compileOptions.has(key) || typeof last[key] !== 'boolean'
+      (key) => !compileOptions.has(key) || !validFlag(key, last[key])
     )
   ) {
     throw failure('ERR_CONFIG');
   }
   return { lists: lists.slice(0, -1), options: last };
+}
+
+function copyEntry(entry, options) {
+  if (
+    !entry ||
+    typeof entry.value !== 'string' ||
+    !entry.value ||
+    !/^[A-Z][A-Z0-9_]{0,63}$/.test(entry.type) ||
+    !validEntryFlags(entry)
+  ) {
+    throw failure('ERR_CONFIG');
+  }
+  const copy = { type: entry.type, value: entry.value };
+  for (const flag of entryFlags) {
+    const value = entry[flag] ?? options[flag];
+    if (value !== undefined) {
+      copy[flag] = value;
+    }
+  }
+  return Object.freeze(copy);
 }
 
 export function compileKnown(...args) {
@@ -52,34 +85,18 @@ export function compileKnown(...args) {
   }
   const values = new Map();
   for (const entry of lists.flat()) {
-    if (
-      !entry ||
-      typeof entry.value !== 'string' ||
-      !entry.value ||
-      !/^[A-Z][A-Z0-9_]{0,63}$/.test(entry.type) ||
-      entryFlags.some(
-        (flag) => entry[flag] !== undefined && typeof entry[flag] !== 'boolean'
-      )
-    ) {
-      throw failure('ERR_CONFIG');
-    }
-    const copy = { type: entry.type, value: entry.value };
-    for (const flag of entryFlags) {
-      const value = entry[flag] ?? options[flag];
-      if (value !== undefined) {
-        copy[flag] = value;
-      }
-    }
+    const copy = copyEntry(entry, options);
     values.set(
       [
         entry.type,
         entry.value,
         // Undefined enables the default surname policy; false opts out.
-        ...entryFlags.map((flag) =>
-          flag === 'properCase' ? copy[flag] : (copy[flag] ?? false)
-        ),
+        copy.properCase,
+        copy.identifiers ?? false,
+        copy.transliterate ?? false,
+        copy.opaqueTokens ?? 'scan',
       ].join('\0'),
-      Object.freeze(copy)
+      copy
     );
   }
   const entries = Object.freeze([...values.values()]);

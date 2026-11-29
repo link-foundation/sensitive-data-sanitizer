@@ -2,7 +2,7 @@ import { structuredInspection, withStructuredMemo } from './structured-memo.js';
 import { generatedValues } from './fake-memory.js';
 import { feature, withFeature } from './features.js';
 import {
-  entryFlags,
+  validEntryFlags,
   isCompiledKnown,
   projectedKnown,
 } from './compiled-known.js';
@@ -22,8 +22,8 @@ import {
 } from './detection.js';
 import { projectText } from './projection.js';
 import { decodedRuns, encodeRun, encodedValue } from './encoded.js';
-import { URL } from 'node:url';
 import { isPublic } from './public.js';
+import { isPublicType, validatePublic } from './public-verifier.js';
 import {
   validateTransforms,
   renderReplacement,
@@ -74,13 +74,6 @@ import {
 } from './structured.js';
 
 const fakedResults = new WeakMap();
-const publicTypes = new Set([
-  'PERSON',
-  'ORGANIZATION',
-  'EDUCATION',
-  'LOCATION',
-  'EMAIL',
-]);
 const optionNames = new Set([
   'credentialsOnly',
   'knownOnly',
@@ -183,45 +176,12 @@ function validateCollections(options) {
   }
 }
 
-// A `{type, value}` entry whose optional matching flags are booleans.
 const validPersonalEntry = (entry) =>
   Boolean(entry) &&
   typeof entry.value === 'string' &&
   Boolean(entry.value) &&
   validType(entry.type) &&
-  entryFlags.every(
-    (flag) => entry[flag] === undefined || typeof entry[flag] === 'boolean'
-  );
-
-export function validatePublic(entry) {
-  if (
-    !entry ||
-    !publicTypes.has(entry.type) ||
-    typeof entry.value !== 'string' ||
-    !entry.value ||
-    typeof entry.source !== 'string' ||
-    typeof entry.reviewedAt !== 'string' ||
-    !/^\d{4}-\d{2}-\d{2}$/.test(entry.reviewedAt)
-  ) {
-    throw failure('ERR_CONFIG');
-  }
-  const reviewedAt = new Date(entry.reviewedAt);
-  if (
-    Number.isNaN(reviewedAt.getTime()) ||
-    reviewedAt.toISOString().slice(0, 10) !== entry.reviewedAt
-  ) {
-    throw failure('ERR_CONFIG');
-  }
-  let url;
-  try {
-    url = new URL(entry.source);
-  } catch {
-    throw failure('ERR_CONFIG');
-  }
-  if (url.protocol !== 'https:' || url.username || url.password) {
-    throw failure('ERR_CONFIG');
-  }
-}
+  validEntryFlags(entry);
 
 export function validateOptions(options = {}) {
   if (
@@ -401,7 +361,7 @@ function allowed(text, finding, policy) {
   if (
     finding.category === 'credential' ||
     ['known-personal', 'confirmed-personal'].includes(finding.rule) ||
-    !publicTypes.has(finding.type)
+    !isPublicType(finding.type)
   ) {
     return false;
   }

@@ -1,0 +1,118 @@
+dependency,baseline,registry latest,selected,location,reason,registry
+./.github/actions/setup-node,same branch,same branch,same branch,.github/actions/artifact-transport/action.yml:32,Repository-owned composite.,./.github/actions/setup-node
+./.github/actions/artifact-transport/run,same branch,same branch,same branch,.github/actions/artifact-transport/action.yml:42,Repository-owned composite.,./.github/actions/artifact-transport/run
+./.github/actions/setup-buildx-resilient,same branch,same branch,same branch,.github/actions/publish-dockerhub/action.yml:38,Repository-owned composite.,./.github/actions/setup-buildx-resilient
+docker/login-action,v4.8.0,v4.8.0,v4.8.0,.github/actions/publish-dockerhub/action.yml:41,Current release pinned to its full version.,https://github.com/docker/login-action/releases/tag/v4.8.0
+docker/metadata-action,v6.2.0,v6.2.0,v6.2.0,.github/actions/publish-dockerhub/action.yml:48,Current release pinned to its full version.,https://github.com/docker/metadata-action/releases/tag/v6.2.0
+docker/build-push-action,v7.4.0,v7.4.0,v7.4.0,.github/actions/publish-dockerhub/action.yml:56,Current release pinned to its full version.,https://github.com/docker/build-push-action/releases/tag/v7.4.0
+docker/setup-buildx-action,v4.4.1,v4.4.1,v4.4.1,.github/actions/setup-buildx-resilient/action.yml:26,Current release pinned to its full version.,https://github.com/docker/setup-buildx-action/releases/tag/v4.4.1
+docker/setup-buildx-action,v4.4.1,v4.4.1,v4.4.1,.github/actions/setup-buildx-resilient/action.yml:37,Current release pinned to its full version.,https://github.com/docker/setup-buildx-action/releases/tag/v4.4.1
+actions/setup-node,v7.1.0,v7.1.0,v7.1.0,.github/actions/setup-node/action.yml:15,Current release pinned to its full version.,https://github.com/actions/setup-node/releases/tag/v7.1.0
+actions/setup-node,v7.1.0,v7.1.0,v7.1.0,.github/actions/setup-node/action.yml:41,Current release pinned to its full version.,https://github.com/actions/setup-node/releases/tag/v7.1.0
+actions/checkout,new,v7.0.1,v7.0.1,.github/workflows/dependabot-health.yml:37,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+actions/setup-python,new,v7.1.0,v7.1.0,.github/workflows/dependabot-health.yml:41,Current release pinned to its full version.,https://github.com/actions/setup-python/releases/tag/v7.1.0
+actions/checkout,new,v7.0.1,v7.0.1,.github/workflows/dependabot-health.yml:62,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/example-app.yml:93,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/example-app.yml:98,Repository-owned composite.,./.github/actions/setup-node
+actions/configure-pages,v6.0.0,v6.0.0,v6.0.0,.github/workflows/example-app.yml:114,Current release pinned to its full version.,https://github.com/actions/configure-pages/releases/tag/v6.0.0
+./.github/actions/artifact-transport,same branch,same branch,same branch,.github/workflows/example-app.yml:129,Repository-owned composite.,./.github/actions/artifact-transport
+./.github/actions/artifact-transport,same branch,same branch,same branch,.github/workflows/example-app.yml:138,Repository-owned composite.,./.github/actions/artifact-transport
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/example-app.yml:167,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/example-app.yml:171,Repository-owned composite.,./.github/actions/setup-node
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/example-app.yml:197,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/example-app.yml:202,Repository-owned composite.,./.github/actions/setup-node
+./.github/actions/artifact-transport,same branch,same branch,same branch,.github/workflows/example-app.yml:235,Repository-owned composite.,./.github/actions/artifact-transport
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/example-app.yml:250,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/example-app.yml:255,Repository-owned composite.,./.github/actions/setup-node
+actions/setup-java,v6.3.0,v6.3.0,v6.3.0,.github/workflows/example-app.yml:261,Current release pinned to its full version.,https://github.com/actions/setup-java/releases/tag/v6.3.0
+android-actions/setup-android,v4.0.4,v4.0.4,v4.0.4 (be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd),.github/workflows/example-app.yml:268,Current release pinned to its commit.,https://github.com/android-actions/setup-android/releases/tag/v4.0.4
+./.github/actions/artifact-transport,same branch,same branch,same branch,.github/workflows/example-app.yml:283,Repository-owned composite.,./.github/actions/artifact-transport
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/example-app.yml:300,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/example-app.yml:305,Repository-owned composite.,./.github/actions/setup-node
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/example-app.yml:336,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/example-app.yml:341,Repository-owned composite.,./.github/actions/setup-node
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/example-app.yml:392,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/example-app.yml:406,Repository-owned composite.,./.github/actions/setup-node
+./.github/actions/artifact-transport,same branch,same branch,same branch,.github/workflows/example-app.yml:488,Repository-owned composite.,./.github/actions/artifact-transport
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/example-app.yml:548,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/example-app.yml:553,Repository-owned composite.,./.github/actions/setup-node
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/links.yml:75,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+actions/cache/restore,v6.1.0,v6.1.0,v6.1.0,.github/workflows/links.yml:90,Current release pinned to its full version.,https://github.com/actions/cache/releases/tag/v6.1.0
+actions/cache/save,v6.1.0,v6.1.0,v6.1.0,.github/workflows/links.yml:145,Current release pinned to its full version.,https://github.com/actions/cache/releases/tag/v6.1.0
+./.github/actions/artifact-transport,same branch,same branch,same branch,.github/workflows/links.yml:176,Repository-owned composite.,./.github/actions/artifact-transport
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/links.yml:231,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/links.yml:236,Repository-owned composite.,./.github/actions/setup-node
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/release.yml:74,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/release.yml:106,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/release.yml:110,Repository-owned composite.,./.github/actions/setup-node
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/release.yml:130,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/release.yml:160,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/release.yml:169,Repository-owned composite.,./.github/actions/setup-node
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/release.yml:190,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/release.yml:218,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/release.yml:224,Repository-owned composite.,./.github/actions/setup-node
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/release.yml:270,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/release.yml:283,Repository-owned composite.,./.github/actions/setup-node
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/release.yml:343,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/release.yml:389,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/release.yml:403,Repository-owned composite.,./.github/actions/setup-node
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/release.yml:417,Repository-owned composite.,./.github/actions/setup-node
+oven-sh/setup-bun,v2.2.0,v2.2.0,v2.2.0 (0c5077e51419868618aeaa5fe8019c62421857d6),.github/workflows/release.yml:440,Current release pinned to its commit.,https://github.com/oven-sh/setup-bun/releases/tag/v2.2.0
+denoland/setup-deno,v2.0.5,v2.0.5,v2.0.5 (22d081ff2d3a40755e97629de92e3bcbfa7cf2ed),.github/workflows/release.yml:463,Current release pinned to its commit.,https://github.com/denoland/setup-deno/releases/tag/v2.0.5
+denoland/setup-deno,v2.0.5,v2.0.5,v2.0.5 (22d081ff2d3a40755e97629de92e3bcbfa7cf2ed),.github/workflows/release.yml:477,Current release pinned to its commit.,https://github.com/denoland/setup-deno/releases/tag/v2.0.5
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/release.yml:520,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-buildx-resilient,same branch,same branch,same branch,.github/workflows/release.yml:530,Repository-owned composite.,./.github/actions/setup-buildx-resilient
+docker/build-push-action,v7.4.0,v7.4.0,v7.4.0,.github/workflows/release.yml:539,Current release pinned to its full version.,https://github.com/docker/build-push-action/releases/tag/v7.4.0
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/release.yml:568,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/release.yml:603,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/release.yml:676,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/release.yml:682,Repository-owned composite.,./.github/actions/setup-node
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/release.yml:827,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/release.yml:833,Repository-owned composite.,./.github/actions/setup-node
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/release.yml:928,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/release.yml:967,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/publish-dockerhub,same branch,same branch,same branch,.github/workflows/release.yml:976,Repository-owned composite.,./.github/actions/publish-dockerhub
+./.github/actions/artifact-transport,same branch,same branch,same branch,.github/workflows/release.yml:994,Repository-owned composite.,./.github/actions/artifact-transport
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/release.yml:1014,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-buildx-resilient,same branch,same branch,same branch,.github/workflows/release.yml:1019,Repository-owned composite.,./.github/actions/setup-buildx-resilient
+docker/login-action,v4.8.0,v4.8.0,v4.8.0,.github/workflows/release.yml:1022,Current release pinned to its full version.,https://github.com/docker/login-action/releases/tag/v4.8.0
+./.github/actions/artifact-transport,same branch,same branch,same branch,.github/workflows/release.yml:1028,Repository-owned composite.,./.github/actions/artifact-transport
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/release.yml:1094,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/release.yml:1109,Repository-owned composite.,./.github/actions/setup-node
+peter-evans/create-pull-request,v8.1.3,v8.1.3,v8.1.3 (3ffccacd46053766916f087ce41d627c0b8cf2d1),.github/workflows/release.yml:1131,Current release pinned to its commit.,https://github.com/peter-evans/create-pull-request/releases/tag/v8.1.3
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/release.yml:1191,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/release.yml:1196,Repository-owned composite.,./.github/actions/setup-node
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/rerun-unacquired.yml:52,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/rerun-unacquired.yml:57,Repository-owned composite.,./.github/actions/setup-node
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/security.yml:42,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+github/codeql-action/init,v4.39.4,v4.39.5,v4.39.5,.github/workflows/security.yml:47,Current release pinned to its full version.,https://github.com/github/codeql-action/releases/tag/v4.39.5
+github/codeql-action/autobuild,v4.39.4,v4.39.5,v4.39.5,.github/workflows/security.yml:53,Current release pinned to its full version.,https://github.com/github/codeql-action/releases/tag/v4.39.5
+github/codeql-action/analyze,v4.39.4,v4.39.5,v4.39.5,.github/workflows/security.yml:56,Current release pinned to its full version.,https://github.com/github/codeql-action/releases/tag/v4.39.5
+./.github/actions/artifact-transport,same branch,same branch,same branch,.github/workflows/security.yml:66,Repository-owned composite.,./.github/actions/artifact-transport
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/security.yml:82,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/security.yml:111,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+actions/dependency-review-action,v5.0.1,v5.0.1,v5.0.1,.github/workflows/security.yml:116,Current release pinned to its full version.,https://github.com/actions/dependency-review-action/releases/tag/v5.0.1
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/security.yml:140,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/security.yml:144,Repository-owned composite.,./.github/actions/setup-node
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/security.yml:177,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+actions/setup-python,v7.1.0,v7.1.0,v7.1.0,.github/workflows/security.yml:180,Current release pinned to its full version.,https://github.com/actions/setup-python/releases/tag/v7.1.0
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/security.yml:241,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/security.yml:246,Repository-owned composite.,./.github/actions/setup-node
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/workflows.yml:65,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+docker://rhysd/actionlint,sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667,v1.7.12,sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667,.github/workflows/workflows.yml:80,Current release pinned to the container digest.,https://github.com/rhysd/actionlint/releases/latest
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/workflows.yml:93,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/workflows.yml:113,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+actions/setup-python,v7.1.0,v7.1.0,v7.1.0,.github/workflows/workflows.yml:116,Current release pinned to its full version.,https://github.com/actions/setup-python/releases/tag/v7.1.0
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/workflows.yml:138,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/workflows.yml:165,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+zizmorcore/zizmor-action,v0.8.1,v0.9.2,v0.9.2,.github/workflows/workflows.yml:179,Current release pinned to its full version.,https://github.com/zizmorcore/zizmor-action/releases/tag/v0.9.2
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/workflows.yml:219,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/workflows.yml:223,Repository-owned composite.,./.github/actions/setup-node
+./.github/actions/artifact-transport,same branch,same branch,same branch,.github/workflows/workflows.yml:242,Repository-owned composite.,./.github/actions/artifact-transport
+./.github/actions/artifact-transport,same branch,same branch,same branch,.github/workflows/workflows.yml:249,Repository-owned composite.,./.github/actions/artifact-transport
+./.github/actions/artifact-transport,same branch,same branch,same branch,.github/workflows/workflows.yml:261,Repository-owned composite.,./.github/actions/artifact-transport
+./.github/actions/artifact-transport,same branch,same branch,same branch,.github/workflows/workflows.yml:269,Repository-owned composite.,./.github/actions/artifact-transport
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/workflows.yml:295,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-buildx-resilient,same branch,same branch,same branch,.github/workflows/workflows.yml:313,Repository-owned composite.,./.github/actions/setup-buildx-resilient
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/workflows.yml:361,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/workflows.yml:366,Repository-owned composite.,./.github/actions/setup-node

@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
-"""Audit every tracked Python requirements file without installing its packages.
+"""Audit every tracked Python requirements file.
 
 Committed locks are audited directly. For unlocked manifests uv resolves wheel
-metadata; --no-build prevents executing package build hooks. pip-audit reads the complete hashed resolution,
-so its own environment (including pip) is not mistaken for project dependencies.
+metadata without running build hooks. For the benchmark, pip-audit reads the
+hash-locked install so the reviewed Presidio source is included in the audit.
 Set CI_SCRIPTS_DEBUG=1 to print the commands and discovered dependency surfaces.
 """
 
+import json
 import os
+import re
 import subprocess
+import sysconfig
 import tempfile
+from importlib.metadata import distributions
 from pathlib import Path
 
+BENCHMARK_INPUT = Path("experiments/benchmark/requirements.txt")
 BENCHMARK_RESOLUTION = (
     "dev/log/issues/102/pulls/103/research/requirements-python314.txt"
 )
@@ -39,18 +44,76 @@ def discover():
     return sorted(manifests)
 
 
+def benchmark_audit_command():
+    # pip-audit skips direct URLs in --requirement mode. Read installed
+    # distribution metadata from the dedicated benchmark environment instead.
+    site_packages = sysconfig.get_path("purelib")
+    lock = BENCHMARK_INPUT.with_suffix(".lock").read_text().splitlines()[2:]
+    archive = Path(BENCHMARK_RESOLUTION).read_text().splitlines()[2:]
+    if lock != archive:
+        raise ValueError("Regenerate both benchmark locks from requirements.txt")
+    direct_requirements = {
+        line
+        for line in BENCHMARK_INPUT.read_text().splitlines()
+        if line and not line.startswith("#")
+    }
+    locked_requirements = {line.removesuffix(" \\") for line in lock}
+    if missing := direct_requirements - locked_requirements:
+        raise ValueError(
+            f"Missing benchmark lock entries: {', '.join(sorted(missing))}"
+        )
+    installed = {
+        re.sub(r"[-_.]+", "-", dist.metadata["Name"].lower()): dist
+        for dist in distributions(path=[site_packages])
+    }
+    for line in lock:
+        match = re.match(r"^([\w.-]+)(?:==(\S+)| @ (\S+))", line)
+        if not match:
+            continue
+        name, version, source = match.groups()
+        dist = installed.get(name)
+        if dist is None or (version and dist.version != version):
+            raise ValueError(f"Install the locked benchmark package {name} first")
+        if source:
+            url, _, subdirectory = source.partition("#subdirectory=")
+            direct = json.loads(dist.read_text("direct_url.json") or "{}")
+            if (
+                direct.get("url") != url
+                or direct.get("subdirectory", "") != subdirectory
+            ):
+                raise ValueError(f"Install {name} from the locked source first")
+    return [
+        "pip-audit",
+        "--strict",
+        "--progress-spinner",
+        "off",
+        "--path",
+        site_packages,
+    ]
+
+
 def audit(manifests):
     status = 0
     python_version = (
         (Path(__file__).resolve().parents[1] / ".python-version").read_text().strip()
     )
+    benchmark_checked = False
     with tempfile.TemporaryDirectory(prefix="python-audit-") as directory:
         for index, manifest in enumerate(manifests):
+            if manifest in {str(BENCHMARK_INPUT), BENCHMARK_RESOLUTION}:
+                if not benchmark_checked:
+                    print("Auditing the hash-locked benchmark install", flush=True)
+                    try:
+                        result = subprocess.run(benchmark_audit_command(), check=False)
+                        status |= int(result.returncode != 0)
+                    except (OSError, ValueError) as error:
+                        print(f"::error::{error}", flush=True)
+                        status = 1
+                    benchmark_checked = True
+                continue
             print(f"Auditing resolved Python dependencies: {manifest}", flush=True)
             resolved = str(Path(directory) / f"resolved-{index}.txt")
             lock = Path(manifest).with_suffix(".lock")
-            if manifest == BENCHMARK_RESOLUTION:
-                lock = Path(manifest)
             locked = lock.is_file()
             commands = (
                 []

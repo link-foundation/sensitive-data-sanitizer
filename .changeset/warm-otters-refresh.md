@@ -2,6 +2,5 @@
 '@link-foundation/sensitive-data-sanitizer': patch
 ---
 
-Refresh dependencies and regenerate the npm and Deno locks. Use the Links
-Notation codec's bounded readable decoder for policies, baselines, and restore
-maps.
+Update the NLP.js development dependency and retain support for both the
+published latest NLP.js release and the existing stable 4.x peer range.

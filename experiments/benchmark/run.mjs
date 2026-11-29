@@ -180,7 +180,7 @@ try {
           gitleaks: '8.30.1',
           trufflehog: '3.100.1',
           'detect-secrets': '1.5.0',
-          presidio: '2.2.366',
+          presidio: '2.2.366 (24c8d8f3)',
           spacy: '3.8.18 / en_core_web_sm 3.8.0',
           scrubadub: '2.0.1',
         },

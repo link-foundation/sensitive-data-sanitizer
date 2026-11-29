@@ -28,7 +28,12 @@ export function decodeLinoObject(text, maxBytes) {
   }
   let object;
   try {
-    object = decode({ notation: text, readableOnly: true, maxDepth: 32 });
+    object = decode({
+      notation: text,
+      readableOnly: true,
+      rejectDuplicateKeys: true,
+      maxDepth: 32,
+    });
   } catch {
     throw failure('ERR_CONFIG');
   }
