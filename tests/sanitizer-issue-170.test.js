@@ -47,6 +47,17 @@ describe('issue 170: long letter runs', () => {
     }
   });
 
+  it('keeps original CRLF offsets and detects multiline element values', () => {
+    const text =
+      'header\r\nPrivateValue=extended-private\r\n<password>\nother-value</password>';
+    expect(values(text)).toEqual(['extended-private', '\nother-value']);
+    expect(
+      detect(text).some(
+        ({ start }) => start === text.indexOf('extended-private')
+      )
+    ).toBe(true);
+  });
+
   it('sanitizes the issue reproduction through the public API', () => {
     const engine = createSyncSanitizer({
       credentialsOnly: true,

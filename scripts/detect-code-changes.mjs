@@ -176,7 +176,7 @@ function getWorkflowFile() {
  * no token, a non-2xx response or an unparseable body. A null must widen
  * the diff, never narrow it.
  */
-async function previousHeadWasTested(beforeSha) {
+async function previousHeadWasTested(beforeSha, event) {
   const workflowFile = getWorkflowFile();
   const repository = process.env.GITHUB_REPOSITORY ?? '';
   const token = process.env.GITHUB_TOKEN ?? '';
@@ -191,7 +191,9 @@ async function previousHeadWasTested(beforeSha) {
   const endpoint =
     `${process.env.GITHUB_API_URL ?? 'https://api.github.com'}/repos/` +
     `${repository}/actions/workflows/${workflowFile}/runs` +
-    `?head_sha=${beforeSha}&status=success&per_page=1`;
+    `?head_sha=${beforeSha}&status=success&per_page=1${
+      event ? `&event=${event}` : ''
+    }`;
 
   try {
     const response = await fetch(endpoint, {
@@ -348,19 +350,31 @@ async function detectChanges() {
     (file) => !ignoredPathPrefixes.some((prefix) => file.startsWith(prefix))
   );
 
+  // An archive-only or docs-only merge cannot establish a green baseline
+  // while the previous main push is failing or has not finished.
+  const codeChangedFiles = relevantChangedFiles.filter(
+    (file) => !isExcludedFromCodeChanges(file)
+  );
+  const push = process.env.GITHUB_EVENT_NAME === 'push' && getPushRange();
+  const verifyCurrentTree =
+    codeChangedFiles.length === 0 &&
+    push &&
+    (await previousHeadWasTested(push.beforeSha, 'push')) !== true;
+  if (verifyCurrentTree) {
+    console.log(
+      'The previous main push has no verified success. Checking the current tree.'
+    );
+  }
+
   const jsChanged = packageChangedFiles.some(
     (file) =>
       !/^(?:docs\/case-studies|dev\/log)\//.test(file) &&
       /\.(mjs|cjs|js)$/.test(file)
   );
-  setOutput('js-changed', jsChanged ? 'true' : 'false');
+  setOutput('js-changed', jsChanged || verifyCurrentTree ? 'true' : 'false');
 
   const docsChanged = relevantChangedFiles.some((file) => file.endsWith('.md'));
   setOutput('docs-changed', docsChanged ? 'true' : 'false');
-
-  const codeChangedFiles = relevantChangedFiles.filter(
-    (file) => !isExcludedFromCodeChanges(file)
-  );
 
   console.log('\nFiles considered as code changes:');
   if (codeChangedFiles.length === 0) {
@@ -370,7 +384,7 @@ async function detectChanges() {
   }
   console.log('');
 
-  const anyCodeChanged = codeChangedFiles.length > 0;
+  const anyCodeChanged = codeChangedFiles.length > 0 || verifyCurrentTree;
   setOutput('any-code-changed', anyCodeChanged ? 'true' : 'false');
 
   console.log('\nChange detection completed.');

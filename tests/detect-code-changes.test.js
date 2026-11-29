@@ -427,6 +427,44 @@ function pushRangeEnv(baseSha, beforeSha, afterSha, port) {
   };
 }
 
+describe('detect-code-changes on main', () => {
+  itUnless(sandboxed)(
+    'rechecks the current tree when an archive-only main push follows a failed run',
+    async () => {
+      const root = createChangeFixture(
+        'dev/log/requirements-python314.txt',
+        'push'
+      );
+      let previousRunCount = 0;
+      const { server, port, requests } = await startStubApi((req, res) => {
+        res.end(JSON.stringify({ total_count: previousRunCount }));
+      });
+      try {
+        const before = spawnGit(root, ['rev-parse', 'HEAD^']);
+        const after = spawnGit(root, ['rev-parse', 'HEAD']);
+        const env = {
+          ...pushRangeEnv('', before, after, port),
+          GITHUB_EVENT_NAME: 'push',
+        };
+        const pending = await runDetector(root, env);
+        expect(pending.status).toBe(0);
+        expect(pending.outputs).toContain('js-changed=true\n');
+        expect(pending.outputs).toContain('any-code-changed=true\n');
+        expect(requests[0]).toContain('&event=push');
+
+        previousRunCount = 1;
+        const passed = await runDetector(root, env);
+        expect(passed.status).toBe(0);
+        expect(passed.outputs).toContain('js-changed=false\n');
+        expect(passed.outputs).toContain('any-code-changed=false\n');
+      } finally {
+        server.close();
+        rmSync(root, { force: true, recursive: true });
+      }
+    }
+  );
+});
+
 describe('detect-code-changes push ranges', () => {
   itUnless(sandboxed)(
     'covers the whole push when the previous head passed',
