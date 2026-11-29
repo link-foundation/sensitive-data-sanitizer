@@ -28,11 +28,11 @@ mdurl,experiments/benchmark/requirements.lock,0.1.2,0.1.2,0.1.2,Current PyPI rel
 murmurhash,experiments/benchmark/requirements.lock,1.0.16,1.0.16,1.0.16,Current PyPI release,https://pypi.org/pypi/murmurhash/json
 narwhals,experiments/benchmark/requirements.lock,2.29.0,2.29.0,2.29.0,Current PyPI release,https://pypi.org/pypi/narwhals/json
 nltk,experiments/benchmark/requirements.lock,3.10.4,3.10.4,3.10.4,Current PyPI release,https://pypi.org/pypi/nltk/json
-numpy,experiments/benchmark/requirements.lock,2.4.6,2.5.5,2.4.6,"Upstream requirements and wheel availability on CI Python: blis: numpy<3.0.0,>=1.21.2, joblib: numpy; extra == ""test"", joblib: numpy; extra == ""docs"", nltk: numpy; extra == ""machine-learning"", nltk: numpy; extra == ""all"", presidio-analyzer: numpy<2.5.0,>=1.19.0, scikit-learn: numpy>=1.24.1, scipy: numpy<2.8,>=2.0.0, smart-open: numpy; extra == ""dev"", spacy: numpy>=1.15.0; python_version < ""3.9"", spacy: numpy>=1.19.0; python_version >= ""3.9"", thinc: numpy<3.0.0,>=1.21.0",https://pypi.org/pypi/numpy/json
+numpy,experiments/benchmark/requirements.lock,2.4.6,2.5.5,2.5.5,Current PyPI release,https://pypi.org/pypi/numpy/json
 packaging,experiments/benchmark/requirements.lock,26.3,26.4,26.4,Current PyPI release,https://pypi.org/pypi/packaging/json
 phonenumbers,experiments/benchmark/requirements.lock,9.0.44,9.0.44,9.0.44,Current PyPI release,https://pypi.org/pypi/phonenumbers/json
-preshed,experiments/benchmark/requirements.lock,3.0.13,3.0.15,3.0.13,"Upstream requirements and wheel availability on CI Python: presidio-analyzer: preshed<3.0.14, spacy: preshed!=3.0.14,<3.1.0,>=3.0.2, thinc: preshed<3.1.0,>=3.0.2",https://pypi.org/pypi/preshed/json
-presidio-analyzer,experiments/benchmark/requirements.lock,2.2.366,2.2.366,2.2.366,Current PyPI release,https://pypi.org/pypi/presidio-analyzer/json
+preshed,experiments/benchmark/requirements.lock,3.0.13,3.0.15,3.0.15,Current PyPI release,https://pypi.org/pypi/preshed/json
+presidio-analyzer,experiments/benchmark/requirements.lock,2.2.366,2.2.366,https://github.com/data-privacy-stack/presidio/archive/24c8d8f3c3d435f55a8b9d9f32bb1edd4f635777.tar.gz#subdirectory=presidio-analyzer,Hash-locked upstream source with the merged NumPy and preshed support missing from PyPI,https://pypi.org/pypi/presidio-analyzer/json
 pydantic,experiments/benchmark/requirements.lock,2.14.4,2.14.4,2.14.4,Current PyPI release,https://pypi.org/pypi/pydantic/json
 pydantic-core,experiments/benchmark/requirements.lock,2.50.5,2.50.5,2.50.5,Current PyPI release,https://pypi.org/pypi/pydantic-core/json
 pygments,experiments/benchmark/requirements.lock,2.21.0,2.21.0,2.21.0,Current PyPI release,https://pypi.org/pypi/pygments/json

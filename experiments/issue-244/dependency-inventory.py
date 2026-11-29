@@ -18,10 +18,11 @@ NPM_PROJECTS = {
 PYTHON_INPUTS = {
     "python-direct": "experiments/benchmark/requirements.txt",
     "python-benchmark": "experiments/benchmark/requirements.lock",
+    "python-build": "experiments/benchmark/requirements-build.txt",
     "python-research": "dev/log/issues/102/pulls/103/research/requirements-python314.txt",
 }
 NPM_KEY = re.compile(r"^(@[^/]+/[^@]+|[^@]+)@([^_]+)")
-PYTHON_PIN = re.compile(r"^([\w.-]+)==([^\s]+)", re.MULTILINE)
+PYTHON_PIN = re.compile(r"^([\w.-]+)(?:==| @ )([^\s]+)", re.MULTILINE)
 PYTHON_NAME = re.compile(r"^[\w.-]+")
 FIELDS = (
     "dependency",
@@ -40,11 +41,21 @@ def read(path, revision=None):
     return Path(path).read_text()
 
 
+def read_python_pins(path, label, revision):
+    if label == "python-build" and revision:
+        result = subprocess.run(
+            ["git", "cat-file", "-e", f"{revision}:{path}"], capture_output=True
+        )
+        if result.returncode:
+            return {}
+    return dict(PYTHON_PIN.findall(read(path, revision)))
+
+
 def load_graphs(baseline):
     inputs = NPM_PROJECTS | {"deno": "deno.lock"} | PYTHON_INPUTS
     return {
         label: tuple(
-            dict(PYTHON_PIN.findall(read(path, revision)))
+            read_python_pins(path, label, revision)
             if label.startswith("python")
             else json.loads(read(path, revision))[
                 "npm" if label == "deno" else "packages"
@@ -204,8 +215,8 @@ def python_rows(label, old, new, metadata):
         reason = "Current PyPI release"
         if not selected:
             reason = "Removed by fresh resolution"
-        elif label == "python-research" and name in {"numpy", "srsly", "thinc"}:
-            reason = "Individually audited Dependabot research pin"
+        elif selected.startswith("https://"):
+            reason = "Hash-locked upstream source with the merged NumPy and preshed support missing from PyPI"
         elif selected != info["version"]:
             consumers = [
                 f"{parent}: {requirement}"

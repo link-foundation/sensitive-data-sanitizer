@@ -37,7 +37,7 @@ dependency,location,baseline,latest,selected,reason,registry
 @octokit/plugin-retry,node_modules/@octokit/plugin-retry,8.1.1,8.1.1,8.1.1,Current npm dist-tag,https://registry.npmjs.org/%40octokit%2Fplugin-retry/latest
 @octokit/openapi-types,node_modules/@octokit/plugin-retry/node_modules/@octokit/openapi-types,28.0.0,29.0.1,28.0.0,Published consumer ranges: @octokit/types ^28.0.0,https://registry.npmjs.org/%40octokit%2Fopenapi-types/latest
 @octokit/types,node_modules/@octokit/plugin-retry/node_modules/@octokit/types,17.0.0,18.0.0,17.0.0,Published consumer ranges: @octokit/plugin-retry ^17.0.0,https://registry.npmjs.org/%40octokit%2Ftypes/latest
-@octokit/request,node_modules/@octokit/request,10.0.16,10.0.16,10.0.16,Current npm dist-tag,https://registry.npmjs.org/%40octokit%2Frequest/latest
+@octokit/request,node_modules/@octokit/request,10.0.16,10.0.19,10.0.16,"Published consumer ranges: @actions/artifact ^10.0.8, @actions/github ^10.0.7, @octokit/core ^10.0.16, @octokit/graphql ^10.0.16",https://registry.npmjs.org/%40octokit%2Frequest/latest
 @octokit/request-error,node_modules/@octokit/request-error,7.1.2,7.1.2,7.1.2,Current npm dist-tag,https://registry.npmjs.org/%40octokit%2Frequest-error/latest
 @octokit/types,node_modules/@octokit/types,18.0.0,18.0.0,18.0.0,Current npm dist-tag,https://registry.npmjs.org/%40octokit%2Ftypes/latest
 @protobuf-ts/runtime,node_modules/@protobuf-ts/runtime,2.11.1,2.11.1,2.11.1,Current npm dist-tag,https://registry.npmjs.org/%40protobuf-ts%2Fruntime/latest
