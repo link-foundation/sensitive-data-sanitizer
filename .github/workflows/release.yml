@@ -422,12 +422,14 @@ jobs:
         if: matrix.runtime == 'node' && matrix.os == 'ubuntu-26.04'
         shell: bash
         env:
-          BUDGET_ATTEMPTS: '2'
           npm_config_engine_strict: 'true'
           npm_config_ignore_scripts: 'true'
+          npm_config_prefer_offline: 'true'
         run: |
-          package_file="$(npm pack --pack-destination "$RUNNER_TEMP" --silent)"
-          bash scripts/run-with-budget-warning.sh 90 "Strict npm consumer install" node scripts/smoke-test-package.mjs --package-tarball "$RUNNER_TEMP/$package_file" --max-attempts 1
+          bash scripts/run-with-budget-warning.sh 30 "Strict npm consumer install" bash -e -c '
+            package_file="$(npm pack --pack-destination "$RUNNER_TEMP" --silent)"
+            exec node scripts/smoke-test-package.mjs --package-tarball "$RUNNER_TEMP/$package_file" --max-attempts 1
+          '
 
       - name: Run tests (Node.js)
         if: matrix.runtime == 'node'
