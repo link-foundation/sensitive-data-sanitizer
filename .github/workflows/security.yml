@@ -179,7 +179,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v7.1.0
         with:
-          python-version-file: .python-version
+          python-version-file: experiments/benchmark/.python-version
       - name: Install pinned metadata resolver and auditor
         run: |
           bash scripts/run-with-budget-warning.sh 60 "uv install" pipx install uv==0.13.10
@@ -187,7 +187,7 @@ jobs:
       # The reviewed Presidio snapshot still declares Python <3.15.
       - name: Verify locked benchmark dependencies on current Python
         run: |
-          uv venv "$RUNNER_TEMP/benchmark"
+          uv venv --python "$(cat experiments/benchmark/.python-version)" "$RUNNER_TEMP/benchmark"
           export UV_PYTHON="$RUNNER_TEMP/benchmark/bin/python"
           bash scripts/run-with-budget-warning.sh 90 "Benchmark dependency install" uv pip install --require-hashes --build-constraint experiments/benchmark/requirements-build.txt -r experiments/benchmark/requirements.lock -c experiments/benchmark/requirements.txt
           uv pip check

@@ -67,8 +67,8 @@ both locks agree and audits the installed environment with `pip-audit==2.10.1`,
 including the hash-pinned Presidio source. The smoke check installs the pinned
 model in the same environment and exercises the offline scanners. New Python
 manifest formats require an explicit audit mapping. To reproduce, install the
-benchmark graph as described in the [benchmark README](../experiments/benchmark/README.md)
-and run `"$UV_PYTHON" scripts/audit-python-dependencies.py` with both tools on PATH.
+locked benchmark graph and run `"$UV_PYTHON" scripts/audit-python-dependencies.py`
+with both tools on PATH before installing the spaCy model. See the [benchmark setup](../experiments/benchmark/README.md).
 
 The pre-commit hook runs automatically, but you can also manually format and fix:
 
