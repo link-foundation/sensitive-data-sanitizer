@@ -197,6 +197,19 @@ function createTestJobContext({
 }
 
 describe('workflow concurrency policy', () => {
+  it('classifies superseded Dependabot checks and allows setup-only retries', () => {
+    const health = readWorkflow(`${WORKFLOW_DIRECTORY}/dependabot-health.yml`);
+    const gate = getJobBlock(health, 'pipeline-status');
+    const rerunner = readWorkflow(`${WORKFLOW_DIRECTORY}/rerun-unacquired.yml`);
+    expectCancellableCheckConcurrency(getJobBlock(health, 'health'), 'health');
+    expectCancellableCheckConcurrency(gate, 'pipeline-status');
+    expect(gate).toContain('PIPELINE_EVENT_ACTION: ${{ github.event.action }}');
+    expect(gate).toContain('actions: read');
+    expect(gate).toContain('GH_TOKEN: ${{ github.token }}');
+    expect(gate).toContain('REQUIRED_JOBS: health');
+    expect(rerunner).toContain('      - Dependabot Health\n');
+  });
+
   it('detects unsupported keys in a concurrency block', () => {
     const invalidWorkflow = [
       'jobs:',

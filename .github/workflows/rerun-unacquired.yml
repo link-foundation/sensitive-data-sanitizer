@@ -19,6 +19,7 @@ on:
       - Security
       - Broken Link Checker
       - Workflows
+      - Dependabot Health
     types: [completed]
 
 permissions:
