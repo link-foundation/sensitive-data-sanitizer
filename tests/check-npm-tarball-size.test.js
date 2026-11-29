@@ -17,6 +17,10 @@ describe('npm tarball budget', () => {
     expect(validatePackReport(report, 12)).toEqual(report);
   });
 
+  it('accepts the name-keyed npm 12 report', () => {
+    expect(validatePackReport({ example: report[0] }, 12)).toEqual(report);
+  });
+
   it('reports the compressed overage and largest entries', () => {
     expect(() => validatePackReport(report, 11)).toThrow(
       /12 compressed bytes exceeds budget 11.*large\.js.*small\.js/

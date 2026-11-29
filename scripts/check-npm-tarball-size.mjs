@@ -9,27 +9,33 @@ export const MAX_TARBALL_BYTES = 157 * 1024 * 1024;
 const quote = (value) =>
   JSON.stringify(String(value)).replaceAll(':', '\\u003a');
 
+function hasPackEvidence(pack) {
+  return (
+    Number.isSafeInteger(pack?.size) &&
+    pack.size > 0 &&
+    Array.isArray(pack.files) &&
+    pack.files.length > 0 &&
+    pack.files.every(
+      (file) =>
+        typeof file?.path === 'string' &&
+        Number.isSafeInteger(file.size) &&
+        file.size >= 0
+    )
+  );
+}
+
 export function validatePackReport(report, budget = MAX_TARBALL_BYTES) {
   if (!Number.isSafeInteger(budget) || budget <= 0) {
     throw new Error('Tarball budget must be a positive integer');
   }
-  if (!Array.isArray(report) || !report.length) {
+  // npm 12 keys the JSON report by package name. Older versions emit an array.
+  const packages = Array.isArray(report) ? report : Object.values(report ?? {});
+  if (!packages.length) {
     throw new Error('npm pack produced no package reports');
   }
   const failures = [];
-  for (const pack of report) {
-    if (
-      !Number.isSafeInteger(pack.size) ||
-      pack.size <= 0 ||
-      !Array.isArray(pack.files) ||
-      !pack.files.length ||
-      pack.files.some(
-        (file) =>
-          typeof file.path !== 'string' ||
-          !Number.isSafeInteger(file.size) ||
-          file.size < 0
-      )
-    ) {
+  for (const pack of packages) {
+    if (!hasPackEvidence(pack)) {
       throw new Error('npm pack produced malformed size or file evidence');
     }
     if (pack.size > budget) {
@@ -46,7 +52,7 @@ export function validatePackReport(report, budget = MAX_TARBALL_BYTES) {
   if (failures.length) {
     throw new Error(failures.join('\n'));
   }
-  return report;
+  return packages;
 }
 
 export function checkNpmTarballSize({ cwd = '.', run = execFileSync } = {}) {
