@@ -103,3 +103,38 @@ archive	member	line	message
 46254480226-attempt-1.tar.gz	Check File Line Limits/4_Check file line limits.txt	631	2026-11-29T10:53:27.3925789Z ##[warning]File has 1378 lines (approaching limit of 1500). Extract code to keep files under the 1500 line limit.
 46254537034-attempt-1.log		200	"Rerun jobs that never got a runner	Rerun the run when only runner acquisition or setup failed	2026-11-29T10:54:00.2845865Z Not rerunning Security run 46254480188 attempt 1: newer run 46254494076 of main supersedes it."
 46255637695-attempt-1.log		200	"Rerun jobs that never got a runner	Rerun the run when only runner acquisition or setup failed	2026-11-29T11:07:20.0874529Z Not rerunning Checks and release run 46254480226 attempt 1: newer run 46254494081 of main supersedes it."
+46258187967-attempt-1.tar.gz	Pipeline Status/4_Fail the run when a required job was cancelled or failed.txt	96	2026-11-29T12:19:33.8191785Z ##[error]Failing jobs: test
+46258187967-attempt-1.tar.gz	Pipeline Status/4_Fail the run when a required job was cancelled or failed.txt	97	2026-11-29T12:19:35.6094711Z ##[error]Process completed with exit code 1.
+46258187967-attempt-1.tar.gz	Test runtimes (ubuntu-24.04, node, 1_1, 26.13.1)/6_Run tests (Node.js).txt	5684	2026-11-29T11:56:26.5828032Z ##[error]Process completed with exit code 1.
+46258187967-attempt-1.tar.gz	Test runtimes (macos-26-intel, node, 2_4, 26.13.1)/6_Run tests (Node.js).txt	1418	2026-11-29T12:17:08.2060220Z ##[error]Process completed with exit code 1.
+46258187967-attempt-1.tar.gz	Test runtimes (ubuntu-24.04, node, 1_1, 24.22.3)/6_Run tests (Node.js).txt	5684	2026-11-29T11:56:47.6266173Z ##[error]Process completed with exit code 1.
+46258187967-attempt-1.tar.gz	Test runtimes (windows-2025, deno, 3_3)/14_Run tests (Deno).txt	1235	2026-11-29T11:56:28.1962876Z ##[error]Process completed with exit code 1.
+46258187967-attempt-1.tar.gz	Test runtimes (ubuntu-24.04, deno, 1_1)/14_Run tests (Deno).txt	4785	2026-11-29T11:53:54.7045530Z ##[error]Process completed with exit code 1.
+46258187967-attempt-1.tar.gz	Test runtimes (macos-26-intel, node, 2_4, 24.22.3)/6_Run tests (Node.js).txt	1418	2026-11-29T12:10:44.6855380Z ##[error]Process completed with exit code 1.
+46258187967-attempt-1.tar.gz	Test runtimes (macos-26-intel, deno, 6_6)/14_Run tests (Deno).txt	695	2026-11-29T12:01:22.2131690Z ##[error]Process completed with exit code 1.
+46258187967-attempt-1.tar.gz	Test runtimes (windows-2025, node, 2_2, 22.23.5)/6_Run tests (Node.js).txt	14429	2026-11-29T11:54:32.3169126Z     not ok 1 - confirms every other shipped workflow is fully covered
+46258187967-attempt-1.tar.gz	Test runtimes (windows-2025, node, 2_2, 22.23.5)/6_Run tests (Node.js).txt	14450	2026-11-29T11:54:32.3181539Z not ok 259 - check-status-gate-covers-all-jobs.mjs shipped coverage
+46258187967-attempt-1.tar.gz	Test runtimes (windows-2025, node, 2_2, 22.23.5)/6_Run tests (Node.js).txt	15172	2026-11-29T11:54:32.4607549Z ##[error]Process completed with exit code 1.
+46258187967-attempt-1.tar.gz	Test runtimes (windows-2025, node, 2_2, 24.22.3)/6_Run tests (Node.js).txt	2815	2026-11-29T11:53:20.6178230Z ##[error]Process completed with exit code 1.
+46258187967-attempt-1.tar.gz	Test runtimes (ubuntu-24.04, node, 1_1, 22.23.5)/6_Run tests (Node.js).txt	26045	2026-11-29T11:53:06.8995334Z     not ok 1 - confirms every other shipped workflow is fully covered
+46258187967-attempt-1.tar.gz	Test runtimes (ubuntu-24.04, node, 1_1, 22.23.5)/6_Run tests (Node.js).txt	26066	2026-11-29T11:53:06.9002195Z not ok 489 - check-status-gate-covers-all-jobs.mjs shipped coverage
+46258187967-attempt-1.tar.gz	Test runtimes (ubuntu-24.04, node, 1_1, 22.23.5)/6_Run tests (Node.js).txt	31198	2026-11-29T11:53:13.9744247Z ##[error]Process completed with exit code 1.
+46258187967-attempt-1.tar.gz	Test runtimes (windows-2025, node, 2_2, 26.13.1)/6_Run tests (Node.js).txt	2815	2026-11-29T11:52:00.4861862Z ##[error]Process completed with exit code 1.
+46258187967-attempt-1.tar.gz	Test runtimes (macos-26-intel, bun, 6_6)/9_Run tests (Bun).txt	442	2026-11-29T11:50:49.6234510Z ##[error]
+46258187967-attempt-1.tar.gz	Test runtimes (macos-26-intel, bun, 6_6)/9_Run tests (Bun).txt	844	2026-11-29T11:51:00.2246640Z ##[error]Process completed with exit code 1.
+46258187967-attempt-1.tar.gz	Test runtimes (ubuntu-24.04, bun, 2_2)/9_Run tests (Bun).txt	1121	2026-11-29T11:51:09.6269236Z ##[error]
+46258187967-attempt-1.tar.gz	Test runtimes (ubuntu-24.04, bun, 2_2)/9_Run tests (Bun).txt	2777	2026-11-29T11:51:43.1415488Z ##[error]Process completed with exit code 1.
+46258187967-attempt-1.tar.gz	Test runtimes (windows-2025, bun, 3_3)/9_Run tests (Bun).txt	1447	2026-11-29T11:50:55.9935875Z ##[error]
+46258187967-attempt-1.tar.gz	Test runtimes (windows-2025, bun, 3_3)/9_Run tests (Bun).txt	1558	2026-11-29T11:50:59.5551160Z ##[error]Process completed with exit code 1.
+46258187967-attempt-1.tar.gz	Test runtimes (macos-26-intel, node, 2_4, 22.23.5)/6_Run tests (Node.js).txt	6940	2026-11-29T11:53:55.1130260Z     not ok 1 - confirms every other shipped workflow is fully covered
+46258187967-attempt-1.tar.gz	Test runtimes (macos-26-intel, node, 2_4, 22.23.5)/6_Run tests (Node.js).txt	6961	2026-11-29T11:53:55.1163830Z not ok 125 - check-status-gate-covers-all-jobs.mjs shipped coverage
+46258187967-attempt-1.tar.gz	Test runtimes (macos-26-intel, node, 2_4, 22.23.5)/6_Run tests (Node.js).txt	7494	2026-11-29T11:53:55.1589740Z ##[error]Process completed with exit code 1.
+46258613314-attempt-1.tar.gz	Pipeline Status/4_Fail the run when a required job was cancelled or failed.txt	97	2026-11-29T13:13:50.9702075Z ##[error]Failing jobs: test
+46258613314-attempt-1.tar.gz	Pipeline Status/4_Fail the run when a required job was cancelled or failed.txt	98	2026-11-29T13:13:53.0754600Z ##[error]Process completed with exit code 1.
+46258613314-attempt-1.tar.gz	Test runtimes (macos-26-intel, node, 2_4, 24.22.3)/5_Install dependencies (Node.js).txt	13	2026-11-29T13:04:55.3962460Z ##[warning]Dependency install has run for 43s of its 60s budget.
+46258613314-attempt-1.tar.gz	Test runtimes (macos-26-intel, node, 2_4, 24.22.3)/5_Install dependencies (Node.js).txt	14	2026-11-29T13:05:14.3027070Z ##[warning]Dependency install did not finish within its 60s budget, so termination was requested. Shorten the step or raise its budget (keeping it below the job's timeout-minutes backstop).
+46258613314-attempt-1.tar.gz	Test runtimes (macos-26-intel, node, 2_4, 24.22.3)/5_Install dependencies (Node.js).txt	29	2026-11-29T13:05:22.4536980Z ##[warning]Dependency install attempt 1 of 2 exited 124; trying again in 10s.
+46258613314-attempt-1.tar.gz	Test runtimes (macos-26-intel, node, 2_4, 24.22.3)/5_Install dependencies (Node.js).txt	31	2026-11-29T13:06:15.3932930Z ##[warning]Dependency install has run for 43s of its 60s budget.
+46258613314-attempt-1.tar.gz	Test runtimes (macos-26-intel, node, 2_4, 24.22.3)/6_Run tests (Node.js).txt	835	2026-11-29T13:09:59.2683400Z ##[warning]Node.js test suite has run for 212s of its 300s budget.
+46258613314-attempt-1.tar.gz	Test runtimes (macos-26-intel, node, 2_4, 24.22.3)/6_Run tests (Node.js).txt	849	2026-11-29T13:11:29.5554150Z ##[error]Node.js test suite did not finish within its 300s budget, so termination was requested. Shorten the step or raise its budget (keeping it below the job's timeout-minutes backstop).
+46258613314-attempt-1.tar.gz	Test runtimes (macos-26-intel, node, 2_4, 24.22.3)/6_Run tests (Node.js).txt	1084	2026-11-29T13:11:36.7792680Z ##[error]Process completed with exit code 124.

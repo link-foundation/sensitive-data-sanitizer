@@ -12,25 +12,25 @@ export function selectTests(files, shard) {
     );
   }
   const [, index, count] = match.map(Number);
-  // Seed separate shards with the measured heavy suites. Merely sorting all
-  // filenames can colocate these whenever another test is added. They are
-  // dealt round-robin in this order: the six heaviest first, then the rest
-  // lightest first, so that with six shards (macOS Intel) the heaviest
-  // shares its job with the lightest. The engine tests also stay apart in
-  // separate macOS Node.js shards to bound competition for CPU time.
+  // Seed the six macOS Intel shards with these slow files before assigning
+  // the rest, so new tests cannot move the slowest files onto the same job.
+  // See the issue 243 CI logs for the Node.js shard that hit its deadline.
   const expensive = [
-    'sanitizer-issue-172-async-engine.test.js', // up to 59 s on macOS Node.js
-    'sanitizer-issue-172-file.test.js', // 43 s
-    'sanitizer-issue-172-sync-engine.test.js', // up to 29 s on macOS Node.js
-    'run-with-budget-warning.test.js', // 32 s
-    'release-preflight.test.js', // 26 s
-    'sanitizer-issue-170.test.js', // 26 s
-    'sanitizer-issue-128-evidence.test.js', // 24 s
-    'pr-guards.test.js', // 15 s
-    'detect-code-changes.test.js', // 15 s
-    'release-api-integrity.test.js', // 18 s
-    'sanitizer-jsonl-stream.test.js', // 21 s
-    'sanitizer-issue-172.test.js', // 24 s
+    'sanitizer-issue-172-async-engine.test.js',
+    'sanitizer-issue-172-file.test.js',
+    'sanitizer-issue-172-sync-engine.test.js',
+    'sanitizer-issue-170.test.js',
+    'sanitizer-issue-220.test.js',
+    'sanitizer-issue-36.test.js',
+    'sanitizer-jsonl-stream.test.js',
+    'pr-guards.test.js',
+    'release-api-integrity.test.js',
+    'release-preflight.test.js',
+    'run-with-budget-warning.test.js',
+    'sanitizer-issue-172.test.js',
+    'sanitizer-issue-50.test.js',
+    'detect-code-changes.test.js',
+    'sanitizer-issue-128-evidence.test.js',
   ];
   const tests = files.filter((file) => file.endsWith('.test.js')).sort();
   const ordered = [
