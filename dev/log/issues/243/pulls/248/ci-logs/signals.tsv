@@ -159,3 +159,9 @@ archive	member	line	message
 46274747273-attempt-1.tar.gz	Buildx registry recovery (recovered)/4_Exercise upstream retries and fallback.txt	180	2026-11-29T14:48:03.5188427Z ##[error]500 Internal Server Error: simulated canonical registry outage
 46274747273-attempt-1.tar.gz	Buildx registry recovery (exhausted)/4_Exercise upstream retries and fallback.txt	179	2026-11-29T14:47:57.4375737Z ##[error]500 Internal Server Error: simulated canonical registry outage
 46274747273-attempt-1.tar.gz	Buildx registry recovery (exhausted)/4_Exercise upstream retries and fallback.txt	338	2026-11-29T14:48:21.9257920Z ##[error]502 Bad Gateway: simulated mirror outage
+46275606142-attempt-1.tar.gz	Pipeline Status/4_Fail the run when a required job was cancelled or failed.txt	97	2026-11-29T15:22:19.8908946Z ##[error]Failing jobs: test
+46275606142-attempt-1.tar.gz	Pipeline Status/4_Fail the run when a required job was cancelled or failed.txt	98	2026-11-29T15:22:21.9346263Z ##[error]Process completed with exit code 1.
+46275606142-attempt-1.tar.gz	Test runtimes (macos-26-intel, node, 6_6, 22.23.5)/7_Run tests (Node.js).txt	820	2026-11-29T15:13:02.6218310Z not ok 14 - tests/sanitizer-cli.test.js
+46275606142-attempt-1.tar.gz	Test runtimes (macos-26-intel, node, 6_6, 22.23.5)/7_Run tests (Node.js).txt	8340	2026-11-29T15:14:03.7243250Z ##[error]Process completed with exit code 1.
+46275606142-attempt-1.tar.gz	Test runtimes (macos-26-intel, bun, 2_6)/5_Install dependencies (Node.js).txt	13	2026-11-29T15:06:55.4083860Z ##[warning]Dependency install has run for 43s of its 60s budget.
+46275606142-attempt-1.tar.gz	Test runtimes (macos-26-intel, bun, 2_6)/10_Run tests (Bun).txt	425	2026-11-29T15:09:21.0401010Z ##[warning]Bun test suite has run for 140s of its 200s budget.
