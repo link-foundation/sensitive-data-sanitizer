@@ -356,7 +356,9 @@ jobs:
     # only the backstop behind those budgets, sized so the budgets always
     # expire first. A job killed by timeout-minutes reports *cancelled*,
     # which hides the failure -- see docs/legacy/CI-TIMEOUT-BUDGETS.md.
-    timeout-minutes: 18
+    # The temporary codec compatibility path has two additional Node setup
+    # calls and one strict install. Each still has its own shorter deadline.
+    timeout-minutes: 27
     concurrency:
       group: check-${{ github.workflow }}-${{ github.ref }}-test-${{ matrix.runtime }}-${{ matrix.os }}-${{ matrix.shard }}-${{ matrix.node }}${{ github.event_name == 'schedule' && '-scheduled' || '' }}
       cancel-in-progress: true
@@ -405,7 +407,7 @@ jobs:
           BUDGET_ATTEMPTS: '2'
           npm_config_engine_strict: 'true'
           ALLOW_CODEC_INSTALL_FALLBACK: ${{ github.event_name == 'pull_request' && matrix.runtime == 'node' && (startsWith(matrix.node, '22.') || startsWith(matrix.node, '24.')) }}
-        run: bash scripts/install-runtime-dependencies.sh
+        run: bash scripts/run-with-budget-warning.sh 60 "Dependency install" bash scripts/install-runtime-dependencies.sh
 
       - name: Set up reviewed Node.js for the codec install
         if: steps.runtime-dependencies.outputs.install_with_reviewed_node == 'true'

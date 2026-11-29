@@ -294,7 +294,7 @@ describe('CI timeout policy', () => {
       'changeset-check': 10,
       lint: 10,
       'test-matrix': 5,
-      test: 18,
+      test: 27,
       'validate-docs': 5,
       release: 72,
       'instant-release': 65,

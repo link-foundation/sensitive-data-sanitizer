@@ -4,7 +4,7 @@ set -euo pipefail
 log=$(mktemp)
 trap 'rm -f "$log"' EXIT
 status=0
-bash scripts/run-with-budget-warning.sh 60 'Dependency install' npm ci > "$log" 2>&1 || status=$?
+npm_config_color=false npm ci > "$log" 2>&1 || status=$?
 cat "$log"
 if (( status == 0 )); then
   exit 0
@@ -12,8 +12,8 @@ fi
 
 # The published codec metadata requires Node 26, although its readable codec
 # runs on the older LTS lines. Keep stricter installs gated on the default branch.
-if ! grep -Fxq 'npm error code EBADENGINE' "$log" ||
-  ! grep -Fxq 'npm error engine Not compatible with your version of node/npm: lino-objects-codec@1.2.0' "$log"; then
+if ! grep -Eq $'^npm error code EBADENGINE\r?$' "$log" ||
+  ! grep -Eq $'^npm error engine Not compatible with your version of node/npm: lino-objects-codec@1\\.2\\.0\r?$' "$log"; then
   exit "$status"
 fi
 
