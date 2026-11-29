@@ -1,0 +1,38 @@
+Linux x64, Node.js 22.23.5. Same isolated Node test and 8 MiB input.
+Node arguments before and after: --max-old-space-size=700 --stack-size=1024 --test --test-timeout=90000 tests/sanitizer-issue-172-async-engine.test.js
+
+Before candidate-line changes (e08f595)
+TAP version 13
+# Subtest: sanitizes a long run with personal data through createSanitizer
+ok 1 - sanitizes a long run with personal data through createSanitizer
+  ---
+  duration_ms: 27406.996869
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 28524.636516
+
+With candidate-line changes
+TAP version 13
+# Subtest: sanitizes a long run with personal data through createSanitizer
+ok 1 - sanitizes a long run with personal data through createSanitizer
+  ---
+  duration_ms: 20024.451517
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 21080.754933
