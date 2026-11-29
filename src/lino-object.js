@@ -1,5 +1,4 @@
-import { Parser } from 'links-notation';
-import { decode, encode, isCompactNotation } from 'lino-objects-codec';
+import { decode, encode } from 'lino-objects-codec';
 import { failure } from './detection.js';
 
 export function encodeLinoObject(object) {
@@ -24,16 +23,20 @@ function serializableTree(value) {
 // Limit nesting before using the object codec's recursive reader. Restrict
 // external files to plain trees so compact object graphs cannot enter policy.
 export function decodeLinoObject(text, maxBytes) {
-  if (Buffer.byteLength(text) > maxBytes || isCompactNotation(text)) {
+  if (Buffer.byteLength(text) > maxBytes) {
     throw failure('ERR_CONFIG');
   }
-  new Parser({
-    comments: false,
-    maxDepth: 32,
-    maxInputSize: maxBytes,
-    syntax: false,
-  }).parseGroups(text);
-  const object = decode({ notation: text });
+  let object;
+  try {
+    object = decode({
+      notation: text,
+      readableOnly: true,
+      rejectDuplicateKeys: true,
+      maxDepth: 32,
+    });
+  } catch {
+    throw failure('ERR_CONFIG');
+  }
   if (!object || typeof object !== 'object' || Array.isArray(object)) {
     throw failure('ERR_CONFIG');
   }

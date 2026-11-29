@@ -393,10 +393,8 @@ jobs:
         shell: bash
         run: bash scripts/simulate-fresh-merge.sh
 
-      - name: Setup Node.js
+      - name: Set up the dependency installation toolchain
         uses: ./.github/actions/setup-node
-        with:
-          node-version: ${{ matrix.node }}
 
       - name: Install dependencies (Node.js)
         shell: bash
@@ -404,6 +402,16 @@ jobs:
           BUDGET_ATTEMPTS: '2'
           npm_config_engine_strict: 'true'
         run: bash scripts/run-with-budget-warning.sh 60 "Dependency install" npm ci
+
+      # The lockfile includes dependencies whose npm engines require the
+      # development toolchain. Run the installed code on every supported
+      # Node version using the separate runtime matrix.
+      - name: Set up the Node.js test runtime
+        if: matrix.runtime == 'node'
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
 
       - name: Run tests (Node.js)
         if: matrix.runtime == 'node'

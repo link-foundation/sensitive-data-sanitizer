@@ -44,16 +44,16 @@ jobs:
           persist-credentials: false
 
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@v4.39.4
+        uses: github/codeql-action/init@v4.39.5
         with:
           languages: ${{ matrix.language }}
           config-file: ./.github/codeql/codeql-config.yml
 
       - name: Autobuild
-        uses: github/codeql-action/autobuild@v4.39.4
+        uses: github/codeql-action/autobuild@v4.39.5
 
       - name: Analyze
-        uses: github/codeql-action/analyze@v4.39.4
+        uses: github/codeql-action/analyze@v4.39.5
         with:
           output: codeql-results
 
@@ -182,10 +182,17 @@ jobs:
           python-version-file: .python-version
       - name: Install pinned metadata resolver and auditor
         run: |
-          bash scripts/run-with-budget-warning.sh 60 "uv install" pipx install uv==0.13.9
+          bash scripts/run-with-budget-warning.sh 60 "uv install" pipx install uv==0.13.10
           bash scripts/run-with-budget-warning.sh 60 "pip-audit install" pipx install pip-audit==2.10.1
       - name: Audit every tracked Python requirements file
         run: bash scripts/run-with-budget-warning.sh 90 "Python requirements audit" python scripts/audit-python-dependencies.py
+      - name: Verify the two benchmark resolutions agree
+        run: |
+          if ! diff -u <(tail -n +3 experiments/benchmark/requirements.lock) \
+            <(tail -n +3 dev/log/issues/102/pulls/103/research/requirements-python314.txt); then
+            echo '::error::Regenerate both benchmark requirements files from experiments/benchmark/requirements.txt with the pinned uv and Python versions.'
+            exit 1
+          fi
       # Presidio 2.2.366 caps preshed below the Python 3.15 runtime fix.
       # Use the current 3.14 security release until upstream removes that cap:
       # https://github.com/data-privacy-stack/presidio/issues/2431
