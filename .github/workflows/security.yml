@@ -27,6 +27,9 @@ jobs:
     timeout-minutes: 30
     env:
       CODEQL_ACTION_DIFF_INFORMED_QUERIES: 'false'
+      # Select Python 3 in both CodeQL's setup discovery and its tracer.
+      LGTM_PYTHON_SETUP_VERSION: '3'
+      CODEQL_EXTRACTOR_PYTHON_OPTION_PYTHON_EXECUTABLE_NAME: python3
     concurrency:
       group: check-${{ github.workflow }}-${{ github.ref }}-codeql-${{ matrix.language }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || github.run_id }}
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
@@ -42,6 +45,13 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
+
+      # CodeQL supports Python through 3.14 and expects _json to be shared.
+      - name: Set up Python for CodeQL
+        if: matrix.language == 'python'
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version-file: experiments/benchmark/.python-version
 
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4.39.5

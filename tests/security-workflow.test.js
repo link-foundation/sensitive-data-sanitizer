@@ -70,6 +70,24 @@ describe('security workflow', () => {
     expect(codeql).toMatch(pinnedUses('github/codeql-action/analyze'));
   });
 
+  it('uses the pinned, CodeQL-supported Python runtime for Python extraction', () => {
+    const codeql = getJobBlock('codeql');
+    const pythonSetup = codeql.slice(
+      codeql.indexOf('      - name: Set up Python for CodeQL'),
+      codeql.indexOf('      - name: Initialize CodeQL')
+    );
+
+    expect(pythonSetup).toContain("if: matrix.language == 'python'");
+    expect(pythonSetup).toMatch(pinnedUses('actions/setup-python'));
+    expect(pythonSetup).toContain(
+      'python-version-file: experiments/benchmark/.python-version'
+    );
+    expect(codeql).toContain("LGTM_PYTHON_SETUP_VERSION: '3'");
+    expect(codeql).toContain(
+      'CODEQL_EXTRACTOR_PYTHON_OPTION_PYTHON_EXECUTABLE_NAME: python3'
+    );
+  });
+
   it('rejects high-severity dependency changes only on pull requests', () => {
     const dependencyReview = getJobBlock('dependency-review');
 
