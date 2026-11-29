@@ -65,6 +65,7 @@ describe('security workflow', () => {
     expect(codeql).toContain('      security-events: write');
     expect(codeql).toMatch(pinnedUses('actions/checkout'));
     expect(codeql).toMatch(pinnedUses('github/codeql-action/init'));
+    expect(codeql).toContain('          tools: linked');
     expect(codeql).toContain('languages: ${{ matrix.language }}');
     expect(codeql).toMatch(pinnedUses('github/codeql-action/autobuild'));
     expect(codeql).toMatch(pinnedUses('github/codeql-action/analyze'));

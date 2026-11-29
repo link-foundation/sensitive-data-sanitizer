@@ -46,6 +46,7 @@ jobs:
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4.39.5
         with:
+          tools: linked
           languages: ${{ matrix.language }}
           config-file: ./.github/codeql/codeql-config.yml
 

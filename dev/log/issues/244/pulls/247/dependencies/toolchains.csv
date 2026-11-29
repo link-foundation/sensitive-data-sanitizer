@@ -15,7 +15,7 @@ BuildKit image,.github/actions/setup-buildx-resilient/action.yml,0.35.1,0.35.1,0
 Buildx CLI,.github/actions/setup-buildx-resilient/action.yml (both attempts),0.39.1,0.39.1,0.39.1,Current.,https://github.com/docker/buildx/releases/tag/v0.39.1
 Bun,.github/workflows/release.yml,1.4.5,1.4.5,1.4.5,Current.,https://github.com/oven-sh/bun/releases/tag/bun-v1.4.5
 Changesets schema,.changeset/config.json,4.0.1,4.1.0,4.1.0,Matches the config package in the root npm lock.,https://unpkg.com/@changesets/config@4.1.0/schema.json
-CodeQL bundle,.github/workflows/security.yml via github/codeql-action 4.39.5,2.27.5,2.27.6,2.27.6,Current Action default.,https://github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.6
+CodeQL bundle,.github/workflows/security.yml via github/codeql-action 4.39.5,2.27.5,2.27.6,2.27.6,The linked bundle uses the CLI shipped with the pinned Action. The previous default could select the 2.27.5 overlay cache.,https://github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.6
 Cordova Android Maven artifact,Capacitor generated Android project,14.0.1,15.1.0,14.0.1,The latest Capacitor template supplies this tested native pin.,https://repo.maven.apache.org/maven2/org/apache/cordova/framework/maven-metadata.xml
 CPython benchmark,experiments/benchmark/.python-version; security workflow; benchmark compile and install,3.14.10,3.15.2,3.14.10,Latest 3.14 security release. The Presidio source snapshot still excludes 3.15.,https://www.python.org/downloads/
 CPython development tools,.python-version; setup-python for workflows and Dependabot health,3.14.10,3.15.2,3.15.2,Current Python release for repository tools.,https://www.python.org/downloads/
