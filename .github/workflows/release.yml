@@ -359,10 +359,10 @@ jobs:
     # Typical run: <1min per runtime/OS on warm runners, with Windows
     # sometimes slower on cold starts. Each test step owns an explicit
     # budget below (see scripts/run-with-budget-warning.sh); this cap is
-    # only the backstop behind those budgets, sized so the budgets always
-    # expire first. A job killed by timeout-minutes reports *cancelled*,
-    # which hides the failure -- see docs/legacy/CI-TIMEOUT-BUDGETS.md.
-    timeout-minutes: 18
+    # only the backstop behind those budgets, including both npm setups and
+    # the Ubuntu history integration. A job killed by timeout-minutes reports
+    # *cancelled*, which hides the failure -- see docs/legacy/CI-TIMEOUT-BUDGETS.md.
+    timeout-minutes: 21
     concurrency:
       group: check-${{ github.workflow }}-${{ github.ref }}-test-${{ matrix.runtime }}-${{ matrix.os }}-${{ matrix.shard }}-${{ matrix.node }}${{ github.event_name == 'schedule' && '-scheduled' || '' }}
       cancel-in-progress: true
