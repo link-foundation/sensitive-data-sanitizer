@@ -4,6 +4,7 @@ import {
   russianNameRoles,
 } from './russian-names.js';
 import { knownMatcher } from './compiled-known.js';
+import { opaqueTokenSegments } from './opaque-tokens.js';
 import { flatRegExp } from './unicode-runs.js';
 import { russianMobileSource } from './phone-variants.js';
 
@@ -33,29 +34,50 @@ const fleeting = { павел: 'Павл', лев: 'Льв' };
 // Oblique forms that drop a vowel the regular endings keep: `Любовь` is
 // `Любви` as well as `Любови`.
 const extraForms = { любовь: 'Любви' };
-const hardCases = '(?:а|у|ом|е)';
+const hardCases = ['а', 'у', 'ом', 'е'];
 // A given name of up to three letters (`Ян`, `Ким`, `Ева`, `Ия`, `Ной`) or a
 // short stem (`Юрий`) declines like a longer one. Only a word
 // that the name's roles mark as the given name gets these endings, next to
 // its surname or the surname's initial; other short words stay as written,
 // and endings of `-о`, `-и`, `-у`, `-е`, `-ю` and `-э` are indeclinable.
+const commonEndings = [
+  [/[жчшщц]а$/u, 1, ['а', 'и', 'е', 'у', 'ей', 'ею', 'ой', 'ою']],
+  [/а$/u, 1, ['а', 'ы', 'и', 'е', 'у', 'ой', 'ою']],
+  [/я$/u, 1, ['я', 'и', 'е', 'ю', 'ей', 'ею']],
+  [/ь$/u, 1, ['ь', 'я', 'ю', 'ем', 'е', 'и', 'ью']],
+  [/[жчшщц]$/u, 0, ['а', 'у', 'ем', 'ом', 'е', '']],
+];
 const shortGivenEndings = [
-  [/[жчшщц]а$/u, 1, '(?:а|и|е|у|ей|ею|ой|ою)'],
-  [/а$/u, 1, '(?:а|ы|и|е|у|ой|ою)'],
-  [/я$/u, 1, '(?:я|и|е|ю|ей|ею)'],
-  [/ий$/u, 2, '(?:ий|ия|ию|ием|ии)'],
-  [/[аеёиоуыэюя]й$/u, 1, '(?:й|я|ю|ем|е)'],
-  [/ь$/u, 1, '(?:ь|я|ю|ем|е|и|ью)'],
-  [/[жчшщц]$/u, 0, '(?:а|у|ем|ом|е)?'],
-  [/[бвгдзклмнпрстфх]$/u, 0, `${hardCases}?`],
+  [/ий$/u, 2, ['ий', 'ия', 'ию', 'ием', 'ии']],
+  [/[аеёиоуыэюя]й$/u, 1, ['й', 'я', 'ю', 'ем', 'е']],
+  ...commonEndings,
+  [/[бвгдзклмнпрстфх]$/u, 0, [...hardCases, '']],
 ];
 // Only caller-confirmed Russian words receive finite case alternatives. A
 // minimum three-letter stem avoids turning short names into broad matches.
 // A family is named by the plural of a possessive or -ский surname:
 // `Пряжкины`, `у Пряжкиных`, `с Ольховецкими`. Either gender of the
 // surname names the family.
-const possessivePlural = '|ы|ых|ым|ыми';
-const adjectivePlural = '|ие|их|им|ими';
+const possessivePlural = ['ы', 'ых', 'ым', 'ыми'];
+const adjectivePlural = ['ие', 'их', 'им', 'ими'];
+const possessiveFeminine = ['а', 'ой', 'ою', 'у', 'е'];
+const adjectiveFeminine = ['ая', 'ой', 'ою', 'ую'];
+const adjectiveMasculine = [
+  'ий',
+  'ый',
+  'ой',
+  'ого',
+  'его',
+  'ому',
+  'ему',
+  'ым',
+  'ом',
+  'ем',
+  'ия',
+  'ию',
+  'ием',
+  'ии',
+];
 const hardConsonant = /[бвгджзклмнпрстфхцчшщ]$/u;
 const indeclinableSurname = /[ыи]х$/u;
 
@@ -65,7 +87,7 @@ function nounSurnamePlural(word, lower) {
   }
   if (/[йь]$/u.test(lower)) {
     const genitive = lower.endsWith('й') ? 'ев' : 'ей';
-    return `${word.slice(0, -1)}(?:и|${genitive}|ям|ями|ях)`;
+    return [word.slice(0, -1), ['и', genitive, 'ям', 'ями', 'ях']];
   }
   if (!hardConsonant.test(lower)) {
     return undefined;
@@ -73,48 +95,92 @@ function nounSurnamePlural(word, lower) {
   const nominative = /[гкхжчшщ]$/u.test(lower) ? 'и' : 'ы';
   const genitive = /[жчшщ]$/u.test(lower) ? 'ей' : 'ов';
   // The animate accusative uses the genitive ending.
-  return `${word}(?:${nominative}|${genitive}|ам|ами|ах)`;
+  return [word, [nominative, genitive, 'ам', 'ами', 'ах']];
 }
 
-function cyrillicPattern(word, type, given, family) {
+// Enumerate finite stem and suffix groups once, then render them in both
+// scripts. Transliterate complete forms because some letters depend on their
+// neighbours and endings such as `-ий` depend on the end of the entire word.
+function cyrillicForms(word, type, given, family) {
   const lower = word.toLowerCase();
   if (family && indeclinableSurname.test(lower)) {
-    return word;
+    return [[word, ['']]];
   }
-  const singular = regularPattern(word, lower, type, given, family);
-  const extra = extraForms[lower] ?? (family && nounSurnamePlural(word, lower));
-  return extra ? `(?:${singular}|${extra})` : singular;
+  if (fleeting[lower]) {
+    return [
+      [word, ['']],
+      [fleeting[lower], hardCases],
+    ];
+  }
+  const singular = regularForms(word, lower, type, given, family);
+  const extra = extraForms[lower]
+    ? [extraForms[lower], ['']]
+    : family && nounSurnamePlural(word, lower);
+  return extra ? [singular, extra] : [singular];
 }
-function regularPattern(word, lower, type, given, family) {
+function regularForms(word, lower, type, given, family) {
   const endings = [
-    [/(?:ова|ева|ёва|ина|ына)$/u, 1, `(?:а|ой|ою|у|е|ы${possessivePlural})`],
-    [/(?:ск|цк)ая$/u, 2, `(?:ая|ой|ою|ую${adjectivePlural})`],
-    [/(?:ая)$/u, 2, '(?:ая|ой|ою|ую)'],
+    [
+      /(?:ова|ева|ёва|ина|ына)$/u,
+      1,
+      [
+        ...possessiveFeminine,
+        ...possessivePlural,
+        ...(family ? ['ом', ''] : []),
+      ],
+    ],
+    [
+      /(?:ск|цк)ая$/u,
+      2,
+      [
+        ...adjectiveFeminine,
+        ...adjectivePlural,
+        ...(family ? adjectiveMasculine : []),
+      ],
+    ],
+    [/ая$/u, 2, adjectiveFeminine],
     [
       /(?:ск|цк)ий$/u,
       2,
-      `(?:ий|ый|ой|ого|его|ому|ему|ым|ом|ем|ия|ию|ием|ии${adjectivePlural})`,
+      [
+        ...adjectiveMasculine,
+        ...adjectivePlural,
+        ...(family ? adjectiveFeminine : []),
+      ],
     ],
     [
       /(?:ий|ый|ой)$/u,
       2,
-      '(?:ий|ый|ой|ого|его|ому|ему|им|ым|ом|ем|ия|ию|ием|ии)',
+      [
+        'ий',
+        'ый',
+        'ой',
+        'ого',
+        'его',
+        'ому',
+        'ему',
+        'им',
+        'ым',
+        'ом',
+        'ем',
+        'ия',
+        'ию',
+        'ием',
+        'ии',
+      ],
     ],
-    [/[аеуюя]й$/u, 1, '(?:й|я|ю|ем|е)'],
-    [/(?:ов|ев|ёв|ин|ын)$/u, 0, `(?:а|у|ом|е|ой${possessivePlural})?`],
-    [/[жчшщц]$/u, 0, '(?:а|у|ем|ом|е)?'],
-    [/[жчшщц]а$/u, 1, '(?:а|и|е|у|ей|ею|ой|ою)'],
-    [/а$/u, 1, '(?:а|ы|и|е|у|ой|ою)'],
-    [/я$/u, 1, '(?:я|и|е|ю|ей|ею)'],
-    [/ь$/u, 1, '(?:ь|я|ю|ем|е|и|ью)'],
+    [/[аеуюя]й$/u, 1, ['й', 'я', 'ю', 'ем', 'е']],
+    [
+      /(?:ов|ев|ёв|ин|ын)$/u,
+      0,
+      [...hardCases, 'ой', ...possessivePlural, ...(family ? ['ою'] : []), ''],
+    ],
+    ...commonEndings,
   ];
-  if (fleeting[lower]) {
-    return `(?:${word}|${fleeting[lower]}${hardCases})`;
-  }
   const declined = (table, minStem) => {
-    for (const [ending, remove, suffix] of table) {
+    for (const [ending, remove, suffixes] of table) {
       if (ending.test(lower) && word.length - remove >= minStem) {
-        return escapePattern(remove ? word.slice(0, -remove) : word) + suffix;
+        return [word.slice(0, word.length - remove), [...new Set(suffixes)]];
       }
     }
     return undefined;
@@ -125,11 +191,18 @@ function regularPattern(word, lower, type, given, family) {
   }
   if (lower.length >= (family ? 3 : 4) && hardConsonant.test(lower)) {
     // Plural forms would turn a given name into a surname: Петр and Петров.
-    return `${escapePattern(word)}${type === 'PERSON' ? `${hardCases}?` : '(?:а|у|ом|е|ы|ов|ам|ами|ах)?'}`;
+    return [
+      word,
+      type === 'PERSON'
+        ? [...hardCases, '']
+        : [...hardCases, 'ы', 'ов', 'ам', 'ами', 'ах', ''],
+    ];
   }
   return (
-    (given && type === 'PERSON' && declined(shortGivenEndings, 1)) ||
-    escapePattern(word)
+    (given && type === 'PERSON' && declined(shortGivenEndings, 1)) || [
+      word,
+      [''],
+    ]
   );
 }
 const cyrillicWord = /^[а-яё]+$/iu;
@@ -204,27 +277,56 @@ function latinChunks(word) {
   }
   return ending ? [...chunks, ending[1]] : chunks;
 }
-const latinPattern = (word) => latinChunks(word).map(anyOf).join('');
+const alternatives = (patterns) =>
+  patterns.length === 1 ? patterns[0] : `(?:${patterns.join('|')})`;
+
+function latinForms(stem, suffixes) {
+  const forms = suffixes.map((suffix) => latinChunks(stem + suffix).map(anyOf));
+  let prefix = 0;
+  while (
+    forms[0][prefix] !== undefined &&
+    forms.every((form) => form[prefix] === forms[0][prefix])
+  ) {
+    prefix++;
+  }
+  return (
+    forms[0].slice(0, prefix).join('') +
+    alternatives([...new Set(forms.map((form) => form.slice(prefix).join('')))])
+  );
+}
 // Optional entry flags: `transliterate` adds the Latin spellings of Cyrillic
 // words. Callers without flags keep the exact Cyrillic grammar.
 // `given` marks the given name of a listed person (see `shortGivenEndings`).
 export function wordPattern(word, type, flags, given = false, family = false) {
-  const parts = word.split('-');
+  const parts = word.split('-').map((part) => ({
+    part,
+    forms: cyrillicWord.test(part)
+      ? cyrillicForms(part, type, given, family)
+      : undefined,
+  }));
   const native = foldYo(
     parts
-      .map((part) =>
-        cyrillicWord.test(part)
-          ? cyrillicPattern(part, type, given, family)
+      .map(({ part, forms }) =>
+        forms
+          ? alternatives(
+              forms.map(
+                ([stem, suffixes]) => escapePattern(stem) + anyOf(suffixes)
+              )
+            )
           : escapePattern(part)
       )
       .join('-')
   );
-  if (!flags?.transliterate || !parts.some((part) => cyrillicWord.test(part))) {
+  if (!flags?.transliterate || !parts.some(({ forms }) => forms)) {
     return native;
   }
   const latin = parts
-    .map((part) =>
-      cyrillicWord.test(part) ? latinPattern(part) : escapePattern(part)
+    .map(({ part, forms }) =>
+      forms
+        ? alternatives(
+            forms.map(([stem, suffixes]) => latinForms(stem, suffixes))
+          )
+        : escapePattern(part)
     )
     .join('-');
   return `(?:${native}|${latin})`;
@@ -534,22 +636,41 @@ function matchesKnownCase(text, entry, match, rule) {
 
 // An entry's expression runs only when the text holds one of its literal
 // anchors, so a call costs in proportion to the text, not to the list.
-export function detectKnownPersonal(text, entries, rule, emit, options) {
+export function detectKnownPersonal(
+  text,
+  entries,
+  rule,
+  emit,
+  options,
+  isDecoded
+) {
   if (!entries?.length) {
     return;
   }
   const families = familyPatterns(entries, rule, options);
   let count = 0;
+  let insideOpaqueToken;
   const visit = (entry, match) => {
     if (!matchesKnownCase(text, entry, match, rule)) {
+      return;
+    }
+    const start = match.index;
+    const end = start + match[0].length;
+    if (
+      entry.type === 'PERSON' &&
+      entry.identifiers &&
+      entry.opaqueTokens === 'skip' &&
+      (insideOpaqueToken ??= opaqueTokenSegments(text))(start, end) &&
+      !isDecoded?.(start, end)
+    ) {
       return;
     }
     if (++count > (options.maxFindings ?? 100000)) {
       throw failure('ERR_LIMIT');
     }
     emit({
-      start: match.index,
-      end: match.index + match[0].length,
+      start,
+      end,
       type: entry.type,
       category: 'personal',
       rule,

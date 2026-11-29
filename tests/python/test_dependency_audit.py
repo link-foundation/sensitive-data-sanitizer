@@ -6,7 +6,7 @@ import subprocess
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts/audit-python-dependencies.py"
 spec = importlib.util.spec_from_file_location("dependency_audit", SCRIPT)
@@ -109,16 +109,45 @@ class DependencyAuditTests(unittest.TestCase):
         self.assertIn("--require-hashes", command)
         self.assertEqual(command[-1], "requirements.lock")
 
-    def test_audits_the_maintained_benchmark_resolution_directly(self):
-        with patch.object(
-            audit.subprocess, "run", return_value=subprocess.CompletedProcess([], 0)
-        ) as run:
-            self.assertEqual(audit.audit([audit.BENCHMARK_RESOLUTION]), 0)
+    def test_audits_the_installed_source_packages_for_both_benchmark_locks(self):
+        source = "https://example.test/presidio.tar.gz"
+        lock = (
+            f"# source\n# command\npresidio-analyzer @ {source}#subdirectory=analyzer\n"
+        )
+        dist = Mock(metadata={"Name": "presidio_analyzer"}, version="2.2.366")
+        dist.read_text.return_value = (
+            f'{{"url": "{source}", "subdirectory": "analyzer"}}'
+        )
+        with (
+            patch.object(audit.Path, "read_text", return_value=lock),
+            patch.object(audit.sysconfig, "get_path", return_value="site-packages"),
+            patch.object(audit, "distributions", return_value=[dist]),
+            patch.object(
+                audit.subprocess, "run", return_value=subprocess.CompletedProcess([], 0)
+            ) as run,
+        ):
+            manifests = [audit.BENCHMARK_RESOLUTION, str(audit.BENCHMARK_INPUT)]
+            self.assertEqual(audit.audit(manifests), 0)
         run.assert_called_once()
         command = run.call_args.args[0]
         self.assertEqual(command[0], "pip-audit")
-        self.assertIn("--require-hashes", command)
-        self.assertEqual(command[-1], audit.BENCHMARK_RESOLUTION)
+        self.assertIn("--strict", command)
+        self.assertEqual(command[-2:], ["--path", "site-packages"])
+
+    def test_fails_if_the_benchmark_isnt_installed_from_the_locked_source(self):
+        lock = "# source\n# command\npresidio-analyzer @ https://example.test/source.tar.gz\n"
+        dist = Mock(metadata={"Name": "presidio_analyzer"}, version="2.2.366")
+        dist.read_text.return_value = None
+        with (
+            patch.object(audit.Path, "read_text", return_value=lock),
+            patch.object(audit, "distributions", return_value=[dist]),
+            patch.object(audit.subprocess, "run") as run,
+        ):
+            self.assertEqual(audit.audit([audit.BENCHMARK_RESOLUTION]), 1)
+        run.assert_not_called()
+        self.assertIn(
+            "Install presidio-analyzer from the locked source", self.output.getvalue()
+        )
 
 
 if __name__ == "__main__":

@@ -12,15 +12,30 @@ from detect_secrets.settings import default_settings
 from presidio_analyzer import AnalyzerEngine
 from presidio_analyzer.nlp_engine import NlpEngineProvider
 
-pins = dict(
-    line.split("==")
-    for line in Path(__file__).with_name("requirements.txt").read_text().splitlines()
-    if line and not line.startswith("#")
-)
-pins["en-core-web-sm"] = "3.8.0"
-for package, version in pins.items():
-    if importlib.metadata.version(package) != version:
-        raise RuntimeError("Install the pinned benchmark version of " + package)
+
+def verify_pins():
+    manifest = Path(__file__).with_name("requirements.txt").read_text()
+    for line in [*manifest.splitlines(), "en-core-web-sm==3.8.0"]:
+        if not line or line.startswith("#"):
+            continue
+        package, separator, pin = line.partition(" @ ")
+        if separator:
+            dist = importlib.metadata.distribution(package)
+            direct = json.loads(dist.read_text("direct_url.json") or "{}")
+            url, _, subdirectory = pin.partition("#subdirectory=")
+            if (direct.get("url"), direct.get("subdirectory", "")) == (
+                url,
+                subdirectory,
+            ):
+                continue
+        else:
+            package, version = line.split("==")
+            if importlib.metadata.version(package) == version:
+                continue
+        raise RuntimeError("Install the pinned benchmark package " + package)
+
+
+verify_pins()
 
 nlp = NlpEngineProvider(
     nlp_configuration={

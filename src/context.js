@@ -123,7 +123,19 @@ function generatedWord(text, range) {
 const ignored =
   /^(?:true|false|null|undefined|await|async|function|none|nil)$/i;
 const credentialHint = new RegExp(
-  [...labels.credential, 'pass', 'pw'].map(escapePattern).join('|'),
+  [
+    ...labels.credential,
+    'pass',
+    'pw',
+    'key',
+    'credential',
+    'private',
+    'access',
+    'signing',
+    'encryption',
+  ]
+    .map(escapePattern)
+    .join('|'),
   'iu'
 );
 
@@ -717,8 +729,8 @@ const camelElement = new RegExp(element(camelKey), 'gu');
 
 const credentialMarker = new RegExp(`[:=：]|${credentialVerb}`, 'iu');
 
-function* credentialPrefixMatches(text, prefix) {
-  if (text.length < 32 * 1024 || !/[\r\n]/.test(text)) {
+function* credentialPrefixes(text, prefix) {
+  if (text.length < 32 * 1024) {
     yield* text.matchAll(prefix);
     return;
   }
@@ -736,23 +748,21 @@ function* credentialPrefixMatches(text, prefix) {
 
 function detectCredentials(text, emit) {
   const details = { category: 'credential', type: 'SECRET', rule: 'context' };
-  const matches = [
-    ...[...credentialPrefixMatches(text, credentialPrefix)].map((match) => [
-      match,
-      false,
-    ]),
-    ...[...credentialPrefixMatches(text, camelPrefix)].map((match) => [
-      match,
-      true,
-    ]),
-  ];
-  for (const [match, camel] of matches) {
-    // `https://x-access-token:…@host` is URL user info (`url-userinfo`).
-    if (/:\/\/$/.test(text.slice(Math.max(0, match.index - 3), match.index))) {
-      continue;
-    }
-    for (const value of credentialRange(text, match, camel) ?? []) {
-      emitValue(text, value.start, value.end, emit, details, match[1]);
+  for (const prefix of [credentialPrefix, camelPrefix]) {
+    for (const match of credentialPrefixes(text, prefix)) {
+      // URL user info is handled by the format detector.
+      if (
+        /:\/\/$/.test(text.slice(Math.max(0, match.index - 3), match.index))
+      ) {
+        continue;
+      }
+      for (const value of credentialRange(
+        text,
+        match,
+        prefix === camelPrefix
+      ) ?? []) {
+        emitValue(text, value.start, value.end, emit, details, match[1]);
+      }
     }
   }
   for (const match of [

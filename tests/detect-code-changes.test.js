@@ -320,10 +320,6 @@ describe('detect-code-changes file types', () => {
   });
 });
 
-// A pull request can carry several commits, and a superseded run may never
-// have tested the previous head. These fixtures exercise the push-range
-// logic against a stub of the Actions API bound to GITHUB_API_URL, driving
-// the real script - offline, no mocking of the code under test.
 describe('detect-code-changes push ranges', () => {
   itUnless(sandboxed)('includes every commit in a push to main', () => {
     const root = createMergeCommitFixture();

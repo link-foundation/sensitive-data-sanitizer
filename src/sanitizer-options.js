@@ -1,22 +1,15 @@
-import { URL } from 'node:url';
 import { validateAllowList } from './allow-list.js';
-import { entryFlags, isCompiledKnown } from './compiled-known.js';
+import { validEntryFlags, isCompiledKnown } from './compiled-known.js';
 import { failure } from './detection.js';
 import { validateExempt } from './exempt.js';
 import { feature } from './features.js';
 import { validatePolicyControls } from './policy.js';
+import { validatePublic } from './public-verifier.js';
 import { rejectRestoreMap } from './restore-map.js';
 import { validateDetectors } from './sync-detectors.js';
 import { validateTransforms } from './transforms.js';
 import { compiledVocabulary } from './vocabulary.js';
 
-export const publicTypes = new Set([
-  'PERSON',
-  'ORGANIZATION',
-  'EDUCATION',
-  'LOCATION',
-  'EMAIL',
-]);
 const optionNames = new Set([
   'credentialsOnly',
   'knownOnly',
@@ -125,39 +118,7 @@ const validPersonalEntry = (entry) =>
   typeof entry.value === 'string' &&
   Boolean(entry.value) &&
   validType(entry.type) &&
-  entryFlags.every(
-    (flag) => entry[flag] === undefined || typeof entry[flag] === 'boolean'
-  );
-
-export function validatePublic(entry) {
-  if (
-    !entry ||
-    !publicTypes.has(entry.type) ||
-    typeof entry.value !== 'string' ||
-    !entry.value ||
-    typeof entry.source !== 'string' ||
-    typeof entry.reviewedAt !== 'string' ||
-    !/^\d{4}-\d{2}-\d{2}$/.test(entry.reviewedAt)
-  ) {
-    throw failure('ERR_CONFIG');
-  }
-  const reviewedAt = new Date(entry.reviewedAt);
-  if (
-    Number.isNaN(reviewedAt.getTime()) ||
-    reviewedAt.toISOString().slice(0, 10) !== entry.reviewedAt
-  ) {
-    throw failure('ERR_CONFIG');
-  }
-  let url;
-  try {
-    url = new URL(entry.source);
-  } catch {
-    throw failure('ERR_CONFIG');
-  }
-  if (url.protocol !== 'https:' || url.username || url.password) {
-    throw failure('ERR_CONFIG');
-  }
-}
+  validEntryFlags(entry);
 
 export function validateOptions(options = {}) {
   if (

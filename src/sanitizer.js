@@ -18,6 +18,7 @@ import {
 import { projectText } from './projection.js';
 import { decodedRuns, encodeRun, encodedValue } from './encoded.js';
 import { isPublic } from './public.js';
+import { isPublicType } from './public-verifier.js';
 import {
   renderReplacement,
   hasCustomTransforms,
@@ -63,7 +64,6 @@ import {
 
 import {
   applyProfile,
-  publicTypes,
   validateInput,
   validateOptions,
   validType,
@@ -73,8 +73,8 @@ export {
   applyProfile,
   validateInput,
   validateOptions,
-  validatePublic,
 } from './sanitizer-options.js';
+export { validatePublic } from './public-verifier.js';
 
 const fakedResults = new WeakMap();
 
@@ -145,7 +145,7 @@ function allowed(text, finding, policy) {
   if (
     finding.category === 'credential' ||
     ['known-personal', 'confirmed-personal'].includes(finding.rule) ||
-    !publicTypes.has(finding.type)
+    !isPublicType(finding.type)
   ) {
     return false;
   }

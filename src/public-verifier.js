@@ -1,5 +1,46 @@
 import { URL } from 'node:url';
 import { failure } from './detection.js';
+
+const publicTypes = new Set([
+  'PERSON',
+  'ORGANIZATION',
+  'EDUCATION',
+  'LOCATION',
+  'EMAIL',
+]);
+
+export const isPublicType = (type) => publicTypes.has(type);
+
+export function validatePublic(entry) {
+  if (
+    !entry ||
+    !isPublicType(entry.type) ||
+    typeof entry.value !== 'string' ||
+    !entry.value ||
+    typeof entry.source !== 'string' ||
+    typeof entry.reviewedAt !== 'string' ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(entry.reviewedAt)
+  ) {
+    throw failure('ERR_CONFIG');
+  }
+  const reviewedAt = new Date(entry.reviewedAt);
+  if (
+    Number.isNaN(reviewedAt.getTime()) ||
+    reviewedAt.toISOString().slice(0, 10) !== entry.reviewedAt
+  ) {
+    throw failure('ERR_CONFIG');
+  }
+  let url;
+  try {
+    url = new URL(entry.source);
+  } catch {
+    throw failure('ERR_CONFIG');
+  }
+  if (url.protocol !== 'https:' || url.username || url.password) {
+    throw failure('ERR_CONFIG');
+  }
+}
+
 /** Opt-in network lookup: sends only candidate public names, never credentials. */
 export function createWikidataVerifier({
   fetch: request = globalThis.fetch,
