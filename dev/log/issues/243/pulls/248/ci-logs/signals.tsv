@@ -138,3 +138,7 @@ archive	member	line	message
 46258613314-attempt-1.tar.gz	Test runtimes (macos-26-intel, node, 2_4, 24.22.3)/6_Run tests (Node.js).txt	835	2026-11-29T13:09:59.2683400Z ##[warning]Node.js test suite has run for 212s of its 300s budget.
 46258613314-attempt-1.tar.gz	Test runtimes (macos-26-intel, node, 2_4, 24.22.3)/6_Run tests (Node.js).txt	849	2026-11-29T13:11:29.5554150Z ##[error]Node.js test suite did not finish within its 300s budget, so termination was requested. Shorten the step or raise its budget (keeping it below the job's timeout-minutes backstop).
 46258613314-attempt-1.tar.gz	Test runtimes (macos-26-intel, node, 2_4, 24.22.3)/6_Run tests (Node.js).txt	1084	2026-11-29T13:11:36.7792680Z ##[error]Process completed with exit code 124.
+46266586924-attempt-1.tar.gz	Pipeline Status/4_Fail the run when a required job was cancelled or failed.txt	94	2026-11-29T13:36:38.1156381Z ##[error]Failing jobs: test
+46266586924-attempt-1.tar.gz	Pipeline Status/4_Fail the run when a required job was cancelled or failed.txt	95	2026-11-29T13:36:39.8523759Z ##[error]Process completed with exit code 1.
+46266586924-attempt-1.tar.gz	Test runtimes (macos-26-intel, node, 4_4, 24.22.3)/7_Run tests (Node.js).txt	981	2026-11-29T13:30:30.4200400Z ##[warning]Node.js test suite has run for 211s of its 300s budget.
+46266586924-attempt-1.tar.gz	Test runtimes (ubuntu-26.04, node, 1_1, 24.22.3)/7_Run tests (Node.js).txt	5691	2026-11-29T13:22:53.4509914Z ##[error]Process completed with exit code 1.
