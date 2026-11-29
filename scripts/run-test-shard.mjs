@@ -9,10 +9,11 @@ const issue172EngineFiles = [
   'sanitizer-issue-172-file.test.js',
   'sanitizer-issue-172-sync-engine.test.js',
 ];
-const largeInputFiles = [
+const standaloneMacNodeFiles = [
   ...issue172EngineFiles,
   'sanitizer-issue-172.test.js',
   'sanitizer-jsonl-stream.test.js',
+  'sanitizer-cli.test.js',
 ];
 
 export function selectTests(files, shard) {
@@ -79,10 +80,12 @@ export function testBatches(
   if (runtime !== 'node' || platform !== 'darwin' || arch !== 'x64') {
     return [files];
   }
-  // A large-input file reached the Node 22 per-file limit while other tests
-  // shared the macOS Intel job. Give each CPU-heavy scan its own invocation
-  // within the same shard and run the remaining files with normal concurrency.
-  const standalone = new Set(largeInputFiles.map((file) => `tests/${file}`));
+  // Large-input scans and the CLI subprocess suite have reached the Node 22
+  // file limit when other tests shared the macOS Intel job. Run these files
+  // alone within the shard and leave the other files in one parallel batch.
+  const standalone = new Set(
+    standaloneMacNodeFiles.map((file) => `tests/${file}`)
+  );
   const batches = files
     .filter((file) => standalone.has(file))
     .map((file) => [file]);

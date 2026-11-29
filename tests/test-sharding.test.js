@@ -128,11 +128,13 @@ it('separates the long-input and slow suites observed on macOS Node.js', () => {
   expect(fileShard).not.toContain('tests/sanitizer-issue-50.test.js');
 });
 
-it('runs large files alone within macOS Intel Node shards', () => {
+it('runs large inputs and the CLI suite alone on macOS Intel Node.js', () => {
   const files = readdirSync('tests');
-  const standalone = [...largeRunTests, 'sanitizer-jsonl-stream.test.js'].map(
-    (file) => `tests/${file}`
-  );
+  const standalone = [
+    ...largeRunTests,
+    'sanitizer-jsonl-stream.test.js',
+    'sanitizer-cli.test.js',
+  ].map((file) => `tests/${file}`);
   for (let index = 1; index <= 6; index++) {
     const selected = selectTests(files, `${index}/6`);
     const batches = testBatches('node', selected, 'darwin', 'x64');
