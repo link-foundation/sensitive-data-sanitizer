@@ -10,9 +10,8 @@
 // passed this workflow, only the push range is diffed; otherwise the
 // full PR diff against the base SHA is used, because a push can carry
 // several commits and a superseded run may never have tested them.
-// For merge commits pushed to main: compares HEAD^1 to HEAD (the full
-// first-parent merge diff).
-// For non-merge pushes: compares HEAD^ to HEAD.
+// For main pushes: compares the event's previous and current tips, covering
+// every commit in the push. Without event SHAs, uses the first-parent diff.
 // This lets PR synchronize runs skip slow checks when the pushed range
 // is docs-only, while real merge pushes still evaluate the whole merge.
 //
@@ -132,7 +131,7 @@ function isPullRequestEvent() {
 
 /**
  * The before/after SHAs of the push that triggered this run, when they
- * describe a real push onto the PR branch. Branch creation reports the
+ * describe a real push onto the branch. Branch creation reports the
  * zero SHA as `before`, which would make the range unusable.
  */
 function getPushRange() {
@@ -168,7 +167,7 @@ function getWorkflowFile() {
 }
 
 /**
- * Whether the previous head of the PR branch has a successful run of this
+ * Whether the preceding branch tip has a successful run of this
  * workflow recorded for it.
  *
  * Returns true when the Actions API reports one, false when it reports
@@ -176,7 +175,7 @@ function getWorkflowFile() {
  * no token, a non-2xx response or an unparseable body. A null must widen
  * the diff, never narrow it.
  */
-async function previousHeadWasTested(beforeSha) {
+async function previousHeadWasTested(beforeSha, event) {
   const workflowFile = getWorkflowFile();
   const repository = process.env.GITHUB_REPOSITORY ?? '';
   const token = process.env.GITHUB_TOKEN ?? '';
@@ -191,7 +190,9 @@ async function previousHeadWasTested(beforeSha) {
   const endpoint =
     `${process.env.GITHUB_API_URL ?? 'https://api.github.com'}/repos/` +
     `${repository}/actions/workflows/${workflowFile}/runs` +
-    `?head_sha=${beforeSha}&status=success&per_page=1`;
+    `?head_sha=${beforeSha}&status=success&per_page=1${
+      event ? `&event=${event}` : ''
+    }`;
 
   try {
     const response = await fetch(endpoint, {
@@ -264,7 +265,21 @@ async function getPullRequestDiffArgs() {
   return ['diff', '--name-only', beforeSha, afterSha];
 }
 
-function getChangedFiles() {
+function getChangedFiles(pushRange) {
+  if (pushRange) {
+    const { beforeSha, afterSha } = pushRange;
+    console.log(`Comparing ${beforeSha} to ${afterSha} (main push range)`);
+    try {
+      return splitChangedFiles(
+        execGit(['diff', '--name-only', beforeSha, afterSha])
+      );
+    } catch {
+      console.log('Main push range unavailable, listing all files in HEAD');
+      return splitChangedFiles(
+        execGit(['ls-tree', '--name-only', '-r', 'HEAD'])
+      );
+    }
+  }
   const mergeCommit = isMergeCommit();
 
   // GitHub Actions checks out a synthetic merge commit for pull_request
@@ -329,7 +344,8 @@ function isExcludedFromCodeChanges(filePath) {
 async function detectChanges() {
   console.log('Detecting file changes for CI/CD...\n');
 
-  const changedFiles = await getChangedFiles();
+  const push = process.env.GITHUB_EVENT_NAME === 'push' && getPushRange();
+  const changedFiles = await getChangedFiles(push);
 
   console.log('Changed files:');
   if (changedFiles.length === 0) {
@@ -348,19 +364,30 @@ async function detectChanges() {
     (file) => !ignoredPathPrefixes.some((prefix) => file.startsWith(prefix))
   );
 
+  // An archive-only or docs-only merge cannot establish a green baseline
+  // while the previous main push is failing or has not finished.
+  const codeChangedFiles = relevantChangedFiles.filter(
+    (file) => !isExcludedFromCodeChanges(file)
+  );
+  const verifyCurrentTree =
+    codeChangedFiles.length === 0 &&
+    push &&
+    (await previousHeadWasTested(push.beforeSha, 'push')) !== true;
+  if (verifyCurrentTree) {
+    console.log(
+      'The previous main push has no verified success. Checking the current tree.'
+    );
+  }
+
   const jsChanged = packageChangedFiles.some(
     (file) =>
       !/^(?:docs\/case-studies|dev\/log)\//.test(file) &&
       /\.(mjs|cjs|js)$/.test(file)
   );
-  setOutput('js-changed', jsChanged ? 'true' : 'false');
+  setOutput('js-changed', jsChanged || verifyCurrentTree ? 'true' : 'false');
 
   const docsChanged = relevantChangedFiles.some((file) => file.endsWith('.md'));
   setOutput('docs-changed', docsChanged ? 'true' : 'false');
-
-  const codeChangedFiles = relevantChangedFiles.filter(
-    (file) => !isExcludedFromCodeChanges(file)
-  );
 
   console.log('\nFiles considered as code changes:');
   if (codeChangedFiles.length === 0) {
@@ -370,7 +397,7 @@ async function detectChanges() {
   }
   console.log('');
 
-  const anyCodeChanged = codeChangedFiles.length > 0;
+  const anyCodeChanged = codeChangedFiles.length > 0 || verifyCurrentTree;
   setOutput('any-code-changed', anyCodeChanged ? 'true' : 'false');
 
   console.log('\nChange detection completed.');

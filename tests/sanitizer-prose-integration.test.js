@@ -20,6 +20,14 @@ const options = {
   secretlint: false,
 };
 
+it('preserves the span of a mixed-script token across Unicode run boundaries', () => {
+  const token = `${'𐐨'.repeat(270)}-Z`;
+  const source = `текст ${token}.`;
+  expect(sanitize(source, { ...options, structured: undefined }).text).toBe(
+    'текст [REDACTED].'
+  );
+});
+
 describe('structural prose across entry points', () => {
   it('retains uncased-script document entities alongside uppercase prose', async () => {
     const source = 'текст Acme; 蓝天有限公司; جامعة النور';

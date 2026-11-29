@@ -122,7 +122,19 @@ function generatedWord(text, range) {
 const ignored =
   /^(?:true|false|null|undefined|await|async|function|none|nil)$/i;
 const credentialHint = new RegExp(
-  [...labels.credential, 'pass', 'pw'].map(escapePattern).join('|'),
+  [
+    ...labels.credential,
+    'pass',
+    'pw',
+    'key',
+    'credential',
+    'private',
+    'access',
+    'signing',
+    'encryption',
+  ]
+    .map(escapePattern)
+    .join('|'),
   'iu'
 );
 
@@ -714,19 +726,36 @@ const element = (name) =>
 const xmlElement = new RegExp(element(key), 'giu');
 const camelElement = new RegExp(element(camelKey), 'gu');
 
+// Assignment prefixes stay on one physical line. Avoid trying the complex key
+// patterns at every separator on unrelated lines such as a long opaque blob.
+function* credentialPrefixes(text, prefix) {
+  for (const line of text.matchAll(/[^\r\n]+/g)) {
+    if (credentialHint.test(line[0])) {
+      for (const match of line[0].matchAll(prefix)) {
+        match.index += line.index;
+        yield match;
+      }
+    }
+  }
+}
+
 function detectCredentials(text, emit) {
   const details = { category: 'credential', type: 'SECRET', rule: 'context' };
-  const matches = [
-    ...[...text.matchAll(credentialPrefix)].map((match) => [match, false]),
-    ...[...text.matchAll(camelPrefix)].map((match) => [match, true]),
-  ];
-  for (const [match, camel] of matches) {
-    // `https://x-access-token:…@host` is URL user info (`url-userinfo`).
-    if (/:\/\/$/.test(text.slice(Math.max(0, match.index - 3), match.index))) {
-      continue;
-    }
-    for (const value of credentialRange(text, match, camel) ?? []) {
-      emitValue(text, value.start, value.end, emit, details, match[1]);
+  for (const prefix of [credentialPrefix, camelPrefix]) {
+    for (const match of credentialPrefixes(text, prefix)) {
+      // URL user info is handled by the format detector.
+      if (
+        /:\/\/$/.test(text.slice(Math.max(0, match.index - 3), match.index))
+      ) {
+        continue;
+      }
+      for (const value of credentialRange(
+        text,
+        match,
+        prefix === camelPrefix
+      ) ?? []) {
+        emitValue(text, value.start, value.end, emit, details, match[1]);
+      }
     }
   }
   for (const match of [

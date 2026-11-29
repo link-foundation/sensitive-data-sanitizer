@@ -61,13 +61,14 @@ The preview container smoke check accepts `CI_SCRIPTS_DEBUG=1` to report tool
 locations while keeping credentials out of logs.
 
 Security CI also audits every tracked `requirements*.txt` file, including the
-benchmark dependencies. It resolves transitive wheel metadata and hashes with
-`uv==0.13.9`, then checks that complete resolution with `pip-audit==2.10.1`.
-The audit reads metadata without installing NLP packages or executing build
-hooks. A separate CI smoke check installs the hash-locked benchmark graph and
-model, then exercises the actual offline scanners. New Python manifest formats
-require an explicit audit mapping. To reproduce with those
-two tools on PATH, run `python3 scripts/audit-python-dependencies.py`.
+benchmark dependencies. It uses `uv==0.13.10` to resolve wheel metadata for
+unlocked manifests without executing build hooks. For the benchmark, it checks
+both locks agree and audits the installed environment with `pip-audit==2.10.1`,
+including the hash-pinned Presidio source. The smoke check installs the pinned
+model in the same environment and exercises the offline scanners. New Python
+manifest formats require an explicit audit mapping. To reproduce, install the
+locked benchmark graph and run `"$UV_PYTHON" scripts/audit-python-dependencies.py`
+with both tools on PATH before installing the spaCy model. See the [benchmark setup](../experiments/benchmark/README.md).
 
 The pre-commit hook runs automatically, but you can also manually format and fix:
 

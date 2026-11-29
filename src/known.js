@@ -1,5 +1,5 @@
 import { failure } from './detection.js';
-import { entryFlags } from './compiled-known.js';
+import { entryFlags, validEntryFlags } from './compiled-known.js';
 import { readTextFile } from './files.js';
 
 /** Explicitly load every host/account token from gh's local YAML config. */
@@ -135,9 +135,7 @@ export function personalVariants(entries) {
       typeof entry.value !== 'string' ||
       !entry.value ||
       !/^[A-Z][A-Z0-9_]{0,63}$/.test(entry.type) ||
-      entryFlags.some(
-        (flag) => entry[flag] !== undefined && typeof entry[flag] !== 'boolean'
-      )
+      !validEntryFlags(entry)
     ) {
       throw failure('ERR_CONFIG');
     }

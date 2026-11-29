@@ -12,6 +12,7 @@ import { join } from 'node:path';
 import { Readable } from 'node:stream';
 import { gzipSync } from 'node:zlib';
 import { fileURLToPath, URL } from 'node:url';
+import { encodeCompact } from 'lino-objects-codec';
 import { runCli } from '../bin/sensitive-data-sanitizer.js';
 import { decodeLinoObject } from '../src/lino-object.js';
 
@@ -69,6 +70,26 @@ function git(root, args, env = {}) {
 }
 
 describe('CLI languages and Links Notation', () => {
+  it('rejects compact graphs, duplicate keys, excessive nesting and excess bytes', () => {
+    const nested = `${'(a: '.repeat(33)}1${')'.repeat(33)}`;
+    const unicode = '(o: (key "é"))';
+    for (const [text, maxBytes] of [
+      [encodeCompact({ obj: { key: 'value' } }), 4096],
+      ['(o: (key first) (key second))', 4096],
+      [`(o: (key ${nested}))`, 4096],
+      [unicode, unicode.length],
+    ]) {
+      let code;
+      try {
+        decodeLinoObject(text, maxBytes);
+      } catch (error) {
+        code = error.code;
+      }
+      expect(code).toBe('ERR_CONFIG');
+    }
+    expect(decodeLinoObject(unicode, 4096)).toEqual({ key: 'é' });
+  });
+
   it('provides localized help and diagnostics in the four requested languages', async () => {
     for (const [locale, help, error] of [
       ['en', 'Usage', 'Sanitization failed'],

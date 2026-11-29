@@ -269,7 +269,7 @@ characters, stress marks and look-alike letters are still normalized. Names in
 `\uXXXX` escapes are found through the general detection view described under
 encoded content, and are also replaced as the same person.
 
-Pass optional boolean flags on each entry or as `compileKnown` defaults.
+Pass these options on each entry or as `compileKnown` defaults.
 
 - `identifiers` also matches the value as a segment of a code identifier:
   `tyutyunnik_id`, `getTyutyunnikName`, `TYUTYUNNIK_KEY`, and its words joined by
@@ -278,9 +278,17 @@ Pass optional boolean flags on each entry or as `compileKnown` defaults.
 - `transliterate` also matches the Latin spellings of Cyrillic words under the
   common systems (ICAO/passport, BGN/PCGN, GOST 7.79 B, ISO 9 and popular
   spelling): `Тютюнник Евсей` matches `Evsey Tyutyunnik`, `Tiutiunnik Evsei` and
-  `Yevsey Tjutjunnik`, including a trailing initial (`Tyutyunnik E.`). Latin
-  spellings are matched in the form written in the entry; Russian case endings
-  apply to the Cyrillic form only.
+  `Yevsey Tjutjunnik`, including a trailing initial (`Tyutyunnik E.`). The same
+  case forms, eligible surname plurals and standalone surname genders match in
+  Latin, including `Evseya Tyutyunnika`, `Pryazhkinoy`, `Rabinovichi` and
+  `Kukshina` for a listed `Кукшин`.
+- `opaqueTokens: 'skip'` skips identifier segments of listed `PERSON` values
+  inside likely base64, base64url or hex tokens. A run must be at least 40
+  characters long. Base64-like runs must have at least 20% uppercase letters,
+  20% lowercase letters and 5% digits. Hex runs must have at least 20% digits
+  and 20% hex letters. Exact whole-token matches and names found through
+  escapes still match. An entry can use `opaqueTokens: 'scan'` to override a
+  compilation default. Scanning is the default.
 - `properCase: false` allows lowercase standalone Cyrillic surnames in prose.
   By default, a separately listed `PERSON` surname matches `Сундуков` or
   `СУНДУКОВ`, while `много сундуков` stays readable. Lowercase identifier
@@ -325,39 +333,39 @@ derived model answer. Input, output and map paths must be separate. Maps are
 saved separately before stdout publication. `--profile documents` enables the
 new document recognizers; `documentEntities: false` turns them off explicitly.
 
-| Option                   | Default / meaning                                                                                                                                                |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `documentEntities`       | Off; bounded organization, education and location rules; enabled by the documents profile                                                                        |
-| `properNames`            | Off; `'capitalized'` enables structural name redaction in activated prose strings                                                                                |
-| `scripts`                | `['Cyrillic']`; Unicode Script aliases that activate the prose rule; `[]` disables only script activation                                                        |
-| `profile`                | Off; `'publication'` sets a 0.3 threshold and identity masking; `'documents'` enables document entities                                                          |
-| `knownOnly`              | `false`; disable all automatic detection (including credentials, Secretlint and custom detectors); use explicit findings, known values and reused map identities |
-| `knownSecrets`           | `[]`; exact literal credential values, regardless of length or format, plus their standalone hex (either case) and base64/base64url spellings                    |
-| `knownPersonal`          | `[]`; `{type, value, properCase?, identifiers?, transliterate?}`; bounded Russian forms and default capitalization for standalone Cyrillic surnames              |
-| `publicEntities`         | `[]`; exact PERSON/ORGANIZATION/EDUCATION/LOCATION/EMAIL exception with HTTPS evidence and review date                                                           |
-| `findings`               | `[]`; validated detections for the original input, supplied by the caller                                                                                        |
-| `detectors`              | `[]`; required callbacks in both engines; sync methods require arrays                                                                                            |
-| `secretlint`             | `true` in the asynchronous engine                                                                                                                                |
-| `decode`                 | `true`; bounded base64/base64url, hex and percent decoding; `false` also keeps known values from matching percent, HTML and escaped spellings                    |
-| `paranoid`               | `false`; entropy-based supplemental credential heuristic                                                                                                         |
-| `maxInputLength`         | 33,554,432 UTF-16 units                                                                                                                                          |
-| `maxFindings`            | 100,000 detector hits before deduplication                                                                                                                       |
-| `minConfidence`          | 0.5; personal findings below this score remain visible to inspect but are not replaced                                                                           |
-| `threshold`              | Alias for minConfidence; both options must agree when supplied                                                                                                   |
-| `debug`                  | Optional trusted callback for value-free counts, timing and event metadata                                                                                       |
-| `identityMask`           | `false`; identity types keep 2+2 Unicode characters with fixed `***`, or redact below five                                                                       |
-| `fakeIdentity`           | Off; `'specimen-and-synthetic'` retains explicitly fake identity values                                                                                          |
-| `fakeValues`             | `[]`; exact caller-reviewed identity values to retain, regardless of fakeIdentity                                                                                |
-| `structured`             | Off; `'json'` or `'jsonl'` validates and sanitizes string keys/values separately                                                                                 |
-| `sensitiveFields`        | `[]`; JSON/JSONL names normalized for case and `_`/`-`; complete values become a redaction string; supports synchronous calls                                    |
-| `exactFields`            | `false`; sensitive/allowed selectors use exact case/punctuation when true                                                                                        |
-| `allowedFields`          | Off; redact unlisted JSON/JSONL string leaves, scan listed leaves normally                                                                                       |
-| `rules` / `types`        | Per-rule / per-type booleans for automatic built-in findings                                                                                                     |
-| `fields`                 | `{location: 'scan'}` skips whole-field inference and still scans content                                                                                         |
-| `allowCredentialDisable` | `false`; explicit permission required to suppress credential rules/types                                                                                         |
-| `vocabulary`             | Optional additive document cue lists; see below                                                                                                                  |
-| `strict`                 | `false`; aggressive stored-log personal attributes and bare values                                                                                               |
-| `structuralFields`       | `[]`; declared property names suppress weak name/ID/entropy heuristics in their string values                                                                    |
+| Option                   | Default / meaning                                                                                                                                                  |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `documentEntities`       | Off; bounded organization, education and location rules; enabled by the documents profile                                                                          |
+| `properNames`            | Off; `'capitalized'` enables structural name redaction in activated prose strings                                                                                  |
+| `scripts`                | `['Cyrillic']`; Unicode Script aliases that activate the prose rule; `[]` disables only script activation                                                          |
+| `profile`                | Off; `'publication'` sets a 0.3 threshold and identity masking; `'documents'` enables document entities                                                            |
+| `knownOnly`              | `false`; disable all automatic detection (including credentials, Secretlint and custom detectors); use explicit findings, known values and reused map identities   |
+| `knownSecrets`           | `[]`; exact literal credential values, regardless of length or format, plus their standalone hex (either case) and base64/base64url spellings                      |
+| `knownPersonal`          | `[]`; `{type, value, properCase?, identifiers?, transliterate?, opaqueTokens?}`; bounded Russian forms and default capitalization for standalone Cyrillic surnames |
+| `publicEntities`         | `[]`; exact PERSON/ORGANIZATION/EDUCATION/LOCATION/EMAIL exception with HTTPS evidence and review date                                                             |
+| `findings`               | `[]`; validated detections for the original input, supplied by the caller                                                                                          |
+| `detectors`              | `[]`; required callbacks in both engines; sync methods require arrays                                                                                              |
+| `secretlint`             | `true` in the asynchronous engine                                                                                                                                  |
+| `decode`                 | `true`; bounded base64/base64url, hex and percent decoding; `false` also keeps known values from matching percent, HTML and escaped spellings                      |
+| `paranoid`               | `false`; entropy-based supplemental credential heuristic                                                                                                           |
+| `maxInputLength`         | 33,554,432 UTF-16 units                                                                                                                                            |
+| `maxFindings`            | 100,000 detector hits before deduplication                                                                                                                         |
+| `minConfidence`          | 0.5; personal findings below this score remain visible to inspect but are not replaced                                                                             |
+| `threshold`              | Alias for minConfidence; both options must agree when supplied                                                                                                     |
+| `debug`                  | Optional trusted callback for value-free counts, timing and event metadata                                                                                         |
+| `identityMask`           | `false`; identity types keep 2+2 Unicode characters with fixed `***`, or redact below five                                                                         |
+| `fakeIdentity`           | Off; `'specimen-and-synthetic'` retains explicitly fake identity values                                                                                            |
+| `fakeValues`             | `[]`; exact caller-reviewed identity values to retain, regardless of fakeIdentity                                                                                  |
+| `structured`             | Off; `'json'` or `'jsonl'` validates and sanitizes string keys/values separately                                                                                   |
+| `sensitiveFields`        | `[]`; JSON/JSONL names normalized for case and `_`/`-`; complete values become a redaction string; supports synchronous calls                                      |
+| `exactFields`            | `false`; sensitive/allowed selectors use exact case/punctuation when true                                                                                          |
+| `allowedFields`          | Off; redact unlisted JSON/JSONL string leaves, scan listed leaves normally                                                                                         |
+| `rules` / `types`        | Per-rule / per-type booleans for automatic built-in findings                                                                                                       |
+| `fields`                 | `{location: 'scan'}` skips whole-field inference and still scans content                                                                                           |
+| `allowCredentialDisable` | `false`; explicit permission required to suppress credential rules/types                                                                                           |
+| `vocabulary`             | Optional additive document cue lists; see below                                                                                                                    |
+| `strict`                 | `false`; aggressive stored-log personal attributes and bare values                                                                                                 |
+| `structuralFields`       | `[]`; declared property names suppress weak name/ID/entropy heuristics in their string values                                                                      |
 
 Unknown options and invalid limits are errors. `knownSecretsFromEnv(env, names?, {minLength?})` discovers credential-named variables (excluding configuration names) when names are omitted, or uses an explicit selection, deduplicating nonempty values (or values of at least `minLength` characters). It never invokes shell commands or reads auth files. `personalVariants(entries)` generates numeric and ISO/day-first date spellings; name case variants are already handled by detection. Neither helper invents transliterations.
 
@@ -1001,6 +1009,7 @@ eager compilation:
 
 ```js
 const names = compileKnown(list, { identifiers: true, transliterate: true });
+const cassetteNames = compileKnown(names, { opaqueTokens: 'skip' });
 const uncapitalized = compileKnown(list, { properCase: false });
 const warmed = compileKnown(list, { warm: true });
 ```

@@ -10,16 +10,21 @@ process.send?.('ready');
 const start = performance.now();
 for (const size of sizes) {
   const before = performance.now();
-  for (const token of [
-    'a'.repeat(size),
-    'a.'.repeat(size / 2),
-    `a${'.'.repeat(size)}a`,
-    'A-'.repeat(size / 2),
-    `«${'a'.repeat(size)}`,
-    `a${'/'.repeat(size)}a`,
-    `A${'\t'.repeat(size)}x`,
-  ]) {
+  const tokens = {
+    word: 'a'.repeat(size),
+    dotted: 'a.'.repeat(size / 2),
+    dots: `a${'.'.repeat(size)}a`,
+    hyphens: 'A-'.repeat(size / 2),
+    quote: `«${'a'.repeat(size)}`,
+    slashes: `a${'/'.repeat(size)}a`,
+    tabs: `A${'\t'.repeat(size)}x`,
+  };
+  for (const [name, token] of Object.entries(tokens)) {
+    const tokenStart = performance.now();
     detectProperNames(`текст ${token}`, () => {}, options);
+    if (process.env.TRACE_PROSE_COST === '1') {
+      console.error(name, size, performance.now() - tokenStart);
+    }
   }
   samples.push({ size, milliseconds: performance.now() - before });
 }

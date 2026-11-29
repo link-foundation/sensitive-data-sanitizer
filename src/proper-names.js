@@ -1,13 +1,36 @@
 import { failure } from './detection.js';
 import { documentDateRange } from './document-dates.js';
 import { keepsProseWord } from './prose-words.js';
-import { flatRegExp } from './unicode-runs.js';
 
 const scriptPatterns = new Map();
 const dateRange = new RegExp(`\\(${documentDateRange}\\)`, 'u');
 const commaMobile = /,[ \t]*[78]9\d{9}(?![\p{L}\p{N}_])/u;
 const mobile = /^[78]9\d{9}$/u;
-const tokenPattern = flatRegExp(/[\p{L}\p{M}\p{N}_./:\\?&#%=@+'’~+-]+/gu);
+const tokenPiece =
+  /([A-Za-z0-9_./:\\?&#%=@+'~+-]+|[\p{L}\p{M}\p{N}’]{1,256})|[ \t\r\n]+/gu;
+
+// Keep the fast ASCII and whitespace paths even on mixed-script input.
+// Joining adjacent pieces preserves the original token and avoids an
+// unbounded backtracking stack for long Unicode runs on older V8.
+function* proseTokens(text) {
+  let start = -1;
+  let end = -1;
+  for (const match of text.matchAll(tokenPiece)) {
+    if (start !== -1 && (match.index !== end || !match[1])) {
+      yield { start, end };
+      start = -1;
+    }
+    if (match[1]) {
+      if (start === -1) {
+        start = match.index;
+      }
+      end = match.index + match[0].length;
+    }
+  }
+  if (start !== -1) {
+    yield { start, end };
+  }
+}
 const upper = /[\p{Lu}\p{Lt}]/u;
 // Only known labels are exempt before colons in activated Cyrillic prose.
 const proseLabels = new Set(
@@ -76,7 +99,10 @@ export function validateProperNames(options) {
 export function isProseLink(token) {
   return (
     /^https?:\/\/[^/]+/iu.test(token) ||
-    /^[\p{L}\p{N}](?:[\p{L}\p{N}-]*\.)+[\p{L}]{2,63}(?:[/:?#]|$)/u.test(token)
+    (token.includes('.') &&
+      /^[\p{L}\p{N}](?:[\p{L}\p{N}-]*\.)+[\p{L}]{2,63}(?:[/:?#]|$)/u.test(
+        token
+      ))
   );
 }
 export function isDocumentShareLink(token) {
@@ -85,13 +111,13 @@ export function isDocumentShareLink(token) {
 function proseData(text, options) {
   if (
     scriptPattern(options.scripts).test(text) ||
-    dateRange.test(text) ||
+    (text.includes('(') && dateRange.test(text)) ||
     commaMobile.test(text)
   ) {
     return true;
   }
-  for (const match of text.matchAll(tokenPattern)) {
-    if (isDocumentShareLink(match[0])) {
+  for (const { start, end } of proseTokens(text)) {
+    if (isDocumentShareLink(text.slice(start, end))) {
       return true;
     }
   }
@@ -224,10 +250,12 @@ export function detectProperNames(text, emit, options) {
     count++;
   };
   quotedSpans(text, found);
-  const ranges = text.matchAll(new RegExp(dateRange, 'gu'));
+  const ranges = (text.includes('(') ? text : '').matchAll(
+    new RegExp(dateRange, 'gu')
+  );
   let range = ranges.next().value;
-  for (const match of text.matchAll(tokenPattern)) {
-    const raw = match[0];
+  for (const { start, end: rawEnd } of proseTokens(text)) {
+    const raw = text.slice(start, rawEnd);
     // Leave sentence punctuation outside the replacement. Classification runs
     // once on a maximal token, including hostile tokens without spaces.
     let length = raw.length;
@@ -235,19 +263,16 @@ export function detectProperNames(text, emit, options) {
       length--;
     }
     const value = raw.slice(0, length);
-    const start = match.index,
-      end = start + value.length;
+    const end = start + value.length;
     while (range && range.index + range[0].length <= start) {
       range = ranges.next().value;
     }
-    if (
-      preserveToken(text, raw, value, start, end, range) ||
-      keepsProseWord(text, value, start, end, options)
-    ) {
-      continue;
-    }
     const type = tokenType(value);
-    if (type) {
+    if (
+      type &&
+      !preserveToken(text, raw, value, start, end, range) &&
+      !keepsProseWord(text, value, start, end, options)
+    ) {
       found(start, end, type);
     }
   }
