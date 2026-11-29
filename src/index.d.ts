@@ -28,8 +28,10 @@ export interface PersonalValue {
   properCase?: boolean;
   /** Also match the value as a segment of a code identifier (`name_id`, `getNameValue`). */
   identifiers?: boolean;
-  /** Also match common Latin spellings of Cyrillic words (`Evsey Tyutyunnik`). */
+  /** Also match common Latin spellings of Cyrillic words and their inflections. */
   transliterate?: boolean;
+  /** With identifiers enabled, skip PERSON segments inside long base64-like or hex tokens. Default `scan`. */
+  opaqueTokens?: 'scan' | 'skip';
 }
 export interface CompileKnownOptions {
   /** Compile every matching expression now instead of on first use. */
@@ -40,6 +42,8 @@ export interface CompileKnownOptions {
   identifiers?: boolean;
   /** Default for entries without their own `transliterate` flag. */
   transliterate?: boolean;
+  /** Default for entries without their own `opaqueTokens` setting. */
+  opaqueTokens?: 'scan' | 'skip';
 }
 export type VocabularyList =
   readonly string[] | { values: readonly string[]; replace: true };

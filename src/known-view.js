@@ -115,9 +115,9 @@ const stressMarks = /[\u0300\u0301\u0302\u0304\u030b\u030f\u0311]/gu;
 // What the decoder handles: an encoding, an invisible character, a combining
 // mark or a `+` between letters.
 const trigger =
-  /%[\da-fA-F]{2}|&(?:#\d{1,7}|#[xX][\da-fA-F]{1,6}|[A-Za-z][A-Za-z\d]{1,31});|\\[ntr\\]|[\u0300-\u036f\u00ad\u061c\u180e\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]|\p{L}\+[\p{L}%]/u;
+  /%[\da-fA-F]{2}|&(?:#\d{1,7}|#[xX][\da-fA-F]{1,6}|[A-Za-z][A-Za-z\d]{1,31});|\\(?:[ntr\\]|u[\da-fA-F]{4})|[\u0300-\u036f\u00ad\u061c\u180e\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]|\p{L}\+[\p{L}%]/u;
 const units =
-  /(?:%[\da-fA-F]{2})+|&(?:#\d{1,7}|#[xX][\da-fA-F]{1,6}|[A-Za-z][A-Za-z\d]{1,31});|\\[ntr\\]|[\s\S]/uy;
+  /(?:%[\da-fA-F]{2})+|&(?:#\d{1,7}|#[xX][\da-fA-F]{1,6}|[A-Za-z][A-Za-z\d]{1,31});|\\(?:[ntr\\]|u[\da-fA-F]{4})|[\s\S]/uy;
 const plainRun =
   /[^%&\\+\p{M}\u00ad\u061c\u180e\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]+/uy;
 const letterBefore = /(?:\p{L}|%[\da-fA-F]{2})$/u;
@@ -198,14 +198,17 @@ function plusIsSpace(text, index) {
 
 // The decoded value of a reference, an escape or a `+` that stands for a
 // space; undefined for any other unit.
-const unitValue = (text, raw, index, decoding) =>
-  raw[0] === '&' && raw.length > 1
-    ? decodeReference(raw)
-    : raw[0] === '\\' && raw.length === 2
-      ? escapes[raw[1]]
-      : raw === '+' && decoding && plusIsSpace(text, index)
-        ? ' '
-        : undefined;
+function unitValue(text, raw, index, decoding) {
+  if (raw[0] === '&' && raw.length > 1) {
+    return decodeReference(raw);
+  }
+  if (raw[0] === '\\') {
+    return raw.length === 6
+      ? String.fromCharCode(parseInt(raw.slice(2), 16))
+      : escapes[raw[1]];
+  }
+  return raw === '+' && decoding && plusIsSpace(text, index) ? ' ' : undefined;
+}
 
 // Decodes one unit and tells whether the view changed in a way a match can
 // see. A unit that decodes to one `inert` character, such as the `&` of

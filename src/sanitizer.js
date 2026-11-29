@@ -2,7 +2,7 @@ import { structuredInspection, withStructuredMemo } from './structured-memo.js';
 import { generatedValues } from './fake-memory.js';
 import { feature, withFeature } from './features.js';
 import {
-  entryFlags,
+  validEntryFlags,
   isCompiledKnown,
   projectedKnown,
 } from './compiled-known.js';
@@ -183,15 +183,12 @@ function validateCollections(options) {
   }
 }
 
-// A `{type, value}` entry whose optional matching flags are booleans.
 const validPersonalEntry = (entry) =>
   Boolean(entry) &&
   typeof entry.value === 'string' &&
   Boolean(entry.value) &&
   validType(entry.type) &&
-  entryFlags.every(
-    (flag) => entry[flag] === undefined || typeof entry[flag] === 'boolean'
-  );
+  validEntryFlags(entry);
 
 export function validatePublic(entry) {
   if (
