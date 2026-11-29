@@ -429,6 +429,29 @@ function pushRangeEnv(baseSha, beforeSha, afterSha, port) {
 
 describe('detect-code-changes on main', () => {
   itUnless(sandboxed)(
+    'checks code in an earlier commit of a batched main push',
+    async () => {
+      const fixture = createMultiCommitFixture();
+      const { server, port } = await startStubApi((req, res) => {
+        res.end('{"total_count":1}');
+      });
+      try {
+        runGit(fixture.root, ['checkout', '--detach', fixture.headSha]);
+        const { status, outputs } = await runDetector(fixture.root, {
+          ...pushRangeEnv('', fixture.baseSha, fixture.headSha, port),
+          GITHUB_EVENT_NAME: 'push',
+        });
+        expect(status).toBe(0);
+        expect(outputs).toContain('js-changed=true\n');
+        expect(outputs).toContain('any-code-changed=true\n');
+      } finally {
+        server.close();
+        rmSync(fixture.root, { force: true, recursive: true });
+      }
+    }
+  );
+
+  itUnless(sandboxed)(
     'rechecks the current tree when an archive-only main push follows a failed run',
     async () => {
       const root = createChangeFixture(

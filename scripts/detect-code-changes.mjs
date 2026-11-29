@@ -10,9 +10,8 @@
 // passed this workflow, only the push range is diffed; otherwise the
 // full PR diff against the base SHA is used, because a push can carry
 // several commits and a superseded run may never have tested them.
-// For merge commits pushed to main: compares HEAD^1 to HEAD (the full
-// first-parent merge diff).
-// For non-merge pushes: compares HEAD^ to HEAD.
+// For main pushes: compares the event's previous and current tips, covering
+// every commit in the push. Without event SHAs, uses the first-parent diff.
 // This lets PR synchronize runs skip slow checks when the pushed range
 // is docs-only, while real merge pushes still evaluate the whole merge.
 //
@@ -132,7 +131,7 @@ function isPullRequestEvent() {
 
 /**
  * The before/after SHAs of the push that triggered this run, when they
- * describe a real push onto the PR branch. Branch creation reports the
+ * describe a real push onto the branch. Branch creation reports the
  * zero SHA as `before`, which would make the range unusable.
  */
 function getPushRange() {
@@ -168,7 +167,7 @@ function getWorkflowFile() {
 }
 
 /**
- * Whether the previous head of the PR branch has a successful run of this
+ * Whether the preceding branch tip has a successful run of this
  * workflow recorded for it.
  *
  * Returns true when the Actions API reports one, false when it reports
@@ -266,7 +265,21 @@ async function getPullRequestDiffArgs() {
   return ['diff', '--name-only', beforeSha, afterSha];
 }
 
-function getChangedFiles() {
+function getChangedFiles(pushRange) {
+  if (pushRange) {
+    const { beforeSha, afterSha } = pushRange;
+    console.log(`Comparing ${beforeSha} to ${afterSha} (main push range)`);
+    try {
+      return splitChangedFiles(
+        execGit(['diff', '--name-only', beforeSha, afterSha])
+      );
+    } catch {
+      console.log('Main push range unavailable, listing all files in HEAD');
+      return splitChangedFiles(
+        execGit(['ls-tree', '--name-only', '-r', 'HEAD'])
+      );
+    }
+  }
   const mergeCommit = isMergeCommit();
 
   // GitHub Actions checks out a synthetic merge commit for pull_request
@@ -331,7 +344,8 @@ function isExcludedFromCodeChanges(filePath) {
 async function detectChanges() {
   console.log('Detecting file changes for CI/CD...\n');
 
-  const changedFiles = await getChangedFiles();
+  const push = process.env.GITHUB_EVENT_NAME === 'push' && getPushRange();
+  const changedFiles = await getChangedFiles(push);
 
   console.log('Changed files:');
   if (changedFiles.length === 0) {
@@ -355,7 +369,6 @@ async function detectChanges() {
   const codeChangedFiles = relevantChangedFiles.filter(
     (file) => !isExcludedFromCodeChanges(file)
   );
-  const push = process.env.GITHUB_EVENT_NAME === 'push' && getPushRange();
   const verifyCurrentTree =
     codeChangedFiles.length === 0 &&
     push &&
