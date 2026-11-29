@@ -96,7 +96,7 @@ def inventory(output, ref, roots):
                 if path.startswith(AUTOMATION_ROOTS) or path in AUTOMATION_CONFIGS
                 else "other"
             )
-            writer.writerow([scope, path, *(tree.get(path, "") for tree in trees)])
+            writer.writerow([scope, path, *(tree.get(path, "-") for tree in trees)])
 
 
 def gzip_archives(directory):
