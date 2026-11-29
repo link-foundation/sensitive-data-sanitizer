@@ -103,6 +103,20 @@ describe('competitor phrase and format cases (#128)', () => {
     expect(types.includes('USERNAME:personal')).toBe(true);
     expect(types.includes('SECRET:credential')).toBe(true);
   });
+  it('keeps absolute email spans after long lines and mixed line endings', () => {
+    const addresses = [
+      'jane.doe@example.com',
+      'john.doe[AT]protectai[DOT]com',
+      'alex@host [dot] org',
+      'lee at gmail.com',
+    ];
+    const text = `${'A'.repeat(32 * 1024)}\r🔐\r\n${addresses.join('\n')}\nmeet at example.com`;
+    expect(
+      inspect(text)
+        .filter((finding) => finding.type === 'EMAIL')
+        .map((finding) => text.slice(finding.start, finding.end))
+    ).toEqual(addresses);
+  });
   it('is idempotent on its own output', () => {
     for (const [input] of redacted) {
       const once = sanitize(input).text;

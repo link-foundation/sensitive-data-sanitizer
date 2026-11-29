@@ -1,6 +1,7 @@
 import { labels } from './rules.js';
 import { escapePattern, REDACTED } from './detection.js';
 import { flatRegExp, unicodeRun } from './unicode-runs.js';
+import { matchCandidateLines } from './candidate-lines.js';
 // Value checks; their loops stay flat on long values (#172).
 const firstToken = flatRegExp(/^[^\s]+/u);
 const emailValue = flatRegExp(/^[^\s@]+@[^\s@]+\.[\p{L}]{2,63}$/u);
@@ -729,27 +730,11 @@ const camelElement = new RegExp(element(camelKey), 'gu');
 
 const credentialMarker = new RegExp(`[:=：]|${credentialVerb}`, 'iu');
 
-function* credentialPrefixes(text, prefix) {
-  if (text.length < 32 * 1024) {
-    yield* text.matchAll(prefix);
-    return;
-  }
-  // Neither prefix can cross a line break. Skip long, unrelated lines before
-  // trying the credential-key patterns at every word boundary.
-  for (const line of text.matchAll(/[^\r\n]+/g)) {
-    if (credentialMarker.test(line[0])) {
-      for (const match of line[0].matchAll(prefix)) {
-        match.index += line.index;
-        yield match;
-      }
-    }
-  }
-}
-
 function detectCredentials(text, emit) {
   const details = { category: 'credential', type: 'SECRET', rule: 'context' };
   for (const prefix of [credentialPrefix, camelPrefix]) {
-    for (const match of credentialPrefixes(text, prefix)) {
+    // Neither credential prefix can cross a line break.
+    for (const match of matchCandidateLines(text, prefix, credentialMarker)) {
       // URL user info is handled by the format detector.
       if (
         /:\/\/$/.test(text.slice(Math.max(0, match.index - 3), match.index))

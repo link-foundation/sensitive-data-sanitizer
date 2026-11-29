@@ -4,6 +4,17 @@ import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+const issue172EngineFiles = [
+  'sanitizer-issue-172-async-engine.test.js',
+  'sanitizer-issue-172-file.test.js',
+  'sanitizer-issue-172-sync-engine.test.js',
+];
+const largeInputFiles = [
+  ...issue172EngineFiles,
+  'sanitizer-issue-172.test.js',
+  'sanitizer-jsonl-stream.test.js',
+];
+
 export function selectTests(files, shard) {
   const match = /^([1-9]\d*)\/([1-9]\d*)$/.exec(shard);
   if (!match || Number(match[1]) > Number(match[2])) {
@@ -16,9 +27,7 @@ export function selectTests(files, shard) {
   // the rest, so new tests cannot move the slowest files onto the same job.
   // See the issue 243 CI logs for the Node.js shard that hit its deadline.
   const expensive = [
-    'sanitizer-issue-172-async-engine.test.js',
-    'sanitizer-issue-172-file.test.js',
-    'sanitizer-issue-172-sync-engine.test.js',
+    ...issue172EngineFiles,
     'sanitizer-issue-170.test.js',
     'sanitizer-issue-220.test.js',
     'sanitizer-issue-36.test.js',
@@ -61,17 +70,47 @@ export function testCommand(
   return [runtime, [...options[runtime], ...files]];
 }
 
+export function testBatches(
+  runtime,
+  files,
+  platform = process.platform,
+  arch = process.arch
+) {
+  if (runtime !== 'node' || platform !== 'darwin' || arch !== 'x64') {
+    return [files];
+  }
+  // A large-input file reached the Node 22 per-file limit while other tests
+  // shared the macOS Intel job. Give each CPU-heavy scan its own invocation
+  // within the same shard and run the remaining files with normal concurrency.
+  const standalone = new Set(largeInputFiles.map((file) => `tests/${file}`));
+  const batches = files
+    .filter((file) => standalone.has(file))
+    .map((file) => [file]);
+  const remaining = files.filter((file) => !standalone.has(file));
+  if (remaining.length || !batches.length) {
+    batches.push(remaining);
+  }
+  return batches;
+}
+
 if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(resolve(process.argv[1])).href
 ) {
   const [runtime, shard] = process.argv.slice(2);
   const files = selectTests(readdirSync('tests'), shard);
-  const [command, args] = testCommand(runtime, files);
-  console.log(`Running ${runtime} shard ${shard}: ${files.length} test files`);
-  const result = spawnSync(command, args, { stdio: 'inherit' });
-  if (result.error) {
-    console.error(result.error.message);
+  const batches = testBatches(runtime, files);
+  console.log(
+    `Running ${runtime} shard ${shard}: ${files.length} test files in ${batches.length} invocation(s)`
+  );
+  for (const batch of batches) {
+    const [command, args] = testCommand(runtime, batch);
+    const result = spawnSync(command, args, { stdio: 'inherit' });
+    if (result.error) {
+      console.error(result.error.message);
+    }
+    if (result.status !== 0) {
+      process.exitCode = result.status ?? 1;
+    }
   }
-  process.exitCode = result.status ?? 1;
 }

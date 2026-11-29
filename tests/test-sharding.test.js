@@ -1,6 +1,10 @@
 import { it, expect } from 'test-anywhere';
 import { readdirSync } from 'node:fs';
-import { selectTests, testCommand } from '../scripts/run-test-shard.mjs';
+import {
+  selectTests,
+  testBatches,
+  testCommand,
+} from '../scripts/run-test-shard.mjs';
 import { createTestMatrix } from '../scripts/node-lts-matrix.mjs';
 
 const largeRunTests = [
@@ -122,6 +126,26 @@ it('separates the long-input and slow suites observed on macOS Node.js', () => {
     tests.includes('tests/sanitizer-issue-172-file.test.js')
   );
   expect(fileShard).not.toContain('tests/sanitizer-issue-50.test.js');
+});
+
+it('runs large files alone within macOS Intel Node shards', () => {
+  const files = readdirSync('tests');
+  const standalone = [...largeRunTests, 'sanitizer-jsonl-stream.test.js'].map(
+    (file) => `tests/${file}`
+  );
+  for (let index = 1; index <= 6; index++) {
+    const selected = selectTests(files, `${index}/6`);
+    const batches = testBatches('node', selected, 'darwin', 'x64');
+    expect(batches.flat().sort()).toEqual(selected);
+    for (const file of selected.filter((file) => standalone.includes(file))) {
+      expect(batches.find((batch) => batch.includes(file))).toEqual([file]);
+    }
+    expect(testBatches('node', selected, 'darwin', 'arm64')).toEqual([
+      selected,
+    ]);
+    expect(testBatches('deno', selected, 'darwin', 'x64')).toEqual([selected]);
+    expect(testBatches('node', selected, 'linux', 'x64')).toEqual([selected]);
+  }
 });
 
 it('rejects invalid shard selection and empty or unknown runtime commands', () => {
