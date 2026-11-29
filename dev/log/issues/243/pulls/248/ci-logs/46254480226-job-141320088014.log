@@ -1,0 +1,411 @@
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	﻿2026-11-29T11:01:54.2436780Z Current runner version: '2.338.2'
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:54.2495330Z ##[group]Runner Image Provisioner
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:54.2497160Z Hosted Compute Agent
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:54.2498220Z Version: 20260819.586
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:54.2499440Z Commit: 3cc4a88dfa507ef76119ad1bb3eccc6378bb2b76
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:54.2500920Z Build Date: 2026-08-18T23:20:18Z
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:54.2502660Z Worker ID: {401e5582-b7b6-4526-bfc7-eee041f371b0}
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:54.2504110Z Azure Region: westus
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:54.2505160Z ##[endgroup]
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:54.2508530Z ##[group]Operating System
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:54.2509810Z macOS
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:54.2510870Z 26.6.1
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:54.2511940Z 25G76
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:54.2513050Z ##[endgroup]
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:54.2514170Z ##[group]Runner Image
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:54.2515710Z Image: macos-26
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:54.2516750Z Version: 20260824.0517.1
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:54.2519480Z Included Software: https://github.com/actions/runner-images/blob/macos-26/20260824.0517/images/macos/macos-26-Readme.md
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:54.2524050Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-26%2F20260824.0517
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:54.2527660Z ##[endgroup]
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:54.2534080Z ##[group]GITHUB_TOKEN Permissions
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:54.2539180Z Contents: read
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:54.2540430Z Metadata: read
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:54.2541620Z ##[endgroup]
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:54.2546160Z Secret source: Actions
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:54.2548160Z Cache mode: write
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:54.2550800Z Prepare workflow directory
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:54.3939950Z Prepare all required actions
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:54.4026320Z Getting action download info
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:54.6366550Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:55.2706470Z Download action repository 'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:56.1994180Z Download action repository 'denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed' (SHA:22d081ff2d3a40755e97629de92e3bcbfa7cf2ed)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:57.2206500Z Complete job name: Test runtimes (macos-26-intel, deno, 5/6)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:57.5434470Z ##[group]Run actions/checkout@v7.0.1
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:57.5437910Z with:
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:57.5441040Z   fetch-depth: 0
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:57.5444110Z   persist-credentials: false
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:57.5446910Z   repository: link-foundation/sensitive-data-sanitizer
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:57.5477000Z   token: ***
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:57.5479070Z   ssh-strict: true
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:57.5481360Z   ssh-user: git
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:57.5483610Z   clean: true
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:57.5486110Z   sparse-checkout-cone-mode: true
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:57.5488690Z   fetch-tags: false
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:57.5491310Z   show-progress: true
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:57.5493490Z   lfs: false
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:57.5495460Z   submodules: false
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:57.5497730Z   set-safe-directory: true
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:57.5500510Z   allow-unsafe-pr-checkout: false
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:57.5505080Z env:
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:57.5507560Z   GIT_CONFIG_COUNT: 1
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:57.5510610Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:57.5514470Z   GIT_CONFIG_VALUE_0: main
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:57.5517390Z   TEST_SHARD: 5/6
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:57.5519420Z ##[endgroup]
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:58.5719840Z Syncing repository: link-foundation/sensitive-data-sanitizer
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:58.5726270Z ##[group]Getting Git version info
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:58.5730410Z Working directory is '/Users/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer'
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:58.5736100Z [command]/usr/local/bin/git version
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:58.6475930Z git version 2.55.0
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:58.6523980Z ##[endgroup]
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:58.6541490Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/fbcd251f-9722-4200-be70-dfa82ed66049/.gitconfig'
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:58.6570000Z Temporarily overriding HOME='/Users/runner/work/_temp/fbcd251f-9722-4200-be70-dfa82ed66049' before making global git config changes
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:58.6579260Z Adding repository directory to the temporary git global config as a safe directory
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:58.6591720Z [command]/usr/local/bin/git config --global --add safe.directory /Users/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:58.6866190Z Deleting the contents of '/Users/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer'
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:58.6878800Z ##[group]Determining repository object format
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:58.6888280Z ##[endgroup]
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:58.6899100Z ##[group]Initializing the repository
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:58.6912190Z [command]/usr/local/bin/git init /Users/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:58.7637670Z Initialized empty Git repository in /Users/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:58.7653940Z [command]/usr/local/bin/git remote add origin https://github.com/link-foundation/sensitive-data-sanitizer
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:58.7996290Z ##[endgroup]
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:58.8002440Z ##[group]Disabling automatic garbage collection
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:58.8008280Z [command]/usr/local/bin/git config --local gc.auto 0
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:58.8283820Z ##[endgroup]
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:58.8290520Z ##[group]Setting up auth
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:58.8293640Z Removing SSH command configuration
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:58.8297550Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:58.8433760Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:59.2412660Z Removing HTTP extra header
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:59.2521560Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:59.2545740Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:59.6799780Z Removing includeIf entries pointing to credentials config files
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:59.6824090Z [command]/usr/local/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:01:59.7113820Z [command]/usr/local/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:00.1250110Z [command]/usr/local/bin/git config --file /Users/runner/work/_temp/git-credentials-c0e7e375-cfec-4e1c-9498-b8766cd647fa.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:00.1544650Z [command]/usr/local/bin/git config --local includeIf.gitdir:/Users/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path /Users/runner/work/_temp/git-credentials-c0e7e375-cfec-4e1c-9498-b8766cd647fa.config
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:00.1790430Z [command]/usr/local/bin/git config --local includeIf.gitdir:/Users/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path /Users/runner/work/_temp/git-credentials-c0e7e375-cfec-4e1c-9498-b8766cd647fa.config
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:00.2024610Z [command]/usr/local/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-c0e7e375-cfec-4e1c-9498-b8766cd647fa.config
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:00.2280210Z [command]/usr/local/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-c0e7e375-cfec-4e1c-9498-b8766cd647fa.config
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:00.2456060Z ##[endgroup]
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:00.2459740Z ##[group]Fetching the repository
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:00.2468370Z [command]/usr/local/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5793410Z From https://github.com/link-foundation/sensitive-data-sanitizer
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5800810Z  * [new branch]      dependabot/npm_and_yarn/npm-7c64ed5ea8 -> origin/dependabot/npm_and_yarn/npm-7c64ed5ea8
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5805370Z  * [new branch]      dependabot/pip/dev/log/issues/102/pulls/103/research/benchmark-520bbeda52 -> origin/dependabot/pip/dev/log/issues/102/pulls/103/research/benchmark-520bbeda52
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5807650Z  * [new branch]      issue-1-b188f503edf3   -> origin/issue-1-b188f503edf3
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5809000Z  * [new branch]      issue-100-3ee178fbdee1 -> origin/issue-100-3ee178fbdee1
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5810150Z  * [new branch]      issue-102-b6ecf86c9f05 -> origin/issue-102-b6ecf86c9f05
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5811310Z  * [new branch]      issue-106-e528442ca6c2 -> origin/issue-106-e528442ca6c2
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5812480Z  * [new branch]      issue-118-bfb692598f84 -> origin/issue-118-bfb692598f84
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5813610Z  * [new branch]      issue-120-75801fa5c894 -> origin/issue-120-75801fa5c894
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5814800Z  * [new branch]      issue-122-34f73532cdd3 -> origin/issue-122-34f73532cdd3
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5818490Z  * [new branch]      issue-124-e3156f13f3cd -> origin/issue-124-e3156f13f3cd
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5819840Z  * [new branch]      issue-126-5ea993b133e4 -> origin/issue-126-5ea993b133e4
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5821290Z  * [new branch]      issue-128-e3cb1240cec3 -> origin/issue-128-e3cb1240cec3
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5822640Z  * [new branch]      issue-13-ae4189325e07  -> origin/issue-13-ae4189325e07
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5823960Z  * [new branch]      issue-142-5e0e1a2b2a47 -> origin/issue-142-5e0e1a2b2a47
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5825450Z  * [new branch]      issue-144-8601a000905a -> origin/issue-144-8601a000905a
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5826650Z  * [new branch]      issue-146-eadba84d290c -> origin/issue-146-eadba84d290c
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5827940Z  * [new branch]      issue-148-2aee718b2627 -> origin/issue-148-2aee718b2627
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5829150Z  * [new branch]      issue-149-cc1e74298dbb -> origin/issue-149-cc1e74298dbb
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5830430Z  * [new branch]      issue-150-2b7b7513a315 -> origin/issue-150-2b7b7513a315
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5832120Z  * [new branch]      issue-151-91ceeb862285 -> origin/issue-151-91ceeb862285
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5860990Z  * [new branch]      issue-152-98b329eb0b4d -> origin/issue-152-98b329eb0b4d
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5863290Z  * [new branch]      issue-153-251074c8d373 -> origin/issue-153-251074c8d373
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5865240Z  * [new branch]      issue-154-9dd4e45be37f -> origin/issue-154-9dd4e45be37f
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5866930Z  * [new branch]      issue-162-90da9a9fbec6 -> origin/issue-162-90da9a9fbec6
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5868600Z  * [new branch]      issue-166-1c3a0db28af9 -> origin/issue-166-1c3a0db28af9
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5870270Z  * [new branch]      issue-168-b786a429c41d -> origin/issue-168-b786a429c41d
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5871920Z  * [new branch]      issue-170-49405b384e0c -> origin/issue-170-49405b384e0c
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5873550Z  * [new branch]      issue-174-f268fc455254 -> origin/issue-174-f268fc455254
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5875380Z  * [new branch]      issue-178-5b158e6082cf -> origin/issue-178-5b158e6082cf
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5877410Z  * [new branch]      issue-180-aafece4fff0c -> origin/issue-180-aafece4fff0c
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5879390Z  * [new branch]      issue-184-e5d0caea945a -> origin/issue-184-e5d0caea945a
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5881230Z  * [new branch]      issue-190-544583eaa070 -> origin/issue-190-544583eaa070
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5883120Z  * [new branch]      issue-198-c131c7c54d68 -> origin/issue-198-c131c7c54d68
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5885030Z  * [new branch]      issue-203-8585ba428494 -> origin/issue-203-8585ba428494
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5886960Z  * [new branch]      issue-208-a358b536b075 -> origin/issue-208-a358b536b075
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5888660Z  * [new branch]      issue-210-7890678e36a7 -> origin/issue-210-7890678e36a7
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5890570Z  * [new branch]      issue-218-deb2d4333c0f -> origin/issue-218-deb2d4333c0f
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5892420Z  * [new branch]      issue-220-b44e2c91f4b1 -> origin/issue-220-b44e2c91f4b1
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5896020Z  * [new branch]      issue-223-f7aee62ca003 -> origin/issue-223-f7aee62ca003
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5897910Z  * [new branch]      issue-229-124366172e5a -> origin/issue-229-124366172e5a
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5899880Z  * [new branch]      issue-231-96e14e48830c -> origin/issue-231-96e14e48830c
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5901650Z  * [new branch]      issue-239-e09aaa739220 -> origin/issue-239-e09aaa739220
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5903520Z  * [new branch]      issue-24-4efef94003ab  -> origin/issue-24-4efef94003ab
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5905240Z  * [new branch]      issue-245-edb07f8db628 -> origin/issue-245-edb07f8db628
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5906950Z  * [new branch]      issue-32-18721f994a02  -> origin/issue-32-18721f994a02
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5908580Z  * [new branch]      issue-34-979b472b0be1  -> origin/issue-34-979b472b0be1
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5910200Z  * [new branch]      issue-36-581486aaaa3f  -> origin/issue-36-581486aaaa3f
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5911910Z  * [new branch]      issue-38-bc8becdd8d18  -> origin/issue-38-bc8becdd8d18
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5913600Z  * [new branch]      issue-43-840a44177950  -> origin/issue-43-840a44177950
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5915260Z  * [new branch]      issue-48-91ec9d5d4db8  -> origin/issue-48-91ec9d5d4db8
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5916930Z  * [new branch]      issue-52-5379832e5bd4  -> origin/issue-52-5379832e5bd4
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5918560Z  * [new branch]      issue-56-4276380c7297  -> origin/issue-56-4276380c7297
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5920290Z  * [new branch]      issue-65-41acbb882c38  -> origin/issue-65-41acbb882c38
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5922000Z  * [new branch]      issue-71-63a050a5595f  -> origin/issue-71-63a050a5595f
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5923170Z  * [new branch]      issue-75-bf955ea89a1c  -> origin/issue-75-bf955ea89a1c
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5924350Z  * [new branch]      issue-84-7c4f150def22  -> origin/issue-84-7c4f150def22
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5925500Z  * [new branch]      issue-89-9faef95b7b9a  -> origin/issue-89-9faef95b7b9a
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5926680Z  * [new branch]      issue-92-255abc3c67f8  -> origin/issue-92-255abc3c67f8
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5927880Z  * [new branch]      issue-95-5445009fe5d0  -> origin/issue-95-5445009fe5d0
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5929860Z  * [new branch]      main                   -> origin/main
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5930880Z  * [new tag]         v0.12.0                -> v0.12.0
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5931670Z  * [new tag]         v0.12.1                -> v0.12.1
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5932460Z  * [new tag]         v0.12.2                -> v0.12.2
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5933260Z  * [new tag]         v0.13.0                -> v0.13.0
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5934070Z  * [new tag]         v0.14.0                -> v0.14.0
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5934860Z  * [new tag]         v0.15.0                -> v0.15.0
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5935650Z  * [new tag]         v0.16.0                -> v0.16.0
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5936440Z  * [new tag]         v0.16.1                -> v0.16.1
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5937220Z  * [new tag]         v0.16.2                -> v0.16.2
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5938050Z  * [new tag]         v0.17.0                -> v0.17.0
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5938900Z  * [new tag]         v0.17.1                -> v0.17.1
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5939700Z  * [new tag]         v0.18.0                -> v0.18.0
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5940510Z  * [new tag]         v0.19.0                -> v0.19.0
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5941860Z  * [new tag]         v0.19.1                -> v0.19.1
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5942710Z  * [new tag]         v0.19.2                -> v0.19.2
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5943710Z  * [new tag]         v0.19.3                -> v0.19.3
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5944550Z  * [new tag]         v0.20.0                -> v0.20.0
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5945460Z  * [new tag]         v0.21.0                -> v0.21.0
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5946290Z  * [new tag]         v0.21.1                -> v0.21.1
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5947110Z  * [new tag]         v0.21.2                -> v0.21.2
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5948010Z  * [new tag]         v0.21.3                -> v0.21.3
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5948870Z  * [new tag]         v0.21.4                -> v0.21.4
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5951680Z  * [new tag]         v0.21.5                -> v0.21.5
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5952550Z  * [new tag]         v0.21.6                -> v0.21.6
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5953400Z  * [new tag]         v0.21.7                -> v0.21.7
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5954230Z  * [new tag]         v0.21.8                -> v0.21.8
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5955080Z  * [new tag]         v0.22.0                -> v0.22.0
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5955890Z  * [new tag]         v0.22.1                -> v0.22.1
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5956800Z  * [new tag]         v0.22.2                -> v0.22.2
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5957670Z  * [new tag]         v0.22.3                -> v0.22.3
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5958640Z  * [new tag]         v0.22.4                -> v0.22.4
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5959520Z  * [new tag]         v0.22.5                -> v0.22.5
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5960340Z  * [new tag]         v0.23.0                -> v0.23.0
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5961190Z  * [new tag]         v0.24.0                -> v0.24.0
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5962070Z  * [new tag]         v1.0.0                 -> v1.0.0
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5962960Z  * [new tag]         v2.0.0                 -> v2.0.0
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5963820Z  * [new tag]         v2.1.0                 -> v2.1.0
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.5966430Z [command]/usr/local/bin/git branch --list --remote origin/main
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.6098960Z   origin/main
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.6120100Z [command]/usr/local/bin/git rev-parse refs/remotes/origin/main
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.6276680Z 39662ceb52be4594a5b878df90e0db752d0bc29d
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.6300350Z [command]/usr/local/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +206fa7456c9a1232dc9775ebd1e5759140f08865:refs/remotes/origin/main
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.6922540Z From https://github.com/link-foundation/sensitive-data-sanitizer
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.6924180Z  + 39662ce...206fa74 206fa7456c9a1232dc9775ebd1e5759140f08865 -> origin/main  (forced update)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.6946630Z [command]/usr/local/bin/git branch --list --remote origin/main
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.7178720Z   origin/main
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.7196780Z [command]/usr/local/bin/git rev-parse refs/remotes/origin/main
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.7390530Z 206fa7456c9a1232dc9775ebd1e5759140f08865
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.7401740Z ##[endgroup]
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.7402720Z ##[group]Determining the checkout info
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.7403780Z ##[endgroup]
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.7412610Z [command]/usr/local/bin/git sparse-checkout disable
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.7629490Z [command]/usr/local/bin/git config --local --unset-all extensions.worktreeConfig
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.7785370Z ##[group]Checking out the ref
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:03.7791710Z [command]/usr/local/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:04.9290680Z Updating files:  16% (393/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.0296640Z Updating files:  17% (395/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.0947270Z Updating files:  18% (419/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.1010890Z Updating files:  19% (442/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.1069150Z Updating files:  20% (465/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.1319850Z Updating files:  21% (488/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.1577170Z Updating files:  22% (512/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.2869920Z Updating files:  23% (535/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.3872270Z Updating files:  24% (558/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.4833060Z Updating files:  25% (581/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.4896130Z Updating files:  26% (604/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.4933420Z Updating files:  27% (628/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.4958700Z Updating files:  28% (651/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.4989620Z Updating files:  29% (674/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.5004850Z Updating files:  30% (697/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.5038690Z Updating files:  31% (721/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.5097710Z Updating files:  32% (744/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.5108880Z Updating files:  33% (767/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.5133850Z Updating files:  34% (790/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.5135000Z Updating files:  35% (814/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.5165280Z Updating files:  36% (837/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.5198170Z Updating files:  37% (860/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.5285880Z Updating files:  38% (883/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.5618620Z Updating files:  39% (906/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.6880650Z Updating files:  40% (930/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.7120600Z Updating files:  41% (953/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.7467330Z Updating files:  42% (976/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.7542710Z Updating files:  43% (999/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.7546660Z Updating files:  44% (1023/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.7716070Z Updating files:  45% (1046/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.7810410Z Updating files:  46% (1069/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.8118640Z Updating files:  47% (1092/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.8195980Z Updating files:  47% (1106/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.8367580Z Updating files:  48% (1116/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.8583600Z Updating files:  49% (1139/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.8844310Z Updating files:  50% (1162/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.9050000Z Updating files:  51% (1185/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:05.9851160Z Updating files:  52% (1208/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.1036710Z Updating files:  53% (1232/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.1196200Z Updating files:  54% (1255/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.1329470Z Updating files:  55% (1278/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.1474900Z Updating files:  56% (1301/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.1651600Z Updating files:  57% (1325/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.1816450Z Updating files:  58% (1348/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.1953400Z Updating files:  59% (1371/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.2161450Z Updating files:  60% (1394/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.2315960Z Updating files:  61% (1418/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.2423250Z Updating files:  62% (1441/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.2523900Z Updating files:  63% (1464/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.2667290Z Updating files:  64% (1487/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.2785060Z Updating files:  65% (1510/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.2894220Z Updating files:  66% (1534/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.3012000Z Updating files:  67% (1557/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.3115980Z Updating files:  68% (1580/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.3229510Z Updating files:  69% (1603/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.3329300Z Updating files:  70% (1627/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.3441310Z Updating files:  71% (1650/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.3548980Z Updating files:  72% (1673/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.3656980Z Updating files:  73% (1696/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.3767990Z Updating files:  74% (1720/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.3871390Z Updating files:  75% (1743/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.3975890Z Updating files:  76% (1766/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.4084750Z Updating files:  77% (1789/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.4188800Z Updating files:  78% (1812/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.4288880Z Updating files:  79% (1836/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.4412130Z Updating files:  80% (1859/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.4516210Z Updating files:  81% (1882/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.4624730Z Updating files:  82% (1905/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.4724940Z Updating files:  83% (1929/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.4846110Z Updating files:  84% (1952/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.4950950Z Updating files:  85% (1975/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.5070570Z Updating files:  86% (1998/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.5169470Z Updating files:  87% (2022/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.5294500Z Updating files:  88% (2045/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.5409340Z Updating files:  89% (2068/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.5550710Z Updating files:  90% (2091/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.5655720Z Updating files:  91% (2114/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.5755530Z Updating files:  92% (2138/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.5861520Z Updating files:  93% (2161/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.5986020Z Updating files:  94% (2184/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.6106050Z Updating files:  95% (2207/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.6224050Z Updating files:  96% (2231/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.6346520Z Updating files:  97% (2254/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.6445720Z Updating files:  98% (2277/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.6561000Z Updating files:  99% (2300/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.6563230Z Updating files: 100% (2323/2323)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.6565250Z Updating files: 100% (2323/2323), done.
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.6737910Z Reset branch 'main'
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.6757400Z branch 'main' set up to track 'origin/main'.
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.6851340Z ##[endgroup]
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.7156940Z [command]/usr/local/bin/git log -1 --format=%H
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.7369740Z 206fa7456c9a1232dc9775ebd1e5759140f08865
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.7403260Z ##[group]Removing auth
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.7404040Z Removing SSH command configuration
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.7412180Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:06.7612090Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:07.1521480Z Removing HTTP extra header
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:07.1584070Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:07.1754440Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:07.5502560Z Removing includeIf entries pointing to credentials config files
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:07.5532580Z [command]/usr/local/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:07.6499160Z includeif.gitdir:/Users/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:07.6680430Z includeif.gitdir:/Users/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:07.6684970Z includeif.gitdir:/github/workspace/.git.path
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:07.6687400Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:07.6695910Z [command]/usr/local/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:07.6700860Z /Users/runner/work/_temp/git-credentials-c0e7e375-cfec-4e1c-9498-b8766cd647fa.config
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:07.6712590Z [command]/usr/local/bin/git config --local --unset includeif.gitdir:/Users/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path \/Users\/runner\/work\/_temp\/git\-credentials\-c0e7e375\-cfec\-4e1c\-9498\-b8766cd647fa\.config
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:07.6724950Z [command]/usr/local/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:07.6728040Z /Users/runner/work/_temp/git-credentials-c0e7e375-cfec-4e1c-9498-b8766cd647fa.config
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:07.6742450Z [command]/usr/local/bin/git config --local --unset includeif.gitdir:/Users/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path \/Users\/runner\/work\/_temp\/git\-credentials\-c0e7e375\-cfec\-4e1c\-9498\-b8766cd647fa\.config
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:07.6755710Z [command]/usr/local/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:07.6883050Z /github/runner_temp/git-credentials-c0e7e375-cfec-4e1c-9498-b8766cd647fa.config
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:07.7086620Z [command]/usr/local/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-c0e7e375\-cfec\-4e1c\-9498\-b8766cd647fa\.config
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:07.7582810Z [command]/usr/local/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:07.7587280Z /github/runner_temp/git-credentials-c0e7e375-cfec-4e1c-9498-b8766cd647fa.config
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:07.7597700Z [command]/usr/local/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-c0e7e375\-cfec\-4e1c\-9498\-b8766cd647fa\.config
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:07.7722380Z [command]/usr/local/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:08.0673560Z Removing credentials config '/Users/runner/work/_temp/git-credentials-c0e7e375-cfec-4e1c-9498-b8766cd647fa.config'
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:08.0740900Z ##[endgroup]
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:08.2764680Z Prepare all required actions
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:02:08.2766060Z Getting action download info
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:03:44.3348140Z Download action repository 'actions/setup-node@v7.1.0' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:03:45.5472580Z ##[group]Run ./.github/actions/setup-node
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:03:45.5473630Z with:
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:03:45.5474260Z env:
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:03:45.5474920Z   GIT_CONFIG_COUNT: 1
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:03:45.5479620Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:03:45.5480610Z   GIT_CONFIG_VALUE_0: main
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:03:45.5481450Z   TEST_SHARD: 5/6
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:03:45.5482180Z ##[endgroup]
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:03:45.5765780Z ##[start-action display=Run actions/setup-node@v7.1.0;id=__self.__actions_setup-node]
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:03:45.6155440Z ##[group]Run actions/setup-node@v7.1.0
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:03:45.6156130Z with:
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:03:45.6156540Z   node-version-file: .nvmrc
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:03:45.6157060Z   package-manager-cache: false
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:03:45.6157670Z   check-latest: false
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:03:45.6164210Z   token: ***
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:03:45.6164620Z env:
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:03:45.6164990Z   GIT_CONFIG_COUNT: 1
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:03:45.6165480Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:03:45.6166050Z   GIT_CONFIG_VALUE_0: main
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:03:45.6166550Z   TEST_SHARD: 5/6
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:03:45.6166950Z ##[endgroup]
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:03:46.0765250Z Node version file is not JSON file
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:03:46.0855620Z Node version file is not TOML file
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:03:46.0989400Z Resolved .nvmrc as 26.13.1
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:03:46.1601080Z Attempting to download 26.13.1...
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:03:47.3009590Z Acquiring 26.13.1 - x64 from https://github.com/actions/node-versions/releases/download/26.13.1-43134154182/node-26.13.1-darwin-x64.tar.gz
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:03:48.4608950Z Extracting ...
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:03:48.4902950Z [command]/usr/bin/tar xz --strip 1 -C /Users/runner/work/_temp/15f0a51a-3ada-404a-9b20-44e1a92e74ad -f /Users/runner/work/_temp/bbe3b23d-51a8-4f8f-a4c9-b0576095a79d
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:03:53.7142400Z Adding to the cache ...
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:04:05.4016610Z ##[group]Environment details
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:04:06.1051150Z node: v26.13.1
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:04:06.1114970Z npm: 11.20.0
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:04:06.1170260Z yarn: 1.22.22
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:04:06.1214160Z ##[endgroup]
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:04:06.1736020Z ##[end-action id=__self.__actions_setup-node;outcome=success;conclusion=success;duration_ms=20596]
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:04:06.1741950Z ##[start-action display=Install reviewed npm;id=__self.__run]
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:04:06.1813720Z ##[group]Run bash scripts/run-with-budget-warning.sh 120 "Reviewed npm install" bash scripts/install-reviewed-npm.sh 12.2.3
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:04:06.1816330Z ^[[36;1mbash scripts/run-with-budget-warning.sh 120 "Reviewed npm install" bash scripts/install-reviewed-npm.sh 12.2.3^[[0m
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:04:06.1931010Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:04:06.1931870Z env:
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:04:06.1932350Z   GIT_CONFIG_COUNT: 1
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:04:06.1932940Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:04:06.1933640Z   GIT_CONFIG_VALUE_0: main
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:04:06.1934240Z   TEST_SHARD: 5/6
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:04:06.1934740Z ##[endgroup]
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:04:06.3453570Z Running Reviewed npm install with a 120s budget (warning at 84s).
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:05:30.3630420Z ##[warning]Reviewed npm install has run for 84s of its 120s budget.
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:08.0839650Z ##[error]Reviewed npm install did not finish within its 120s budget, so termination was requested. Shorten the step or raise its budget (keeping it below the job's timeout-minutes backstop).
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:08.1904250Z Processes still running when the 120s budget expired (pid user command):
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:08.1906970Z 44784 runner bash scripts/run-with-budget-warning.sh 120 Reviewed npm install bash scripts/install-reviewed-npm.sh 12.2.3
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:08.1934810Z 44786 runner bash scripts/install-reviewed-npm.sh 12.2.3
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:08.1938120Z 44807 runner npm install npm@12.2.3
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:08.5878400Z ##[error]Process completed with exit code 124.
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:08.5892450Z ##[end-action id=__self.__run;outcome=failure;conclusion=failure;duration_ms=122414]
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:08.5899290Z ##[start-action display=Enable npm debug logging;id=__self.__run_2]
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:08.5907700Z ##[end-action id=__self.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:08.5912040Z ##[start-action display=Restore requested package cache with current npm;id=__self.__actions_setup-node_2]
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:08.5920300Z ##[end-action id=__self.__actions_setup-node_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:08.6246200Z Post job cleanup.
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:08.6252910Z ##[start-action display=Run actions/setup-node@v7.1.0;id=__548484a0-ab8d-4a82-bd36-e30d125c8622.__actions_setup-node]
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:08.6257410Z ##[end-action id=__548484a0-ab8d-4a82-bd36-e30d125c8622.__actions_setup-node;outcome=skipped;conclusion=skipped;duration_ms=0]
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:08.6397790Z Post job cleanup.
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:08.8399680Z [command]/usr/local/bin/git version
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:08.8524040Z git version 2.55.0
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:08.8562750Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/c7081e52-bb94-4d3d-a7d7-3bb4a872ddf0/.gitconfig'
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:08.8580230Z Temporarily overriding HOME='/Users/runner/work/_temp/c7081e52-bb94-4d3d-a7d7-3bb4a872ddf0' before making global git config changes
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:08.8582290Z Adding repository directory to the temporary git global config as a safe directory
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:08.8587930Z [command]/usr/local/bin/git config --global --add safe.directory /Users/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:08.8724520Z Removing SSH command configuration
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:08.8725860Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:08.8843210Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:09.0616780Z Removing HTTP extra header
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:09.0631760Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:09.0797980Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:09.3914660Z Removing includeIf entries pointing to credentials config files
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:09.3920630Z [command]/usr/local/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:09.4080680Z [command]/usr/local/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Test runtimes (macos-26-intel, deno, 5/6)	UNKNOWN STEP	2026-11-29T11:06:09.6194060Z Cleaning up orphan processes
