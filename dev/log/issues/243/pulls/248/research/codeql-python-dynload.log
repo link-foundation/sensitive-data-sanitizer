@@ -1,0 +1,26 @@
+Ubuntu 26.04 CPython 3.14.4-1ubuntu0.2 retaining the bundled CodeQL 2.27.5 shim (exit 1)
+Python 3.14.4
+_json built-in
+_ctypes <extracted Ubuntu packages>/usr/lib/python3.14/lib-dynload/_ctypes.cpython-314-x86_64-linux-gnu.so
+DESTSHARED /usr/lib/python3.14/lib-dynload
+CodeQL lookup (None, None, ('', '', 6))
+Traceback (most recent call last):
+  File "experiments/issue-243/codeql-python-dynload.py", line 29, in <module>
+    main()
+    ~~~~^^
+  File "experiments/issue-243/codeql-python-dynload.py", line 25, in main
+    print("CodeQL dynload path", os.path.dirname(imp.find_module("_json")[1]))
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 178, in dirname
+TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+Control interpreter with shared _json, same shim (exit 0)
+Python 3.12.3
+_json /usr/lib/python3.12/lib-dynload/_json.cpython-312-x86_64-linux-gnu.so
+_ctypes /usr/lib/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so
+DESTSHARED /usr/lib/python3.12/lib-dynload
+CodeQL lookup (<_io.BufferedReader name='/usr/lib/python3.12/lib-dynload/_json.cpython-312-x86_64-linux-gnu.so'>, '/usr/lib/python3.12/lib-dynload/_json.cpython-312-x86_64-linux-gnu.so', ('.cpython-312-x86_64-linux-gnu.so', 'rb', 3))
+CodeQL dynload path /usr/lib/python3.12/lib-dynload
+
+Actions CPython 3.14.10 Ubuntu 26.04 x64 distribution archive entry
+./lib/python3.14/lib-dynload/_json.cpython-314-x86_64-linux-gnu.so 334368

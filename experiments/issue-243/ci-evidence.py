@@ -49,7 +49,8 @@ AUTOMATION_CONFIGS = {
 }
 SIGNAL = re.compile(
     r"##\[(?:warning|error)\]|\b(?:npm (?:error|ERR!) code EBADENGINE|"
-    r"The lockfile is out of date|not ok \d+|Not rerunning .*supersedes it)\b",
+    r"The lockfile is out of date|not ok \d+|Not rerunning .*supersedes it|"
+    r"Failed to find dynload path|python2: not found)\b",
     re.IGNORECASE,
 )
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
