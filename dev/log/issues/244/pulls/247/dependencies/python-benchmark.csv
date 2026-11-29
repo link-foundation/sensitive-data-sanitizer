@@ -32,7 +32,7 @@ numpy,experiments/benchmark/requirements.lock,2.4.6,2.5.5,2.5.5,Current PyPI rel
 packaging,experiments/benchmark/requirements.lock,26.3,26.4,26.4,Current PyPI release,https://pypi.org/pypi/packaging/json
 phonenumbers,experiments/benchmark/requirements.lock,9.0.44,9.0.44,9.0.44,Current PyPI release,https://pypi.org/pypi/phonenumbers/json
 preshed,experiments/benchmark/requirements.lock,3.0.13,3.0.15,3.0.15,Current PyPI release,https://pypi.org/pypi/preshed/json
-presidio-analyzer,experiments/benchmark/requirements.lock,2.2.366,2.2.366,https://github.com/data-privacy-stack/presidio/archive/24c8d8f3c3d435f55a8b9d9f32bb1edd4f635777.tar.gz#subdirectory=presidio-analyzer,Hash-locked upstream source with the merged NumPy and preshed support missing from PyPI,https://pypi.org/pypi/presidio-analyzer/json
+presidio-analyzer,experiments/benchmark/requirements.lock,2.2.366,2.2.366,https://github.com/data-privacy-stack/presidio/archive/ab2dd2af2efca2b49a5025e4e04d741840ff7d57.tar.gz#subdirectory=presidio-analyzer,"Hash-locked upstream source with NumPy, preshed and logging privacy fixes missing from PyPI",https://pypi.org/pypi/presidio-analyzer/json
 pydantic,experiments/benchmark/requirements.lock,2.14.4,2.14.4,2.14.4,Current PyPI release,https://pypi.org/pypi/pydantic/json
 pydantic-core,experiments/benchmark/requirements.lock,2.50.5,2.50.5,2.50.5,Current PyPI release,https://pypi.org/pypi/pydantic-core/json
 pygments,experiments/benchmark/requirements.lock,2.21.0,2.21.0,2.21.0,Current PyPI release,https://pypi.org/pypi/pygments/json

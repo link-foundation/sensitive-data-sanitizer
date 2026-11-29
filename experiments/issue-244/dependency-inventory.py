@@ -216,7 +216,7 @@ def python_rows(label, old, new, metadata):
         if not selected:
             reason = "Removed by fresh resolution"
         elif selected.startswith("https://"):
-            reason = "Hash-locked upstream source with the merged NumPy and preshed support missing from PyPI"
+            reason = "Hash-locked upstream source with NumPy, preshed and logging privacy fixes missing from PyPI"
         elif selected != info["version"]:
             consumers = [
                 f"{parent}: {requirement}"
