@@ -1,11 +1,9 @@
 #!/usr/bin/env node
 
 /**
- * Install-from-package smoke test for published npm artifacts.
+ * Install-from-package smoke test for npm artifacts.
  *
- * This runs after publishing and verifies the package as a consumer sees it:
- * from a clean temp project, installed from the npm registry, not from the
- * repository checkout.
+ * Verify a local tarball or published version from a clean consumer project.
  */
 
 import { execFileSync, spawn } from 'node:child_process';
@@ -23,7 +21,7 @@ const DEFAULT_SERVER_TIMEOUT_SECONDS = 15;
 const DEFAULT_SLEEP_SECONDS = 10;
 const BOOLEAN_OPTIONS = new Set(['skip-cli', 'skip-library']);
 const USAGE =
-  'Usage: node scripts/smoke-test-package.mjs --package-version <version> [--package-name <name>] [--js-root <path>] [--max-attempts <count>] [--sleep-seconds <count>] [--cli-args <args>] [--skip-cli] [--skip-library] [--server-bin <bin>] [--server-args <args>] [--server-health-url <url>]';
+  'Usage: node scripts/smoke-test-package.mjs (--package-version <version> | --package-tarball <path>) [--package-name <name>] [--js-root <path>] [--max-attempts <count>] [--sleep-seconds <count>] [--cli-args <args>] [--skip-cli] [--skip-library] [--server-bin <bin>] [--server-args <args>] [--server-health-url <url>]';
 
 function parsePositiveInteger(value, optionName) {
   const parsed = Number(value);
@@ -135,6 +133,7 @@ export function parseArgs(argv, env = process.env) {
       DEFAULT_MAX_ATTEMPTS
     ),
     packageName: cliValue('package-name', ['PACKAGE_NAME']),
+    packageTarball: cliValue('package-tarball', []),
     packageVersion: cliValue('package-version', ['PACKAGE_VERSION', 'VERSION']),
     serverArgs: parseCommandArgs(
       cliValue('server-args', ['SMOKE_TEST_SERVER_ARGS']),
@@ -159,6 +158,12 @@ export function parseArgs(argv, env = process.env) {
       DEFAULT_SLEEP_SECONDS
     ),
   };
+}
+
+function resolvePackageSpec(packageName, packageVersion, packageTarball) {
+  return packageTarball
+    ? resolve(packageTarball)
+    : formatNpmPackageVersion(packageName, packageVersion);
 }
 
 export function getInstalledPackageJsonPath(workspace, packageName) {
@@ -241,7 +246,7 @@ export async function installFromNpm({
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       stdout(
-        `Installing ${packageSpec} from npm (attempt ${attempt}/${maxAttempts})`
+        `Installing ${packageSpec} with npm (attempt ${attempt}/${maxAttempts})`
       );
       runCommandFn(
         'npm',
@@ -424,6 +429,7 @@ export async function smokeTestPackage({
   cliArgs = DEFAULT_CLI_ARGS,
   maxAttempts = DEFAULT_MAX_ATTEMPTS,
   packageName,
+  packageTarball,
   packageVersion,
   runCommandFn = runCommand,
   serverArgs = [],
@@ -437,7 +443,11 @@ export async function smokeTestPackage({
   stdout = console.log,
   workspaceFactory = () => mkdtempSync(join(tmpdir(), 'npm-smoke-')),
 } = {}) {
-  const packageSpec = formatNpmPackageVersion(packageName, packageVersion);
+  const packageSpec = resolvePackageSpec(
+    packageName,
+    packageVersion,
+    packageTarball
+  );
   const workspace = workspaceFactory();
   stdout(`Smoke-testing installable package ${packageSpec}`);
   stdout(`Workspace: ${workspace}`);
@@ -516,8 +526,8 @@ export async function main({
 } = {}) {
   try {
     const config = parseArgs(argv, env);
-    if (!config.packageVersion) {
-      stderr('Error: Missing required --package-version');
+    if (!config.packageVersion && !config.packageTarball) {
+      stderr('Error: Specify --package-version or --package-tarball');
       stderr(USAGE);
       return 1;
     }
