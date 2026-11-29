@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 3,
+  "collectedAt": "2026-11-29T12:59:42.706Z",
+  "issueNumber": 244,
+  "prNumber": "247",
+  "branchName": "issue-244-1871a02f2976",
+  "tool": "codex",
+  "sessionId": "01a226fd-d57e-7981-a872-a47185b96d0a",
+  "rawCommand": "/home/box/.nvm/versions/node/v26.13.1/bin/node /home/box/.bun/install/global/node_modules/@link-assistant/hive-mind/src/solve.mjs https://github.com/link-foundation/sensitive-data-sanitizer/issues/244 --development-log --deep-analysis --auto-merge --update-all-dependencies --think xhigh --tool codex --attach-logs --verbose --no-tool-check --disable-report-issue --language en",
+  "developmentLogDirectory": "./dev/log/issues/244/pulls/247",
+  "caseStudyDirectory": "./docs/case-studies/issue-244",
+  "artifacts": {
+    "solveLog": "./dev/log/issues/244/pulls/247/sessions/01a226fd-d57e-7981-a872-a47185b96d0a/solve.log",
+    "solveLogRange": {
+      "startByte": 0,
+      "endByte": 2547323
+    },
+    "sessionFiles": [
+      "./dev/log/issues/244/pulls/247/sessions/01a226fd-d57e-7981-a872-a47185b96d0a/codex-01a226fd-d57e-7981-a872-a47185b96d0a.jsonl"
+    ]
+  }
+}

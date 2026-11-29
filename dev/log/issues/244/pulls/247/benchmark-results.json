@@ -1,7 +1,7 @@
 {
   "corpusVersion": 2,
-  "corpusSha256": "a07685b08e082e180437a5811260b884c47cfb6bd4dcee8ff97d945de8b1fe44",
-  "sourceSha256": "dda0d78513c6f87a7f2a519a9f751d07f5ff4ba951b186af257f5640fdb118bf",
+  "corpusSha256": "a07…e44",
+  "sourceSha256": "dda…8bf",
   "cases": 224,
   "entities": 210,
   "versions": {

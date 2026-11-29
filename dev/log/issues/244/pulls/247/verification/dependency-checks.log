@@ -1,0 +1,26 @@
+Default branch, immediately after merge of #234. GitHub Actions run 46254480226.
+307
+309: lino-objects-codec@1.0.0
+311: {"node":">=26.13.1","npm":">=12.2.2"}
+
+Python benchmark resolution with forced NumPy 2.5.5.
+error: No solution found when resolving dependencies
+  cause: Because presidio-analyzer>=2.2.366 depends on numpy>=1.19.0,<2.5.0 and numpy==2.5.5, we can conclude that presidio-analyzer>=2.2.366 cannot be used.
+         And because you require presidio-analyzer==2.2.366, we can conclude that your requirements are unsatisfiable.
+
+Disposable NumPy overlay with live spaCy model and Presidio analyzer.
+numpy 2.5.5
+spacy 3.8.18
+en-core-web-sm 3.8.0
+presidio-analyzer 2.2.366
+
+Final advisory audits.
+Auditing resolved Python dependencies: dev/log/issues/102/pulls/103/research/requirements-python314.txt
+No known vulnerabilities found
+Auditing resolved Python dependencies: experiments/benchmark/requirements.txt
+No known vulnerabilities found
+No known vulnerabilities found
+Root npm, example app npm, artifact transport npm.
+{"info":0,"low":0,"moderate":0,"high":0,"critical":0,"total":0}
+{"info":0,"low":0,"moderate":0,"high":0,"critical":0,"total":0}
+{"info":0,"low":0,"moderate":0,"high":0,"critical":0,"total":0}
