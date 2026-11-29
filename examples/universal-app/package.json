@@ -68,8 +68,8 @@
     "fsevents@2.3.3": true
   },
   "overrides": {
-    "global-agent": "^4.1.7",
-    "@electron/asar": "4.3.2",
+    "global-agent": "^4.1.8",
+    "@electron/asar": "4.3.4",
     "temp": {
       "rimraf": "file:../../compat/temp-rimraf"
     },
