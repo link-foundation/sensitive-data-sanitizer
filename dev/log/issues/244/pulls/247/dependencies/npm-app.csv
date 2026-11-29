@@ -4,7 +4,7 @@ dependency,location,baseline,latest,selected,reason,registry
 @capacitor/core,node_modules/@capacitor/core,8.6.2,8.6.3,8.6.3,Current npm dist-tag,https://registry.npmjs.org/%40capacitor%2Fcore/latest
 @capacitor/ios,node_modules/@capacitor/ios,8.6.2,8.6.3,8.6.3,Current npm dist-tag,https://registry.npmjs.org/%40capacitor%2Fios/latest
 @electron-internal/extract-zip,node_modules/@electron-internal/extract-zip,1.0.8,1.0.10,1.0.10,Current npm dist-tag,https://registry.npmjs.org/%40electron-internal%2Fextract-zip/latest
-@electron/asar,node_modules/@electron/asar,4.3.2,4.3.4,4.3.2,"Published consumer ranges: @electron/universal ^3.3.1, app-builder-lib 3.4.1, electron-winstaller ^3.2.1",https://registry.npmjs.org/%40electron%2Fasar/latest
+@electron/asar,node_modules/@electron/asar,4.3.2,4.3.4,4.3.4,Current npm dist-tag,https://registry.npmjs.org/%40electron%2Fasar/latest
 @electron/fuses,node_modules/@electron/fuses,1.8.0,2.1.3,1.8.0,Published consumer ranges: app-builder-lib ^1.8.0,https://registry.npmjs.org/%40electron%2Ffuses/latest
 fs-extra,node_modules/@electron/fuses/node_modules/fs-extra,9.1.0,11.4.1,9.1.0,Published consumer ranges: @electron/fuses ^9.0.1,https://registry.npmjs.org/fs-extra/latest
 @electron/get,node_modules/@electron/get,5.1.0,5.1.0,5.1.0,Current npm dist-tag,https://registry.npmjs.org/%40electron%2Fget/latest
