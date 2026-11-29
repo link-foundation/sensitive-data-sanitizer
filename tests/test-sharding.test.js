@@ -45,7 +45,7 @@ it('covers each runtime version and OS once across the configured shards', () =>
     { runtime: 'bun', node: '' },
     { runtime: 'deno', node: '' },
   ];
-  for (const os of ['ubuntu-24.04', 'windows-2025', 'macos-26-intel']) {
+  for (const os of ['ubuntu-26.04', 'windows-2025', 'macos-26-intel']) {
     for (const { runtime, node } of runtimes) {
       const shards = include.filter(
         (leg) => leg.os === os && leg.runtime === runtime && leg.node === node
@@ -61,7 +61,7 @@ it('covers each runtime version and OS once across the configured shards', () =>
           )
         ).toBe(true);
       }
-      if (os === 'ubuntu-24.04' && runtime === 'bun') {
+      if (os === 'ubuntu-26.04' && runtime === 'bun') {
         // Bun runs files serially; the whole suite neared its 200s budget.
         expect(shards.length).toBeGreaterThan(1);
         expect(

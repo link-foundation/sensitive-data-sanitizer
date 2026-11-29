@@ -703,7 +703,7 @@ describe('step budget grouping across conditions and composite actions', () => {
         "        if: matrix.runtime == 'node'",
         '        run: bash scripts/run-with-budget-warning.sh 200 "node" npm test',
         '      - name: Node on Linux',
-        "        if: matrix.runtime == 'node' && matrix.os == 'ubuntu-24.04'",
+        "        if: matrix.runtime == 'node' && matrix.os == 'ubuntu-26.04'",
         '        run: bash scripts/run-with-budget-warning.sh 100 "linux" npm test',
         '      - name: Deno leg',
         "        if: matrix.runtime == 'deno'",
