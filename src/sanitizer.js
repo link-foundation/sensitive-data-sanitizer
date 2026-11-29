@@ -22,8 +22,8 @@ import {
 } from './detection.js';
 import { projectText } from './projection.js';
 import { decodedRuns, encodeRun, encodedValue } from './encoded.js';
-import { URL } from 'node:url';
 import { isPublic } from './public.js';
+import { isPublicType, validatePublic } from './public-verifier.js';
 import {
   validateTransforms,
   renderReplacement,
@@ -74,13 +74,6 @@ import {
 } from './structured.js';
 
 const fakedResults = new WeakMap();
-const publicTypes = new Set([
-  'PERSON',
-  'ORGANIZATION',
-  'EDUCATION',
-  'LOCATION',
-  'EMAIL',
-]);
 const optionNames = new Set([
   'credentialsOnly',
   'knownOnly',
@@ -189,36 +182,6 @@ const validPersonalEntry = (entry) =>
   Boolean(entry.value) &&
   validType(entry.type) &&
   validEntryFlags(entry);
-
-export function validatePublic(entry) {
-  if (
-    !entry ||
-    !publicTypes.has(entry.type) ||
-    typeof entry.value !== 'string' ||
-    !entry.value ||
-    typeof entry.source !== 'string' ||
-    typeof entry.reviewedAt !== 'string' ||
-    !/^\d{4}-\d{2}-\d{2}$/.test(entry.reviewedAt)
-  ) {
-    throw failure('ERR_CONFIG');
-  }
-  const reviewedAt = new Date(entry.reviewedAt);
-  if (
-    Number.isNaN(reviewedAt.getTime()) ||
-    reviewedAt.toISOString().slice(0, 10) !== entry.reviewedAt
-  ) {
-    throw failure('ERR_CONFIG');
-  }
-  let url;
-  try {
-    url = new URL(entry.source);
-  } catch {
-    throw failure('ERR_CONFIG');
-  }
-  if (url.protocol !== 'https:' || url.username || url.password) {
-    throw failure('ERR_CONFIG');
-  }
-}
 
 export function validateOptions(options = {}) {
   if (
@@ -398,7 +361,7 @@ function allowed(text, finding, policy) {
   if (
     finding.category === 'credential' ||
     ['known-personal', 'confirmed-personal'].includes(finding.rule) ||
-    !publicTypes.has(finding.type)
+    !isPublicType(finding.type)
   ) {
     return false;
   }
