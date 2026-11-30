@@ -80,7 +80,14 @@ function listNeededJobs(jobBlock) {
 
 // The gate lists the run's jobs when it has a token and a run ID, which the
 // test environment may have on a hosted runner; the tests never call the API.
-const API_ENV = ['GH_TOKEN', 'GITHUB_TOKEN', 'GITHUB_RUN_ID', 'JOBS_JSON'];
+const API_ENV = [
+  'GH_TOKEN',
+  'GITHUB_TOKEN',
+  'GITHUB_RUN_ID',
+  'JOBS_JSON',
+  'GITHUB_EVENT_NAME',
+  'PIPELINE_EVENT_ACTION',
+];
 
 function runGate(needs, extraEnv = {}) {
   const env = Object.fromEntries(
@@ -160,6 +167,8 @@ describe('pipeline status gate', () => {
           GIT_REMOTE: dir,
           WORKFLOW_FILE: '.github/workflows/security.yml',
           BRANCH_HEAD_SHA: '',
+          GITHUB_EVENT_NAME: 'pull_request',
+          PIPELINE_EVENT_ACTION: 'synchronize',
         };
         const current = runGate({ codeql: { result: 'cancelled' } }, context);
         expect(current.status).toBe(1);
@@ -199,7 +208,9 @@ describe('pipeline status gate', () => {
   });
 
   it('cancels obsolete readers and queues main writers', () => {
-    expect(getJobBlock(workflow, 'lint')).toContain('cancel-in-progress: true');
+    expect(getJobBlock(workflow, 'lint')).toContain(
+      "cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}"
+    );
     for (const name of [
       'release',
       'instant-release',
@@ -223,6 +234,9 @@ describe('pipeline status gate', () => {
       expect(result.status).toBe(0);
       expect(result.stdout).toContain('Failed jobs:    <none>');
       expect(result.stdout).toContain('Cancelled jobs: <none>');
+      expect(result.stdout).toContain(
+        'Event or changed-path conditions excluded: release.'
+      );
     }
   );
 
@@ -252,6 +266,37 @@ describe('pipeline status gate', () => {
 
       expect(result.status).toBe(1);
       expect(result.stdout).toContain('Pipeline has cancelled jobs::test');
+    }
+  );
+});
+
+describe('pipeline status required checks', () => {
+  itUnless(sandboxed, noPosixShell)(
+    'fails when an event that requires the runtime matrix skipped it',
+    () => {
+      const result = runGate(
+        { test: { result: 'skipped' } },
+        { REQUIRE_RUNTIME_MATRIX: 'true' }
+      );
+      expect(result.status).toBe(1);
+      expect(result.stdout).toContain('Runtime matrix missing');
+    }
+  );
+
+  itUnless(sandboxed, noPosixShell)(
+    'rejects skipped main checks even when all runtime tests pass',
+    () => {
+      const result = runGate(
+        {
+          lint: { result: 'skipped' },
+          'test-compilation': { result: 'success' },
+          test: { result: 'success' },
+        },
+        { REQUIRED_JOBS: 'test-compilation lint' }
+      );
+      expect(result.status).toBe(1);
+      expect(result.stdout).toContain('Required jobs skipped');
+      expect(result.stdout).toContain('must run on this revision: lint.');
     }
   );
 });
@@ -451,6 +496,8 @@ describe('pipeline status supersede detection', () => {
           RUN_SHA: 'aaa111',
           BRANCH_HEAD_SHA: 'bbb222',
           WORKFLOW_FILE: '.github/workflows/links.yml',
+          GITHUB_EVENT_NAME: 'pull_request',
+          PIPELINE_EVENT_ACTION: 'synchronize',
         }
       );
 
@@ -461,6 +508,26 @@ describe('pipeline status supersede detection', () => {
       expect(result.stdout).toContain(
         'This run tests aaa111; main is at bbb222.'
       );
+    }
+  );
+
+  itUnless(sandboxed, noPosixShell)(
+    'keeps cancellations on moved main revisions and ready PRs red',
+    () => {
+      for (const [event, action] of [
+        ['push', ''],
+        ['pull_request', 'ready_for_review'],
+      ]) {
+        const result = runGate(cancelled, {
+          RUN_SHA: 'aaa111',
+          BRANCH_HEAD_SHA: 'bbb222',
+          WORKFLOW_FILE: '.github/workflows/release.yml',
+          GITHUB_EVENT_NAME: event,
+          PIPELINE_EVENT_ACTION: action,
+        });
+        expect(result.status).toBe(1);
+        expect(result.stdout).toContain('cancel-in-progress: false');
+      }
     }
   );
 

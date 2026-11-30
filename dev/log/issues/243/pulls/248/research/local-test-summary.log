@@ -1,0 +1,24 @@
+v26.13.1
+1.4.5
+deno 2.9.7 (stable, release, x86_64-unknown-linux-gnu)
+v8 15.0.245.2-rusty
+typescript 6.0.3
+extra-node.log:ℹ tests 17
+extra-node.log:ℹ pass 17
+extra-node.log:ℹ fail 0
+extra-node.log:ℹ cancelled 0
+final-node.log:ℹ tests 214
+final-node.log:ℹ pass 214
+final-node.log:ℹ fail 0
+final-node.log:ℹ cancelled 0
+final-deno.log:ok | 124 passed | 0 failed (36s)
+final-bun.log: 124 pass
+final-bun.log: 0 fail
+  ✖ keeps Deno workspace dependency ranges synchronized with package.json (3.162699ms)
+  ✖ keeps required npm packages compatible with every declared minimum Node.js version (31.28957ms)
+✖ runtime dependency locks (36.806932ms)
+✖ failing tests:
+✖ keeps Deno workspace dependency ranges synchronized with package.json (3.162699ms)
+  Error: Expected ["npm:@changesets/cli@^3.0.3","npm:@eslint/js@^10.0.1","npm:@faker-js/faker@^10.6.0","npm:@nlpjs/ner@4.27.0","npm:@secretlint/core@14.0.1","npm:@secretlint/profiler@14.0.1","npm:browser-commander@0.35.0","npm:cmd-shim@^9.0.2","npm:command-stream@3.0.0","npm:eslint-config-prettier@^10.1.8","npm:eslint-plugin-prettier@^5.5.7","npm:eslint@^10.15.0","npm:husky@^9.1.7","npm:jscpd@^5.4.3","npm:libphonenumber-js@1.13.17","npm:links-notation@0.31.8","npm:lino-arguments@0.4.1","npm:lino-i18n@0.6.0","npm:lino-objects-codec@0.9.6","npm:lint-staged@^17.6.1","npm:mrz@^5.0.2","npm:playwright@1.65.1","npm:prettier@^3.10.1","npm:re2-wasm@1.0.2","npm:re2js@^2.10.0","npm:secretlint@14.0.1","npm:semver@^7.8.6","npm:tar-stream@3.2.2","npm:test-anywhere@~0.9.1","npm:yaml@^2.9.1","npm:yauzl@3.4.0"] to equal ["npm:@changesets/cli@^3.0.3","npm:@eslint/js@^10.0.1","npm:@faker-js/faker@^10.6.0","npm:@nlpjs/ner@4.27.0","npm:@secretlint/core@14.0.1","npm:@secretlint/profiler@14.0.1","npm:browser-commander@0.35.0","npm:cmd-shim@^9.0.2","npm:command-stream@3.0.0","npm:eslint-config-prettier@^10.1.8","npm:eslint-plugin-prettier@^5.5.7","npm:eslint@^10.15.0","npm:husky@^9.1.7","npm:jscpd@^5.4.3","npm:libphonenumber-js@1.13.17","npm:links-notation@0.31.8","npm:lino-arguments@0.4.1","npm:lino-i18n@0.6.0","npm:lino-objects-codec@1.0.0","npm:lint-staged@^17.6.1","npm:mrz@^5.0.2","npm:playwright@1.65.1","npm:prettier@^3.10.1","npm:re2-wasm@1.0.2","npm:re2js@^2.10.0","npm:secretlint@14.0.1","npm:semver@^7.8.6","npm:tar-stream@3.2.2","npm:test-anywhere@~0.9.1","npm:yaml@^2.9.1","npm:yauzl@3.4.0"]
+✖ keeps required npm packages compatible with every declared minimum Node.js version (31.28957ms)
+  Error: Expected ["node_modules/lino-objects-codec requires >=26.13.1; project supports Node.js 22.22.2","node_modules/lino-objects-codec requires >=26.13.1; project supports Node.js 24.15.0","node_modules/lino-objects-codec requires >=26.13.1; project supports Node.js 26.0.0"] to equal []

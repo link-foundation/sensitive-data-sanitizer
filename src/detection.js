@@ -25,6 +25,7 @@ import { refineCredentialSpans, cookieValues } from './credential-spans.js';
 import { unicodeRun } from './unicode-runs.js';
 import { escapePattern } from './escape-pattern.js';
 import { reservedPlaceholderTypes } from './placeholder-types.js';
+import { candidateLines } from './candidate-lines.js';
 
 export { escapePattern };
 
@@ -187,6 +188,22 @@ export function collectMatches(
   eachMatch(text, regex, (match) =>
     collectMatch(match, group, details, accept, emit)
   );
+}
+
+export function collectLineMatches(
+  text,
+  marker,
+  regex,
+  emit,
+  details,
+  accept = () => true
+) {
+  for (const line of candidateLines(text, marker)) {
+    eachMatch(line.text, regex, (match) => {
+      match.index += line.start;
+      collectMatch(match, 0, details, accept, emit);
+    });
+  }
 }
 
 function advanceIndex(text, index, unicode) {
@@ -525,8 +542,9 @@ const email = new RegExp(
   'gu'
 );
 function detectPersonalFormats(text, options, emit) {
-  collectMatches(
+  collectLineMatches(
     text,
+    /@/,
     email,
     (finding) => {
       // `https://user:password@host` is URL user info, not an address.

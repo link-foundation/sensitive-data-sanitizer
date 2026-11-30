@@ -30,7 +30,7 @@
 #                         per-request registry timeout (default 10000)
 #
 # npm waits 300000ms on a stalled registry request before its first retry,
-# far past this step's budget (60s then, 120s now). A macOS runner printed
+# far past this step's 120s budget. A macOS runner printed
 # nothing for that whole budget on PR #209, while a parallel job finished the
 # same install in 30s. Each request is therefore bounded and retried quickly:
 # 4 attempts of 10s plus backoffs of 1s, 5s and 5s fail after about 52s
@@ -91,12 +91,14 @@ if [ "$(nested_version)" != "${version}" ]; then
   # Run the Node directory's npm by path: a shell or batch shim in the
   # directory being replaced would be rewritten while it runs.
   trace "installing into ${node_prefix} with ${node_npm_cli}"
+  echo "Installing npm ${version} into the selected Node.js installation."
   node "${node_npm_cli}" install --global --prefix "${node_prefix}" \
     "npm@${version}" "${install_flags[@]}"
 fi
 
 if [ "$(top_level_version)" != "${version}" ]; then
   trace "the configured global prefix holds another npm; installing there"
+  echo "Updating npm ${version} in the configured global prefix."
   npm install --global "npm@${version}" "${install_flags[@]}"
 fi
 

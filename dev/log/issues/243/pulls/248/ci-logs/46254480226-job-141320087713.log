@@ -1,0 +1,344 @@
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	﻿2026-11-29T10:53:58.4224273Z Current runner version: '2.338.2'
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:53:58.4251475Z ##[group]Runner Image Provisioner
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:53:58.4252437Z Hosted Compute Agent
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:53:58.4253008Z Version: 20261111.635
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:53:58.4253658Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:53:58.4254506Z Build Date: 2026-11-11T01:49:01Z
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:53:58.4255173Z Worker ID: {d458af04-1655-42cc-b28e-815b8ab188ae}
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:53:58.4256202Z Region: us-west-2
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:53:58.4256789Z Cloud: AWS
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:53:58.4257324Z ##[endgroup]
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:53:58.4258940Z ##[group]Operating System
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:53:58.4259544Z Ubuntu
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:53:58.4260093Z 24.04.5
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:53:58.4260592Z LTS
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:53:58.4261126Z ##[endgroup]
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:53:58.4261713Z ##[group]Runner Image
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:53:58.4262290Z Image: ubuntu-24.04
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:53:58.4262824Z Version: 20261122.23.1
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:53:58.4264197Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:53:58.4266131Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:53:58.4267131Z ##[endgroup]
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:53:58.4268292Z ##[group]GITHUB_TOKEN Permissions
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:53:58.4270553Z Contents: read
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:53:58.4271151Z Metadata: read
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:53:58.4271837Z ##[endgroup]
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:53:58.4274251Z Secret source: Actions
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:53:58.4275216Z Cache mode: write
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:53:58.4276246Z Prepare workflow directory
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:53:58.4796095Z Prepare all required actions
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:53:58.4850237Z Getting action download info
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:53:58.8512865Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:00.2105763Z Download action repository 'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:00.5168219Z Download action repository 'denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed' (SHA:22d081ff2d3a40755e97629de92e3bcbfa7cf2ed)
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:00.9621757Z Complete job name: Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:01.0372975Z ##[group]Run actions/checkout@v7.0.1
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:01.0374109Z with:
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:01.0374831Z   fetch-depth: 0
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:01.0375613Z   persist-credentials: false
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:01.0376813Z   repository: link-foundation/sensitive-data-sanitizer
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:01.0382740Z   token: ***
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:01.0383471Z   ssh-strict: true
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:01.0384181Z   ssh-user: git
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:01.0385035Z   clean: true
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:01.0385939Z   sparse-checkout-cone-mode: true
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:01.0386771Z   fetch-tags: false
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:01.0387520Z   show-progress: true
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:01.0388375Z   lfs: false
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:01.0389059Z   submodules: false
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:01.0389804Z   set-safe-directory: true
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:01.0390630Z   allow-unsafe-pr-checkout: false
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:01.0391748Z env:
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:01.0392394Z   GIT_CONFIG_COUNT: 1
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:01.0393145Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:01.0394110Z   GIT_CONFIG_VALUE_0: main
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:01.0394841Z   TEST_SHARD: 1/1
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:01.0395584Z ##[endgroup]
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:04.1525328Z Syncing repository: link-foundation/sensitive-data-sanitizer
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:04.1526932Z ##[group]Getting Git version info
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:04.1527455Z Working directory is '/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer'
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:04.1528092Z [command]/usr/bin/git version
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:04.4959990Z git version 2.56.1
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:04.4975316Z ##[endgroup]
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:04.4985027Z Temporarily overriding HOME='/home/runner/work/_temp/6d4576b9-8a36-4cbd-8dab-1cd82d89def8' before making global git config changes
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:04.4986230Z Adding repository directory to the temporary git global config as a safe directory
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:04.4990354Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:04.5363087Z Deleting the contents of '/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer'
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:04.5368028Z ##[group]Determining repository object format
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:04.5369351Z ##[endgroup]
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:04.5369843Z ##[group]Initializing the repository
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:04.5372774Z [command]/usr/bin/git init /home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:04.5831289Z Initialized empty Git repository in /home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:04.5838720Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/sensitive-data-sanitizer
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:04.5891270Z ##[endgroup]
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:04.5891818Z ##[group]Disabling automatic garbage collection
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:04.5893961Z [command]/usr/bin/git config --local gc.auto 0
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:04.5917969Z ##[endgroup]
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:04.5918521Z ##[group]Setting up auth
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:04.5918837Z Removing SSH command configuration
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:04.5922288Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:04.5953081Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:05.0329176Z Removing HTTP extra header
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:05.0334911Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:05.0362469Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:05.0509478Z Removing includeIf entries pointing to credentials config files
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:05.0517418Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:05.0545702Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:05.0697140Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-3657cb23-7b15-44d0-bf91-322d23136f44.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:05.0725278Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path /home/runner/work/_temp/git-credentials-3657cb23-7b15-44d0-bf91-322d23136f44.config
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:05.0749074Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-3657cb23-7b15-44d0-bf91-322d23136f44.config
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:05.0785103Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-3657cb23-7b15-44d0-bf91-322d23136f44.config
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:05.0793817Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-3657cb23-7b15-44d0-bf91-322d23136f44.config
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:05.0816805Z ##[endgroup]
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:05.0817254Z ##[group]Fetching the repository
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:05.0823790Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5386158Z From https://github.com/link-foundation/sensitive-data-sanitizer
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5387594Z  * [new branch]      dependabot/npm_and_yarn/npm-7c64ed5ea8 -> origin/dependabot/npm_and_yarn/npm-7c64ed5ea8
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5388861Z  * [new branch]      dependabot/pip/dev/log/issues/102/pulls/103/research/benchmark-520bbeda52 -> origin/dependabot/pip/dev/log/issues/102/pulls/103/research/benchmark-520bbeda52
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5390447Z  * [new branch]      issue-1-b188f503edf3   -> origin/issue-1-b188f503edf3
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5417328Z  * [new branch]      issue-100-3ee178fbdee1 -> origin/issue-100-3ee178fbdee1
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5417872Z  * [new branch]      issue-102-b6ecf86c9f05 -> origin/issue-102-b6ecf86c9f05
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5418354Z  * [new branch]      issue-106-e528442ca6c2 -> origin/issue-106-e528442ca6c2
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5418730Z  * [new branch]      issue-118-bfb692598f84 -> origin/issue-118-bfb692598f84
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5419081Z  * [new branch]      issue-120-75801fa5c894 -> origin/issue-120-75801fa5c894
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5419517Z  * [new branch]      issue-122-34f73532cdd3 -> origin/issue-122-34f73532cdd3
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5419918Z  * [new branch]      issue-124-e3156f13f3cd -> origin/issue-124-e3156f13f3cd
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5420300Z  * [new branch]      issue-126-5ea993b133e4 -> origin/issue-126-5ea993b133e4
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5420685Z  * [new branch]      issue-128-e3cb1240cec3 -> origin/issue-128-e3cb1240cec3
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5421051Z  * [new branch]      issue-13-ae4189325e07  -> origin/issue-13-ae4189325e07
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5421466Z  * [new branch]      issue-142-5e0e1a2b2a47 -> origin/issue-142-5e0e1a2b2a47
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5421846Z  * [new branch]      issue-144-8601a000905a -> origin/issue-144-8601a000905a
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5422253Z  * [new branch]      issue-146-eadba84d290c -> origin/issue-146-eadba84d290c
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5422658Z  * [new branch]      issue-148-2aee718b2627 -> origin/issue-148-2aee718b2627
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5423246Z  * [new branch]      issue-149-cc1e74298dbb -> origin/issue-149-cc1e74298dbb
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5423888Z  * [new branch]      issue-150-2b7b7513a315 -> origin/issue-150-2b7b7513a315
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5424439Z  * [new branch]      issue-151-91ceeb862285 -> origin/issue-151-91ceeb862285
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5425043Z  * [new branch]      issue-152-98b329eb0b4d -> origin/issue-152-98b329eb0b4d
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5425582Z  * [new branch]      issue-153-251074c8d373 -> origin/issue-153-251074c8d373
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5426378Z  * [new branch]      issue-154-9dd4e45be37f -> origin/issue-154-9dd4e45be37f
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5426889Z  * [new branch]      issue-162-90da9a9fbec6 -> origin/issue-162-90da9a9fbec6
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5427295Z  * [new branch]      issue-166-1c3a0db28af9 -> origin/issue-166-1c3a0db28af9
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5427695Z  * [new branch]      issue-168-b786a429c41d -> origin/issue-168-b786a429c41d
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5428103Z  * [new branch]      issue-170-49405b384e0c -> origin/issue-170-49405b384e0c
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5428542Z  * [new branch]      issue-174-f268fc455254 -> origin/issue-174-f268fc455254
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5428969Z  * [new branch]      issue-178-5b158e6082cf -> origin/issue-178-5b158e6082cf
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5429514Z  * [new branch]      issue-180-aafece4fff0c -> origin/issue-180-aafece4fff0c
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5429941Z  * [new branch]      issue-184-e5d0caea945a -> origin/issue-184-e5d0caea945a
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5430378Z  * [new branch]      issue-190-544583eaa070 -> origin/issue-190-544583eaa070
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5430999Z  * [new branch]      issue-198-c131c7c54d68 -> origin/issue-198-c131c7c54d68
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5431524Z  * [new branch]      issue-203-8585ba428494 -> origin/issue-203-8585ba428494
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5431919Z  * [new branch]      issue-208-a358b536b075 -> origin/issue-208-a358b536b075
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5432449Z  * [new branch]      issue-210-7890678e36a7 -> origin/issue-210-7890678e36a7
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5433034Z  * [new branch]      issue-218-deb2d4333c0f -> origin/issue-218-deb2d4333c0f
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5433629Z  * [new branch]      issue-220-b44e2c91f4b1 -> origin/issue-220-b44e2c91f4b1
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5434213Z  * [new branch]      issue-223-f7aee62ca003 -> origin/issue-223-f7aee62ca003
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5434766Z  * [new branch]      issue-229-124366172e5a -> origin/issue-229-124366172e5a
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5435479Z  * [new branch]      issue-231-96e14e48830c -> origin/issue-231-96e14e48830c
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5436155Z  * [new branch]      issue-239-e09aaa739220 -> origin/issue-239-e09aaa739220
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5436795Z  * [new branch]      issue-24-4efef94003ab  -> origin/issue-24-4efef94003ab
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5437170Z  * [new branch]      issue-32-18721f994a02  -> origin/issue-32-18721f994a02
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5437519Z  * [new branch]      issue-34-979b472b0be1  -> origin/issue-34-979b472b0be1
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5438094Z  * [new branch]      issue-36-581486aaaa3f  -> origin/issue-36-581486aaaa3f
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5438628Z  * [new branch]      issue-38-bc8becdd8d18  -> origin/issue-38-bc8becdd8d18
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5439115Z  * [new branch]      issue-43-840a44177950  -> origin/issue-43-840a44177950
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5439613Z  * [new branch]      issue-48-91ec9d5d4db8  -> origin/issue-48-91ec9d5d4db8
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5440003Z  * [new branch]      issue-52-5379832e5bd4  -> origin/issue-52-5379832e5bd4
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5440361Z  * [new branch]      issue-56-4276380c7297  -> origin/issue-56-4276380c7297
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5440733Z  * [new branch]      issue-65-41acbb882c38  -> origin/issue-65-41acbb882c38
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5441122Z  * [new branch]      issue-71-63a050a5595f  -> origin/issue-71-63a050a5595f
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5441484Z  * [new branch]      issue-75-bf955ea89a1c  -> origin/issue-75-bf955ea89a1c
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5441854Z  * [new branch]      issue-84-7c4f150def22  -> origin/issue-84-7c4f150def22
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5442338Z  * [new branch]      issue-89-9faef95b7b9a  -> origin/issue-89-9faef95b7b9a
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5442756Z  * [new branch]      issue-92-255abc3c67f8  -> origin/issue-92-255abc3c67f8
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5443151Z  * [new branch]      issue-95-5445009fe5d0  -> origin/issue-95-5445009fe5d0
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5443496Z  * [new branch]      main                   -> origin/main
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5443810Z  * [new tag]         v0.12.0                -> v0.12.0
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5444116Z  * [new tag]         v0.12.1                -> v0.12.1
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5444419Z  * [new tag]         v0.12.2                -> v0.12.2
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5444827Z  * [new tag]         v0.13.0                -> v0.13.0
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5445136Z  * [new tag]         v0.14.0                -> v0.14.0
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5445417Z  * [new tag]         v0.15.0                -> v0.15.0
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5445720Z  * [new tag]         v0.16.0                -> v0.16.0
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5446236Z  * [new tag]         v0.16.1                -> v0.16.1
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5446542Z  * [new tag]         v0.16.2                -> v0.16.2
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5446825Z  * [new tag]         v0.17.0                -> v0.17.0
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5447087Z  * [new tag]         v0.17.1                -> v0.17.1
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5447404Z  * [new tag]         v0.18.0                -> v0.18.0
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5447706Z  * [new tag]         v0.19.0                -> v0.19.0
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5448000Z  * [new tag]         v0.19.1                -> v0.19.1
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5448378Z  * [new tag]         v0.19.2                -> v0.19.2
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5448730Z  * [new tag]         v0.19.3                -> v0.19.3
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5449155Z  * [new tag]         v0.20.0                -> v0.20.0
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5449525Z  * [new tag]         v0.21.0                -> v0.21.0
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5449917Z  * [new tag]         v0.21.1                -> v0.21.1
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5450294Z  * [new tag]         v0.21.2                -> v0.21.2
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5450620Z  * [new tag]         v0.21.3                -> v0.21.3
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5450939Z  * [new tag]         v0.21.4                -> v0.21.4
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5451213Z  * [new tag]         v0.21.5                -> v0.21.5
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5451492Z  * [new tag]         v0.21.6                -> v0.21.6
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5451773Z  * [new tag]         v0.21.7                -> v0.21.7
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5452044Z  * [new tag]         v0.21.8                -> v0.21.8
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5452475Z  * [new tag]         v0.22.0                -> v0.22.0
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5452805Z  * [new tag]         v0.22.1                -> v0.22.1
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5453150Z  * [new tag]         v0.22.2                -> v0.22.2
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5453436Z  * [new tag]         v0.22.3                -> v0.22.3
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5453722Z  * [new tag]         v0.22.4                -> v0.22.4
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5454017Z  * [new tag]         v0.22.5                -> v0.22.5
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5454286Z  * [new tag]         v0.23.0                -> v0.23.0
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5454543Z  * [new tag]         v0.24.0                -> v0.24.0
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5454845Z  * [new tag]         v1.0.0                 -> v1.0.0
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5455124Z  * [new tag]         v2.0.0                 -> v2.0.0
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5455447Z  * [new tag]         v2.1.0                 -> v2.1.0
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5456461Z [command]/usr/bin/git branch --list --remote origin/main
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5456896Z   origin/main
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5457501Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5477954Z 39662ceb52be4594a5b878df90e0db752d0bc29d
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5484861Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +206fa7456c9a1232dc9775ebd1e5759140f08865:refs/remotes/origin/main
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5564458Z From https://github.com/link-foundation/sensitive-data-sanitizer
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5565596Z  + 39662ce...206fa74 206fa7456c9a1232dc9775ebd1e5759140f08865 -> origin/main  (forced update)
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5569850Z [command]/usr/bin/git branch --list --remote origin/main
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5593231Z   origin/main
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5598285Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5616036Z 206fa7456c9a1232dc9775ebd1e5759140f08865
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5618343Z ##[endgroup]
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5618980Z ##[group]Determining the checkout info
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5619695Z ##[endgroup]
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5623899Z [command]/usr/bin/git sparse-checkout disable
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5678175Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5700166Z ##[group]Checking out the ref
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.5703056Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9214130Z Reset branch 'main'
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9221149Z branch 'main' set up to track 'origin/main'.
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9242893Z ##[endgroup]
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9287355Z [command]/usr/bin/git log -1 --format=%H
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9310136Z 206fa7456c9a1232dc9775ebd1e5759140f08865
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9316156Z ##[group]Removing auth
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9316466Z Removing SSH command configuration
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9319115Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9343637Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9500211Z Removing HTTP extra header
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9503582Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9528468Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9685124Z Removing includeIf entries pointing to credentials config files
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9687140Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9710750Z includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9711578Z includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9712410Z includeif.gitdir:/github/workspace/.git.path
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9712905Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9718271Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9737417Z /home/runner/work/_temp/git-credentials-3657cb23-7b15-44d0-bf91-322d23136f44.config
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9744516Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-3657cb23\-7b15\-44d0\-bf91\-322d23136f44\.config
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9770384Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9788598Z /home/runner/work/_temp/git-credentials-3657cb23-7b15-44d0-bf91-322d23136f44.config
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9794386Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-3657cb23\-7b15\-44d0\-bf91\-322d23136f44\.config
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9818371Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9836131Z /github/runner_temp/git-credentials-3657cb23-7b15-44d0-bf91-322d23136f44.config
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9840823Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-3657cb23\-7b15\-44d0\-bf91\-322d23136f44\.config
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9867660Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9884793Z /github/runner_temp/git-credentials-3657cb23-7b15-44d0-bf91-322d23136f44.config
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9890789Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-3657cb23\-7b15\-44d0\-bf91\-322d23136f44\.config
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:06.9916073Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:07.0064299Z Removing credentials config '/home/runner/work/_temp/git-credentials-3657cb23-7b15-44d0-bf91-322d23136f44.config'
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:07.0071130Z ##[endgroup]
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:07.0312150Z Prepare all required actions
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:07.0312701Z Getting action download info
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:07.1901243Z Download action repository 'actions/setup-node@v7.1.0' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:07.3821317Z ##[group]Run ./.github/actions/setup-node
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:07.3821601Z with:
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:07.3821816Z   node-version: 24.22.3
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:07.3822023Z env:
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:07.3822258Z   GIT_CONFIG_COUNT: 1
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:07.3822510Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:07.3822792Z   GIT_CONFIG_VALUE_0: main
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:07.3823033Z   TEST_SHARD: 1/1
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:07.3823241Z ##[endgroup]
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:07.3874925Z ##[start-action display=Run actions/setup-node@v7.1.0;id=__self.__actions_setup-node]
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:07.3933596Z ##[group]Run actions/setup-node@v7.1.0
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:07.3933902Z with:
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:07.3934129Z   node-version: 24.22.3
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:07.3934472Z   package-manager-cache: false
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:07.3934713Z   check-latest: false
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:07.3936674Z   token: ***
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:07.3936903Z env:
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:07.3937107Z   GIT_CONFIG_COUNT: 1
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:07.3937345Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:07.3937624Z   GIT_CONFIG_VALUE_0: main
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:07.3937843Z   TEST_SHARD: 1/1
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:07.3938070Z ##[endgroup]
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:07.5684377Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:09.3091519Z ##[group]Environment details
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:12.6021609Z node: v24.22.3
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:12.6021902Z npm: 11.19.1
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:12.6022302Z yarn: 1.22.22
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:12.6022948Z ##[endgroup]
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:12.6082783Z ##[end-action id=__self.__actions_setup-node;outcome=success;conclusion=success;duration_ms=5220]
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:12.6085307Z ##[start-action display=Install reviewed npm;id=__self.__run]
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:12.6113126Z ##[group]Run bash scripts/run-with-budget-warning.sh 120 "Reviewed npm install" bash scripts/install-reviewed-npm.sh 12.2.3
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:12.6113828Z ^[[36;1mbash scripts/run-with-budget-warning.sh 120 "Reviewed npm install" bash scripts/install-reviewed-npm.sh 12.2.3^[[0m
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:13.0885743Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:13.0886358Z env:
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:13.0886589Z   GIT_CONFIG_COUNT: 1
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:13.0886892Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:13.0887163Z   GIT_CONFIG_VALUE_0: main
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:13.0887437Z   TEST_SHARD: 1/1
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:13.0887681Z ##[endgroup]
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:13.1344316Z Running Reviewed npm install with a 120s budget (warning at 84s).
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:17.1919307Z 
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:17.1920472Z removed 8 packages, and changed 77 packages in 4s
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:18.2019082Z npm 12.2.3 is in effect for top-level and nested npm commands.
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:18.2066903Z Reviewed npm install finished in 5s of its 120s budget (exit 0).
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:18.2086778Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=5600]
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:18.2089211Z ##[start-action display=Enable npm debug logging;id=__self.__run_2]
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:18.2100047Z ##[end-action id=__self.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:18.2102089Z ##[start-action display=Restore requested package cache with current npm;id=__self.__actions_setup-node_2]
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:18.2108349Z ##[end-action id=__self.__actions_setup-node_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:18.2138421Z ##[group]Run bash scripts/run-with-budget-warning.sh 60 "Dependency install" npm ci
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:18.2138930Z ^[[36;1mbash scripts/run-with-budget-warning.sh 60 "Dependency install" npm ci^[[0m
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:18.2162115Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:18.2162668Z env:
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:18.2162915Z   GIT_CONFIG_COUNT: 1
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:18.2163188Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:18.2163446Z   GIT_CONFIG_VALUE_0: main
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:18.2163660Z   TEST_SHARD: 1/1
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:18.2163894Z   BUDGET_ATTEMPTS: 2
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:18.2164123Z   npm_config_engine_strict: true
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:18.2164380Z ##[endgroup]
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:18.2289234Z Running Dependency install with a 60s budget (warning at 42s).
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:19.2442530Z npm error code EBADENGINE
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:19.2442974Z npm error engine Unsupported engine
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:19.2443662Z npm error engine Not compatible with your version of node/npm: lino-objects-codec@1.0.0
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:19.2444192Z npm error notsup Not compatible with your version of node/npm: lino-objects-codec@1.0.0
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:19.2444668Z npm error notsup Required: {"node":">=26.13.1","npm":">=12.2.2"}
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:19.2445053Z npm error notsup Actual:   {"node":"v24.22.3","npm":"12.2.3"}
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:19.2445643Z npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-11-29T10_54_18_261Z-debug-0.log
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:19.2452405Z Dependency install finished in 1s of its 60s budget (exit 1).
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:19.2478140Z ##[warning]Dependency install attempt 1 of 2 exited 1; trying again in 10s.
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:29.2556865Z Running Dependency install with a 60s budget (warning at 42s).
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:30.2712147Z npm error code EBADENGINE
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:30.2712569Z npm error engine Unsupported engine
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:30.2713539Z npm error engine Not compatible with your version of node/npm: lino-objects-codec@1.0.0
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:30.2714373Z npm error notsup Not compatible with your version of node/npm: lino-objects-codec@1.0.0
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:30.2714887Z npm error notsup Required: {"node":">=26.13.1","npm":">=12.2.2"}
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:30.2715286Z npm error notsup Actual:   {"node":"v24.22.3","npm":"12.2.3"}
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:30.2716089Z npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-11-29T10_54_29_287Z-debug-0.log
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:30.2721481Z Dependency install finished in 1s of its 60s budget (exit 1).
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:30.2739274Z ##[error]Process completed with exit code 1.
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:30.2864696Z Post job cleanup.
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:30.2869072Z ##[start-action display=Run actions/setup-node@v7.1.0;id=__1fa1d593-5350-4527-8c5d-61bf190b7d25.__actions_setup-node]
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:30.2871284Z ##[end-action id=__1fa1d593-5350-4527-8c5d-61bf190b7d25.__actions_setup-node;outcome=skipped;conclusion=skipped;duration_ms=0]
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:30.2939545Z Post job cleanup.
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:30.3602630Z [command]/usr/bin/git version
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:30.3634379Z git version 2.56.1
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:30.3657140Z Temporarily overriding HOME='/home/runner/work/_temp/9ae006d7-d280-4d2d-82d0-d11f76cb8884' before making global git config changes
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:30.3658300Z Adding repository directory to the temporary git global config as a safe directory
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:30.3660810Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:30.3686994Z Removing SSH command configuration
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:30.3691298Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:30.3717718Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:30.3885115Z Removing HTTP extra header
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:30.3887175Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:30.3938094Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:30.4084412Z Removing includeIf entries pointing to credentials config files
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:30.4089838Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:30.4115192Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Test runtimes (ubuntu-24.04, node, 1/1, 24.22.3)	UNKNOWN STEP	2026-11-29T10:54:30.4446568Z Cleaning up orphan processes

@@ -114,7 +114,7 @@ better-sqlite3,node_modules/better-sqlite3,13.2.0,13.2.0,13.2.0,Current npm dist
 binaryextensions,node_modules/binaryextensions,6.11.0,6.11.0,6.11.0,Current npm dist-tag,https://registry.npmjs.org/binaryextensions/latest
 boundary,node_modules/boundary,2.0.0,2.0.0,2.0.0,Current npm dist-tag,https://registry.npmjs.org/boundary/latest
 bplist-parser,node_modules/bplist-parser,0.5.0,0.7.0,0.5.0,Published consumer ranges: browser-commander ^0.5.0,https://registry.npmjs.org/bplist-parser/latest
-brace-expansion,node_modules/brace-expansion,5.0.13,5.1.0,5.1.0,Current npm dist-tag,https://registry.npmjs.org/brace-expansion/latest
+brace-expansion,node_modules/brace-expansion,5.0.13,5.1.2,5.1.2,Current npm dist-tag,https://registry.npmjs.org/brace-expansion/latest
 browser-commander,node_modules/browser-commander,0.35.0,0.35.0,0.35.0,Current npm dist-tag,https://registry.npmjs.org/browser-commander/latest
 command-stream,node_modules/browser-commander/node_modules/command-stream,2.6.0,3.0.0,2.6.0,Published consumer ranges: browser-commander ^2.0.2,https://registry.npmjs.org/command-stream/latest
 links-notation,node_modules/browser-commander/node_modules/links-notation,0.25.2,0.32.0,0.25.2,Published consumer ranges: browser-commander ^0.25.2,https://registry.npmjs.org/links-notation/latest
@@ -230,7 +230,7 @@ obug,node_modules/obug,3.0.0,3.0.0,3.0.0,Current npm dist-tag,https://registry.n
 optionator,node_modules/optionator,0.9.4,0.9.4,0.9.4,Current npm dist-tag,https://registry.npmjs.org/optionator/latest
 p-limit,node_modules/p-limit,3.1.0,7.3.3,3.1.0,Published consumer ranges: p-locate ^3.0.2,https://registry.npmjs.org/p-limit/latest
 p-locate,node_modules/p-locate,5.0.0,7.0.0,5.0.0,Published consumer ranges: locate-path ^5.0.0,https://registry.npmjs.org/p-locate/latest
-package-manager-detector,node_modules/package-manager-detector,1.9.0,1.9.0,1.9.0,Current npm dist-tag,https://registry.npmjs.org/package-manager-detector/latest
+package-manager-detector,node_modules/package-manager-detector,1.9.0,1.10.0,1.10.0,Current npm dist-tag,https://registry.npmjs.org/package-manager-detector/latest
 pako,node_modules/pako,1.0.11,3.0.3,1.0.11,Published consumer ranges: upng-js ^1.0.5,https://registry.npmjs.org/pako/latest
 parse-ms,node_modules/parse-ms,4.0.0,5.0.0,4.0.0,Published consumer ranges: pretty-ms ^4.0.0,https://registry.npmjs.org/parse-ms/latest
 path-exists,node_modules/path-exists,4.0.0,5.0.0,4.0.0,Published consumer ranges: find-up ^4.0.0,https://registry.npmjs.org/path-exists/latest

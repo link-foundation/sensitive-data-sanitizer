@@ -105,7 +105,7 @@ big-integer,node_modules/big-integer,1.6.52,1.6.52,1.6.52,Current npm dist-tag,h
 bluebird,node_modules/bluebird,3.7.2,3.7.2,3.7.2,Current npm dist-tag,https://registry.npmjs.org/bluebird/latest
 bplist-creator,node_modules/bplist-creator,0.1.0,0.5.0,0.1.0,Published consumer ranges: simple-plist 0.1.0,https://registry.npmjs.org/bplist-creator/latest
 bplist-parser,node_modules/bplist-parser,0.3.2,0.7.0,0.3.2,Published consumer ranges: native-run ^0.3.2,https://registry.npmjs.org/bplist-parser/latest
-brace-expansion,node_modules/brace-expansion,5.0.13,5.1.0,5.1.0,Current npm dist-tag,https://registry.npmjs.org/brace-expansion/latest
+brace-expansion,node_modules/brace-expansion,5.0.13,5.1.2,5.1.2,Current npm dist-tag,https://registry.npmjs.org/brace-expansion/latest
 buffer-crc32,node_modules/buffer-crc32,0.2.13,1.0.0,0.2.13,Published consumer ranges: yauzl ~0.2.3,https://registry.npmjs.org/buffer-crc32/latest
 buffer-from,node_modules/buffer-from,1.1.2,1.1.2,1.1.2,Current npm dist-tag,https://registry.npmjs.org/buffer-from/latest
 builder-util,node_modules/builder-util,26.16.0,26.16.0,26.16.0,Current npm dist-tag,https://registry.npmjs.org/builder-util/latest
@@ -141,7 +141,7 @@ delayed-stream,node_modules/delayed-stream,1.0.0,1.0.0,1.0.0,Current npm dist-ta
 detect-libc,node_modules/detect-libc,2.1.2,2.1.2,2.1.2,Current npm dist-tag,https://registry.npmjs.org/detect-libc/latest
 dir-compare,node_modules/dir-compare,4.2.0,5.0.0,4.2.0,Published consumer ranges: @electron/universal ^4.2.0,https://registry.npmjs.org/dir-compare/latest
 balanced-match,node_modules/dir-compare/node_modules/balanced-match,1.0.2,5.0.0,1.0.2,Published consumer ranges: brace-expansion ^1.0.0,https://registry.npmjs.org/balanced-match/latest
-brace-expansion,node_modules/dir-compare/node_modules/brace-expansion,1.1.22,5.1.0,1.1.22,Published consumer ranges: minimatch ^1.1.7,https://registry.npmjs.org/brace-expansion/latest
+brace-expansion,node_modules/dir-compare/node_modules/brace-expansion,1.1.22,5.1.2,1.1.22,Published consumer ranges: minimatch ^1.1.7,https://registry.npmjs.org/brace-expansion/latest
 minimatch,node_modules/dir-compare/node_modules/minimatch,3.1.5,11.0.9,3.1.5,Published consumer ranges: dir-compare ^3.0.5,https://registry.npmjs.org/minimatch/latest
 dmg-builder,node_modules/dmg-builder,26.18.0,26.18.0,26.18.0,Current npm dist-tag,https://registry.npmjs.org/dmg-builder/latest
 fs-extra,node_modules/dmg-builder/node_modules/fs-extra,10.1.0,11.4.1,10.1.0,Published consumer ranges: dmg-builder ^10.1.0,https://registry.npmjs.org/fs-extra/latest
@@ -185,7 +185,7 @@ fd-slicer,node_modules/fd-slicer,1.1.0,1.1.0,1.1.0,Current npm dist-tag,https://
 fdir,node_modules/fdir,6.5.0,6.5.0,6.5.0,Current npm dist-tag,https://registry.npmjs.org/fdir/latest
 filelist,node_modules/filelist,1.0.6,2.0.2,1.0.6,Published consumer ranges: jake ^1.0.4,https://registry.npmjs.org/filelist/latest
 balanced-match,node_modules/filelist/node_modules/balanced-match,1.0.2,5.0.0,1.0.2,Published consumer ranges: brace-expansion ^1.0.0,https://registry.npmjs.org/balanced-match/latest
-brace-expansion,node_modules/filelist/node_modules/brace-expansion,2.1.8,5.1.0,2.1.8,Published consumer ranges: minimatch ^2.0.1,https://registry.npmjs.org/brace-expansion/latest
+brace-expansion,node_modules/filelist/node_modules/brace-expansion,2.1.8,5.1.2,2.1.8,Published consumer ranges: minimatch ^2.0.1,https://registry.npmjs.org/brace-expansion/latest
 minimatch,node_modules/filelist/node_modules/minimatch,5.1.9,11.0.9,5.1.9,Published consumer ranges: filelist ^5.0.1,https://registry.npmjs.org/minimatch/latest
 form-data,node_modules/form-data,4.0.6,4.0.6,4.0.6,Current npm dist-tag,https://registry.npmjs.org/form-data/latest
 fs-extra,node_modules/fs-extra,11.4.1,11.4.1,11.4.1,Current npm dist-tag,https://registry.npmjs.org/fs-extra/latest
@@ -195,7 +195,7 @@ get-caller-file,node_modules/get-caller-file,2.0.5,2.0.5,2.0.5,Current npm dist-
 get-intrinsic,node_modules/get-intrinsic,1.3.0,1.3.0,1.3.0,Current npm dist-tag,https://registry.npmjs.org/get-intrinsic/latest
 get-proto,node_modules/get-proto,1.0.1,1.0.1,1.0.1,Current npm dist-tag,https://registry.npmjs.org/get-proto/latest
 get-stream,node_modules/get-stream,5.2.0,9.0.1,5.2.0,Published consumer ranges: cacheable-request ^5.1.0,https://registry.npmjs.org/get-stream/latest
-glob,node_modules/glob,14.0.6,14.0.6,14.0.6,Current npm dist-tag,https://registry.npmjs.org/glob/latest
+glob,node_modules/glob,14.0.6,15.0.0,14.0.7,"Published consumer ranges: @electron/asar ^14.0.2, rimraf ^14.0.3",https://registry.npmjs.org/glob/latest
 global-agent,node_modules/global-agent,4.1.7,4.1.8,4.1.8,Current npm dist-tag,https://registry.npmjs.org/global-agent/latest
 globalthis,node_modules/globalthis,1.0.4,1.0.4,1.0.4,Current npm dist-tag,https://registry.npmjs.org/globalthis/latest
 gopd,node_modules/gopd,1.2.0,1.2.0,1.2.0,Current npm dist-tag,https://registry.npmjs.org/gopd/latest
@@ -275,7 +275,7 @@ p-cancelable,node_modules/p-cancelable,2.1.1,5.0.0,2.1.1,Published consumer rang
 p-limit,node_modules/p-limit,3.1.0,7.3.3,3.1.0,Published consumer ranges: dir-compare ^3.1.0 ,https://registry.npmjs.org/p-limit/latest
 package-json-from-dist,node_modules/package-json-from-dist,1.0.1,1.0.1,1.0.1,Current npm dist-tag,https://registry.npmjs.org/package-json-from-dist/latest
 path-key,node_modules/path-key,3.1.1,4.0.0,3.1.1,Published consumer ranges: cross-spawn ^3.1.0,https://registry.npmjs.org/path-key/latest
-path-scurry,node_modules/path-scurry,3.0.0,4.0.0,3.0.3,Published consumer ranges: glob ^3.0.0,https://registry.npmjs.org/path-scurry/latest
+path-scurry,node_modules/path-scurry,3.0.0,4.1.0,3.0.3,Published consumer ranges: glob ^3.0.0,https://registry.npmjs.org/path-scurry/latest
 lru-cache,node_modules/path-scurry/node_modules/lru-cache,11.5.3,11.5.4,11.5.4,Current npm dist-tag,https://registry.npmjs.org/lru-cache/latest
 pe-library,node_modules/pe-library,0.4.1,2.0.3,0.4.1,Published consumer ranges: resedit ^0.4.1,https://registry.npmjs.org/pe-library/latest
 pend,node_modules/pend,1.2.0,1.2.0,1.2.0,Current npm dist-tag,https://registry.npmjs.org/pend/latest
@@ -324,7 +324,7 @@ simple-update-notifier,node_modules/simple-update-notifier,2.0.0,2.0.0,2.0.0,Cur
 sisteransi,node_modules/sisteransi,1.0.5,2.0.0,1.0.5,Published consumer ranges: prompts ^1.0.5,https://registry.npmjs.org/sisteransi/latest
 slice-ansi,node_modules/slice-ansi,4.0.0,10.0.1,4.0.0,Published consumer ranges: @ionic/utils-terminal ^4.0.0,https://registry.npmjs.org/slice-ansi/latest
 source-map,node_modules/source-map,0.6.1,0.8.0,0.6.1,Published consumer ranges: source-map-support ^0.6.0,https://registry.npmjs.org/source-map/latest
-source-map-js,node_modules/source-map-js,1.2.4,1.2.4,1.2.4,Current npm dist-tag,https://registry.npmjs.org/source-map-js/latest
+source-map-js,node_modules/source-map-js,1.2.4,1.3.0,1.3.0,Current npm dist-tag,https://registry.npmjs.org/source-map-js/latest
 source-map-support,node_modules/source-map-support,0.5.21,0.5.21,0.5.21,Current npm dist-tag,https://registry.npmjs.org/source-map-support/latest
 split2,node_modules/split2,4.2.0,4.2.0,4.2.0,Current npm dist-tag,https://registry.npmjs.org/split2/latest
 stat-mode,node_modules/stat-mode,1.0.0,1.0.0,1.0.0,Current npm dist-tag,https://registry.npmjs.org/stat-mode/latest
@@ -334,7 +334,7 @@ string_decoder,node_modules/string_decoder,1.3.0,1.4.0,1.4.0,Current npm dist-ta
 strip-ansi,node_modules/strip-ansi,6.0.1,7.2.0,6.0.1,"Published consumer ranges: @ionic/utils-terminal ^6.0.0, cliui ^6.0.1, string-width ^6.0.1, wrap-ansi ^6.0.0",https://registry.npmjs.org/strip-ansi/latest
 sumchecker,node_modules/sumchecker,3.0.1,3.0.1,3.0.1,Current npm dist-tag,https://registry.npmjs.org/sumchecker/latest
 supports-color,node_modules/supports-color,7.2.0,11.0.0,7.2.0,Published consumer ranges: chalk ^7.1.0,https://registry.npmjs.org/supports-color/latest
-tar,node_modules/tar,7.5.23,8.0.2,7.5.24,"Published consumer ranges: @capacitor/cli ^7.5.3, app-builder-lib ^7.5.7, node-gyp ^7.5.4",https://registry.npmjs.org/tar/latest
+tar,node_modules/tar,7.5.23,8.0.3,7.5.24,"Published consumer ranges: @capacitor/cli ^7.5.3, app-builder-lib ^7.5.7, node-gyp ^7.5.4",https://registry.npmjs.org/tar/latest
 yallist,node_modules/tar/node_modules/yallist,5.0.0,5.0.0,5.0.0,Current npm dist-tag,https://registry.npmjs.org/yallist/latest
 temp,node_modules/temp,0.9.4,0.9.4,0.9.4,Current npm dist-tag,https://registry.npmjs.org/temp/latest
 temp-file,node_modules/temp-file,3.4.0,3.4.0,3.4.0,Current npm dist-tag,https://registry.npmjs.org/temp-file/latest

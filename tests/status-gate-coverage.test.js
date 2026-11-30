@@ -182,6 +182,7 @@ describe('check-status-gate-covers-all-jobs.mjs', () => {
       'security.yml',
       'workflows.yml',
       'example-app.yml',
+      'dependabot-health.yml',
     ]) {
       expect(workflow).toContain(`.github/workflows/${name}`);
     }
@@ -197,6 +198,7 @@ describe('check-status-gate-covers-all-jobs.mjs shipped coverage', () => {
         'security.yml': 'covers all 5 other job(s).',
         'workflows.yml': 'covers all 7 other job(s).',
         'example-app.yml': 'covers all 7 other job(s).',
+        'dependabot-health.yml': 'covers all 1 other job(s).',
       };
 
       for (const [name, message] of Object.entries(expectedJobs)) {

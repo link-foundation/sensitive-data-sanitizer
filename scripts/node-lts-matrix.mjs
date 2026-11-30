@@ -9,12 +9,12 @@ const releasesUrl = 'https://nodejs.org/dist/index.json';
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 const versionPattern = /^v(\d+)\.\d+\.\d+$/;
 
-// Keep Node.js under the suite budget on Windows and spread the long-input
-// regressions over distinct macOS Intel jobs.
+// Keep the suite within its deadline on cold runners. Six macOS Intel jobs
+// let the slowest Node.js files run separately.
 const shards = {
   'ubuntu-26.04': { node: 1, bun: 2, deno: 1 },
   'windows-2025': { node: 2, bun: 3, deno: 3 },
-  'macos-26-intel': { node: 4, bun: 6, deno: 6 },
+  'macos-26-intel': { node: 6, bun: 6, deno: 6 },
 };
 
 function latestLtsByMajor(releases) {

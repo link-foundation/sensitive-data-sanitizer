@@ -1,6 +1,10 @@
 import { it, expect } from 'test-anywhere';
 import { readdirSync } from 'node:fs';
-import { selectTests, testCommand } from '../scripts/run-test-shard.mjs';
+import {
+  selectTests,
+  testBatches,
+  testCommand,
+} from '../scripts/run-test-shard.mjs';
 import { createTestMatrix } from '../scripts/node-lts-matrix.mjs';
 
 const largeRunTests = [
@@ -9,6 +13,12 @@ const largeRunTests = [
   'sanitizer-issue-172-file.test.js',
   'sanitizer-issue-172.test.js',
 ];
+const expensiveMacNodeTests = [
+  ...largeRunTests.slice(0, 3),
+  'sanitizer-issue-170.test.js',
+  'sanitizer-issue-220.test.js',
+  'sanitizer-issue-36.test.js',
+];
 const expensive = [
   'pr-guards.test.js',
   'release-api-integrity.test.js',
@@ -16,9 +26,10 @@ const expensive = [
   'run-with-budget-warning.test.js',
   'release-preflight.test.js',
   'sanitizer-jsonl-stream.test.js',
-  ...largeRunTests,
-  'sanitizer-issue-170.test.js',
+  ...expensiveMacNodeTests,
+  'sanitizer-issue-172.test.js',
   'sanitizer-issue-128-evidence.test.js',
+  'sanitizer-issue-50.test.js',
 ];
 
 it('partitions every test file exactly once, independent of directory order', () => {
@@ -97,18 +108,46 @@ it('covers each runtime version and OS once across the configured shards', () =>
   }
 });
 
-it('runs the long input tests in separate macOS Node.js shards', () => {
+it('separates the long-input and slow suites observed on macOS Node.js', () => {
   const files = readdirSync('tests');
   const { include } = createTestMatrix(['22.23.5']);
   const shards = include.filter(
     ({ os, runtime }) => os === 'macos-26-intel' && runtime === 'node'
   );
   const assignments = shards.map(({ shard }) => selectTests(files, shard));
-  const largeRunShards = largeRunTests.map((file) =>
-    assignments.findIndex((tests) => tests.includes(`tests/${file}`))
+  for (const group of [largeRunTests, expensiveMacNodeTests]) {
+    const placements = group.map((file) =>
+      assignments.findIndex((tests) => tests.includes(`tests/${file}`))
+    );
+    expect(placements.every((index) => index !== -1)).toBe(true);
+    expect(new Set(placements).size).toBe(group.length);
+  }
+  const fileShard = assignments.find((tests) =>
+    tests.includes('tests/sanitizer-issue-172-file.test.js')
   );
-  expect(largeRunShards.every((index) => index !== -1)).toBe(true);
-  expect(new Set(largeRunShards).size).toBe(largeRunTests.length);
+  expect(fileShard).not.toContain('tests/sanitizer-issue-50.test.js');
+});
+
+it('runs large inputs and the CLI suite alone on macOS Intel Node.js', () => {
+  const files = readdirSync('tests');
+  const standalone = [
+    ...largeRunTests,
+    'sanitizer-jsonl-stream.test.js',
+    'sanitizer-cli.test.js',
+  ].map((file) => `tests/${file}`);
+  for (let index = 1; index <= 6; index++) {
+    const selected = selectTests(files, `${index}/6`);
+    const batches = testBatches('node', selected, 'darwin', 'x64');
+    expect(batches.flat().sort()).toEqual(selected);
+    for (const file of selected.filter((file) => standalone.includes(file))) {
+      expect(batches.find((batch) => batch.includes(file))).toEqual([file]);
+    }
+    expect(testBatches('node', selected, 'darwin', 'arm64')).toEqual([
+      selected,
+    ]);
+    expect(testBatches('deno', selected, 'darwin', 'x64')).toEqual([selected]);
+    expect(testBatches('node', selected, 'linux', 'x64')).toEqual([selected]);
+  }
 });
 
 it('rejects invalid shard selection and empty or unknown runtime commands', () => {

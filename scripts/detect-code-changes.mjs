@@ -5,15 +5,10 @@
 // Detects what types of files changed and outputs results for use in
 // GitHub Actions workflow conditions.
 //
-// For PRs: GitHub Actions checks out a synthetic merge commit. When the
-// push event carries before/after SHAs and the previous head verifiably
-// passed this workflow, only the push range is diffed; otherwise the
-// full PR diff against the base SHA is used, because a push can carry
-// several commits and a superseded run may never have tested them.
-// For main pushes: compares the event's previous and current tips, covering
-// every commit in the push. Without event SHAs, uses the first-parent diff.
-// This lets PR synchronize runs skip slow checks when the pushed range
-// is docs-only, while real merge pushes still evaluate the whole merge.
+// PRs always evaluate the complete synthetic merge relative to its first
+// parent. Earlier jobs may have skipped or validated a different base.
+// Pushes use GitHub's before SHA so a multi-commit push is evaluated in full.
+// Local runs without event SHAs fall back to the first parent of HEAD.
 //
 // Paths are compared package-relative: in a multi-language repository
 // (package.json in js/) the js/ prefix is stripped first and files belonging
@@ -48,7 +43,7 @@ const ignoredPathPrefixes = [
   'experiments/',
 ];
 
-const workflowPathPrefix = '.github/workflows/';
+const workflowPathPrefix = '.github/';
 
 /**
  * Path prefix of the JavaScript package relative to the repository root:
@@ -98,16 +93,12 @@ function toPackagePaths(changedFiles, prefix) {
 
 function execGit(args) {
   try {
-    return execFileSync('git', args, { encoding: 'utf-8' }).trim();
+    return execFileSync('git', args, { encoding: 'utf-8' });
   } catch (error) {
     console.error(`Error executing command: git ${args.join(' ')}`);
     console.error(error.message);
     throw error;
   }
-}
-
-function splitChangedFiles(output) {
-  return output ? output.split('\n').filter(Boolean) : [];
 }
 
 function setOutput(name, value) {
@@ -118,212 +109,57 @@ function setOutput(name, value) {
   console.log(`${name}=${value}`);
 }
 
-function isMergeCommit() {
-  const parentCount = execGit(['cat-file', '-p', 'HEAD'])
-    .split('\n')
-    .filter((line) => line.startsWith('parent ')).length;
-  return parentCount > 1;
+function changedPaths(from, to) {
+  // Count both sides of a rename so moving a source file into an excluded
+  // directory still triggers the checks for the removed source path.
+  return execGit(['diff', '--name-only', '--no-renames', '-z', from, to])
+    .split('\0')
+    .filter(Boolean);
 }
 
-function isPullRequestEvent() {
-  return process.env.GITHUB_EVENT_NAME === 'pull_request';
-}
-
-/**
- * The before/after SHAs of the push that triggered this run, when they
- * describe a real push onto the branch. Branch creation reports the
- * zero SHA as `before`, which would make the range unusable.
- */
-function getPushRange() {
-  const beforeSha = process.env.GITHUB_BEFORE_SHA ?? '';
-  const afterSha = process.env.GITHUB_AFTER_SHA ?? '';
-
-  if (
-    !beforeSha ||
-    !afterSha ||
-    /^0+$/.test(beforeSha) ||
-    /^0+$/.test(afterSha)
-  ) {
-    return null;
-  }
-  return { beforeSha, afterSha };
-}
-
-function getWorkflowFile() {
-  // GITHUB_WORKFLOW_REF looks like
-  // owner/repo/.github/workflows/release.yml@refs/pull/1/merge
-  const workflowRef = process.env.GITHUB_WORKFLOW_REF ?? '';
-  const marker = '.github/workflows/';
-  const markerIndex = workflowRef.indexOf(marker);
-
-  if (markerIndex === -1) {
-    return null;
-  }
-  const file = workflowRef
-    .slice(markerIndex + marker.length)
-    .split('@')[0]
-    .trim();
-  return file || null;
-}
-
-/**
- * Whether the preceding branch tip has a successful run of this
- * workflow recorded for it.
- *
- * Returns true when the Actions API reports one, false when it reports
- * none, and null whenever the answer cannot be trusted: missing context,
- * no token, a non-2xx response or an unparseable body. A null must widen
- * the diff, never narrow it.
- */
-async function previousHeadWasTested(beforeSha, event) {
-  const workflowFile = getWorkflowFile();
-  const repository = process.env.GITHUB_REPOSITORY ?? '';
-  const token = process.env.GITHUB_TOKEN ?? '';
-
-  if (!workflowFile || !repository || !token) {
-    console.log(
-      'No workflow context to verify the previous head with; assuming unverified.'
-    );
-    return null;
-  }
-
-  const endpoint =
-    `${process.env.GITHUB_API_URL ?? 'https://api.github.com'}/repos/` +
-    `${repository}/actions/workflows/${workflowFile}/runs` +
-    `?head_sha=${beforeSha}&status=success&per_page=1${
-      event ? `&event=${event}` : ''
-    }`;
-
+function hasCommit(ref) {
   try {
-    const response = await fetch(endpoint, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-        Accept: 'application/vnd.github+json',
-        'X-GitHub-Api-Version': '2022-11-28',
-      },
-    });
-
-    if (!response.ok) {
-      console.log(
-        `Workflow run lookup returned ${response.status}; the previous head stays unverified.`
-      );
-      return null;
-    }
-
-    const body = await response.json();
-
-    if (typeof body?.total_count !== 'number') {
-      console.log(
-        'Workflow run lookup returned an unexpected body; the previous head stays unverified.'
-      );
-      return null;
-    }
-    return body.total_count > 0;
-  } catch (error) {
-    console.log(
-      `Workflow run lookup failed (${error?.message ?? error}); the previous head stays unverified.`
-    );
-    return null;
-  }
-}
-
-/**
- * The git arguments describing what a pull_request run must evaluate.
- *
- * The push range (before..after) is only honest when the previous head
- * actually passed this workflow: a superseded run means those commits
- * were never tested, so the range widens to the full PR diff. With no
- * base SHA to widen to, the push range is kept - unverified is not
- * known-untested, and a one-commit fallback would narrow the coverage.
- */
-async function getPullRequestDiffArgs() {
-  const pushRange = getPushRange();
-  const baseSha = process.env.GITHUB_BASE_SHA ?? '';
-
-  if (!pushRange) {
-    if (baseSha) {
-      console.log(`Comparing ${baseSha} to HEAD^2 (full PR diff)`);
-      return ['diff', '--name-only', baseSha, 'HEAD^2'];
-    }
-    return null;
-  }
-
-  const { beforeSha, afterSha } = pushRange;
-  const previousHeadTested = await previousHeadWasTested(beforeSha);
-
-  if (previousHeadTested !== true && baseSha) {
-    if (previousHeadTested === false) {
-      console.log(
-        'The previous head has no successful run of this workflow; comparing the full PR diff.'
-      );
-    }
-    console.log(`Comparing ${baseSha} to HEAD^2 (full PR diff)`);
-    return ['diff', '--name-only', baseSha, 'HEAD^2'];
-  }
-
-  console.log(`Comparing ${beforeSha} to ${afterSha} (push range)`);
-  return ['diff', '--name-only', beforeSha, afterSha];
-}
-
-function getChangedFiles(pushRange) {
-  if (pushRange) {
-    const { beforeSha, afterSha } = pushRange;
-    console.log(`Comparing ${beforeSha} to ${afterSha} (main push range)`);
-    try {
-      return splitChangedFiles(
-        execGit(['diff', '--name-only', beforeSha, afterSha])
-      );
-    } catch {
-      console.log('Main push range unavailable, listing all files in HEAD');
-      return splitChangedFiles(
-        execGit(['ls-tree', '--name-only', '-r', 'HEAD'])
-      );
-    }
-  }
-  const mergeCommit = isMergeCommit();
-
-  // GitHub Actions checks out a synthetic merge commit for pull_request
-  // events: HEAD is the merge commit, HEAD^ is the base branch, HEAD^2
-  // is the actual PR head. The range to diff depends on what the push
-  // carried and whether the previous head was verifiably tested.
-  // For push events, merge commits need the first-parent diff so the full
-  // branch merge is evaluated, not only the PR head's final commit.
-  if (mergeCommit && isPullRequestEvent()) {
-    return getPullRequestDiffArgs().then((diffArgs) => {
-      if (!diffArgs) {
-        console.log('Comparing HEAD^2^ to HEAD^2 (per-commit diff of PR head)');
-        try {
-          return splitChangedFiles(
-            execGit(['diff', '--name-only', 'HEAD^2^', 'HEAD^2'])
-          );
-        } catch {
-          console.log(
-            'HEAD^2^ not available (first commit in PR), listing files in HEAD^2'
-          );
-          return splitChangedFiles(
-            execGit(['diff', '--name-only', 'HEAD^', 'HEAD^2'])
-          );
-        }
+    execFileSync(
+      'git',
+      ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`],
+      {
+        stdio: 'ignore',
       }
-      return splitChangedFiles(execGit(diffArgs));
-    });
-  }
-
-  if (mergeCommit) {
-    console.log('Merge commit detected (push event)');
-    console.log('Comparing HEAD^1 to HEAD (first-parent merge diff)');
-    return splitChangedFiles(
-      execGit(['diff', '--name-only', 'HEAD^1', 'HEAD'])
     );
+    return true;
+  } catch (error) {
+    if (error.status === 1) {
+      return false;
+    }
+    throw error;
   }
+}
 
-  console.log('Comparing HEAD^ to HEAD');
-  try {
-    return splitChangedFiles(execGit(['diff', '--name-only', 'HEAD^', 'HEAD']));
-  } catch {
-    console.log('HEAD^ not available, listing all files in HEAD');
-    return splitChangedFiles(execGit(['ls-tree', '--name-only', '-r', 'HEAD']));
+function getChangedFiles() {
+  const event = process.env.GITHUB_EVENT_NAME;
+  const before = process.env.GITHUB_BEFORE_SHA;
+  let base = 'HEAD^1';
+  if (event === 'pull_request') {
+    // The second parent confirms that HEAD is the PR's synthetic merge.
+    if (!hasCommit('HEAD^2')) {
+      throw new Error(
+        'Change detection requires the pull request merge commit'
+      );
+    }
+  } else if (event === 'push' && before) {
+    if (!/^[a-f0-9]{40}$/i.test(before)) {
+      throw new Error('GITHUB_BEFORE_SHA must contain a Git commit SHA');
+    }
+    base = before;
   }
+  if (hasCommit(base)) {
+    console.log(`Comparing ${base} to HEAD (complete change range)`);
+    return changedPaths(base, 'HEAD');
+  }
+  console.log(`Base ${base} is unavailable; checking all tracked paths`);
+  return execGit(['ls-tree', '--name-only', '-z', '-r', 'HEAD'])
+    .split('\0')
+    .filter(Boolean);
 }
 
 /**
@@ -341,11 +177,10 @@ function isExcludedFromCodeChanges(filePath) {
   return filePath.startsWith('docs/') || filePath === '.gitkeep';
 }
 
-async function detectChanges() {
+function detectChanges() {
   console.log('Detecting file changes for CI/CD...\n');
 
-  const push = process.env.GITHUB_EVENT_NAME === 'push' && getPushRange();
-  const changedFiles = await getChangedFiles(push);
+  const changedFiles = getChangedFiles();
 
   console.log('Changed files:');
   if (changedFiles.length === 0) {
@@ -364,30 +199,19 @@ async function detectChanges() {
     (file) => !ignoredPathPrefixes.some((prefix) => file.startsWith(prefix))
   );
 
-  // An archive-only or docs-only merge cannot establish a green baseline
-  // while the previous main push is failing or has not finished.
-  const codeChangedFiles = relevantChangedFiles.filter(
-    (file) => !isExcludedFromCodeChanges(file)
-  );
-  const verifyCurrentTree =
-    codeChangedFiles.length === 0 &&
-    push &&
-    (await previousHeadWasTested(push.beforeSha, 'push')) !== true;
-  if (verifyCurrentTree) {
-    console.log(
-      'The previous main push has no verified success. Checking the current tree.'
-    );
-  }
-
   const jsChanged = packageChangedFiles.some(
     (file) =>
       !/^(?:docs\/case-studies|dev\/log)\//.test(file) &&
       /\.(mjs|cjs|js)$/.test(file)
   );
-  setOutput('js-changed', jsChanged || verifyCurrentTree ? 'true' : 'false');
+  setOutput('js-changed', jsChanged ? 'true' : 'false');
 
   const docsChanged = relevantChangedFiles.some((file) => file.endsWith('.md'));
   setOutput('docs-changed', docsChanged ? 'true' : 'false');
+
+  const codeChangedFiles = relevantChangedFiles.filter(
+    (file) => !isExcludedFromCodeChanges(file)
+  );
 
   console.log('\nFiles considered as code changes:');
   if (codeChangedFiles.length === 0) {
@@ -397,14 +221,15 @@ async function detectChanges() {
   }
   console.log('');
 
-  const anyCodeChanged = codeChangedFiles.length > 0 || verifyCurrentTree;
+  const anyCodeChanged = codeChangedFiles.length > 0;
   setOutput('any-code-changed', anyCodeChanged ? 'true' : 'false');
 
   console.log('\nChange detection completed.');
 }
 
-// Run the detection
-detectChanges().catch((error) => {
+try {
+  detectChanges();
+} catch (error) {
   console.error(error?.message ?? error);
   process.exit(1);
-});
+}

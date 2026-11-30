@@ -8,6 +8,7 @@ import {
   createIdentifierDetector,
 } from '../src/index.js';
 import * as checks from '../src/national-checks.js';
+import { detectNational } from '../src/national.js';
 
 // Documented sample identifiers from Presidio, Google Sensitive Data
 // Protection, Azure and AWS docs, or issuing-authority specimen values. All are
@@ -77,6 +78,40 @@ describe('competitor national and financial identifiers (#128)', () => {
   it('treats distinctive formats as identifiers without a label', () => {
     for (const value of ['27AAPFU0939F1ZV', '131052-308T', 'X1234567L']) {
       expect(sanitize(`value ${value} end`).text).toBe('value [REDACTED] end');
+    }
+  });
+  it('preserves identifier spans and nearby context across long mixed lines', () => {
+    const fiscalCode = 'RSSMRAURTMLARSNS';
+    const licence = 'MORGA657054SM9IJ';
+    const swift = 'DEUTDEFF';
+    const text = [
+      'A'.repeat(32 * 1024),
+      '🔐 CF',
+      fiscalCode,
+      'driving licence',
+      licence,
+      'SWIFT',
+      swift,
+    ].join('\r\n');
+    const optimized = [];
+    const unfiltered = [];
+    detectNational(text, (finding) => optimized.push(finding));
+    detectNational(text, (finding) => unfiltered.push(finding), [
+      ...nationalRules,
+    ]);
+    expect(optimized).toEqual(unfiltered);
+    for (const [type, value] of [
+      ['IT_FISCAL_CODE', fiscalCode],
+      ['UK_DRIVING_LICENCE', licence],
+      ['SWIFT_CODE', swift],
+    ]) {
+      expect(
+        optimized.some(
+          (finding) =>
+            finding.type === type &&
+            text.slice(finding.start, finding.end) === value
+        )
+      ).toBe(true);
     }
   });
 });

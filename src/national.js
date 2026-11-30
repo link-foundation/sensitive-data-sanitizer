@@ -1,4 +1,5 @@
 import { numericNoise, epochNumber } from './confidence.js';
+import { matchCandidateLines } from './candidate-lines.js';
 import * as checks from './national-checks.js';
 
 const never = () => false;
@@ -284,9 +285,22 @@ function distinctiveShape(type, value) {
     (type === 'RU_INN' && value.length === 12)
   );
 }
+
+// These two formats have a letter prefix, then require a digit or, for
+// Italian fiscal codes, a permitted replacement for that digit.
+const lineMarkers = new Map([
+  ['IT_FISCAL_CODE', /[0-9LMNPQRSTUV]/],
+  ['UK_DRIVING_LICENCE', /\d/],
+]);
+
 export function detectNational(text, emit, rules = nationalRules) {
   for (const rule of rules) {
-    for (const match of text.matchAll(rule.pattern)) {
+    const marker = rules === nationalRules && lineMarkers.get(rule.type);
+    const candidates =
+      marker && !rule.pattern.lastIndex
+        ? matchCandidateLines(text, rule.pattern, marker)
+        : text.matchAll(rule.pattern);
+    for (const match of candidates) {
       const confidence = nationalMatch(text, rule, match);
       if (confidence !== undefined) {
         emit({

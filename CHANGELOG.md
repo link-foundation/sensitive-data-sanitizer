@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.2.0
+
+### Minor Changes
+
+- Add opt-in bounded streaming that redacts oversized records and continues. Improve Russian resume detection and preserve existing placeholders and shortcut labels. Verify custom replacement of opaque encoded spans, recover when a configured credential collides with the redaction marker, and report payload-free residual error details.
+
+  Restore Node.js 22 and 24 compatibility for the sanitizer library and CLI. Test every supported Node.js LTS line on Ubuntu, macOS and Windows using the official release schedule.
+
+  Preserve dependency compatibility with supported Node.js versions, reduce credential scanning work on large multiline inputs, and verify each main revision across the supported runtimes.
+
+  Match the Latin spellings of inflected Cyrillic known names, including surname plurals and feminine variants. Add the `opaqueTokens: 'skip'` option for known person identifier matching in files containing base64-like and hex tokens.
+
 ## 2.1.0
 
 ### Minor Changes

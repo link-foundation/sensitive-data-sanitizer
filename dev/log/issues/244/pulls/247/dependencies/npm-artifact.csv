@@ -68,7 +68,7 @@ base64-js,node_modules/base64-js,1.5.1,1.5.1,1.5.1,Current npm dist-tag,https://
 before-after-hook,node_modules/before-after-hook,4.0.0,4.0.0,4.0.0,Current npm dist-tag,https://registry.npmjs.org/before-after-hook/latest
 binary,node_modules/binary,0.3.0,0.3.0,0.3.0,Current npm dist-tag,https://registry.npmjs.org/binary/latest
 bottleneck,node_modules/bottleneck,2.19.5,2.19.5,2.19.5,Current npm dist-tag,https://registry.npmjs.org/bottleneck/latest
-brace-expansion,node_modules/brace-expansion,5.0.13,5.1.0,5.1.0,Current npm dist-tag,https://registry.npmjs.org/brace-expansion/latest
+brace-expansion,node_modules/brace-expansion,5.0.13,5.1.2,5.1.2,Current npm dist-tag,https://registry.npmjs.org/brace-expansion/latest
 buffer,node_modules/buffer,6.0.3,6.0.3,6.0.3,Current npm dist-tag,https://registry.npmjs.org/buffer/latest
 buffer-crc32,node_modules/buffer-crc32,1.0.0,1.0.0,1.0.0,Current npm dist-tag,https://registry.npmjs.org/buffer-crc32/latest
 buffers,node_modules/buffers,0.1.1,0.1.1,0.1.1,Current npm dist-tag,https://registry.npmjs.org/buffers/latest
@@ -110,7 +110,7 @@ generator-function,node_modules/generator-function,2.0.1,2.0.1,2.0.1,Current npm
 get-intrinsic,node_modules/get-intrinsic,1.3.0,1.3.0,1.3.0,Current npm dist-tag,https://registry.npmjs.org/get-intrinsic/latest
 get-proto,node_modules/get-proto,1.0.1,1.0.1,1.0.1,Current npm dist-tag,https://registry.npmjs.org/get-proto/latest
 get-symbol-description,node_modules/get-symbol-description,1.1.0,1.1.0,1.1.0,Current npm dist-tag,https://registry.npmjs.org/get-symbol-description/latest
-glob,node_modules/glob,14.0.6,14.0.6,14.0.6,Current npm dist-tag,https://registry.npmjs.org/glob/latest
+glob,node_modules/glob,14.0.6,15.0.0,14.0.7,Published consumer ranges: archiver-utils ^10.0.0,https://registry.npmjs.org/glob/latest
 globalthis,node_modules/globalthis,1.0.4,1.0.4,1.0.4,Current npm dist-tag,https://registry.npmjs.org/globalthis/latest
 gopd,node_modules/gopd,1.2.0,1.2.0,1.2.0,Current npm dist-tag,https://registry.npmjs.org/gopd/latest
 graceful-fs,node_modules/graceful-fs,4.2.12,4.2.12,4.2.12,Current npm dist-tag,https://registry.npmjs.org/graceful-fs/latest
@@ -171,14 +171,14 @@ object-keys,node_modules/object-keys,1.1.1,1.1.1,1.1.1,Current npm dist-tag,http
 object.assign,node_modules/object.assign,4.1.7,4.1.7,4.1.7,Current npm dist-tag,https://registry.npmjs.org/object.assign/latest
 own-keys,node_modules/own-keys,1.0.2,1.0.2,1.0.2,Current npm dist-tag,https://registry.npmjs.org/own-keys/latest
 path-expression-matcher,node_modules/path-expression-matcher,1.6.2,1.6.2,1.6.2,Current npm dist-tag,https://registry.npmjs.org/path-expression-matcher/latest
-path-scurry,node_modules/path-scurry,3.0.0,4.0.0,3.0.3,Published consumer ranges: glob ^3.0.0,https://registry.npmjs.org/path-scurry/latest
+path-scurry,node_modules/path-scurry,3.0.0,4.1.0,3.0.3,Published consumer ranges: glob ^3.0.0,https://registry.npmjs.org/path-scurry/latest
 possible-typed-array-names,node_modules/possible-typed-array-names,1.1.0,1.1.0,1.1.0,Current npm dist-tag,https://registry.npmjs.org/possible-typed-array-names/latest
 process,node_modules/process,0.11.10,0.11.10,0.11.10,Current npm dist-tag,https://registry.npmjs.org/process/latest
 process-nextick-args,node_modules/process-nextick-args,2.0.1,2.0.1,2.0.1,Current npm dist-tag,https://registry.npmjs.org/process-nextick-args/latest
 readable-stream,node_modules/readable-stream,4.8.0,4.8.0,4.8.0,Current npm dist-tag,https://registry.npmjs.org/readable-stream/latest
 readdir-glob,node_modules/readdir-glob,1.1.3,4.0.0,1.1.3,Published consumer ranges: archiver ^1.1.2,https://registry.npmjs.org/readdir-glob/latest
 balanced-match,node_modules/readdir-glob/node_modules/balanced-match,1.0.2,5.0.0,1.0.2,Published consumer ranges: brace-expansion ^1.0.0,https://registry.npmjs.org/balanced-match/latest
-brace-expansion,node_modules/readdir-glob/node_modules/brace-expansion,2.1.8,5.1.0,2.1.8,Published consumer ranges: minimatch ^2.0.1,https://registry.npmjs.org/brace-expansion/latest
+brace-expansion,node_modules/readdir-glob/node_modules/brace-expansion,2.1.8,5.1.2,2.1.8,Published consumer ranges: minimatch ^2.0.1,https://registry.npmjs.org/brace-expansion/latest
 minimatch,node_modules/readdir-glob/node_modules/minimatch,5.1.9,11.0.9,5.1.9,Published consumer ranges: readdir-glob ^5.1.0,https://registry.npmjs.org/minimatch/latest
 reflect.getprototypeof,node_modules/reflect.getprototypeof,1.0.10,1.0.10,1.0.10,Current npm dist-tag,https://registry.npmjs.org/reflect.getprototypeof/latest
 regexp.prototype.flags,node_modules/regexp.prototype.flags,1.5.4,1.5.4,1.5.4,Current npm dist-tag,https://registry.npmjs.org/regexp.prototype.flags/latest

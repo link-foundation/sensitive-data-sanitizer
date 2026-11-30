@@ -5,7 +5,6 @@
     "npm:@eslint/js@^10.0.1": "10.0.1_eslint@10.16.0",
     "npm:@faker-js/faker@^10.6.0": "10.6.0",
     "npm:@nlpjs/ner@5.0.0-alpha.5": "5.0.0-alpha.5",
-    "npm:@nlpjs/ner@^4.27.0 || 5.0.0-alpha.5": "5.0.0-alpha.5",
     "npm:@secretlint/core@14.1.0": "14.1.0",
     "npm:@secretlint/profiler@14.1.0": "14.1.0",
     "npm:browser-commander@0.35.0": "0.35.0_playwright@1.65.1",
@@ -703,8 +702,8 @@
     "bplist-parser@0.5.0": {
       "integrity": "sha512-owgQ0RGbndIGNrQkpHe99HVSslIK59t31nVyAPDRqhq9mNDc2kRl5HwYO292GuKjHqiJRdJNiaI63a02hjLFIQ=="
     },
-    "brace-expansion@5.1.0": {
-      "integrity": "sha512-aa11Dv491GKnYqxaul3aRJ0szew7yMJMfZPnqD44NjGrZXoj62l41OEDDpdpC4eE2P88vBFfLuSyRhpG91NUvg==",
+    "brace-expansion@5.1.2": {
+      "integrity": "sha512-ELhY3JEerIBbhgW+rh0/8glkZAaMqn1x3BAvp3yTULSEGozMK/5PT6WTdBgsdvJqwwmv7MAQNOydfYbvK1Vgfw==",
       "dependencies": [
         "balanced-match"
       ]
@@ -1357,8 +1356,8 @@
         "p-limit"
       ]
     },
-    "package-manager-detector@1.9.0": {
-      "integrity": "sha512-zAMfbta9nPA8AKkA4WdmNAT8R8s6Dk0/xwPsqNnRidMFcLo1YkLuPDTgs2f64XdzS8vbLNnoJ+uUIkgbz7oRHA=="
+    "package-manager-detector@1.10.0": {
+      "integrity": "sha512-FlC7wr4YYRfVyk1E3u3qwi7Vh6qVvPowYkHQSDEoSKCN0o0F7w0TzNfJSBb/1rwEQbU3c96Exx/2vMYiCIx+wQ=="
     },
     "pako@1.0.11": {
       "integrity": "sha512-4hLB8Py4zZce5s4yd9XzopqwVv/yGNhV1Bl8NTmCq1763HeK2+EwVTv+leGeL13Dnh2wfbqowVPXCIO0z4taYw=="
