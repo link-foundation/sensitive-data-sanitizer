@@ -5,7 +5,7 @@ import {
 } from './document-experience.js';
 import { isDocumentShareLink } from './proper-names.js';
 import { flatRegExp } from './unicode-runs.js';
-import { documentNameWord } from './document-name-pattern.js';
+import { documentNameWord } from './name-syntax.js';
 // A value-shaped e-mail; the loops stay flat on long values (#172).
 const emailValue = flatRegExp(/^[^\s@]+@[^\s@]+\.[\p{L}]{2,63}$/u);
 

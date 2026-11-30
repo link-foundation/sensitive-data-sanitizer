@@ -9,7 +9,8 @@ import { isDocumentTechnology } from './document-experience.js';
 import { detectVocabulary } from './vocabulary.js';
 import { detectDocumentPersonCues } from './document-person-cues.js';
 import { detectDocumentCatalog } from './document-catalog.js';
-import { documentNameEnd, documentNameWord } from './document-name-pattern.js';
+import { documentNameEnd } from './document-name-pattern.js';
+import { documentNameWord } from './name-syntax.js';
 
 const words = (column) =>
   [...new Set(documentVocabulary.flatMap((row) => row[column].split('|')))]

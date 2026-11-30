@@ -1,7 +1,7 @@
 import { collectMatches } from './detection.js';
 import { isDocumentTechnology } from './document-experience.js';
 import { flatRegExp } from './unicode-runs.js';
-import { documentNameWord, namePeriod } from './document-name-pattern.js';
+import { documentNameWord, namePeriod } from './name-syntax.js';
 const letterRuns = flatRegExp(/[\p{L}]+/gu);
 
 const b = '[\\p{L}\\p{N}_]';

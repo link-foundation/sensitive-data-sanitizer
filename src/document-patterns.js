@@ -2,7 +2,7 @@ import { scanMatches } from './detection.js';
 import { firstNames } from './names.js';
 import { isNameForm } from './russian-names.js';
 import { isDocumentTechnology } from './document-experience.js';
-import { documentNameWord, namePeriod } from './document-name-pattern.js';
+import { documentNameWord, namePeriod } from './name-syntax.js';
 
 const boundary = '[\\p{L}\\p{N}_]';
 const word = '[А-ЯЁ][а-яё-]{1,47}';

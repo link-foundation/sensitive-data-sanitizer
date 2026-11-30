@@ -1,7 +1,7 @@
 import { failure, collectMatches, escapePattern } from './detection.js';
 import { wordPattern } from './personal-variants.js';
 import { fieldSuffixes, normalizeFieldName } from './document-fields.js';
-import { documentNameWord } from './document-name-pattern.js';
+import { documentNameWord } from './name-syntax.js';
 
 export const defaultVocabulary = Object.freeze(
   Object.fromEntries(
