@@ -9,6 +9,7 @@ import { isDocumentTechnology } from './document-experience.js';
 import { detectVocabulary } from './vocabulary.js';
 import { detectDocumentPersonCues } from './document-person-cues.js';
 import { detectDocumentCatalog } from './document-catalog.js';
+import { documentNameWord } from './document-name-pattern.js';
 
 const words = (column) =>
   [...new Set(documentVocabulary.flatMap((row) => row[column].split('|')))]
@@ -17,7 +18,7 @@ const words = (column) =>
     .join('|');
 const legal = words(1),
   school = words(2);
-const proper = "[\\p{Lu}][\\p{L}\\p{M}’'&.-]{1,47}";
+const proper = documentNameWord("’'&");
 const latinName = `${proper}(?:[ \\t]+${proper}){0,5}`;
 // Scripts without letter case need a bounded script-specific name instead.
 const uncased =

@@ -5,6 +5,7 @@ import {
 } from './document-experience.js';
 import { isDocumentShareLink } from './proper-names.js';
 import { flatRegExp } from './unicode-runs.js';
+import { documentNameWord } from './document-name-pattern.js';
 // A value-shaped e-mail; the loops stay flat on long values (#172).
 const emailValue = flatRegExp(/^[^\s@]+@[^\s@]+\.[\p{L}]{2,63}$/u);
 
@@ -57,7 +58,10 @@ export function detectDocumentExtras(text, emit, range, debug, options) {
     [
       'EDUCATION',
       'education-training',
-      /(?<![\p{L}\p{N}_])(?:Обучение|Training)[ \t]*:[ \t]*([\p{Lu}][\p{L}\p{M}.-]{1,47})/gu,
+      new RegExp(
+        `(?<!${boundary})(?:Обучение|Training)[ \\t]*:[ \\t]*(${documentNameWord()})`,
+        'gu'
+      ),
       1,
     ],
     [

@@ -2,6 +2,7 @@ import { scanMatches } from './detection.js';
 import { firstNames } from './names.js';
 import { isNameForm } from './russian-names.js';
 import { isDocumentTechnology } from './document-experience.js';
+import { documentNameWord, namePeriod } from './document-name-pattern.js';
 
 const boundary = '[\\p{L}\\p{N}_]';
 const word = '[А-ЯЁ][а-яё-]{1,47}';
@@ -93,7 +94,10 @@ const rules = [
   [
     'EDUCATION',
     'education-label',
-    /(?<![\p{L}\p{N}_])Education[ \t]*:[ \t]*([\p{Lu}][\p{L}.-]{1,47})(?![\p{L}\p{N}_])/gu,
+    new RegExp(
+      `(?<!${boundary})Education[ \\t]*:[ \\t]*(${documentNameWord()})(?!${boundary})`,
+      'gu'
+    ),
     1,
   ],
   [
@@ -139,7 +143,10 @@ const rules = [
   [
     'ORGANIZATION',
     'employer-label',
-    /(?<![\p{L}\p{N}_])(?:Компания|Работодатель|Место работы|Company|Employer)[ \t]*:[ \t]*([\p{Lu}][^,;|\\\r\n":]{0,159})/giu,
+    new RegExp(
+      `(?<!${boundary})(?:Компания|Работодатель|Место работы|Company|Employer)[ \\t]*:[ \\t]*(\\p{Lu}(?:[^.,;|\\\\\\r\\n":]|${namePeriod}){0,159})`,
+      'giu'
+    ),
     1,
   ],
   [
