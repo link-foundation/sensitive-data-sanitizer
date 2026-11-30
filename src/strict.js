@@ -50,7 +50,7 @@ function isDuration(text, match, replacements) {
   );
 }
 
-export function detectStrict(text, emit, options) {
+export function detectStrict(text, emit, options, numeric) {
   if (!options.strict) {
     return;
   }
@@ -59,7 +59,7 @@ export function detectStrict(text, emit, options) {
     `(?<!${boundary})(?:\\d{4}-\\d{2}-\\d{2}|\\d{1,2}[./]\\d{1,2}[./]\\d{4}|\\d{1,2}[ \\t]+(?:${months})[ \\t]+\\d{4})(?!${boundary}|[Tt]\\d)`,
     'giu'
   );
-  collectMatches(text, date, emit, {
+  collectMatches(numeric, date, emit, {
     type: 'DATE',
     rule: 'strict-date',
     category: 'personal',
@@ -70,7 +70,7 @@ export function detectStrict(text, emit, options) {
     ...generatedValues(options),
   ].filter((entry) => !entry.credential);
   collectMatches(
-    text,
+    numeric,
     /(?<![\p{L}\p{N}_])\d{1,3}[ \t]+(?:год|года|лет|years?[ \t]+old)(?![\p{L}\p{N}_])/giu,
     emit,
     { type: 'AGE', rule: 'strict-age', category: 'personal', confidence: 0.9 },
@@ -89,7 +89,7 @@ export function detectStrict(text, emit, options) {
     ['POSTAL_CODE', /(?<![\p{L}\p{N}_])\d{6}(?![\p{L}\p{N}_])/gu],
   ]) {
     collectMatches(
-      text,
+      numeric,
       pattern,
       emit,
       { type, rule: 'strict-number', category: 'personal', confidence: 0.9 },

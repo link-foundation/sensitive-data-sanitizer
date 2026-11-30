@@ -433,7 +433,8 @@ function detectNative(text, options, emit) {
     emit,
     options.debug
       ? (details) => options.debug({ event: 'gitleaks-rule', ...details })
-      : undefined
+      : undefined,
+    options
   );
   const checked = (finding) =>
     emit(

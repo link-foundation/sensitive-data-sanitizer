@@ -16,6 +16,7 @@ import b5 from './vendor/betterleaks/rules-5.json' with { type: 'json' };
 import { entropy, REDACTED } from './detection.js';
 import { keywordMatcher } from './keywords.js';
 import { tokenChecksum } from './token-checksum.js';
+import { recognizedPlaceholderSpans } from './placeholders.js';
 
 export const gitleaksRules = [...r0, ...r1, ...r2, ...r3, ...r4, ...r5];
 // Betterleaks rules whose ids are absent from the frozen Gitleaks set; see
@@ -43,7 +44,27 @@ const confidence = { high: 0.95, medium: 0.85, low: 0.75 };
 // scan larger texts with RE2JS (experiments/issue-128/re2-big-input.mjs).
 export const WASM_SUBJECT_LIMIT = 1024 * 1024;
 
-export function detectGitleaks(text, emit, trace) {
+// A placeholder used as a JSON string value can supply the keyword for a
+// comma assignment whose "secret" is the following key. Hide only that
+// keyword from the generic rule so it still sees credentials in other fields.
+const nextJsonKey = /\\*"[ \t\r\n]*,[ \t\r\n]*\\*"[\w.=-]{10,}\\*"[ \t\r\n]*:/y;
+function genericKeyView(text, options) {
+  if (!options || !text.includes(',')) {
+    return text;
+  }
+  const parts = [];
+  let previous = 0;
+  for (const { start, end } of recognizedPlaceholderSpans(text, options)) {
+    nextJsonKey.lastIndex = end;
+    if (text[start - 1] === '"' && nextJsonKey.test(text)) {
+      parts.push(text.slice(previous, start), '!'.repeat(end - start));
+      previous = end;
+    }
+  }
+  return parts.length ? parts.join('') + text.slice(previous) : text;
+}
+
+export function detectGitleaks(text, emit, trace, options) {
   const keywords = keywordIndex(text.toLowerCase());
   const large = Buffer.byteLength(text) > WASM_SUBJECT_LIMIT;
   for (const { rule, name } of upstreamRules) {
@@ -55,7 +76,9 @@ export function detectGitleaks(text, emit, trace) {
       continue;
     }
     const started = trace ? performance.now() : 0;
-    for (const view of ruleViews(text, rule)) {
+    const subject =
+      rule.id === 'generic-api-key' ? genericKeyView(text, options) : text;
+    for (const view of ruleViews(subject, rule)) {
       scanRule(view, { rule, name }, emit, large);
     }
     trace?.({
