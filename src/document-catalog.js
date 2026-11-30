@@ -1,10 +1,11 @@
 import { collectMatches } from './detection.js';
 import { isDocumentTechnology } from './document-experience.js';
 import { flatRegExp } from './unicode-runs.js';
+import { documentNameWord, namePeriod } from './name-syntax.js';
 const letterRuns = flatRegExp(/[\p{L}]+/gu);
 
 const b = '[\\p{L}\\p{N}_]';
-const proper = '[\\p{Lu}][\\p{L}\\p{M}.-]{1,47}';
+const proper = documentNameWord();
 const rules = [
   [
     'PHONE',
@@ -133,13 +134,19 @@ const rules = [
   [
     'ORGANIZATION',
     'document-at-employer',
-    /(?<![\p{L}\p{N}_])at[ \t]+([A-Z][a-z][\p{L}.-]{0,45})(?![\p{L}\p{N}_])/gu,
+    new RegExp(
+      `(?<!${b})at[ \\t]+([A-Z][a-z](?:[\\p{L}-]|${namePeriod}){0,45})(?!${b})`,
+      'gu'
+    ),
     1,
   ],
   [
     'EDUCATION',
     'document-school-context',
-    /(?<![\p{L}\p{N}_])(?:graduated from|бакалавр,?|диплом|колледж|[Кк]урсы|курс на)[ \t]+([\p{Lu}][\p{L}.-]{1,47})(?![\p{L}\p{N}_])/gu,
+    new RegExp(
+      `(?<!${b})(?:graduated from|бакалавр,?|диплом|колледж|[Кк]урсы|курс на)[ \\t]+(${proper})(?!${b})`,
+      'gu'
+    ),
     1,
   ],
   [
@@ -198,10 +205,10 @@ const rules = [
   ],
 ];
 
-export function detectDocumentCatalog(text, emit) {
+export function detectDocumentCatalog(text, emit, numeric) {
   for (const [type, rule, pattern, group] of rules) {
     collectMatches(
-      text,
+      type === 'AGE' || type === 'DATE_OF_BIRTH' ? numeric : text,
       pattern,
       emit,
       { type, rule, category: 'personal', confidence: 0.85 },

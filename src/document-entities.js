@@ -9,6 +9,8 @@ import { isDocumentTechnology } from './document-experience.js';
 import { detectVocabulary } from './vocabulary.js';
 import { detectDocumentPersonCues } from './document-person-cues.js';
 import { detectDocumentCatalog } from './document-catalog.js';
+import { documentNameEnd } from './document-name-pattern.js';
+import { documentNameWord } from './name-syntax.js';
 
 const words = (column) =>
   [...new Set(documentVocabulary.flatMap((row) => row[column].split('|')))]
@@ -17,7 +19,7 @@ const words = (column) =>
     .join('|');
 const legal = words(1),
   school = words(2);
-const proper = "[\\p{Lu}][\\p{L}\\p{M}’'&.-]{1,47}";
+const proper = documentNameWord("’'&");
 const latinName = `${proper}(?:[ \\t]+${proper}){0,5}`;
 // Scripts without letter case need a bounded script-specific name instead.
 const uncased =
@@ -78,14 +80,14 @@ const experienceParenthesis = new RegExp(
   'gmu'
 );
 
-export function detectDocumentEntities(text, emit, options) {
+export function detectDocumentEntities(text, emit, options, numeric) {
   if (!options.documentEntities) {
     return;
   }
   detectVocabulary(text, emit, options);
   detectDocumentPersonCues(text, emit);
-  detectDocumentCatalog(text, emit);
-  detectDocumentPatterns(text, emit);
+  detectDocumentCatalog(text, emit, numeric);
+  detectDocumentPatterns(text, emit, numeric);
   detectDocumentExtras(text, emit, range, options.debug, options);
   collectMatches(
     text,
@@ -105,6 +107,9 @@ export function detectDocumentEntities(text, emit, options) {
   );
   const found = [];
   const capture = (finding) => {
+    if (finding.rule === 'organization-experience') {
+      finding.end = documentNameEnd(text, finding.start, finding.end);
+    }
     found.push(finding);
     emit(finding);
   };

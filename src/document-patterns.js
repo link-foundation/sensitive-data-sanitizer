@@ -2,6 +2,7 @@ import { scanMatches } from './detection.js';
 import { firstNames } from './names.js';
 import { isNameForm } from './russian-names.js';
 import { isDocumentTechnology } from './document-experience.js';
+import { documentNameWord, namePeriod } from './name-syntax.js';
 
 const boundary = '[\\p{L}\\p{N}_]';
 const word = '[А-ЯЁ][а-яё-]{1,47}';
@@ -93,7 +94,10 @@ const rules = [
   [
     'EDUCATION',
     'education-label',
-    /(?<![\p{L}\p{N}_])Education[ \t]*:[ \t]*([\p{Lu}][\p{L}.-]{1,47})(?![\p{L}\p{N}_])/gu,
+    new RegExp(
+      `(?<!${boundary})Education[ \\t]*:[ \\t]*(${documentNameWord()})(?!${boundary})`,
+      'gu'
+    ),
     1,
   ],
   [
@@ -139,7 +143,10 @@ const rules = [
   [
     'ORGANIZATION',
     'employer-label',
-    /(?<![\p{L}\p{N}_])(?:Компания|Работодатель|Место работы|Company|Employer)[ \t]*:[ \t]*([\p{Lu}][^,;|\\\r\n":]{0,159})/giu,
+    new RegExp(
+      `(?<!${boundary})(?:Компания|Работодатель|Место работы|Company|Employer)[ \\t]*:[ \\t]*(\\p{Lu}(?:[^.,;|\\\\\\r\\n":]|${namePeriod}){0,159})`,
+      'giu'
+    ),
     1,
   ],
   [
@@ -183,19 +190,18 @@ const rules = [
   ],
 ];
 
-export function detectDocumentPatterns(text, emit) {
+export function detectDocumentPatterns(text, emit, numeric) {
   for (const [type, rule, pattern, group] of rules) {
-    for (const match of scanMatches(text, pattern)) {
+    const subject =
+      type === 'AGE' || type === 'DATE_OF_BIRTH' || rule === 'postal-code'
+        ? numeric
+        : text;
+    for (const match of scanMatches(subject, pattern)) {
       const value =
         group === -1
           ? match.slice(1).find((part) => part !== undefined)
           : match[group].trim();
-      if (
-        !documentValueAllowed(rule, value) ||
-        (rule === 'profile-attribute' &&
-          /^Дети[ \t]*:/iu.test(match[0]) &&
-          /^нет$/iu.test(value))
-      ) {
+      if (!documentValueAllowed(rule, value, match[0])) {
         continue;
       }
       const start =
@@ -240,7 +246,7 @@ export function detectDocumentPatterns(text, emit) {
   }
 }
 
-function documentValueAllowed(rule, value) {
+function documentValueAllowed(rule, value, match) {
   return (
     Boolean(value) &&
     value !== '[REDACTED]' &&
@@ -250,7 +256,8 @@ function documentValueAllowed(rule, value) {
     ) &&
     !(
       rule === 'profile-attribute' &&
-      /^(?:не указан[оаы]?|not specified|unknown|n\/a)$/iu.test(value)
+      (/^(?:не указан[оаы]?|not specified|unknown|n\/a)$/iu.test(value) ||
+        (/^Дети[ \t]*:/iu.test(match) && /^нет$/iu.test(value)))
     ) &&
     !(
       rule === 'messenger-label' && /^(?:недоступен|unavailable)$/i.test(value)

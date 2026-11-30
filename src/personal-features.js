@@ -19,41 +19,37 @@ import { prepareFakeText } from './fake-entities.js';
 import { fakeDocumentSpans } from './specimens.js';
 import { recognizedPlaceholderSpans } from './placeholders.js';
 
-function placeholderContains(spans, start) {
-  let low = 0,
-    high = spans.length;
-  while (low < high) {
-    const mid = (low + high) >>> 1;
-    if (spans[mid].end <= start) {
-      low = mid + 1;
-    } else {
-      high = mid;
-    }
+function numericView(text, options) {
+  const spans = recognizedPlaceholderSpans(text, options);
+  if (!spans.length) {
+    return text;
   }
-  return spans[low]?.start <= start;
+  // Keep offsets and prevent the sequence digits from becoming numeric
+  // evidence. A separate number can still start a match immediately after it.
+  const parts = [];
+  let end = 0;
+  for (const { numberStart, numberEnd } of spans) {
+    parts.push(
+      text.slice(end, numberStart),
+      '#'.repeat(numberEnd - numberStart)
+    );
+    end = numberEnd;
+  }
+  return parts.join('') + text.slice(end);
 }
 
 function detectPersonalData(text, emit, options) {
-  let placeholders;
-  const emitPersonal = (finding) => {
-    // Native age rules start at the quantity. A placeholder's sequence
-    // number cannot supply that evidence, even when a year noun follows it.
-    if (finding.type === 'AGE') {
-      placeholders ??= recognizedPlaceholderSpans(text, options);
-      if (placeholderContains(placeholders, finding.start)) {
-        return;
-      }
-    }
-    emit(finding);
-  };
+  const numeric = numericView(text, options);
   detectPersonal(text, emit);
-  detectProseAndDocuments(text, emitPersonal, options, detectDocumentEntities);
+  detectProseAndDocuments(text, emit, options, (source, found, config) =>
+    detectDocumentEntities(source, found, config, numeric)
+  );
   detectCatalog(text, emit);
   detectIdentity(text, emit);
   detectNational(text, emit);
-  detectPersonalContext(text, emit);
+  detectPersonalContext(numeric, emit);
   detectPersonalEvidence(text, emit);
-  detectStrict(text, emitPersonal, options);
+  detectStrict(text, emit, options, numeric);
 }
 
 registerFeatures({

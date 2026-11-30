@@ -138,9 +138,16 @@ export function placeholderTokens(text, pattern) {
     const [part, number] = pattern.typedFirst
       ? [match[1], match[2]]
       : [match[2], match[1]];
+    const numberStart =
+      match.index +
+      (pattern.typedFirst
+        ? part.length
+        : match[0].length - part.length - number.length);
     tokens.push({
       start: match.index,
       end: match.index + match[0].length,
+      numberStart,
+      numberEnd: numberStart + number.length,
       number: Number(number),
       types: pattern.types.get(part),
     });

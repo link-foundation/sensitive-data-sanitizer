@@ -1,6 +1,7 @@
 import { failure, collectMatches, escapePattern } from './detection.js';
 import { wordPattern } from './personal-variants.js';
 import { fieldSuffixes, normalizeFieldName } from './document-fields.js';
+import { documentNameWord } from './name-syntax.js';
 
 export const defaultVocabulary = Object.freeze(
   Object.fromEntries(
@@ -57,9 +58,9 @@ export const defaultVocabulary = Object.freeze(
 const cache = new Map();
 const identities = new WeakMap();
 const boundary = '[\\p{L}\\p{N}_]';
-const name =
-  '[\\p{Lu}][\\p{L}\\p{M}.-]{1,47}(?:[ \\t]+[\\p{Lu}][\\p{L}\\p{M}.-]{1,47}){0,3}';
-const casedName = new RegExp(`^${name}`, 'u');
+const word = documentNameWord();
+const name = `${word}(?:[ \\t]+${word}){0,3}`;
+const casedName = new RegExp(name, 'uy');
 function normalizedLists(vocabulary) {
   if (vocabulary === undefined) {
     return undefined;
@@ -220,9 +221,13 @@ export function detectVocabulary(text, emit, options) {
     return;
   }
   const emitName = (finding) => {
-    const value = text.slice(finding.start, finding.end).match(casedName)?.[0];
+    casedName.lastIndex = finding.start;
+    const value = casedName.exec(text)?.[0];
     if (value && value !== 'REDACTED') {
-      emit({ ...finding, end: finding.start + value.length });
+      emit({
+        ...finding,
+        end: Math.min(finding.end, finding.start + value.length),
+      });
     }
   };
   for (const { type, pattern } of vocabulary.patterns) {
