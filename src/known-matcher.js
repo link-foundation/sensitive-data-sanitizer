@@ -305,10 +305,9 @@ export function regexAnchors(source) {
 function eachGlobal(text, pattern, visit) {
   pattern.lastIndex = 0;
   for (let match = pattern.exec(text); match; match = pattern.exec(text)) {
-    if (match[0] === '') {
-      pattern.lastIndex = match.index + 1;
-    }
+    const next = match.index + Math.max(1, match[0].length);
     visit(match);
+    pattern.lastIndex = next;
   }
 }
 
@@ -391,23 +390,18 @@ export function isStart(text, index) {
 }
 
 /**
- * Builds a matcher for `entries`. `sourceOf(entry)` returns the expression
- * source of an entry, `regexOf(entry, source, sticky)` compiles it. An entry
+ * Builds a matcher from per-entry anchors and lazy expressions. An entry
  * with anchors runs as a sticky expression at the positions where one of its
  * anchors occurs, so its cost follows those positions, not the text length.
  * An entry without anchors runs as a global expression over the whole text.
  * Expressions are created on first use and kept with the matcher.
  */
-export function createMatcher(entries, sourceOf, regexOf) {
-  const sources = [];
+export function createMatcher(parts) {
   const always = [];
   // Anchors as a trie of folded UTF-16 code units: a node lists the entries
   // whose anchor ends at it and the nodes of the next code unit.
   const root = new Map();
-  for (const [index, entry] of entries.entries()) {
-    const source = sourceOf(entry);
-    sources.push(source);
-    const anchors = regexAnchors(source);
+  for (const [index, { anchors }] of parts.entries()) {
     if (anchors === undefined) {
       always.push(index);
       continue;
@@ -429,19 +423,9 @@ export function createMatcher(entries, sourceOf, regexOf) {
       }
     }
   }
-  const alwaysSet = new Set(always);
-  const regexes = new Array(entries.length);
-  const regex = (index) => {
-    regexes[index] ??= regexOf(
-      entries[index],
-      sources[index],
-      !alwaysSet.has(index)
-    );
-    return regexes[index];
-  };
   // Start positions of each entry, ascending; `null` for a whole-text run.
   const positions = (text) => {
-    const found = new Array(entries.length);
+    const found = new Array(parts.length);
     for (const index of always) {
       found[index] = null;
     }
@@ -471,10 +455,10 @@ export function createMatcher(entries, sourceOf, regexOf) {
     return found;
   };
   return {
-    size: entries.length,
+    size: parts.length,
     always: always.length,
     // How many expressions exist so far; the tests use it to check laziness.
-    created: () => regexes.filter(Boolean).length,
+    created: () => parts.filter(({ pattern }) => pattern).length,
     /**
      * Calls `visit(index, match)` for every match of every entry, entry by
      * entry, with the same matches a global `exec` loop would find.
@@ -484,7 +468,7 @@ export function createMatcher(entries, sourceOf, regexOf) {
         if (starts === undefined) {
           continue;
         }
-        const pattern = regex(index);
+        const pattern = parts[index].regex();
         if (starts === null) {
           eachGlobal(text, pattern, (match) => visit(index, match));
           continue;
@@ -504,14 +488,18 @@ export function createMatcher(entries, sourceOf, regexOf) {
       }
     },
     warm() {
-      for (const index of entries.keys()) {
-        const pattern = regex(index);
+      for (const part of parts) {
+        if (part.warmed) {
+          continue;
+        }
+        const pattern = part.regex();
         // Two runs: the first compiles the expression, the second lets V8
         // tier it up before the first real call.
         for (let run = 0; run < 2; run++) {
           pattern.lastIndex = 0;
           pattern.exec('');
         }
+        part.warmed = true;
       }
     },
   };

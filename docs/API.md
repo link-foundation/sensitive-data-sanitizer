@@ -1001,7 +1001,7 @@ const merged = compileKnown(known, [{ type: 'LOCATION', value: 'Тверь' }]);
 sanitize('Живу в Твери', { knownPersonal: merged });
 ```
 
-Compilation copies only `{type, value, properCase?, identifiers?, transliterate?}`,
+Compilation copies only `{type, value, properCase?, identifiers?, transliterate?, opaqueTokens?}`,
 deduplicates and freezes the entries/array, and precompiles normalized
 projections and the literal anchors of each matching expression. A trailing
 options object sets defaults for entries without their own flag and may request
@@ -1022,9 +1022,14 @@ expression is compiled the first time its anchor appears, so a first call with
 of seconds. `warm: true` compiles every expression up front, moving that cost to
 `compileKnown`. An expression without a literal start, such as an entry that
 begins with a space, runs on every call.
-There is no process-wide registry of caller values; weak metadata is released
-with the compiled list. Mutating the input cannot change it. Compiled arrays
-work with the same APIs as plain arrays, with identical output.
+Compiled entries with the same type, value, and matching flags share their
+matching expression and anchors while a compiled entry remains live. New lists
+build a prefilter for their members and reuse expressions that have already run.
+For example, keep a compiled directory and call
+`compileKnown([directory[i], directory[j]])` for each shortlist. Fresh entries
+with the same values and flags also reuse the expressions. The lookup holds weak
+references. The compiled lists remain immutable and work with the same APIs as
+plain arrays.
 
 | Type                             | Matching behavior                                                                                                                                                                                     |
 | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

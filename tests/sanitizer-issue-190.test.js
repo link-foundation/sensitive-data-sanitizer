@@ -408,13 +408,15 @@ describe('issue 189: prefiltered matching', () => {
       Array.from({ length: 300 }, (_, i) => ({
         type: 'PERSON',
         value: `Фамилия${String.fromCodePoint(0x430 + (i % 32))}${i}ов Имя`,
-      })).concat([{ type: 'PERSON', value: 'Тютюнник Евсей' }])
+      })).concat([{ type: 'PERSON', value: 'Гладышев Аристарх' }])
     );
     const matcher = knownMatcher(list);
     expect(matcher.always).toBe(0);
     inspect('текст без имен', { knownOnly: true, knownPersonal: list });
     expect(matcher.created()).toBe(0);
-    expect(spans('о Тютюнника Евсея', list)).toEqual(['Тютюнника Евсея']);
+    expect(spans('о Гладышеве Аристархе', list)).toEqual([
+      'Гладышеве Аристархе',
+    ]);
     expect(matcher.created()).toBe(1);
   });
   it('warms every expression with warm: true', () => {

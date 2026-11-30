@@ -1,11 +1,19 @@
+import { createHash } from 'node:crypto';
 import { failure } from './detection.js';
-import { createMatcher } from './known-matcher.js';
+import { createMatcher, regexAnchors } from './known-matcher.js';
 import { personalSource, sourceRegex } from './personal-variants.js';
 import { projectText } from './projection.js';
 
 // Caller-owned frozen arrays remain compatible with maps, streams and fakes.
 // Weak keys allow the caller to release all values and compiled expressions.
 const compiled = new WeakMap();
+const partsOf = new WeakMap();
+const reusableParts = new Map();
+const releaseParts = new FinalizationRegistry(({ digest, reference }) => {
+  if (reusableParts.get(digest) === reference) {
+    reusableParts.delete(digest);
+  }
+});
 export const isCompiledKnown = (entries) => compiled.has(entries);
 export const projectedKnown = (entries) => compiled.get(entries)?.projected;
 
@@ -27,12 +35,36 @@ export const validEntryFlags = (entry) =>
     (flag) => entry[flag] === undefined || validFlag(flag, entry[flag])
   );
 
+function buildPart(entry) {
+  const source = personalSource(entry.value, entry.type, entry);
+  const anchors = regexAnchors(source);
+  return {
+    anchors,
+    pattern: undefined,
+    warmed: false,
+    regex() {
+      this.pattern ??= sourceRegex(source, entry.type, entry, Boolean(anchors));
+      return this.pattern;
+    },
+  };
+}
+
+function retainPart(entry, key) {
+  // Only live compiled entries own these parts. Lookup keys contain no raw
+  // caller text and are removed when their part is collected.
+  const digest = createHash('sha256').update(key).digest('base64url');
+  let part = reusableParts.get(digest)?.deref();
+  if (!part) {
+    part = buildPart(entry);
+    const reference = new WeakRef(part);
+    reusableParts.set(digest, reference);
+    releaseParts.register(part, { digest, reference });
+  }
+  partsOf.set(entry, part);
+}
+
 const buildMatcher = (entries) =>
-  createMatcher(
-    entries,
-    (entry) => personalSource(entry.value, entry.type, entry),
-    (entry, source, sticky) => sourceRegex(source, entry.type, entry, sticky)
-  );
+  createMatcher(entries.map((entry) => partsOf.get(entry) ?? buildPart(entry)));
 
 /**
  * The prefilter and lazily compiled expressions of a known list.
@@ -63,6 +95,7 @@ function copyEntry(entry, options) {
     !entry ||
     typeof entry.value !== 'string' ||
     !entry.value ||
+    typeof entry.type !== 'string' ||
     !/^[A-Z][A-Z0-9_]{0,63}$/.test(entry.type) ||
     !validEntryFlags(entry)
   ) {
@@ -87,19 +120,22 @@ export function compileKnown(...args) {
   for (const entry of lists.flat()) {
     const copy = copyEntry(entry, options);
     values.set(
-      [
-        entry.type,
-        entry.value,
+      JSON.stringify([
+        copy.type,
+        copy.value,
         // Undefined enables the default surname policy; false opts out.
         copy.properCase,
         copy.identifiers ?? false,
         copy.transliterate ?? false,
         copy.opaqueTokens ?? 'scan',
-      ].join('\0'),
+      ]),
       copy
     );
   }
   const entries = Object.freeze([...values.values()]);
+  for (const [key, entry] of values) {
+    retainPart(entry, key);
+  }
   const matcher = buildMatcher(entries);
   if (options.warm) {
     matcher.warm();
