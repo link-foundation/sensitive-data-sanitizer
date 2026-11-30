@@ -44,10 +44,43 @@ const confidence = { high: 0.95, medium: 0.85, low: 0.75 };
 // scan larger texts with RE2JS (experiments/issue-128/re2-big-input.mjs).
 export const WASM_SUBJECT_LIMIT = 1024 * 1024;
 
+function afterJsonQuote(text, index) {
+  // The quote may carry escape layers when JSON was embedded in a log string.
+  while (text[index] === '\\') {
+    index++;
+  }
+  return text[index] === '"' ? index + 1 : -1;
+}
+
+function skipJsonSpace(text, index) {
+  while (' \t\r\n'.includes(text[index])) {
+    index++;
+  }
+  return index;
+}
+
+function followedByJsonKey(text, end) {
+  const valueEnd = afterJsonQuote(text, end);
+  const comma = skipJsonSpace(text, valueEnd);
+  if (text[comma] !== ',') {
+    return false;
+  }
+  const keyStart = afterJsonQuote(text, skipJsonSpace(text, comma + 1));
+  if (keyStart < 0) {
+    return false;
+  }
+  valueRun.lastIndex = keyStart;
+  const key = valueRun.exec(text)[0];
+  return (
+    key.length >= 10 &&
+    text[skipJsonSpace(text, afterJsonQuote(text, keyStart + key.length))] ===
+      ':'
+  );
+}
+
 // A placeholder used as a JSON string value can supply the keyword for a
 // comma assignment whose "secret" is the following key. Hide only that
 // keyword from the generic rule so it still sees credentials in other fields.
-const nextJsonKey = /\\*"[ \t\r\n]*,[ \t\r\n]*\\*"[\w.=-]{10,}\\*"[ \t\r\n]*:/y;
 function genericKeyView(text, options) {
   if (!options || !text.includes(',')) {
     return text;
@@ -55,8 +88,7 @@ function genericKeyView(text, options) {
   const parts = [];
   let previous = 0;
   for (const { start, end } of recognizedPlaceholderSpans(text, options)) {
-    nextJsonKey.lastIndex = end;
-    if (text[start - 1] === '"' && nextJsonKey.test(text)) {
+    if (text[start - 1] === '"' && followedByJsonKey(text, end)) {
       parts.push(text.slice(previous, start), '!'.repeat(end - start));
       previous = end;
     }
