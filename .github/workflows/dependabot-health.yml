@@ -7,7 +7,7 @@ on:
   # Exercise the new workflow in PR CI without making unrelated PRs depend on
   # the age of an existing bot PR. The repository-wide scan runs on main.
   pull_request:
-    types: [opened, synchronize, reopened]
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - '.github/workflows/dependabot-health.yml'
       - 'scripts/check_dependabot_health.py'
@@ -28,8 +28,8 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     concurrency:
-      group: check-${{ github.workflow }}-${{ github.ref }}-health
-      cancel-in-progress: true
+      group: check-${{ github.workflow }}-${{ github.ref }}-health-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || github.run_id }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     permissions:
       contents: read
       pull-requests: read
@@ -55,9 +55,15 @@ jobs:
   pipeline-status:
     name: Pipeline Status
     needs: [health]
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-26.04
     timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    concurrency:
+      group: check-${{ github.workflow }}-${{ github.ref }}-pipeline-status-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || github.run_id }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -66,6 +72,9 @@ jobs:
       - name: Check aggregate pipeline status
         env:
           NEEDS_JSON: ${{ toJSON(needs) }}
+          PIPELINE_EVENT_ACTION: ${{ github.event.action }}
+          REQUIRED_JOBS: health
           RUN_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          GH_TOKEN: ${{ github.token }}
           HEAD_REF: ${{ github.event_name == 'pull_request' && format('refs/pull/{0}/head', github.event.pull_request.number) || github.ref }}
         run: bash scripts/check-pipeline-status.sh

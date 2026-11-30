@@ -33,7 +33,8 @@
  *   - another job failed after running steps (a real failure is never
  *     rerun, and rerunning cannot turn that run green);
  *   - the run already reached its attempt limit, was rerun by someone else,
- *     or a newer run of the same workflow, branch and event exists.
+ *     or a newer pull request run of the same workflow and branch exists.
+ *     Push, scheduled and manual runs validate independent revisions.
  *   Status gates (`Pipeline Status`) fail because of the jobs they need, so
  *   their own failure does not block the rerun; it is rerun as a dependent.
  * - `report` (scripts/check-pipeline-status.sh): prints the unacquired jobs
@@ -182,7 +183,7 @@ async function reasonToSkip(request, repository, run, maxAttempts) {
   if (current.status !== 'completed' || current.run_attempt > run.run_attempt) {
     return `the run was already rerun (attempt ${current.run_attempt}, ${current.status})`;
   }
-  if (!run.head_branch || !run.workflow_id) {
+  if (run.event !== 'pull_request' || !run.head_branch || !run.workflow_id) {
     return '';
   }
   const query = new URLSearchParams({

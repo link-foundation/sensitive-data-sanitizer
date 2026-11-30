@@ -10,9 +10,10 @@
  * - DOCKER_CONTEXT: build context path (optional, defaults to .)
  */
 
-import { appendFileSync, existsSync } from 'node:fs';
+import { appendFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { evaluateDockerBuildConfig } from './check-docker-build.mjs';
 
 const DEFAULT_CONTEXT = '.';
 const DEFAULT_DOCKERFILE = './Dockerfile';
@@ -28,14 +29,6 @@ function hasExplicitTag(image) {
 
 function normalizeRelativePath(value, fallback) {
   return clean(value) || fallback;
-}
-
-function fileExists(cwd, filePath) {
-  return existsSync(path.resolve(cwd, filePath));
-}
-
-function directoryExists(cwd, directoryPath) {
-  return existsSync(path.resolve(cwd, directoryPath));
 }
 
 export function evaluateDockerPublishConfig({
@@ -78,13 +71,9 @@ export function evaluateDockerPublishConfig({
     errors.push('DOCKERHUB_TOKEN is required when DOCKERHUB_IMAGE is set');
   }
 
-  if (!directoryExists(cwd, context)) {
-    errors.push(`Docker context does not exist: ${context}`);
-  }
-
-  if (!fileExists(cwd, dockerfile)) {
-    errors.push(`Dockerfile does not exist: ${dockerfile}`);
-  }
+  errors.push(
+    ...evaluateDockerBuildConfig({ cwd, env, required: true }).errors
+  );
 
   return {
     context,

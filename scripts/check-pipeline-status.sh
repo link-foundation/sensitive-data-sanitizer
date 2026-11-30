@@ -36,9 +36,9 @@ select_by_result() {
   NEEDS_JSON="${NEEDS_JSON}" WANT_RESULT="$1" node --input-type=module -e '
     const needs = JSON.parse(process.env.NEEDS_JSON);
     const want = process.env.WANT_RESULT;
-    const matches = (result) => want === "cancelled"
-      ? result === "cancelled"
-      : !["success", "skipped", "cancelled"].includes(result);
+    const matches = (result) => want === "not-success"
+      ? !["success", "skipped", "cancelled"].includes(result)
+      : result === want;
     for (const [name, value] of Object.entries(needs)) {
       if (matches(value?.result)) console.log(name);
     }
@@ -112,7 +112,7 @@ classify_cancellations() {
         ;;
       false)
         printf '%s\t%s\t%s\n' "${name}" overrun \
-          "it sets cancel-in-progress: false, so a supersede queues behind it"
+          "its effective cancel-in-progress: false policy cannot explain the cancellation"
         ;;
       none)
         printf '%s\t%s\t%s\n' "${name}" overrun \
@@ -198,6 +198,21 @@ if [ -n "${failed}${cancelled}" ]; then
 fi
 
 if [ "${status}" -eq 0 ]; then
+  skipped="$(select_by_result skipped)"
+  if [ "${REQUIRE_RUNTIME_MATRIX:-false}" = true ] && grep -qx 'test' <<<"${skipped}"; then
+    echo "::error title=Runtime matrix missing::This revision requires a full runtime check, but its test job was skipped."
+    exit 1
+  fi
+  if [ -n "${REQUIRED_JOBS:-}" ]; then
+    missing="$(grep -Fx -e "$(tr ' ' '\n' <<<"${REQUIRED_JOBS}")" <<<"${skipped}" || true)"
+    if [ -n "${missing}" ]; then
+      echo "::error title=Required jobs skipped::These jobs must run on this revision: $(join_names "${missing}")."
+      exit 1
+    fi
+  fi
+  if [ -n "${skipped}" ]; then
+    echo "::notice title=Skipped jobs::Event or changed-path conditions excluded: $(join_names "${skipped}")."
+  fi
   echo "All required jobs succeeded or were legitimately skipped."
 fi
 

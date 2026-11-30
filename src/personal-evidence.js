@@ -1,4 +1,4 @@
-import { collectMatches } from './detection.js';
+import { collectLineMatches, collectMatches } from './detection.js';
 import { credentialPlaceholder } from './credentials.js';
 import { flatRegExp, unicodeRun } from './unicode-runs.js';
 
@@ -107,12 +107,12 @@ function spelledEmail(value) {
 }
 
 function detectContactForms(text, emit) {
-  collectMatches(
+  collectLineMatches(
     text,
+    /@|at/iu,
     obfuscatedEmail,
     emit,
     personal('EMAIL', 'obfuscated-email', 0.85),
-    0,
     spelledEmail
   );
   collectMatches(

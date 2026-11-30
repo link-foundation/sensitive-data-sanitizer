@@ -1,0 +1,1074 @@
+Release Preflight	Set up job	﻿2026-11-29T11:08:17.1912177Z Current runner version: '2.338.2'
+Release Preflight	Set up job	2026-11-29T11:08:17.1937529Z ##[group]Runner Image Provisioner
+Release Preflight	Set up job	2026-11-29T11:08:17.1938618Z Hosted Compute Agent
+Release Preflight	Set up job	2026-11-29T11:08:17.1939330Z Version: 20261111.635
+Release Preflight	Set up job	2026-11-29T11:08:17.1940001Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Release Preflight	Set up job	2026-11-29T11:08:17.1940790Z Build Date: 2026-11-11T01:49:01Z
+Release Preflight	Set up job	2026-11-29T11:08:17.1941559Z Worker ID: {52252779-4bb9-4e0e-b9e9-f32c745a4470}
+Release Preflight	Set up job	2026-11-29T11:08:17.1942294Z Region: westus2
+Release Preflight	Set up job	2026-11-29T11:08:17.1942918Z Cloud: Azure
+Release Preflight	Set up job	2026-11-29T11:08:17.1943473Z ##[endgroup]
+Release Preflight	Set up job	2026-11-29T11:08:17.1945238Z ##[group]Operating System
+Release Preflight	Set up job	2026-11-29T11:08:17.1945938Z Ubuntu
+Release Preflight	Set up job	2026-11-29T11:08:17.1946583Z 24.04.5
+Release Preflight	Set up job	2026-11-29T11:08:17.1947218Z LTS
+Release Preflight	Set up job	2026-11-29T11:08:17.1947752Z ##[endgroup]
+Release Preflight	Set up job	2026-11-29T11:08:17.1948364Z ##[group]Runner Image
+Release Preflight	Set up job	2026-11-29T11:08:17.1949021Z Image: ubuntu-24.04
+Release Preflight	Set up job	2026-11-29T11:08:17.1949649Z Version: 20261122.23.1
+Release Preflight	Set up job	2026-11-29T11:08:17.1950816Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+Release Preflight	Set up job	2026-11-29T11:08:17.1952595Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+Release Preflight	Set up job	2026-11-29T11:08:17.1953597Z ##[endgroup]
+Release Preflight	Set up job	2026-11-29T11:08:17.1955024Z ##[group]GITHUB_TOKEN Permissions
+Release Preflight	Set up job	2026-11-29T11:08:17.1957179Z Contents: read
+Release Preflight	Set up job	2026-11-29T11:08:17.1957806Z Metadata: read
+Release Preflight	Set up job	2026-11-29T11:08:17.1958475Z ##[endgroup]
+Release Preflight	Set up job	2026-11-29T11:08:17.1960560Z Secret source: Actions
+Release Preflight	Set up job	2026-11-29T11:08:17.1961646Z Cache mode: write
+Release Preflight	Set up job	2026-11-29T11:08:17.1963019Z Prepare workflow directory
+Release Preflight	Set up job	2026-11-29T11:08:17.2366865Z Prepare all required actions
+Release Preflight	Set up job	2026-11-29T11:08:17.2415468Z Getting action download info
+Release Preflight	Set up job	2026-11-29T11:08:17.5769939Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Release Preflight	Set up job	2026-11-29T11:08:17.8823443Z Complete job name: Release Preflight
+Release Preflight	Run actions/checkout@v7.0.1	﻿2026-11-29T11:08:17.9709002Z ##[group]Run actions/checkout@v7.0.1
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:17.9709960Z with:
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:17.9710428Z   persist-credentials: false
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:17.9711073Z   repository: link-foundation/sensitive-data-sanitizer
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:17.9715172Z   token: ***
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:17.9715633Z   ssh-strict: true
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:17.9716091Z   ssh-user: git
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:17.9716533Z   clean: true
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:17.9716998Z   sparse-checkout-cone-mode: true
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:17.9717553Z   fetch-depth: 1
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:17.9718010Z   fetch-tags: false
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:17.9718698Z   show-progress: true
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:17.9719174Z   lfs: false
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:17.9719654Z   submodules: false
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:17.9720120Z   set-safe-directory: true
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:17.9720653Z   allow-unsafe-pr-checkout: false
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:17.9721611Z env:
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:17.9722052Z   GIT_CONFIG_COUNT: 1
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:17.9722568Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:17.9723149Z   GIT_CONFIG_VALUE_0: main
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:17.9723686Z ##[endgroup]
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.6187934Z Syncing repository: link-foundation/sensitive-data-sanitizer
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.6190623Z ##[group]Getting Git version info
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.6191609Z Working directory is '/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer'
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.6193592Z [command]/usr/bin/git version
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.6506879Z git version 2.56.1
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.6554304Z ##[endgroup]
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.6565051Z Temporarily overriding HOME='/home/runner/work/_temp/7d8d7c89-78ec-47d2-a594-62fddbafcdb1' before making global git config changes
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.6569212Z Adding repository directory to the temporary git global config as a safe directory
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.6572077Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.6628473Z Deleting the contents of '/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer'
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.6631731Z ##[group]Determining repository object format
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.6636781Z ##[endgroup]
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.6641071Z ##[group]Initializing the repository
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.6643852Z [command]/usr/bin/git init /home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.7054765Z Initialized empty Git repository in /home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.7071059Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/sensitive-data-sanitizer
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.7139156Z ##[endgroup]
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.7139991Z ##[group]Disabling automatic garbage collection
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.7144702Z [command]/usr/bin/git config --local gc.auto 0
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.7195852Z ##[endgroup]
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.7196990Z ##[group]Setting up auth
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.7197578Z Removing SSH command configuration
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.7202140Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.7416075Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.8199463Z Removing HTTP extra header
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.8205359Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.8258495Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.8496174Z Removing includeIf entries pointing to credentials config files
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.8501337Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.8547848Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.8794312Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-2f22877e-4c6d-40d6-9a66-38442e6a58ea.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.8843970Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path /home/runner/work/_temp/git-credentials-2f22877e-4c6d-40d6-9a66-38442e6a58ea.config
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.8889702Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-2f22877e-4c6d-40d6-9a66-38442e6a58ea.config
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.8984479Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-2f22877e-4c6d-40d6-9a66-38442e6a58ea.config
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.9029090Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-2f22877e-4c6d-40d6-9a66-38442e6a58ea.config
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.9070330Z ##[endgroup]
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.9071147Z ##[group]Fetching the repository
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:18.9077396Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +54abe706b64453e06e93af17a057c4d1ebb2c5be:refs/remotes/pull/248/merge
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:20.9399669Z From https://github.com/link-foundation/sensitive-data-sanitizer
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:20.9401738Z  * [new ref]         54abe706b64453e06e93af17a057c4d1ebb2c5be -> pull/248/merge
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:20.9406066Z ##[endgroup]
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:20.9407784Z ##[group]Determining the checkout info
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:20.9409131Z ##[endgroup]
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:20.9410853Z [command]/usr/bin/git sparse-checkout disable
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:20.9483386Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:20.9527779Z ##[group]Checking out the ref
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:20.9530006Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/248/merge
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.3751941Z Note: switching to 'refs/remotes/pull/248/merge'.
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.3754853Z 
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.3755482Z You are in 'detached HEAD' state. You can look around, make experimental
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.3756666Z changes and commit them, and you can discard any commits you make in this
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.3757833Z state without impacting any branches by switching back to a branch.
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.3758275Z 
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.3758614Z If you want to create a new branch to retain commits you create, you may
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.3759283Z do so (now or later) by using -c with the switch command. Example:
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.3759680Z 
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.3759909Z   git switch -c <new-branch-name>
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.3760186Z 
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.3760381Z Or undo this operation with:
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.3760647Z 
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.3760811Z   git switch -
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.3761067Z 
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.3761448Z Turn off this advice by setting config variable advice.detachedHead to false
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.3761920Z 
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.3762414Z HEAD is now at 54abe70 Merge 883f70ce988170e368a4d89133340de62d3bc569 into 39662ceb52be4594a5b878df90e0db752d0bc29d
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.3802672Z ##[endgroup]
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.3862655Z [command]/usr/bin/git log -1 --format=%H
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.3902113Z 54abe706b64453e06e93af17a057c4d1ebb2c5be
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.3911203Z ##[group]Removing auth
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.3911806Z Removing SSH command configuration
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.3915636Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.3960470Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.4216502Z Removing HTTP extra header
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.4220027Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.4264758Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.4508519Z Removing includeIf entries pointing to credentials config files
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.4511684Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.4557129Z includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.4558539Z includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.4559610Z includeif.gitdir:/github/workspace/.git.path
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.4560707Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.4565920Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.4601317Z /home/runner/work/_temp/git-credentials-2f22877e-4c6d-40d6-9a66-38442e6a58ea.config
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.4612610Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-2f22877e\-4c6d\-40d6\-9a66\-38442e6a58ea\.config
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.4667057Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.4701912Z /home/runner/work/_temp/git-credentials-2f22877e-4c6d-40d6-9a66-38442e6a58ea.config
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.4712600Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-2f22877e\-4c6d\-40d6\-9a66\-38442e6a58ea\.config
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.4759526Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.4798925Z /github/runner_temp/git-credentials-2f22877e-4c6d-40d6-9a66-38442e6a58ea.config
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.4807714Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-2f22877e\-4c6d\-40d6\-9a66\-38442e6a58ea\.config
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.4852290Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.4888611Z /github/runner_temp/git-credentials-2f22877e-4c6d-40d6-9a66-38442e6a58ea.config
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.4896271Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-2f22877e\-4c6d\-40d6\-9a66\-38442e6a58ea\.config
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.4942657Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.5185557Z Removing credentials config '/home/runner/work/_temp/git-credentials-2f22877e-4c6d-40d6-9a66-38442e6a58ea.config'
+Release Preflight	Run actions/checkout@v7.0.1	2026-11-29T11:08:21.5195441Z ##[endgroup]
+Release Preflight	Probe every release credential	﻿2026-11-29T11:08:21.5459910Z ##[group]Run bash scripts/preflight-credentials.sh
+Release Preflight	Probe every release credential	2026-11-29T11:08:21.5460656Z ^[[36;1mbash scripts/preflight-credentials.sh^[[0m
+Release Preflight	Probe every release credential	2026-11-29T11:08:21.5507473Z shell: /usr/bin/bash -e {0}
+Release Preflight	Probe every release credential	2026-11-29T11:08:21.5507988Z env:
+Release Preflight	Probe every release credential	2026-11-29T11:08:21.5508371Z   GIT_CONFIG_COUNT: 1
+Release Preflight	Probe every release credential	2026-11-29T11:08:21.5508812Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Release Preflight	Probe every release credential	2026-11-29T11:08:21.5509302Z   GIT_CONFIG_VALUE_0: main
+Release Preflight	Probe every release credential	2026-11-29T11:08:21.5509751Z   PREFLIGHT_MODE: report
+Release Preflight	Probe every release credential	2026-11-29T11:08:21.5510185Z   NPM_TOKEN: 
+Release Preflight	Probe every release credential	2026-11-29T11:08:21.5510573Z   DOCKERHUB_IMAGE: 
+Release Preflight	Probe every release credential	2026-11-29T11:08:21.5510965Z   DOCKERHUB_USERNAME: 
+Release Preflight	Probe every release credential	2026-11-29T11:08:21.5511676Z   DOCKERHUB_TOKEN: ***
+Release Preflight	Probe every release credential	2026-11-29T11:08:21.5512101Z ##[endgroup]
+Release Preflight	Probe every release credential	2026-11-29T11:08:21.5619636Z npm:
+Release Preflight	Probe every release credential	2026-11-29T11:08:22.9321028Z   PASS: npm OIDC package exchange verified (returned token discarded)
+Release Preflight	Probe every release credential	2026-11-29T11:08:22.9322534Z   SKIP: NPM_TOKEN is not set; OIDC trusted publishing is the publish path (NPM_TOKEN is the bootstrap fallback for a package npm does not have yet)
+Release Preflight	Probe every release credential	2026-11-29T11:08:22.9323300Z Docker Hub:
+Release Preflight	Probe every release credential	2026-11-29T11:08:22.9401509Z   SKIP: DOCKERHUB_IMAGE is not set -- Docker publishing is disabled (scripts/check-docker-publish.mjs)
+Release Preflight	Probe every release credential	2026-11-29T11:08:22.9402011Z 
+Release Preflight	Probe every release credential	2026-11-29T11:08:22.9402199Z Release preflight: 1 verified, 0 failed, 0 unknown
+Release Preflight	Post Run actions/checkout@v7.0.1	﻿2026-11-29T11:08:22.9551112Z Post job cleanup.
+Release Preflight	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:23.0447279Z [command]/usr/bin/git version
+Release Preflight	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:23.0494546Z git version 2.56.1
+Release Preflight	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:23.0531957Z Temporarily overriding HOME='/home/runner/work/_temp/0e96f151-f8e1-4286-8030-77df0d2beca2' before making global git config changes
+Release Preflight	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:23.0533449Z Adding repository directory to the temporary git global config as a safe directory
+Release Preflight	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:23.0537513Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer
+Release Preflight	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:23.0575619Z Removing SSH command configuration
+Release Preflight	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:23.0582746Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Release Preflight	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:23.0623963Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Release Preflight	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:23.0908208Z Removing HTTP extra header
+Release Preflight	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:23.0915050Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Release Preflight	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:23.0972472Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Release Preflight	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:23.1251048Z Removing includeIf entries pointing to credentials config files
+Release Preflight	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:23.1257157Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Release Preflight	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:23.1314955Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Release Preflight	Complete job	﻿2026-11-29T11:08:23.1755677Z Cleaning up orphan processes
+Check for Manual Version Changes	Set up job	﻿2026-11-29T11:08:17.4789631Z Current runner version: '2.338.2'
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:17.4808409Z ##[group]Runner Image Provisioner
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:17.4809132Z Hosted Compute Agent
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:17.4809598Z Version: 20261111.635
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:17.4810045Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:17.4810554Z Build Date: 2026-11-11T01:49:01Z
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:17.4811097Z Worker ID: {64d92d70-4d0f-4312-948d-89ff4b97fc51}
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:17.4811596Z Region: us-west-2
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:17.4812005Z Cloud: AWS
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:17.4812423Z ##[endgroup]
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:17.4813285Z ##[group]Operating System
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:17.4813734Z Ubuntu
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:17.4814114Z 24.04.5
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:17.4814473Z LTS
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:17.4814845Z ##[endgroup]
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:17.4815231Z ##[group]Runner Image
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:17.4815719Z Image: ubuntu-24.04
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:17.4816350Z Version: 20261122.23.1
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:17.4817233Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:17.4818481Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:17.4819206Z ##[endgroup]
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:17.4819964Z ##[group]GITHUB_TOKEN Permissions
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:17.4821775Z Contents: read
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:17.4822179Z Metadata: read
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:17.4822579Z ##[endgroup]
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:17.4824201Z Secret source: Actions
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:17.4824865Z Cache mode: write
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:17.4825360Z Prepare workflow directory
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:17.5101205Z Prepare all required actions
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:17.5137754Z Getting action download info
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:17.8943022Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Check for Manual Version Changes	Set up job	2026-11-29T11:08:19.3096853Z Complete job name: Check for Manual Version Changes
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	﻿2026-11-29T11:08:19.3841150Z ##[group]Run actions/checkout@v7.0.1
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.3842385Z with:
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.3843164Z   fetch-depth: 0
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.3843997Z   persist-credentials: false
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.3845030Z   repository: link-foundation/sensitive-data-sanitizer
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.3851929Z   token: ***
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.3852741Z   ssh-strict: true
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.3853541Z   ssh-user: git
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.3854288Z   clean: true
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.3855064Z   sparse-checkout-cone-mode: true
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.3856126Z   fetch-tags: false
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.3856959Z   show-progress: true
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.3857755Z   lfs: false
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.3858498Z   submodules: false
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.3859311Z   set-safe-directory: true
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.3860259Z   allow-unsafe-pr-checkout: false
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.3861357Z env:
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.3862083Z   GIT_CONFIG_COUNT: 1
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.3862944Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.3863899Z   GIT_CONFIG_VALUE_0: main
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.3864836Z ##[endgroup]
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:22.8858785Z Syncing repository: link-foundation/sensitive-data-sanitizer
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:22.8860356Z ##[group]Getting Git version info
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:22.8860911Z Working directory is '/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer'
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:22.8862021Z [command]/usr/bin/git version
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.1141384Z git version 2.56.1
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.1155834Z ##[endgroup]
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.1163654Z Temporarily overriding HOME='/home/runner/work/_temp/6834b3ff-f673-4a48-b176-95c38fd12533' before making global git config changes
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.1164461Z Adding repository directory to the temporary git global config as a safe directory
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.1168370Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.1631094Z Deleting the contents of '/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer'
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.1633791Z ##[group]Determining repository object format
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.1634698Z ##[endgroup]
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.1635569Z ##[group]Initializing the repository
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.1638923Z [command]/usr/bin/git init /home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.2123033Z Initialized empty Git repository in /home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.2130429Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/sensitive-data-sanitizer
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.2186387Z ##[endgroup]
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.2186964Z ##[group]Disabling automatic garbage collection
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.2188818Z [command]/usr/bin/git config --local gc.auto 0
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.2213526Z ##[endgroup]
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.2214030Z ##[group]Setting up auth
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.2214414Z Removing SSH command configuration
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.2218171Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.2245885Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.5545049Z Removing HTTP extra header
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.5549940Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.5587343Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.5731475Z Removing includeIf entries pointing to credentials config files
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.5747497Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.5763057Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.5912675Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-5130f742-d682-4543-95fb-41c6423829a1.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.5940770Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path /home/runner/work/_temp/git-credentials-5130f742-d682-4543-95fb-41c6423829a1.config
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.5962264Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-5130f742-d682-4543-95fb-41c6423829a1.config
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.5983320Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-5130f742-d682-4543-95fb-41c6423829a1.config
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.6006540Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-5130f742-d682-4543-95fb-41c6423829a1.config
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.6026385Z ##[endgroup]
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.6026869Z ##[group]Fetching the repository
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.6032383Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +54abe706b64453e06e93af17a057c4d1ebb2c5be:refs/remotes/pull/248/merge
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0344891Z From https://github.com/link-foundation/sensitive-data-sanitizer
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0346326Z  * [new branch]      dependabot/npm_and_yarn/npm-7c64ed5ea8   -> origin/dependabot/npm_and_yarn/npm-7c64ed5ea8
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0347418Z  * [new branch]      dependabot/pip/dev/log/issues/102/pulls/103/research/benchmark-520bbeda52 -> origin/dependabot/pip/dev/log/issues/102/pulls/103/research/benchmark-520bbeda52
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0348338Z  * [new branch]      issue-1-b188f503edf3                     -> origin/issue-1-b188f503edf3
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0349130Z  * [new branch]      issue-100-3ee178fbdee1                   -> origin/issue-100-3ee178fbdee1
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0350007Z  * [new branch]      issue-102-b6ecf86c9f05                   -> origin/issue-102-b6ecf86c9f05
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0350776Z  * [new branch]      issue-106-e528442ca6c2                   -> origin/issue-106-e528442ca6c2
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0351329Z  * [new branch]      issue-118-bfb692598f84                   -> origin/issue-118-bfb692598f84
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0351963Z  * [new branch]      issue-120-75801fa5c894                   -> origin/issue-120-75801fa5c894
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0352610Z  * [new branch]      issue-122-34f73532cdd3                   -> origin/issue-122-34f73532cdd3
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0353391Z  * [new branch]      issue-124-e3156f13f3cd                   -> origin/issue-124-e3156f13f3cd
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0353992Z  * [new branch]      issue-126-5ea993b133e4                   -> origin/issue-126-5ea993b133e4
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0354557Z  * [new branch]      issue-128-e3cb1240cec3                   -> origin/issue-128-e3cb1240cec3
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0355138Z  * [new branch]      issue-13-ae4189325e07                    -> origin/issue-13-ae4189325e07
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0355779Z  * [new branch]      issue-142-5e0e1a2b2a47                   -> origin/issue-142-5e0e1a2b2a47
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0356513Z  * [new branch]      issue-144-8601a000905a                   -> origin/issue-144-8601a000905a
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0357007Z  * [new branch]      issue-146-eadba84d290c                   -> origin/issue-146-eadba84d290c
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0357521Z  * [new branch]      issue-148-2aee718b2627                   -> origin/issue-148-2aee718b2627
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0357961Z  * [new branch]      issue-149-cc1e74298dbb                   -> origin/issue-149-cc1e74298dbb
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0358411Z  * [new branch]      issue-150-2b7b7513a315                   -> origin/issue-150-2b7b7513a315
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0358841Z  * [new branch]      issue-151-91ceeb862285                   -> origin/issue-151-91ceeb862285
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0359456Z  * [new branch]      issue-152-98b329eb0b4d                   -> origin/issue-152-98b329eb0b4d
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0359896Z  * [new branch]      issue-153-251074c8d373                   -> origin/issue-153-251074c8d373
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0360364Z  * [new branch]      issue-154-9dd4e45be37f                   -> origin/issue-154-9dd4e45be37f
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0360829Z  * [new branch]      issue-162-90da9a9fbec6                   -> origin/issue-162-90da9a9fbec6
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0361273Z  * [new branch]      issue-166-1c3a0db28af9                   -> origin/issue-166-1c3a0db28af9
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0361709Z  * [new branch]      issue-168-b786a429c41d                   -> origin/issue-168-b786a429c41d
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0362170Z  * [new branch]      issue-170-49405b384e0c                   -> origin/issue-170-49405b384e0c
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0362625Z  * [new branch]      issue-174-f268fc455254                   -> origin/issue-174-f268fc455254
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0363140Z  * [new branch]      issue-178-5b158e6082cf                   -> origin/issue-178-5b158e6082cf
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0363584Z  * [new branch]      issue-180-aafece4fff0c                   -> origin/issue-180-aafece4fff0c
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0364035Z  * [new branch]      issue-184-e5d0caea945a                   -> origin/issue-184-e5d0caea945a
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0364493Z  * [new branch]      issue-190-544583eaa070                   -> origin/issue-190-544583eaa070
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0364947Z  * [new branch]      issue-198-c131c7c54d68                   -> origin/issue-198-c131c7c54d68
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0365533Z  * [new branch]      issue-203-8585ba428494                   -> origin/issue-203-8585ba428494
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0366141Z  * [new branch]      issue-208-a358b536b075                   -> origin/issue-208-a358b536b075
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0366590Z  * [new branch]      issue-210-7890678e36a7                   -> origin/issue-210-7890678e36a7
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0367040Z  * [new branch]      issue-218-deb2d4333c0f                   -> origin/issue-218-deb2d4333c0f
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0367466Z  * [new branch]      issue-220-b44e2c91f4b1                   -> origin/issue-220-b44e2c91f4b1
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0368405Z  * [new branch]      issue-223-f7aee62ca003                   -> origin/issue-223-f7aee62ca003
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0368836Z  * [new branch]      issue-229-124366172e5a                   -> origin/issue-229-124366172e5a
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0369285Z  * [new branch]      issue-231-96e14e48830c                   -> origin/issue-231-96e14e48830c
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0369744Z  * [new branch]      issue-239-e09aaa739220                   -> origin/issue-239-e09aaa739220
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0370173Z  * [new branch]      issue-24-4efef94003ab                    -> origin/issue-24-4efef94003ab
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0370610Z  * [new branch]      issue-243-74fa8a820e45                   -> origin/issue-243-74fa8a820e45
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0371032Z  * [new branch]      issue-244-1871a02f2976                   -> origin/issue-244-1871a02f2976
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0371496Z  * [new branch]      issue-245-edb07f8db628                   -> origin/issue-245-edb07f8db628
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0371967Z  * [new branch]      issue-32-18721f994a02                    -> origin/issue-32-18721f994a02
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0372424Z  * [new branch]      issue-34-979b472b0be1                    -> origin/issue-34-979b472b0be1
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0372855Z  * [new branch]      issue-36-581486aaaa3f                    -> origin/issue-36-581486aaaa3f
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0373274Z  * [new branch]      issue-38-bc8becdd8d18                    -> origin/issue-38-bc8becdd8d18
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0373687Z  * [new branch]      issue-43-840a44177950                    -> origin/issue-43-840a44177950
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0374136Z  * [new branch]      issue-48-91ec9d5d4db8                    -> origin/issue-48-91ec9d5d4db8
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0374550Z  * [new branch]      issue-52-5379832e5bd4                    -> origin/issue-52-5379832e5bd4
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0375046Z  * [new branch]      issue-56-4276380c7297                    -> origin/issue-56-4276380c7297
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0375467Z  * [new branch]      issue-65-41acbb882c38                    -> origin/issue-65-41acbb882c38
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0375895Z  * [new branch]      issue-71-63a050a5595f                    -> origin/issue-71-63a050a5595f
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0376505Z  * [new branch]      issue-75-bf955ea89a1c                    -> origin/issue-75-bf955ea89a1c
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0376938Z  * [new branch]      issue-84-7c4f150def22                    -> origin/issue-84-7c4f150def22
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0377362Z  * [new branch]      issue-89-9faef95b7b9a                    -> origin/issue-89-9faef95b7b9a
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0377791Z  * [new branch]      issue-92-255abc3c67f8                    -> origin/issue-92-255abc3c67f8
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0378248Z  * [new branch]      issue-95-5445009fe5d0                    -> origin/issue-95-5445009fe5d0
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0378659Z  * [new branch]      main                                     -> origin/main
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0379006Z  * [new tag]         v0.12.0                                  -> v0.12.0
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0379347Z  * [new tag]         v0.12.1                                  -> v0.12.1
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0379684Z  * [new tag]         v0.12.2                                  -> v0.12.2
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0380029Z  * [new tag]         v0.13.0                                  -> v0.13.0
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0380362Z  * [new tag]         v0.14.0                                  -> v0.14.0
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0380711Z  * [new tag]         v0.15.0                                  -> v0.15.0
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0381038Z  * [new tag]         v0.16.0                                  -> v0.16.0
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0381372Z  * [new tag]         v0.16.1                                  -> v0.16.1
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0381713Z  * [new tag]         v0.16.2                                  -> v0.16.2
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0382047Z  * [new tag]         v0.17.0                                  -> v0.17.0
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0382366Z  * [new tag]         v0.17.1                                  -> v0.17.1
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0382730Z  * [new tag]         v0.18.0                                  -> v0.18.0
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0383123Z  * [new tag]         v0.19.0                                  -> v0.19.0
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0383442Z  * [new tag]         v0.19.1                                  -> v0.19.1
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0383771Z  * [new tag]         v0.19.2                                  -> v0.19.2
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0384090Z  * [new tag]         v0.19.3                                  -> v0.19.3
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0384400Z  * [new tag]         v0.20.0                                  -> v0.20.0
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0384739Z  * [new tag]         v0.21.0                                  -> v0.21.0
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0385075Z  * [new tag]         v0.21.1                                  -> v0.21.1
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0385528Z  * [new tag]         v0.21.2                                  -> v0.21.2
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0385852Z  * [new tag]         v0.21.3                                  -> v0.21.3
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0386301Z  * [new tag]         v0.21.4                                  -> v0.21.4
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0386671Z  * [new tag]         v0.21.5                                  -> v0.21.5
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0386992Z  * [new tag]         v0.21.6                                  -> v0.21.6
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0387319Z  * [new tag]         v0.21.7                                  -> v0.21.7
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0387648Z  * [new tag]         v0.21.8                                  -> v0.21.8
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0387973Z  * [new tag]         v0.22.0                                  -> v0.22.0
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0388347Z  * [new tag]         v0.22.1                                  -> v0.22.1
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0388667Z  * [new tag]         v0.22.2                                  -> v0.22.2
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0389046Z  * [new tag]         v0.22.3                                  -> v0.22.3
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0389377Z  * [new tag]         v0.22.4                                  -> v0.22.4
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0389699Z  * [new tag]         v0.22.5                                  -> v0.22.5
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0390045Z  * [new tag]         v0.23.0                                  -> v0.23.0
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0390364Z  * [new tag]         v0.24.0                                  -> v0.24.0
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0390753Z  * [new tag]         v1.0.0                                   -> v1.0.0
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0391093Z  * [new tag]         v2.0.0                                   -> v2.0.0
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0391417Z  * [new tag]         v2.1.0                                   -> v2.1.0
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0391813Z  * [new ref]         54abe706b64453e06e93af17a057c4d1ebb2c5be -> pull/248/merge
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0392814Z ##[endgroup]
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0393207Z ##[group]Determining the checkout info
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0393612Z ##[endgroup]
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0393892Z [command]/usr/bin/git sparse-checkout disable
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0420856Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0444149Z ##[group]Checking out the ref
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.0446933Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/248/merge
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.3963965Z Note: switching to 'refs/remotes/pull/248/merge'.
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.3964500Z 
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.3964701Z You are in 'detached HEAD' state. You can look around, make experimental
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.3965138Z changes and commit them, and you can discard any commits you make in this
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.3965569Z state without impacting any branches by switching back to a branch.
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.3965845Z 
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.3966185Z If you want to create a new branch to retain commits you create, you may
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.3966577Z do so (now or later) by using -c with the switch command. Example:
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.3966830Z 
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.3967017Z   git switch -c <new-branch-name>
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.3967184Z 
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.3967496Z Or undo this operation with:
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.3967661Z 
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.3967732Z   git switch -
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.3967940Z 
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.3968111Z Turn off this advice by setting config variable advice.detachedHead to false
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.3968409Z 
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.3968681Z HEAD is now at 54abe70 Merge 883f70ce988170e368a4d89133340de62d3bc569 into 39662ceb52be4594a5b878df90e0db752d0bc29d
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4000757Z ##[endgroup]
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4042609Z [command]/usr/bin/git log -1 --format=%H
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4064531Z 54abe706b64453e06e93af17a057c4d1ebb2c5be
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4071200Z ##[group]Removing auth
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4071613Z Removing SSH command configuration
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4074181Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4096824Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4255531Z Removing HTTP extra header
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4258402Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4282813Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4434353Z Removing includeIf entries pointing to credentials config files
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4437138Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4459449Z includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4460375Z includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4461321Z includeif.gitdir:/github/workspace/.git.path
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4461711Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4470672Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4482013Z /home/runner/work/_temp/git-credentials-5130f742-d682-4543-95fb-41c6423829a1.config
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4489639Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-5130f742\-d682\-4543\-95fb\-41c6423829a1\.config
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4520496Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4538167Z /home/runner/work/_temp/git-credentials-5130f742-d682-4543-95fb-41c6423829a1.config
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4544262Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-5130f742\-d682\-4543\-95fb\-41c6423829a1\.config
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4568410Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4585181Z /github/runner_temp/git-credentials-5130f742-d682-4543-95fb-41c6423829a1.config
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4597775Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-5130f742\-d682\-4543\-95fb\-41c6423829a1\.config
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4616635Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4634602Z /github/runner_temp/git-credentials-5130f742-d682-4543-95fb-41c6423829a1.config
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4639370Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-5130f742\-d682\-4543\-95fb\-41c6423829a1\.config
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4663952Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4815216Z Removing credentials config '/home/runner/work/_temp/git-credentials-5130f742-d682-4543-95fb-41c6423829a1.config'
+Check for Manual Version Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:25.4820585Z ##[endgroup]
+Check for Manual Version Changes	Check for version changes in package.json	﻿2026-11-29T11:08:25.4982388Z ##[group]Run node scripts/check-version.mjs
+Check for Manual Version Changes	Check for version changes in package.json	2026-11-29T11:08:25.4982846Z ^[[36;1mnode scripts/check-version.mjs^[[0m
+Check for Manual Version Changes	Check for version changes in package.json	2026-11-29T11:08:25.9778824Z shell: /usr/bin/bash -e {0}
+Check for Manual Version Changes	Check for version changes in package.json	2026-11-29T11:08:25.9779202Z env:
+Check for Manual Version Changes	Check for version changes in package.json	2026-11-29T11:08:25.9779664Z   GIT_CONFIG_COUNT: 1
+Check for Manual Version Changes	Check for version changes in package.json	2026-11-29T11:08:25.9779909Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Check for Manual Version Changes	Check for version changes in package.json	2026-11-29T11:08:25.9780179Z   GIT_CONFIG_VALUE_0: main
+Check for Manual Version Changes	Check for version changes in package.json	2026-11-29T11:08:25.9780505Z   GITHUB_HEAD_REF: issue-243-74fa8a820e45
+Check for Manual Version Changes	Check for version changes in package.json	2026-11-29T11:08:25.9780763Z   PR_AUTHOR: konard
+Check for Manual Version Changes	Check for version changes in package.json	2026-11-29T11:08:25.9781024Z   GITHUB_BASE_REF: main
+Check for Manual Version Changes	Check for version changes in package.json	2026-11-29T11:08:25.9781305Z   GITHUB_BASE_SHA: 39662ceb52be4594a5b878df90e0db752d0bc29d
+Check for Manual Version Changes	Check for version changes in package.json	2026-11-29T11:08:25.9781693Z   GITHUB_HEAD_SHA: 883f70ce988170e368a4d89133340de62d3bc569
+Check for Manual Version Changes	Check for version changes in package.json	2026-11-29T11:08:25.9782006Z   RELEASE_PR_ACTOR: 
+Check for Manual Version Changes	Check for version changes in package.json	2026-11-29T11:08:25.9782225Z ##[endgroup]
+Check for Manual Version Changes	Check for version changes in package.json	2026-11-29T11:08:29.1040740Z No manual version changes detected - check passed
+Check for Manual Version Changes	Post Run actions/checkout@v7.0.1	﻿2026-11-29T11:08:29.1183757Z Post job cleanup.
+Check for Manual Version Changes	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:29.1865879Z [command]/usr/bin/git version
+Check for Manual Version Changes	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:29.1902004Z git version 2.56.1
+Check for Manual Version Changes	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:29.1931169Z Temporarily overriding HOME='/home/runner/work/_temp/432f94fa-9a56-4c6e-bcb8-abd86462378a' before making global git config changes
+Check for Manual Version Changes	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:29.1931986Z Adding repository directory to the temporary git global config as a safe directory
+Check for Manual Version Changes	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:29.1935696Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer
+Check for Manual Version Changes	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:29.1968810Z Removing SSH command configuration
+Check for Manual Version Changes	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:29.1974695Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Check for Manual Version Changes	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:29.1994483Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Check for Manual Version Changes	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:29.2157191Z Removing HTTP extra header
+Check for Manual Version Changes	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:29.2161330Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Check for Manual Version Changes	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:29.2185378Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Check for Manual Version Changes	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:29.2350074Z Removing includeIf entries pointing to credentials config files
+Check for Manual Version Changes	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:29.2354958Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Check for Manual Version Changes	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:29.2380427Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Check for Manual Version Changes	Complete job	﻿2026-11-29T11:08:29.2688964Z Cleaning up orphan processes
+Detect Changes	Set up job	﻿2026-11-29T11:08:17.5034228Z Current runner version: '2.338.2'
+Detect Changes	Set up job	2026-11-29T11:08:17.5053968Z ##[group]Runner Image Provisioner
+Detect Changes	Set up job	2026-11-29T11:08:17.5054764Z Hosted Compute Agent
+Detect Changes	Set up job	2026-11-29T11:08:17.5055172Z Version: 20261111.635
+Detect Changes	Set up job	2026-11-29T11:08:17.5055599Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Detect Changes	Set up job	2026-11-29T11:08:17.5056178Z Build Date: 2026-11-11T01:49:01Z
+Detect Changes	Set up job	2026-11-29T11:08:17.5056686Z Worker ID: {1461c884-5b5a-48de-b3c5-7b71ec8cd4b0}
+Detect Changes	Set up job	2026-11-29T11:08:17.5057199Z Region: us-west-2
+Detect Changes	Set up job	2026-11-29T11:08:17.5057588Z Cloud: AWS
+Detect Changes	Set up job	2026-11-29T11:08:17.5057939Z ##[endgroup]
+Detect Changes	Set up job	2026-11-29T11:08:17.5059073Z ##[group]Operating System
+Detect Changes	Set up job	2026-11-29T11:08:17.5059550Z Ubuntu
+Detect Changes	Set up job	2026-11-29T11:08:17.5059930Z 24.04.5
+Detect Changes	Set up job	2026-11-29T11:08:17.5060293Z LTS
+Detect Changes	Set up job	2026-11-29T11:08:17.5060653Z ##[endgroup]
+Detect Changes	Set up job	2026-11-29T11:08:17.5061074Z ##[group]Runner Image
+Detect Changes	Set up job	2026-11-29T11:08:17.5061513Z Image: ubuntu-24.04
+Detect Changes	Set up job	2026-11-29T11:08:17.5061899Z Version: 20261122.23.1
+Detect Changes	Set up job	2026-11-29T11:08:17.5062642Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+Detect Changes	Set up job	2026-11-29T11:08:17.5063945Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+Detect Changes	Set up job	2026-11-29T11:08:17.5064607Z ##[endgroup]
+Detect Changes	Set up job	2026-11-29T11:08:17.5065419Z ##[group]GITHUB_TOKEN Permissions
+Detect Changes	Set up job	2026-11-29T11:08:17.5067138Z Actions: read
+Detect Changes	Set up job	2026-11-29T11:08:17.5067548Z Contents: read
+Detect Changes	Set up job	2026-11-29T11:08:17.5067958Z Metadata: read
+Detect Changes	Set up job	2026-11-29T11:08:17.5068340Z ##[endgroup]
+Detect Changes	Set up job	2026-11-29T11:08:17.5070103Z Secret source: Actions
+Detect Changes	Set up job	2026-11-29T11:08:17.5070749Z Cache mode: write
+Detect Changes	Set up job	2026-11-29T11:08:17.5071408Z Prepare workflow directory
+Detect Changes	Set up job	2026-11-29T11:08:17.5337518Z Prepare all required actions
+Detect Changes	Set up job	2026-11-29T11:08:17.5374079Z Getting action download info
+Detect Changes	Set up job	2026-11-29T11:08:17.8629989Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Detect Changes	Set up job	2026-11-29T11:08:19.2328301Z Complete job name: Detect Changes
+Detect Changes	Run actions/checkout@v7.0.1	﻿2026-11-29T11:08:19.2923223Z ##[group]Run actions/checkout@v7.0.1
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.2923785Z with:
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.2924076Z   fetch-depth: 0
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.2924414Z   persist-credentials: false
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.2924763Z   repository: link-foundation/sensitive-data-sanitizer
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.2927178Z   token: ***
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.2927467Z   ssh-strict: true
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.2927823Z   ssh-user: git
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.2928089Z   clean: true
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.2928468Z   sparse-checkout-cone-mode: true
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.2928956Z   fetch-tags: false
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.2929280Z   show-progress: true
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.2929602Z   lfs: false
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.2929863Z   submodules: false
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.2930199Z   set-safe-directory: true
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.2930531Z   allow-unsafe-pr-checkout: false
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.2931101Z env:
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.2931351Z   GIT_CONFIG_COUNT: 1
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.2931646Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.2931973Z   GIT_CONFIG_VALUE_0: main
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:19.2932349Z ##[endgroup]
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:22.9383254Z Syncing repository: link-foundation/sensitive-data-sanitizer
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:22.9384682Z ##[group]Getting Git version info
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:22.9385253Z Working directory is '/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer'
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:22.9385900Z [command]/usr/bin/git version
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.1787434Z git version 2.56.1
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.1802140Z ##[endgroup]
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.1809737Z Temporarily overriding HOME='/home/runner/work/_temp/18c84f09-5438-4620-9a5e-74ce3648f66a' before making global git config changes
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.1810595Z Adding repository directory to the temporary git global config as a safe directory
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.1814588Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.2267283Z Deleting the contents of '/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer'
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.2269926Z ##[group]Determining repository object format
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.2270951Z ##[endgroup]
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.2271788Z ##[group]Initializing the repository
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.2274737Z [command]/usr/bin/git init /home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.2824419Z Initialized empty Git repository in /home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.2832634Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/sensitive-data-sanitizer
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.2888535Z ##[endgroup]
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.2889514Z ##[group]Disabling automatic garbage collection
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.2891587Z [command]/usr/bin/git config --local gc.auto 0
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.2916818Z ##[endgroup]
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.2917351Z ##[group]Setting up auth
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.2917708Z Removing SSH command configuration
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.2921316Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.2948461Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.7460016Z Removing HTTP extra header
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.7465098Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.7495621Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.7643848Z Removing includeIf entries pointing to credentials config files
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.7648627Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.7676084Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.7829641Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-b6e122b0-6c19-477f-b673-0fbdf82b7873.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.7858305Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path /home/runner/work/_temp/git-credentials-b6e122b0-6c19-477f-b673-0fbdf82b7873.config
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.7883133Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-b6e122b0-6c19-477f-b673-0fbdf82b7873.config
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.7907016Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-b6e122b0-6c19-477f-b673-0fbdf82b7873.config
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.7929857Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-b6e122b0-6c19-477f-b673-0fbdf82b7873.config
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.7951526Z ##[endgroup]
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.7952033Z ##[group]Fetching the repository
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:23.7956336Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +54abe706b64453e06e93af17a057c4d1ebb2c5be:refs/remotes/pull/248/merge
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1239458Z From https://github.com/link-foundation/sensitive-data-sanitizer
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1240760Z  * [new branch]      dependabot/npm_and_yarn/npm-7c64ed5ea8   -> origin/dependabot/npm_and_yarn/npm-7c64ed5ea8
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1241693Z  * [new branch]      dependabot/pip/dev/log/issues/102/pulls/103/research/benchmark-520bbeda52 -> origin/dependabot/pip/dev/log/issues/102/pulls/103/research/benchmark-520bbeda52
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1242575Z  * [new branch]      issue-1-b188f503edf3                     -> origin/issue-1-b188f503edf3
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1243274Z  * [new branch]      issue-100-3ee178fbdee1                   -> origin/issue-100-3ee178fbdee1
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1244135Z  * [new branch]      issue-102-b6ecf86c9f05                   -> origin/issue-102-b6ecf86c9f05
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1244755Z  * [new branch]      issue-106-e528442ca6c2                   -> origin/issue-106-e528442ca6c2
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1245368Z  * [new branch]      issue-118-bfb692598f84                   -> origin/issue-118-bfb692598f84
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1245952Z  * [new branch]      issue-120-75801fa5c894                   -> origin/issue-120-75801fa5c894
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1246514Z  * [new branch]      issue-122-34f73532cdd3                   -> origin/issue-122-34f73532cdd3
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1247195Z  * [new branch]      issue-124-e3156f13f3cd                   -> origin/issue-124-e3156f13f3cd
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1247808Z  * [new branch]      issue-126-5ea993b133e4                   -> origin/issue-126-5ea993b133e4
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1248407Z  * [new branch]      issue-128-e3cb1240cec3                   -> origin/issue-128-e3cb1240cec3
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1249139Z  * [new branch]      issue-13-ae4189325e07                    -> origin/issue-13-ae4189325e07
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1249799Z  * [new branch]      issue-142-5e0e1a2b2a47                   -> origin/issue-142-5e0e1a2b2a47
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1250561Z  * [new branch]      issue-144-8601a000905a                   -> origin/issue-144-8601a000905a
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1251178Z  * [new branch]      issue-146-eadba84d290c                   -> origin/issue-146-eadba84d290c
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1251769Z  * [new branch]      issue-148-2aee718b2627                   -> origin/issue-148-2aee718b2627
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1252300Z  * [new branch]      issue-149-cc1e74298dbb                   -> origin/issue-149-cc1e74298dbb
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1252854Z  * [new branch]      issue-150-2b7b7513a315                   -> origin/issue-150-2b7b7513a315
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1253422Z  * [new branch]      issue-151-91ceeb862285                   -> origin/issue-151-91ceeb862285
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1254180Z  * [new branch]      issue-152-98b329eb0b4d                   -> origin/issue-152-98b329eb0b4d
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1254738Z  * [new branch]      issue-153-251074c8d373                   -> origin/issue-153-251074c8d373
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1255261Z  * [new branch]      issue-154-9dd4e45be37f                   -> origin/issue-154-9dd4e45be37f
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1255821Z  * [new branch]      issue-162-90da9a9fbec6                   -> origin/issue-162-90da9a9fbec6
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1256387Z  * [new branch]      issue-166-1c3a0db28af9                   -> origin/issue-166-1c3a0db28af9
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1257077Z  * [new branch]      issue-168-b786a429c41d                   -> origin/issue-168-b786a429c41d
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1257798Z  * [new branch]      issue-170-49405b384e0c                   -> origin/issue-170-49405b384e0c
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1258496Z  * [new branch]      issue-174-f268fc455254                   -> origin/issue-174-f268fc455254
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1259487Z  * [new branch]      issue-178-5b158e6082cf                   -> origin/issue-178-5b158e6082cf
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1260145Z  * [new branch]      issue-180-aafece4fff0c                   -> origin/issue-180-aafece4fff0c
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1261337Z  * [new branch]      issue-184-e5d0caea945a                   -> origin/issue-184-e5d0caea945a
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1262144Z  * [new branch]      issue-190-544583eaa070                   -> origin/issue-190-544583eaa070
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1263102Z  * [new branch]      issue-198-c131c7c54d68                   -> origin/issue-198-c131c7c54d68
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1263918Z  * [new branch]      issue-203-8585ba428494                   -> origin/issue-203-8585ba428494
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1264622Z  * [new branch]      issue-208-a358b536b075                   -> origin/issue-208-a358b536b075
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1265369Z  * [new branch]      issue-210-7890678e36a7                   -> origin/issue-210-7890678e36a7
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1266322Z  * [new branch]      issue-218-deb2d4333c0f                   -> origin/issue-218-deb2d4333c0f
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1267175Z  * [new branch]      issue-220-b44e2c91f4b1                   -> origin/issue-220-b44e2c91f4b1
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1267945Z  * [new branch]      issue-223-f7aee62ca003                   -> origin/issue-223-f7aee62ca003
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1268928Z  * [new branch]      issue-229-124366172e5a                   -> origin/issue-229-124366172e5a
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1269771Z  * [new branch]      issue-231-96e14e48830c                   -> origin/issue-231-96e14e48830c
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1270633Z  * [new branch]      issue-239-e09aaa739220                   -> origin/issue-239-e09aaa739220
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1271355Z  * [new branch]      issue-24-4efef94003ab                    -> origin/issue-24-4efef94003ab
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1272073Z  * [new branch]      issue-243-74fa8a820e45                   -> origin/issue-243-74fa8a820e45
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1272813Z  * [new branch]      issue-244-1871a02f2976                   -> origin/issue-244-1871a02f2976
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1273596Z  * [new branch]      issue-245-edb07f8db628                   -> origin/issue-245-edb07f8db628
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1274340Z  * [new branch]      issue-32-18721f994a02                    -> origin/issue-32-18721f994a02
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1275121Z  * [new branch]      issue-34-979b472b0be1                    -> origin/issue-34-979b472b0be1
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1275766Z  * [new branch]      issue-36-581486aaaa3f                    -> origin/issue-36-581486aaaa3f
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1276326Z  * [new branch]      issue-38-bc8becdd8d18                    -> origin/issue-38-bc8becdd8d18
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1276894Z  * [new branch]      issue-43-840a44177950                    -> origin/issue-43-840a44177950
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1277417Z  * [new branch]      issue-48-91ec9d5d4db8                    -> origin/issue-48-91ec9d5d4db8
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1277955Z  * [new branch]      issue-52-5379832e5bd4                    -> origin/issue-52-5379832e5bd4
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1278648Z  * [new branch]      issue-56-4276380c7297                    -> origin/issue-56-4276380c7297
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1279480Z  * [new branch]      issue-65-41acbb882c38                    -> origin/issue-65-41acbb882c38
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1280192Z  * [new branch]      issue-71-63a050a5595f                    -> origin/issue-71-63a050a5595f
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1280804Z  * [new branch]      issue-75-bf955ea89a1c                    -> origin/issue-75-bf955ea89a1c
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1281434Z  * [new branch]      issue-84-7c4f150def22                    -> origin/issue-84-7c4f150def22
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1282068Z  * [new branch]      issue-89-9faef95b7b9a                    -> origin/issue-89-9faef95b7b9a
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1282676Z  * [new branch]      issue-92-255abc3c67f8                    -> origin/issue-92-255abc3c67f8
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1283388Z  * [new branch]      issue-95-5445009fe5d0                    -> origin/issue-95-5445009fe5d0
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1283942Z  * [new branch]      main                                     -> origin/main
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1284465Z  * [new tag]         v0.12.0                                  -> v0.12.0
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1284989Z  * [new tag]         v0.12.1                                  -> v0.12.1
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1285578Z  * [new tag]         v0.12.2                                  -> v0.12.2
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1286052Z  * [new tag]         v0.13.0                                  -> v0.13.0
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1286468Z  * [new tag]         v0.14.0                                  -> v0.14.0
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1286837Z  * [new tag]         v0.15.0                                  -> v0.15.0
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1287155Z  * [new tag]         v0.16.0                                  -> v0.16.0
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1287514Z  * [new tag]         v0.16.1                                  -> v0.16.1
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1287835Z  * [new tag]         v0.16.2                                  -> v0.16.2
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1288160Z  * [new tag]         v0.17.0                                  -> v0.17.0
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1288639Z  * [new tag]         v0.17.1                                  -> v0.17.1
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1289146Z  * [new tag]         v0.18.0                                  -> v0.18.0
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1289529Z  * [new tag]         v0.19.0                                  -> v0.19.0
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1289866Z  * [new tag]         v0.19.1                                  -> v0.19.1
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1290257Z  * [new tag]         v0.19.2                                  -> v0.19.2
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1290592Z  * [new tag]         v0.19.3                                  -> v0.19.3
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1290928Z  * [new tag]         v0.20.0                                  -> v0.20.0
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1291227Z  * [new tag]         v0.21.0                                  -> v0.21.0
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1291588Z  * [new tag]         v0.21.1                                  -> v0.21.1
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1291908Z  * [new tag]         v0.21.2                                  -> v0.21.2
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1292242Z  * [new tag]         v0.21.3                                  -> v0.21.3
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1292573Z  * [new tag]         v0.21.4                                  -> v0.21.4
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1292881Z  * [new tag]         v0.21.5                                  -> v0.21.5
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1293214Z  * [new tag]         v0.21.6                                  -> v0.21.6
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1293597Z  * [new tag]         v0.21.7                                  -> v0.21.7
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1293944Z  * [new tag]         v0.21.8                                  -> v0.21.8
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1294281Z  * [new tag]         v0.22.0                                  -> v0.22.0
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1294587Z  * [new tag]         v0.22.1                                  -> v0.22.1
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1294922Z  * [new tag]         v0.22.2                                  -> v0.22.2
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1295336Z  * [new tag]         v0.22.3                                  -> v0.22.3
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1295654Z  * [new tag]         v0.22.4                                  -> v0.22.4
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1295998Z  * [new tag]         v0.22.5                                  -> v0.22.5
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1296330Z  * [new tag]         v0.23.0                                  -> v0.23.0
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1296716Z  * [new tag]         v0.24.0                                  -> v0.24.0
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1297077Z  * [new tag]         v1.0.0                                   -> v1.0.0
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1297407Z  * [new tag]         v2.0.0                                   -> v2.0.0
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1297754Z  * [new tag]         v2.1.0                                   -> v2.1.0
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1298128Z  * [new ref]         54abe706b64453e06e93af17a057c4d1ebb2c5be -> pull/248/merge
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1299262Z ##[endgroup]
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1299679Z ##[group]Determining the checkout info
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1300086Z ##[endgroup]
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1300386Z [command]/usr/bin/git sparse-checkout disable
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1328945Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1351835Z ##[group]Checking out the ref
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.1354530Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/248/merge
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.4814764Z Note: switching to 'refs/remotes/pull/248/merge'.
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.4815147Z 
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.4817296Z You are in 'detached HEAD' state. You can look around, make experimental
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.4818022Z changes and commit them, and you can discard any commits you make in this
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.4818460Z state without impacting any branches by switching back to a branch.
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.4818852Z 
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.4819041Z If you want to create a new branch to retain commits you create, you may
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.4819493Z do so (now or later) by using -c with the switch command. Example:
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.4819754Z 
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.4819867Z   git switch -c <new-branch-name>
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.4820251Z 
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.4820368Z Or undo this operation with:
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.4820562Z 
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.4820677Z   git switch -
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.4820796Z 
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.4821046Z Turn off this advice by setting config variable advice.detachedHead to false
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.4821292Z 
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.4821599Z HEAD is now at 54abe70 Merge 883f70ce988170e368a4d89133340de62d3bc569 into 39662ceb52be4594a5b878df90e0db752d0bc29d
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.4843770Z ##[endgroup]
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.4887136Z [command]/usr/bin/git log -1 --format=%H
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.4909820Z 54abe706b64453e06e93af17a057c4d1ebb2c5be
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.4919540Z ##[group]Removing auth
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.4919828Z Removing SSH command configuration
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.4926179Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.4944651Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.5099605Z Removing HTTP extra header
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.5103454Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.5126287Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.5276702Z Removing includeIf entries pointing to credentials config files
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.5279291Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.5302983Z includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.5304057Z includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.5305035Z includeif.gitdir:/github/workspace/.git.path
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.5305612Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.5309174Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.5326467Z /home/runner/work/_temp/git-credentials-b6e122b0-6c19-477f-b673-0fbdf82b7873.config
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.5333794Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-b6e122b0\-6c19\-477f\-b673\-0fbdf82b7873\.config
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.5364869Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.5382377Z /home/runner/work/_temp/git-credentials-b6e122b0-6c19-477f-b673-0fbdf82b7873.config
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.5388441Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-b6e122b0\-6c19\-477f\-b673\-0fbdf82b7873\.config
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.5413732Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.5431745Z /github/runner_temp/git-credentials-b6e122b0-6c19-477f-b673-0fbdf82b7873.config
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.5436749Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-b6e122b0\-6c19\-477f\-b673\-0fbdf82b7873\.config
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.5465793Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.5484166Z /github/runner_temp/git-credentials-b6e122b0-6c19-477f-b673-0fbdf82b7873.config
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.5489580Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-b6e122b0\-6c19\-477f\-b673\-0fbdf82b7873\.config
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.5512751Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.5658474Z Removing credentials config '/home/runner/work/_temp/git-credentials-b6e122b0-6c19-477f-b673-0fbdf82b7873.config'
+Detect Changes	Run actions/checkout@v7.0.1	2026-11-29T11:08:26.5663921Z ##[endgroup]
+Detect Changes	Detect changes	﻿2026-11-29T11:08:26.5824097Z ##[group]Run node scripts/detect-code-changes.mjs
+Detect Changes	Detect changes	2026-11-29T11:08:26.5824569Z ^[[36;1mnode scripts/detect-code-changes.mjs^[[0m
+Detect Changes	Detect changes	2026-11-29T11:08:27.0181531Z shell: /usr/bin/bash -e {0}
+Detect Changes	Detect changes	2026-11-29T11:08:27.0182187Z env:
+Detect Changes	Detect changes	2026-11-29T11:08:27.0182426Z   GIT_CONFIG_COUNT: 1
+Detect Changes	Detect changes	2026-11-29T11:08:27.0182693Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Detect Changes	Detect changes	2026-11-29T11:08:27.0182988Z   GIT_CONFIG_VALUE_0: main
+Detect Changes	Detect changes	2026-11-29T11:08:27.0183272Z   GITHUB_BASE_SHA: 39662ceb52be4594a5b878df90e0db752d0bc29d
+Detect Changes	Detect changes	2026-11-29T11:08:27.0183612Z   GITHUB_BEFORE_SHA: 
+Detect Changes	Detect changes	2026-11-29T11:08:27.0183856Z   GITHUB_AFTER_SHA: 
+Detect Changes	Detect changes	2026-11-29T11:08:27.0186188Z   GITHUB_TOKEN: ***
+Detect Changes	Detect changes	2026-11-29T11:08:27.0186620Z   GITHUB_WORKFLOW_REF: link-foundation/sensitive-data-sanitizer/.github/workflows/release.yml@refs/pull/248/merge
+Detect Changes	Detect changes	2026-11-29T11:08:27.0187045Z ##[endgroup]
+Detect Changes	Detect changes	2026-11-29T11:08:30.8620077Z Detecting file changes for CI/CD...
+Detect Changes	Detect changes	2026-11-29T11:08:30.8620631Z 
+Detect Changes	Detect changes	2026-11-29T11:08:30.8669381Z Comparing 39662ceb52be4594a5b878df90e0db752d0bc29d to HEAD^2 (full PR diff)
+Detect Changes	Detect changes	2026-11-29T11:08:30.8690509Z Changed files:
+Detect Changes	Detect changes	2026-11-29T11:08:30.8690886Z   .gitkeep
+Detect Changes	Detect changes	2026-11-29T11:08:30.8691013Z 
+Detect Changes	Detect changes	2026-11-29T11:08:30.8694486Z js-changed=false
+Detect Changes	Detect changes	2026-11-29T11:08:30.8694974Z docs-changed=false
+Detect Changes	Detect changes	2026-11-29T11:08:30.8695268Z 
+Detect Changes	Detect changes	2026-11-29T11:08:30.8695462Z Files considered as code changes:
+Detect Changes	Detect changes	2026-11-29T11:08:30.8695840Z   (none)
+Detect Changes	Detect changes	2026-11-29T11:08:30.8696855Z 
+Detect Changes	Detect changes	2026-11-29T11:08:30.8697689Z any-code-changed=false
+Detect Changes	Detect changes	2026-11-29T11:08:30.8697864Z 
+Detect Changes	Detect changes	2026-11-29T11:08:30.8698015Z Change detection completed.
+Detect Changes	Post Run actions/checkout@v7.0.1	﻿2026-11-29T11:08:30.8869537Z Post job cleanup.
+Detect Changes	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:30.9552082Z [command]/usr/bin/git version
+Detect Changes	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:30.9580953Z git version 2.56.1
+Detect Changes	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:30.9604445Z Temporarily overriding HOME='/home/runner/work/_temp/681d02ad-bceb-4ff1-9ac6-cb0593b77fcf' before making global git config changes
+Detect Changes	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:30.9605401Z Adding repository directory to the temporary git global config as a safe directory
+Detect Changes	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:30.9607272Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer
+Detect Changes	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:30.9631418Z Removing SSH command configuration
+Detect Changes	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:30.9635930Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Detect Changes	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:30.9659098Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Detect Changes	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:30.9813118Z Removing HTTP extra header
+Detect Changes	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:30.9817486Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Detect Changes	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:30.9854522Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Detect Changes	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:31.0035672Z Removing includeIf entries pointing to credentials config files
+Detect Changes	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:31.0040374Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Detect Changes	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:31.0061412Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Detect Changes	Complete job	﻿2026-11-29T11:08:31.0362285Z Evaluate and set job outputs
+Detect Changes	Complete job	2026-11-29T11:08:31.0371028Z Set output 'js-changed'
+Detect Changes	Complete job	2026-11-29T11:08:31.0372736Z Set output 'docs-changed'
+Detect Changes	Complete job	2026-11-29T11:08:31.0373419Z Set output 'any-code-changed'
+Detect Changes	Complete job	2026-11-29T11:08:31.0374009Z Cleaning up orphan processes
+Pipeline Status	Set up job	﻿2026-11-29T11:08:36.6483226Z Current runner version: '2.338.2'
+Pipeline Status	Set up job	2026-11-29T11:08:36.6502502Z ##[group]Runner Image Provisioner
+Pipeline Status	Set up job	2026-11-29T11:08:36.6503428Z Hosted Compute Agent
+Pipeline Status	Set up job	2026-11-29T11:08:36.6503984Z Version: 20261111.635
+Pipeline Status	Set up job	2026-11-29T11:08:36.6504543Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Pipeline Status	Set up job	2026-11-29T11:08:36.6505160Z Build Date: 2026-11-11T01:49:01Z
+Pipeline Status	Set up job	2026-11-29T11:08:36.6505721Z Worker ID: {e130b1c8-5dc1-4ea0-b91c-3049cb369cb9}
+Pipeline Status	Set up job	2026-11-29T11:08:36.6506477Z Region: centralus
+Pipeline Status	Set up job	2026-11-29T11:08:36.6506981Z Cloud: Azure
+Pipeline Status	Set up job	2026-11-29T11:08:36.6507432Z ##[endgroup]
+Pipeline Status	Set up job	2026-11-29T11:08:36.6508628Z ##[group]Operating System
+Pipeline Status	Set up job	2026-11-29T11:08:36.6509143Z Ubuntu
+Pipeline Status	Set up job	2026-11-29T11:08:36.6509588Z 24.04.5
+Pipeline Status	Set up job	2026-11-29T11:08:36.6510022Z LTS
+Pipeline Status	Set up job	2026-11-29T11:08:36.6510433Z ##[endgroup]
+Pipeline Status	Set up job	2026-11-29T11:08:36.6510901Z ##[group]Runner Image
+Pipeline Status	Set up job	2026-11-29T11:08:36.6511467Z Image: ubuntu-24.04
+Pipeline Status	Set up job	2026-11-29T11:08:36.6512140Z Version: 20261122.23.1
+Pipeline Status	Set up job	2026-11-29T11:08:36.6513043Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+Pipeline Status	Set up job	2026-11-29T11:08:36.6514423Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+Pipeline Status	Set up job	2026-11-29T11:08:36.6515234Z ##[endgroup]
+Pipeline Status	Set up job	2026-11-29T11:08:36.6516211Z ##[group]GITHUB_TOKEN Permissions
+Pipeline Status	Set up job	2026-11-29T11:08:36.6517864Z Actions: read
+Pipeline Status	Set up job	2026-11-29T11:08:36.6518350Z Contents: read
+Pipeline Status	Set up job	2026-11-29T11:08:36.6518829Z Metadata: read
+Pipeline Status	Set up job	2026-11-29T11:08:36.6519377Z ##[endgroup]
+Pipeline Status	Set up job	2026-11-29T11:08:36.6521233Z Secret source: Actions
+Pipeline Status	Set up job	2026-11-29T11:08:36.6522319Z Cache mode: write
+Pipeline Status	Set up job	2026-11-29T11:08:36.6522986Z Prepare workflow directory
+Pipeline Status	Set up job	2026-11-29T11:08:36.6838002Z Prepare all required actions
+Pipeline Status	Set up job	2026-11-29T11:08:36.6879681Z Getting action download info
+Pipeline Status	Set up job	2026-11-29T11:08:36.9220094Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Pipeline Status	Set up job	2026-11-29T11:08:37.0962487Z Complete job name: Pipeline Status
+Pipeline Status	Run actions/checkout@v7.0.1	﻿2026-11-29T11:08:37.1640312Z ##[group]Run actions/checkout@v7.0.1
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.1641094Z with:
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.1641537Z   persist-credentials: false
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.1642395Z   repository: link-foundation/sensitive-data-sanitizer
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.1645727Z   token: ***
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.1646223Z   ssh-strict: true
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.1646690Z   ssh-user: git
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.1647113Z   clean: true
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.1647593Z   sparse-checkout-cone-mode: true
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.1648108Z   fetch-depth: 1
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.1648545Z   fetch-tags: false
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.1649025Z   show-progress: true
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.1649475Z   lfs: false
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.1649911Z   submodules: false
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.1650362Z   set-safe-directory: true
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.1650906Z   allow-unsafe-pr-checkout: false
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.1651652Z env:
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.1652254Z   GIT_CONFIG_COUNT: 1
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.1652760Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.1653292Z   GIT_CONFIG_VALUE_0: main
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.1653867Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.4030229Z Syncing repository: link-foundation/sensitive-data-sanitizer
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.4033463Z ##[group]Getting Git version info
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.4034848Z Working directory is '/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer'
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.4036876Z [command]/usr/bin/git version
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.4092093Z git version 2.56.1
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.4111527Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.4126942Z Temporarily overriding HOME='/home/runner/work/_temp/1e0b0e34-6372-4c8f-b101-d5bf12df27e8' before making global git config changes
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.4129207Z Adding repository directory to the temporary git global config as a safe directory
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.4133761Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.4175070Z Deleting the contents of '/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer'
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.4178109Z ##[group]Determining repository object format
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.4185334Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.4194793Z ##[group]Initializing the repository
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.4197384Z [command]/usr/bin/git init /home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.4289119Z Initialized empty Git repository in /home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.4304760Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/sensitive-data-sanitizer
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.4343917Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.4346032Z ##[group]Disabling automatic garbage collection
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.4349333Z [command]/usr/bin/git config --local gc.auto 0
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.4395847Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.4397200Z ##[group]Setting up auth
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.4398113Z Removing SSH command configuration
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.4408572Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.4423063Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.4730545Z Removing HTTP extra header
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.4735755Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.4775279Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.4955913Z Removing includeIf entries pointing to credentials config files
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.4960269Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.4987659Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.5149655Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-782d94bd-b34e-4e4e-b567-61fd5fac756f.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.5182995Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path /home/runner/work/_temp/git-credentials-782d94bd-b34e-4e4e-b567-61fd5fac756f.config
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.5209909Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-782d94bd-b34e-4e4e-b567-61fd5fac756f.config
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.5236921Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-782d94bd-b34e-4e4e-b567-61fd5fac756f.config
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.5263913Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-782d94bd-b34e-4e4e-b567-61fd5fac756f.config
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.5289375Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.5290217Z ##[group]Fetching the repository
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:37.5294316Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +54abe706b64453e06e93af17a057c4d1ebb2c5be:refs/remotes/pull/248/merge
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:38.8298128Z From https://github.com/link-foundation/sensitive-data-sanitizer
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:38.8301317Z  * [new ref]         54abe706b64453e06e93af17a057c4d1ebb2c5be -> pull/248/merge
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:38.8306278Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:38.8308204Z ##[group]Determining the checkout info
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:38.8310422Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:38.8311933Z [command]/usr/bin/git sparse-checkout disable
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:38.8359819Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:38.8389558Z ##[group]Checking out the ref
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:38.8391573Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/248/merge
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2108500Z Note: switching to 'refs/remotes/pull/248/merge'.
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2112439Z 
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2114053Z You are in 'detached HEAD' state. You can look around, make experimental
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2114696Z changes and commit them, and you can discard any commits you make in this
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2115216Z state without impacting any branches by switching back to a branch.
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2115569Z 
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2115872Z If you want to create a new branch to retain commits you create, you may
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2116385Z do so (now or later) by using -c with the switch command. Example:
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2116642Z 
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2116856Z   git switch -c <new-branch-name>
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2117065Z 
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2117243Z Or undo this operation with:
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2117463Z 
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2117594Z   git switch -
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2117817Z 
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2118147Z Turn off this advice by setting config variable advice.detachedHead to false
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2118608Z 
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2118964Z HEAD is now at 54abe70 Merge 883f70ce988170e368a4d89133340de62d3bc569 into 39662ceb52be4594a5b878df90e0db752d0bc29d
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2135754Z ##[endgroup]
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2174703Z [command]/usr/bin/git log -1 --format=%H
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2198303Z 54abe706b64453e06e93af17a057c4d1ebb2c5be
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2205673Z ##[group]Removing auth
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2206371Z Removing SSH command configuration
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2209531Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2237320Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2406439Z Removing HTTP extra header
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2410222Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2436298Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2603111Z Removing includeIf entries pointing to credentials config files
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2605418Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2629759Z includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2630874Z includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2631672Z includeif.gitdir:/github/workspace/.git.path
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2632482Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2636808Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2656632Z /home/runner/work/_temp/git-credentials-782d94bd-b34e-4e4e-b567-61fd5fac756f.config
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2666704Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-782d94bd\-b34e\-4e4e\-b567\-61fd5fac756f\.config
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2699076Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2723979Z /home/runner/work/_temp/git-credentials-782d94bd-b34e-4e4e-b567-61fd5fac756f.config
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2732170Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-782d94bd\-b34e\-4e4e\-b567\-61fd5fac756f\.config
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2759388Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2780468Z /github/runner_temp/git-credentials-782d94bd-b34e-4e4e-b567-61fd5fac756f.config
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2786952Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-782d94bd\-b34e\-4e4e\-b567\-61fd5fac756f\.config
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2814849Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2834701Z /github/runner_temp/git-credentials-782d94bd-b34e-4e4e-b567-61fd5fac756f.config
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2841597Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-782d94bd\-b34e\-4e4e\-b567\-61fd5fac756f\.config
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.2869803Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.3030819Z Removing credentials config '/home/runner/work/_temp/git-credentials-782d94bd-b34e-4e4e-b567-61fd5fac756f.config'
+Pipeline Status	Run actions/checkout@v7.0.1	2026-11-29T11:08:39.3039251Z ##[endgroup]
+Pipeline Status	Setup Node.js	﻿2026-11-29T11:08:39.3310615Z Prepare all required actions
+Pipeline Status	Setup Node.js	2026-11-29T11:08:39.3311360Z Getting action download info
+Pipeline Status	Setup Node.js	2026-11-29T11:08:39.4213225Z Download action repository 'actions/setup-node@v7.1.0' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+Pipeline Status	Setup Node.js	2026-11-29T11:08:39.5624473Z ##[group]Run ./.github/actions/setup-node
+Pipeline Status	Setup Node.js	2026-11-29T11:08:39.5624910Z with:
+Pipeline Status	Setup Node.js	2026-11-29T11:08:39.5625236Z env:
+Pipeline Status	Setup Node.js	2026-11-29T11:08:39.5625562Z   GIT_CONFIG_COUNT: 1
+Pipeline Status	Setup Node.js	2026-11-29T11:08:39.5625898Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Pipeline Status	Setup Node.js	2026-11-29T11:08:39.5626231Z   GIT_CONFIG_VALUE_0: main
+Pipeline Status	Setup Node.js	2026-11-29T11:08:39.5626573Z ##[endgroup]
+Pipeline Status	Setup Node.js	2026-11-29T11:08:39.5680824Z ##[start-action display=Run actions/setup-node@v7.1.0;id=__self.__actions_setup-node]
+Pipeline Status	Setup Node.js	2026-11-29T11:08:39.5766788Z ##[group]Run actions/setup-node@v7.1.0
+Pipeline Status	Setup Node.js	2026-11-29T11:08:39.5767176Z with:
+Pipeline Status	Setup Node.js	2026-11-29T11:08:39.5767503Z   node-version-file: .nvmrc
+Pipeline Status	Setup Node.js	2026-11-29T11:08:39.5767871Z   package-manager-cache: false
+Pipeline Status	Setup Node.js	2026-11-29T11:08:39.5768256Z   check-latest: false
+Pipeline Status	Setup Node.js	2026-11-29T11:08:39.5770277Z   token: ***
+Pipeline Status	Setup Node.js	2026-11-29T11:08:39.5770681Z env:
+Pipeline Status	Setup Node.js	2026-11-29T11:08:39.5770990Z   GIT_CONFIG_COUNT: 1
+Pipeline Status	Setup Node.js	2026-11-29T11:08:39.5771315Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Pipeline Status	Setup Node.js	2026-11-29T11:08:39.5771679Z   GIT_CONFIG_VALUE_0: main
+Pipeline Status	Setup Node.js	2026-11-29T11:08:39.5772110Z ##[endgroup]
+Pipeline Status	Setup Node.js	2026-11-29T11:08:39.6875564Z Node version file is not JSON file
+Pipeline Status	Setup Node.js	2026-11-29T11:08:39.6881113Z Node version file is not TOML file
+Pipeline Status	Setup Node.js	2026-11-29T11:08:39.6890455Z Resolved .nvmrc as 26.13.1
+Pipeline Status	Setup Node.js	2026-11-29T11:08:39.6902024Z Found in cache @ /opt/hostedtoolcache/node/26.13.1/x64
+Pipeline Status	Setup Node.js	2026-11-29T11:08:40.5946225Z ##[group]Environment details
+Pipeline Status	Setup Node.js	2026-11-29T11:08:42.5010705Z node: v26.13.1
+Pipeline Status	Setup Node.js	2026-11-29T11:08:42.5011156Z npm: 11.20.0
+Pipeline Status	Setup Node.js	2026-11-29T11:08:42.5011716Z yarn: 1.22.22
+Pipeline Status	Setup Node.js	2026-11-29T11:08:42.5012616Z ##[endgroup]
+Pipeline Status	Setup Node.js	2026-11-29T11:08:42.5089657Z ##[end-action id=__self.__actions_setup-node;outcome=success;conclusion=success;duration_ms=2940]
+Pipeline Status	Setup Node.js	2026-11-29T11:08:42.5093303Z ##[start-action display=Install reviewed npm;id=__self.__run]
+Pipeline Status	Setup Node.js	2026-11-29T11:08:42.5134747Z ##[group]Run bash scripts/run-with-budget-warning.sh 120 "Reviewed npm install" bash scripts/install-reviewed-npm.sh 12.2.3
+Pipeline Status	Setup Node.js	2026-11-29T11:08:42.5135659Z ^[[36;1mbash scripts/run-with-budget-warning.sh 120 "Reviewed npm install" bash scripts/install-reviewed-npm.sh 12.2.3^[[0m
+Pipeline Status	Setup Node.js	2026-11-29T11:08:42.5168704Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Pipeline Status	Setup Node.js	2026-11-29T11:08:42.5169091Z env:
+Pipeline Status	Setup Node.js	2026-11-29T11:08:42.5169376Z   GIT_CONFIG_COUNT: 1
+Pipeline Status	Setup Node.js	2026-11-29T11:08:42.5169670Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Pipeline Status	Setup Node.js	2026-11-29T11:08:42.5170002Z   GIT_CONFIG_VALUE_0: main
+Pipeline Status	Setup Node.js	2026-11-29T11:08:42.5170289Z ##[endgroup]
+Pipeline Status	Setup Node.js	2026-11-29T11:08:42.5434210Z Running Reviewed npm install with a 120s budget (warning at 84s).
+Pipeline Status	Setup Node.js	2026-11-29T11:08:47.6128550Z 
+Pipeline Status	Setup Node.js	2026-11-29T11:08:47.6130331Z removed 8 packages, and changed 77 packages in 4s
+Pipeline Status	Setup Node.js	2026-11-29T11:08:47.6131490Z npm 12.2.3 is in effect for top-level and nested npm commands.
+Pipeline Status	Setup Node.js	2026-11-29T11:08:47.6180144Z Reviewed npm install finished in 5s of its 120s budget (exit 0).
+Pipeline Status	Setup Node.js	2026-11-29T11:08:47.6203156Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=5110]
+Pipeline Status	Setup Node.js	2026-11-29T11:08:47.6205916Z ##[start-action display=Enable npm debug logging;id=__self.__run_2]
+Pipeline Status	Setup Node.js	2026-11-29T11:08:47.6218439Z ##[end-action id=__self.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+Pipeline Status	Setup Node.js	2026-11-29T11:08:47.6220999Z ##[start-action display=Restore requested package cache with current npm;id=__self.__actions_setup-node_2]
+Pipeline Status	Setup Node.js	2026-11-29T11:08:47.6229357Z ##[end-action id=__self.__actions_setup-node_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+Pipeline Status	Fail the run when a required job was cancelled or failed	﻿2026-11-29T11:08:47.6308268Z ##[group]Run bash scripts/check-pipeline-status.sh
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-11-29T11:08:47.6308685Z ^[[36;1mbash scripts/check-pipeline-status.sh^[[0m
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-11-29T11:08:47.6334161Z shell: /usr/bin/bash -e {0}
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-11-29T11:08:47.6334460Z env:
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-11-29T11:08:47.6334815Z   GIT_CONFIG_COUNT: 1
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-11-29T11:08:47.6335102Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-11-29T11:08:47.6335472Z   GIT_CONFIG_VALUE_0: main
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-11-29T11:08:47.6338070Z   NEEDS_JSON: {
+Pipeline Status	Fail the run when a required job was cancelled or failed	  "detect-changes": {
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "result": "success",
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "outputs": {
+Pipeline Status	Fail the run when a required job was cancelled or failed	      "js-changed": "false",
+Pipeline Status	Fail the run when a required job was cancelled or failed	      "docs-changed": "false",
+Pipeline Status	Fail the run when a required job was cancelled or failed	      "any-code-changed": "false"
+Pipeline Status	Fail the run when a required job was cancelled or failed	    }
+Pipeline Status	Fail the run when a required job was cancelled or failed	  },
+Pipeline Status	Fail the run when a required job was cancelled or failed	  "test-compilation": {
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "result": "skipped",
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "outputs": {}
+Pipeline Status	Fail the run when a required job was cancelled or failed	  },
+Pipeline Status	Fail the run when a required job was cancelled or failed	  "check-file-line-limits": {
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "result": "skipped",
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "outputs": {}
+Pipeline Status	Fail the run when a required job was cancelled or failed	  },
+Pipeline Status	Fail the run when a required job was cancelled or failed	  "version-check": {
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "result": "success",
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "outputs": {}
+Pipeline Status	Fail the run when a required job was cancelled or failed	  },
+Pipeline Status	Fail the run when a required job was cancelled or failed	  "changeset-check": {
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "result": "skipped",
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "outputs": {}
+Pipeline Status	Fail the run when a required job was cancelled or failed	  },
+Pipeline Status	Fail the run when a required job was cancelled or failed	  "lint": {
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "result": "skipped",
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "outputs": {}
+Pipeline Status	Fail the run when a required job was cancelled or failed	  },
+Pipeline Status	Fail the run when a required job was cancelled or failed	  "test-matrix": {
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "result": "skipped",
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "outputs": {}
+Pipeline Status	Fail the run when a required job was cancelled or failed	  },
+Pipeline Status	Fail the run when a required job was cancelled or failed	  "test": {
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "result": "skipped",
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "outputs": {}
+Pipeline Status	Fail the run when a required job was cancelled or failed	  },
+Pipeline Status	Fail the run when a required job was cancelled or failed	  "session-publication": {
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "result": "skipped",
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "outputs": {}
+Pipeline Status	Fail the run when a required job was cancelled or failed	  },
+Pipeline Status	Fail the run when a required job was cancelled or failed	  "docker-build": {
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "result": "skipped",
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "outputs": {}
+Pipeline Status	Fail the run when a required job was cancelled or failed	  },
+Pipeline Status	Fail the run when a required job was cancelled or failed	  "docker-publish-config": {
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "result": "skipped",
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "outputs": {}
+Pipeline Status	Fail the run when a required job was cancelled or failed	  },
+Pipeline Status	Fail the run when a required job was cancelled or failed	  "docker-publish-build": {
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "result": "skipped",
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "outputs": {}
+Pipeline Status	Fail the run when a required job was cancelled or failed	  },
+Pipeline Status	Fail the run when a required job was cancelled or failed	  "validate-docs": {
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "result": "skipped",
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "outputs": {}
+Pipeline Status	Fail the run when a required job was cancelled or failed	  },
+Pipeline Status	Fail the run when a required job was cancelled or failed	  "release-preflight": {
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "result": "success",
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "outputs": {}
+Pipeline Status	Fail the run when a required job was cancelled or failed	  },
+Pipeline Status	Fail the run when a required job was cancelled or failed	  "release": {
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "result": "skipped",
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "outputs": {}
+Pipeline Status	Fail the run when a required job was cancelled or failed	  },
+Pipeline Status	Fail the run when a required job was cancelled or failed	  "instant-release": {
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "result": "skipped",
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "outputs": {}
+Pipeline Status	Fail the run when a required job was cancelled or failed	  },
+Pipeline Status	Fail the run when a required job was cancelled or failed	  "docker-publish": {
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "result": "skipped",
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "outputs": {}
+Pipeline Status	Fail the run when a required job was cancelled or failed	  },
+Pipeline Status	Fail the run when a required job was cancelled or failed	  "changeset-pr": {
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "result": "skipped",
+Pipeline Status	Fail the run when a required job was cancelled or failed	    "outputs": {}
+Pipeline Status	Fail the run when a required job was cancelled or failed	  }
+Pipeline Status	Fail the run when a required job was cancelled or failed	}
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-11-29T11:08:47.6341031Z   RUN_SHA: 883f70ce988170e368a4d89133340de62d3bc569
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-11-29T11:08:47.6343391Z   GH_TOKEN: ***
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-11-29T11:08:47.6343679Z   HEAD_REF: refs/pull/248/head
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-11-29T11:08:47.6343966Z ##[endgroup]
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-11-29T11:08:47.6891574Z Failed jobs:    <none>
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-11-29T11:08:47.6892319Z Cancelled jobs: <none>
+Pipeline Status	Fail the run when a required job was cancelled or failed	2026-11-29T11:08:47.6892918Z All required jobs succeeded or were legitimately skipped.
+Pipeline Status	Post Setup Node.js	﻿2026-11-29T11:08:47.6987399Z Post job cleanup.
+Pipeline Status	Post Setup Node.js	2026-11-29T11:08:47.6991193Z ##[start-action display=Run actions/setup-node@v7.1.0;id=__6ae84d50-9ba0-472e-beef-7d16dfe6f267.__actions_setup-node]
+Pipeline Status	Post Setup Node.js	2026-11-29T11:08:47.7048636Z Post job cleanup.
+Pipeline Status	Post Setup Node.js	2026-11-29T11:08:47.8017110Z ##[end-action id=__6ae84d50-9ba0-472e-beef-7d16dfe6f267.__actions_setup-node;outcome=success;conclusion=success;duration_ms=102]
+Pipeline Status	Post Run actions/checkout@v7.0.1	﻿2026-11-29T11:08:47.8102798Z Post job cleanup.
+Pipeline Status	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:47.8902512Z [command]/usr/bin/git version
+Pipeline Status	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:47.8932694Z git version 2.56.1
+Pipeline Status	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:47.8955376Z Temporarily overriding HOME='/home/runner/work/_temp/f36e2013-8acd-40a9-aea8-870a24f5be98' before making global git config changes
+Pipeline Status	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:47.8956553Z Adding repository directory to the temporary git global config as a safe directory
+Pipeline Status	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:47.8959878Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer
+Pipeline Status	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:47.8987123Z Removing SSH command configuration
+Pipeline Status	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:47.8992443Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Pipeline Status	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:47.9023232Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Pipeline Status	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:47.9208064Z Removing HTTP extra header
+Pipeline Status	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:47.9213746Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Pipeline Status	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:47.9258355Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Pipeline Status	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:47.9449091Z Removing includeIf entries pointing to credentials config files
+Pipeline Status	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:47.9455279Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Pipeline Status	Post Run actions/checkout@v7.0.1	2026-11-29T11:08:47.9478513Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Pipeline Status	Complete job	﻿2026-11-29T11:08:47.9825585Z Cleaning up orphan processes

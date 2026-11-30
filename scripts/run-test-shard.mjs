@@ -4,6 +4,18 @@ import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+const issue172EngineFiles = [
+  'sanitizer-issue-172-async-engine.test.js',
+  'sanitizer-issue-172-file.test.js',
+  'sanitizer-issue-172-sync-engine.test.js',
+];
+const standaloneMacNodeFiles = [
+  ...issue172EngineFiles,
+  'sanitizer-issue-172.test.js',
+  'sanitizer-jsonl-stream.test.js',
+  'sanitizer-cli.test.js',
+];
+
 export function selectTests(files, shard) {
   const match = /^([1-9]\d*)\/([1-9]\d*)$/.exec(shard);
   if (!match || Number(match[1]) > Number(match[2])) {
@@ -12,25 +24,23 @@ export function selectTests(files, shard) {
     );
   }
   const [, index, count] = match.map(Number);
-  // Seed separate shards with the measured heavy suites. Merely sorting all
-  // filenames can colocate these whenever another test is added. They are
-  // dealt round-robin in this order: the six heaviest first, then the rest
-  // lightest first, so that with six shards (macOS Intel) the heaviest
-  // shares its job with the lightest. The engine tests also stay apart in
-  // separate macOS Node.js shards to bound competition for CPU time.
+  // Seed the six macOS Intel shards with these slow files before assigning
+  // the rest, so new tests cannot move the slowest files onto the same job.
+  // See the issue 243 CI logs for the Node.js shard that hit its deadline.
   const expensive = [
-    'sanitizer-issue-172-async-engine.test.js', // up to 59 s on macOS Node.js
-    'sanitizer-issue-172-file.test.js', // 43 s
-    'sanitizer-issue-172-sync-engine.test.js', // up to 29 s on macOS Node.js
-    'run-with-budget-warning.test.js', // 32 s
-    'release-preflight.test.js', // 26 s
-    'sanitizer-issue-170.test.js', // 26 s
-    'sanitizer-issue-128-evidence.test.js', // 24 s
-    'pr-guards.test.js', // 15 s
-    'detect-code-changes.test.js', // 15 s
-    'release-api-integrity.test.js', // 18 s
-    'sanitizer-jsonl-stream.test.js', // 21 s
-    'sanitizer-issue-172.test.js', // 24 s
+    ...issue172EngineFiles,
+    'sanitizer-issue-170.test.js',
+    'sanitizer-issue-220.test.js',
+    'sanitizer-issue-36.test.js',
+    'sanitizer-jsonl-stream.test.js',
+    'pr-guards.test.js',
+    'release-api-integrity.test.js',
+    'release-preflight.test.js',
+    'run-with-budget-warning.test.js',
+    'sanitizer-issue-172.test.js',
+    'sanitizer-issue-50.test.js',
+    'detect-code-changes.test.js',
+    'sanitizer-issue-128-evidence.test.js',
   ];
   const tests = files.filter((file) => file.endsWith('.test.js')).sort();
   const ordered = [
@@ -61,17 +71,49 @@ export function testCommand(
   return [runtime, [...options[runtime], ...files]];
 }
 
+export function testBatches(
+  runtime,
+  files,
+  platform = process.platform,
+  arch = process.arch
+) {
+  if (runtime !== 'node' || platform !== 'darwin' || arch !== 'x64') {
+    return [files];
+  }
+  // Large-input scans and the CLI subprocess suite have reached the Node 22
+  // file limit when other tests shared the macOS Intel job. Run these files
+  // alone within the shard and leave the other files in one parallel batch.
+  const standalone = new Set(
+    standaloneMacNodeFiles.map((file) => `tests/${file}`)
+  );
+  const batches = files
+    .filter((file) => standalone.has(file))
+    .map((file) => [file]);
+  const remaining = files.filter((file) => !standalone.has(file));
+  if (remaining.length || !batches.length) {
+    batches.push(remaining);
+  }
+  return batches;
+}
+
 if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(resolve(process.argv[1])).href
 ) {
   const [runtime, shard] = process.argv.slice(2);
   const files = selectTests(readdirSync('tests'), shard);
-  const [command, args] = testCommand(runtime, files);
-  console.log(`Running ${runtime} shard ${shard}: ${files.length} test files`);
-  const result = spawnSync(command, args, { stdio: 'inherit' });
-  if (result.error) {
-    console.error(result.error.message);
+  const batches = testBatches(runtime, files);
+  console.log(
+    `Running ${runtime} shard ${shard}: ${files.length} test files in ${batches.length} invocation(s)`
+  );
+  for (const batch of batches) {
+    const [command, args] = testCommand(runtime, batch);
+    const result = spawnSync(command, args, { stdio: 'inherit' });
+    if (result.error) {
+      console.error(result.error.message);
+    }
+    if (result.status !== 0) {
+      process.exitCode = result.status ?? 1;
+    }
   }
-  process.exitCode = result.status ?? 1;
 }

@@ -1,6 +1,7 @@
 import { labels } from './rules.js';
 import { escapePattern, REDACTED } from './detection.js';
 import { flatRegExp, unicodeRun } from './unicode-runs.js';
+import { matchCandidateLines } from './candidate-lines.js';
 // Value checks; their loops stay flat on long values (#172).
 const firstToken = flatRegExp(/^[^\s]+/u);
 const emailValue = flatRegExp(/^[^\s@]+@[^\s@]+\.[\p{L}]{2,63}$/u);
@@ -85,8 +86,9 @@ const rocket = `=>(?=[ \\t]*\\\\*["'])`;
 // A qualifier such as "for staging" stays on one logical line: it never
 // crosses an escaped line break, an escape sequence or an enclosing quote.
 // Verbs are whole words, so "request" does not end in the verb "est".
+const credentialVerb = `(?<![\\p{L}\\p{N}_])(?:${verbs})(?![\\p{L}\\p{N}_])`;
 const credentialPrefix = new RegExp(
-  `(?<![\\p{L}\\p{N}_])(?:\\\\*["'])?(${key})(?![\\p{L}\\p{N}_])(?:\\\\*["'])?(?:[ \\t]+(?:от|для|к|for|de|du|del)[ \\t]+[^:=\\r\\n"\\\\]{1,64})?[ \\t]*(${rocket}|[:=：]|(?<![\\p{L}\\p{N}_])(?:${verbs})(?![\\p{L}\\p{N}_]))[ \\t]*`,
+  `(?<![\\p{L}\\p{N}_])(?:\\\\*["'])?(${key})(?![\\p{L}\\p{N}_])(?:\\\\*["'])?(?:[ \\t]+(?:от|для|к|for|de|du|del)[ \\t]+[^:=\\r\\n"\\\\]{1,64})?[ \\t]*(${rocket}|[:=：]|${credentialVerb})[ \\t]*`,
   'giu'
 );
 // camelCase and PascalCase keys (`clientSecret`, `secretKey`, `dbPassword`,
@@ -726,23 +728,13 @@ const element = (name) =>
 const xmlElement = new RegExp(element(key), 'giu');
 const camelElement = new RegExp(element(camelKey), 'gu');
 
-// Assignment prefixes stay on one physical line. Avoid trying the complex key
-// patterns at every separator on unrelated lines such as a long opaque blob.
-function* credentialPrefixes(text, prefix) {
-  for (const line of text.matchAll(/[^\r\n]+/g)) {
-    if (credentialHint.test(line[0])) {
-      for (const match of line[0].matchAll(prefix)) {
-        match.index += line.index;
-        yield match;
-      }
-    }
-  }
-}
+const credentialMarker = new RegExp(`[:=：]|${credentialVerb}`, 'iu');
 
 function detectCredentials(text, emit) {
   const details = { category: 'credential', type: 'SECRET', rule: 'context' };
   for (const prefix of [credentialPrefix, camelPrefix]) {
-    for (const match of credentialPrefixes(text, prefix)) {
+    // Neither credential prefix can cross a line break.
+    for (const match of matchCandidateLines(text, prefix, credentialMarker)) {
       // URL user info is handled by the format detector.
       if (
         /:\/\/$/.test(text.slice(Math.max(0, match.index - 3), match.index))

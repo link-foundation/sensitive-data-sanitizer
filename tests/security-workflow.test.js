@@ -56,7 +56,7 @@ describe('security workflow', () => {
 
     expect(codeql).toContain('    timeout-minutes: 30');
     expect(codeql).toContain(
-      '      group: check-${{ github.workflow }}-${{ github.ref }}-codeql-${{ matrix.language }}\n      cancel-in-progress: true'
+      "      group: check-${{ github.workflow }}-${{ github.ref }}-codeql-${{ matrix.language }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || github.run_id }}"
     );
     expect(codeql).toContain(
       '        language: [javascript-typescript, actions, python]'
@@ -68,6 +68,24 @@ describe('security workflow', () => {
     expect(codeql).toContain('languages: ${{ matrix.language }}');
     expect(codeql).toMatch(pinnedUses('github/codeql-action/autobuild'));
     expect(codeql).toMatch(pinnedUses('github/codeql-action/analyze'));
+  });
+
+  it('uses the pinned, CodeQL-supported Python runtime for Python extraction', () => {
+    const codeql = getJobBlock('codeql');
+    const pythonSetup = codeql.slice(
+      codeql.indexOf('      - name: Set up Python for CodeQL'),
+      codeql.indexOf('      - name: Initialize CodeQL')
+    );
+
+    expect(pythonSetup).toContain("if: matrix.language == 'python'");
+    expect(pythonSetup).toMatch(pinnedUses('actions/setup-python'));
+    expect(pythonSetup).toContain(
+      'python-version-file: experiments/benchmark/.python-version'
+    );
+    expect(codeql).toContain("LGTM_PYTHON_SETUP_VERSION: '3'");
+    expect(codeql).toContain(
+      'CODEQL_EXTRACTOR_PYTHON_OPTION_PYTHON_EXECUTABLE_NAME: python3'
+    );
   });
 
   it('rejects high-severity dependency changes only on pull requests', () => {
@@ -82,7 +100,7 @@ describe('security workflow', () => {
     );
     expect(dependencyReview).toContain('    timeout-minutes: 10');
     expect(dependencyReview).toContain(
-      '      group: check-${{ github.workflow }}-${{ github.ref }}-dependency-review\n      cancel-in-progress: true'
+      "cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}"
     );
     expect(dependencyReview).toContain('      pull-requests: write');
     expect(dependencyReview).toMatch(

@@ -74,8 +74,12 @@ describe('CLI languages and Links Notation', () => {
     const nested = `${'(a: '.repeat(33)}1${')'.repeat(33)}`;
     const unicode = '(o: (key "é"))';
     for (const [text, maxBytes] of [
+      ['  \n', 4096],
       [encodeCompact({ obj: { key: 'value' } }), 4096],
       ['(o: (key first) (key second))', 4096],
+      ['(o: (items (a: (o: (key first) ("key" second)))))', 4096],
+      ['(\n  key first\n  (escaped "k%65y") second\n)', 4096],
+      ['(o: ((escaped "k%65y") first) (key second))', 4096],
       [`(o: (key ${nested}))`, 4096],
       [unicode, unicode.length],
     ]) {
@@ -88,6 +92,16 @@ describe('CLI languages and Links Notation', () => {
       expect(code).toBe('ERR_CONFIG');
     }
     expect(decodeLinoObject(unicode, 4096)).toEqual({ key: 'é' });
+    const plain = decodeLinoObject('(o: (__proto__ (o: (key value))))', 4096);
+    expect(Object.getPrototypeOf(plain)).toBe(Object.prototype);
+    expect(Object.hasOwn(plain, '__proto__')).toBe(true);
+    expect(plain.__proto__).toEqual({ key: 'value' });
+    expect(decodeLinoObject('(o: (items (a: (a b) (a b))))', 4096)).toEqual({
+      items: [
+        ['a', 'b'],
+        ['a', 'b'],
+      ],
+    });
   });
 
   it('provides localized help and diagnostics in the four requested languages', async () => {

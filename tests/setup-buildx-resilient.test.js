@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'test-anywhere';
+import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { pinnedRef } from './helpers/action-pins.js';
@@ -41,5 +42,40 @@ describe('upstream Buildx retries and registry fallback', () => {
       expect(step.env.RUNNER_DEBUG).toContain("inputs.verbose == 'true'");
       expect(step.env.RUNNER_DEBUG).toContain('env.RUNNER_DEBUG');
     }
+  });
+
+  it('logs injected outages without annotating them as real failures', () => {
+    const fixture = 'experiments/issue-102/buildx-fixture-annotations.cjs';
+    const workflow = parse(
+      readFileSync('.github/workflows/workflows.yml', 'utf8')
+    );
+    const exercise = workflow.jobs['buildx-resilience'].steps.find(
+      (step) => step.id === 'buildx'
+    );
+    expect(exercise.env.NODE_OPTIONS).toContain(`/${fixture}`);
+    expect(exercise.uses).toBe('./.github/actions/setup-buildx-resilient');
+    const simulated = [
+      '500 Internal Server Error: simulated canonical registry outage',
+      '502 Bad Gateway: simulated mirror outage',
+    ];
+    const real =
+      '::error::500 Internal Server Error: registry authentication failed';
+    const commands = [
+      ...simulated.map((message) => `::error::${message}`),
+      real,
+    ];
+    const child = spawnSync(
+      'node',
+      [
+        '--require',
+        `./${fixture}`,
+        '-e',
+        'process.stdout.write(process.argv[1]); process.stdout.write(process.argv[2]); process.stdout.write(process.argv[3]); process.exitCode = 1',
+        ...commands.map((command) => `${command}\n`),
+      ],
+      { encoding: 'utf8' }
+    );
+    expect(child.status).toBe(1);
+    expect(child.stdout.trim().split('\n')).toEqual([...simulated, real]);
   });
 });

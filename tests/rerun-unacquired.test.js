@@ -59,7 +59,7 @@ function runRoutes({
 }) {
   return {
     'GET /repos/owner/repo/actions/runs/100': current,
-    'GET /repos/owner/repo/actions/workflows/7/runs?branch=main&event=push&per_page=1':
+    'GET /repos/owner/repo/actions/workflows/7/runs?branch=feature&event=pull_request&per_page=1':
       { workflow_runs: latest },
     'GET /repos/owner/repo/actions/runs/100/attempts/1/jobs?per_page=100&page=1':
       { total_count: jobs.length, jobs },
@@ -206,12 +206,25 @@ describe('rerun of runs that never got a runner', () => {
     expect(calls).not.toContain(RERUN);
   });
 
-  it('does not rerun a run a newer run of the branch supersedes', async () => {
+  it('does not rerun a pull request run superseded by another PR run', async () => {
     const { result, calls } = await decide(
-      runRoutes({ jobs: [notAcquired], latest: [{ id: 101 }] })
+      runRoutes({ jobs: [notAcquired], latest: [{ id: 101 }] }),
+      { ...RUN, event: 'pull_request', head_branch: 'feature' }
     );
-    expect(result.reason).toMatch(/newer run 101 of main supersedes it/);
+    expect(result.reason).toMatch(/newer run 101 of feature supersedes it/);
     expect(calls).not.toContain(RERUN);
+  });
+
+  it('retries infrastructure failures independently on push and manual runs', async () => {
+    for (const event of ['push', 'schedule', 'workflow_dispatch']) {
+      const { result, calls } = await decide(
+        runRoutes({ jobs: [notAcquired], latest: [{ id: 101 }] }),
+        { ...RUN, event }
+      );
+      expect(result.action).toBe('rerun');
+      expect(calls).toContain(RERUN);
+      expect(calls.some((call) => call.includes('/workflows/'))).toBe(false);
+    }
   });
 
   it('reruns a later attempt that again found no runner', async () => {

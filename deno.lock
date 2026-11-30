@@ -19,7 +19,7 @@
     "npm:links-notation@0.32.0": "0.32.0",
     "npm:lino-arguments@0.4.1": "0.4.1",
     "npm:lino-i18n@0.6.1": "0.6.1_eslint@10.16.0",
-    "npm:lino-objects-codec@1.2.0": "1.2.0",
+    "npm:lino-objects-codec@0.9.6": "0.9.6",
     "npm:lint-staged@^17.6.3": "17.6.3",
     "npm:mrz@^5.0.2": "5.0.2",
     "npm:playwright@1.65.1": "1.65.1",
@@ -1260,8 +1260,8 @@
       ],
       "bin": true
     },
-    "lino-objects-codec@1.2.0": {
-      "integrity": "sha512-uAVQGue/lV98JRY570U7eZtVYnoU2KX2zHNvxcVteyFBGjP1fnfs3DPAFFoQqMfQ956tz+0ydqCQnTL4mhsBOg==",
+    "lino-objects-codec@0.9.6": {
+      "integrity": "sha512-KyZX1jkGQlmyN/8lwuUBhmZFXW0c7SR43qJaAzTiMG+rMhxXBMq4fpr7nIlCe5HiuP1eKCZ+k+5ax19KbPzrAA==",
       "dependencies": [
         "links-notation@0.31.8"
       ]
@@ -1694,7 +1694,7 @@
         "npm:links-notation@0.32.0",
         "npm:lino-arguments@0.4.1",
         "npm:lino-i18n@0.6.1",
-        "npm:lino-objects-codec@1.2.0",
+        "npm:lino-objects-codec@0.9.6",
         "npm:lint-staged@^17.6.3",
         "npm:mrz@^5.0.2",
         "npm:playwright@1.65.1",

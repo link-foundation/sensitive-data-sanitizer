@@ -1,0 +1,220 @@
+Rerun jobs that never got a runner	Set up job	﻿2026-11-29T10:53:50.5082071Z Current runner version: '2.338.2'
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5111271Z ##[group]Runner Image Provisioner
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5112285Z Hosted Compute Agent
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5113018Z Version: 20261111.635
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5114194Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5115137Z Build Date: 2026-11-11T01:49:01Z
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5115967Z Worker ID: {b058e66f-c836-4ee4-abf0-64cd831bed91}
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5116871Z Region: westus2
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5117526Z Cloud: Azure
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5118331Z ##[endgroup]
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5119938Z ##[group]Operating System
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5120711Z Ubuntu
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5121437Z 24.04.5
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5122055Z LTS
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5122709Z ##[endgroup]
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5123657Z ##[group]Runner Image
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5124485Z Image: ubuntu-24.04
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5125232Z Version: 20261122.23.1
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5126388Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5128298Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5129401Z ##[endgroup]
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5130860Z ##[group]GITHUB_TOKEN Permissions
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5132848Z Actions: write
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5134034Z Checks: read
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5134749Z Contents: read
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5135515Z Metadata: read
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5136207Z ##[endgroup]
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5138355Z Secret source: Actions
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5139612Z Cache mode: write
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5140411Z Prepare workflow directory
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5551451Z Prepare all required actions
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.5601113Z Getting action download info
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:50.8849452Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Rerun jobs that never got a runner	Set up job	2026-11-29T10:53:51.1390627Z Complete job name: Rerun jobs that never got a runner
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	﻿2026-11-29T10:53:51.2265000Z ##[group]Run actions/checkout@v7.0.1
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.2266023Z with:
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.2266550Z   persist-credentials: false
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.2267238Z   repository: link-foundation/sensitive-data-sanitizer
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.2271461Z   token: ***
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.2271975Z   ssh-strict: true
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.2272487Z   ssh-user: git
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.2272981Z   clean: true
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.2273710Z   sparse-checkout-cone-mode: true
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.2274320Z   fetch-depth: 1
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.2274820Z   fetch-tags: false
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.2275327Z   show-progress: true
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.2275941Z   lfs: false
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.2276483Z   submodules: false
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.2277008Z   set-safe-directory: true
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.2277745Z   allow-unsafe-pr-checkout: false
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.2278793Z env:
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.2279293Z   GIT_CONFIG_COUNT: 1
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.2279857Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.2280486Z   GIT_CONFIG_VALUE_0: main
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.2281188Z ##[endgroup]
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.7361718Z Syncing repository: link-foundation/sensitive-data-sanitizer
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.7364701Z ##[group]Getting Git version info
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.7365894Z Working directory is '/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer'
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.7367829Z [command]/usr/bin/git version
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.7487961Z git version 2.56.1
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.7511489Z ##[endgroup]
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.7525427Z Temporarily overriding HOME='/home/runner/work/_temp/fcaf6711-ec23-49e1-b386-6a2f87415a08' before making global git config changes
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.7528169Z Adding repository directory to the temporary git global config as a safe directory
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.7533995Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.7595682Z Deleting the contents of '/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer'
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.7599745Z ##[group]Determining repository object format
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.7602033Z ##[endgroup]
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.7604117Z ##[group]Initializing the repository
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.7608169Z [command]/usr/bin/git init /home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.7844261Z Initialized empty Git repository in /home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.7857497Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/sensitive-data-sanitizer
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.7923938Z ##[endgroup]
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.7924914Z ##[group]Disabling automatic garbage collection
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.7927515Z [command]/usr/bin/git config --local gc.auto 0
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.7973066Z ##[endgroup]
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.7974683Z ##[group]Setting up auth
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.7975356Z Removing SSH command configuration
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.7981826Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.8030186Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.8505253Z Removing HTTP extra header
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.8511291Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.8558209Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.8803081Z Removing includeIf entries pointing to credentials config files
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.8809192Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.8856983Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.9107235Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-b3a78fa4-e493-4a12-8d0e-be128f8afc8d.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.9158417Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path /home/runner/work/_temp/git-credentials-b3a78fa4-e493-4a12-8d0e-be128f8afc8d.config
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.9203695Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-b3a78fa4-e493-4a12-8d0e-be128f8afc8d.config
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.9248793Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-b3a78fa4-e493-4a12-8d0e-be128f8afc8d.config
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.9292237Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-b3a78fa4-e493-4a12-8d0e-be128f8afc8d.config
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.9334014Z ##[endgroup]
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.9334896Z ##[group]Fetching the repository
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:51.9340312Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +39662ceb52be4594a5b878df90e0db752d0bc29d:refs/remotes/origin/main
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.1520555Z From https://github.com/link-foundation/sensitive-data-sanitizer
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.1521940Z  * [new ref]         39662ceb52be4594a5b878df90e0db752d0bc29d -> origin/main
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.1554969Z [command]/usr/bin/git branch --list --remote origin/main
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.1587952Z   origin/main
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.1601941Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.1646203Z 39662ceb52be4594a5b878df90e0db752d0bc29d
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.1663872Z ##[endgroup]
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.1665431Z ##[group]Determining the checkout info
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.1667228Z ##[endgroup]
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.1668313Z [command]/usr/bin/git sparse-checkout disable
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.1750078Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.1795572Z ##[group]Checking out the ref
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.1799228Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.5977347Z Reset branch 'main'
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.5980959Z branch 'main' set up to track 'origin/main'.
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.6027204Z ##[endgroup]
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.6085943Z [command]/usr/bin/git log -1 --format=%H
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.6124091Z 39662ceb52be4594a5b878df90e0db752d0bc29d
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.6134256Z ##[group]Removing auth
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.6134752Z Removing SSH command configuration
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.6138625Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.6183926Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.6431951Z Removing HTTP extra header
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.6436175Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.6480660Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.6724206Z Removing includeIf entries pointing to credentials config files
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.6728690Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.6779135Z includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.6780994Z includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.6782703Z includeif.gitdir:/github/workspace/.git.path
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.6784421Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.6794603Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.6831842Z /home/runner/work/_temp/git-credentials-b3a78fa4-e493-4a12-8d0e-be128f8afc8d.config
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.6843867Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-b3a78fa4\-e493\-4a12\-8d0e\-be128f8afc8d\.config
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.6892044Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.6929335Z /home/runner/work/_temp/git-credentials-b3a78fa4-e493-4a12-8d0e-be128f8afc8d.config
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.6940716Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-b3a78fa4\-e493\-4a12\-8d0e\-be128f8afc8d\.config
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.6986729Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.7022992Z /github/runner_temp/git-credentials-b3a78fa4-e493-4a12-8d0e-be128f8afc8d.config
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.7032970Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-b3a78fa4\-e493\-4a12\-8d0e\-be128f8afc8d\.config
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.7078493Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.7114395Z /github/runner_temp/git-credentials-b3a78fa4-e493-4a12-8d0e-be128f8afc8d.config
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.7122627Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-b3a78fa4\-e493\-4a12\-8d0e\-be128f8afc8d\.config
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.7168721Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.7414392Z Removing credentials config '/home/runner/work/_temp/git-credentials-b3a78fa4-e493-4a12-8d0e-be128f8afc8d.config'
+Rerun jobs that never got a runner	Run actions/checkout@v7.0.1	2026-11-29T10:53:54.7425862Z ##[endgroup]
+Rerun jobs that never got a runner	Setup Node.js	﻿2026-11-29T10:53:54.7742422Z Prepare all required actions
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:54.7743598Z Getting action download info
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:54.8945402Z Download action repository 'actions/setup-node@v7.1.0' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.0065088Z ##[group]Run ./.github/actions/setup-node
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.0065637Z with:
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.0066023Z env:
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.0066413Z   GIT_CONFIG_COUNT: 1
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.0066851Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.0067338Z   GIT_CONFIG_VALUE_0: main
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.0067763Z ##[endgroup]
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.0128366Z ##[start-action display=Run actions/setup-node@v7.1.0;id=__self.__actions_setup-node]
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.0233157Z ##[group]Run actions/setup-node@v7.1.0
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.0233843Z with:
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.0234254Z   node-version-file: .nvmrc
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.0234722Z   package-manager-cache: false
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.0235178Z   check-latest: false
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.0238072Z   token: ***
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.0238536Z env:
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.0238917Z   GIT_CONFIG_COUNT: 1
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.0239355Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.0239833Z   GIT_CONFIG_VALUE_0: main
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.0240255Z ##[endgroup]
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.1505951Z Node version file is not JSON file
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.1512331Z Node version file is not TOML file
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.1513636Z Resolved .nvmrc as 26.13.1
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.1537292Z Found in cache @ /opt/hostedtoolcache/node/26.13.1/x64
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.2387130Z ##[group]Environment details
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.6257582Z node: v26.13.1
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.6258656Z npm: 11.20.0
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.6259022Z yarn: 1.22.22
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.6260197Z ##[endgroup]
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.6367484Z ##[end-action id=__self.__actions_setup-node;outcome=success;conclusion=success;duration_ms=623]
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.6370719Z ##[start-action display=Install reviewed npm;id=__self.__run]
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.6409323Z ##[group]Run bash scripts/run-with-budget-warning.sh 120 "Reviewed npm install" bash scripts/install-reviewed-npm.sh 12.2.3
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.6410281Z ^[[36;1mbash scripts/run-with-budget-warning.sh 120 "Reviewed npm install" bash scripts/install-reviewed-npm.sh 12.2.3^[[0m
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.6459671Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.6460039Z env:
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.6460235Z   GIT_CONFIG_COUNT: 1
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.6460471Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.6460737Z   GIT_CONFIG_VALUE_0: main
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.6460956Z ##[endgroup]
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:55.6713199Z Running Reviewed npm install with a 120s budget (warning at 84s).
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:59.7551649Z 
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:59.7552689Z removed 8 packages, and changed 77 packages in 3s
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:59.7553881Z npm 12.2.3 is in effect for top-level and nested npm commands.
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:59.7622137Z Reviewed npm install finished in 4s of its 120s budget (exit 0).
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:59.7650557Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=4127]
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:59.7653861Z ##[start-action display=Enable npm debug logging;id=__self.__run_2]
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:59.7665643Z ##[end-action id=__self.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:59.7667910Z ##[start-action display=Restore requested package cache with current npm;id=__self.__actions_setup-node_2]
+Rerun jobs that never got a runner	Setup Node.js	2026-11-29T10:53:59.7676307Z ##[end-action id=__self.__actions_setup-node_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+Rerun jobs that never got a runner	Rerun the run when only runner acquisition or setup failed	﻿2026-11-29T10:53:59.7718168Z ##[group]Run node scripts/rerun-unacquired.mjs rerun
+Rerun jobs that never got a runner	Rerun the run when only runner acquisition or setup failed	2026-11-29T10:53:59.7718806Z ^[[36;1mnode scripts/rerun-unacquired.mjs rerun^[[0m
+Rerun jobs that never got a runner	Rerun the run when only runner acquisition or setup failed	2026-11-29T10:53:59.7766198Z shell: /usr/bin/bash -e {0}
+Rerun jobs that never got a runner	Rerun the run when only runner acquisition or setup failed	2026-11-29T10:53:59.7766466Z env:
+Rerun jobs that never got a runner	Rerun the run when only runner acquisition or setup failed	2026-11-29T10:53:59.7766653Z   GIT_CONFIG_COUNT: 1
+Rerun jobs that never got a runner	Rerun the run when only runner acquisition or setup failed	2026-11-29T10:53:59.7767015Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Rerun jobs that never got a runner	Rerun the run when only runner acquisition or setup failed	2026-11-29T10:53:59.7767299Z   GIT_CONFIG_VALUE_0: main
+Rerun jobs that never got a runner	Rerun the run when only runner acquisition or setup failed	2026-11-29T10:53:59.7770408Z   GITHUB_TOKEN: ***
+Rerun jobs that never got a runner	Rerun the run when only runner acquisition or setup failed	2026-11-29T10:53:59.7770639Z ##[endgroup]
+Rerun jobs that never got a runner	Rerun the run when only runner acquisition or setup failed	2026-11-29T10:54:00.2845865Z Not rerunning Security run 46254480188 attempt 1: newer run 46254494076 of main supersedes it.
+Rerun jobs that never got a runner	Post Setup Node.js	﻿2026-11-29T10:54:00.3029047Z Post job cleanup.
+Rerun jobs that never got a runner	Post Setup Node.js	2026-11-29T10:54:00.3032584Z ##[start-action display=Run actions/setup-node@v7.1.0;id=__6a70c34f-8a57-4ae7-8c30-731157837fe6.__actions_setup-node]
+Rerun jobs that never got a runner	Post Setup Node.js	2026-11-29T10:54:00.3092114Z Post job cleanup.
+Rerun jobs that never got a runner	Post Setup Node.js	2026-11-29T10:54:00.4281550Z ##[end-action id=__6a70c34f-8a57-4ae7-8c30-731157837fe6.__actions_setup-node;outcome=success;conclusion=success;duration_ms=124]
+Rerun jobs that never got a runner	Post Run actions/checkout@v7.0.1	﻿2026-11-29T10:54:00.4404907Z Post job cleanup.
+Rerun jobs that never got a runner	Post Run actions/checkout@v7.0.1	2026-11-29T10:54:00.5379854Z [command]/usr/bin/git version
+Rerun jobs that never got a runner	Post Run actions/checkout@v7.0.1	2026-11-29T10:54:00.5428823Z git version 2.56.1
+Rerun jobs that never got a runner	Post Run actions/checkout@v7.0.1	2026-11-29T10:54:00.5472113Z Temporarily overriding HOME='/home/runner/work/_temp/3228a731-78ea-432e-be1e-df99e61e1408' before making global git config changes
+Rerun jobs that never got a runner	Post Run actions/checkout@v7.0.1	2026-11-29T10:54:00.5477982Z Adding repository directory to the temporary git global config as a safe directory
+Rerun jobs that never got a runner	Post Run actions/checkout@v7.0.1	2026-11-29T10:54:00.5479521Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer
+Rerun jobs that never got a runner	Post Run actions/checkout@v7.0.1	2026-11-29T10:54:00.5516406Z Removing SSH command configuration
+Rerun jobs that never got a runner	Post Run actions/checkout@v7.0.1	2026-11-29T10:54:00.5523156Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Rerun jobs that never got a runner	Post Run actions/checkout@v7.0.1	2026-11-29T10:54:00.5562847Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Rerun jobs that never got a runner	Post Run actions/checkout@v7.0.1	2026-11-29T10:54:00.5857431Z Removing HTTP extra header
+Rerun jobs that never got a runner	Post Run actions/checkout@v7.0.1	2026-11-29T10:54:00.5858908Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Rerun jobs that never got a runner	Post Run actions/checkout@v7.0.1	2026-11-29T10:54:00.5906009Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Rerun jobs that never got a runner	Post Run actions/checkout@v7.0.1	2026-11-29T10:54:00.6181066Z Removing includeIf entries pointing to credentials config files
+Rerun jobs that never got a runner	Post Run actions/checkout@v7.0.1	2026-11-29T10:54:00.6188113Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Rerun jobs that never got a runner	Post Run actions/checkout@v7.0.1	2026-11-29T10:54:00.6238610Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Rerun jobs that never got a runner	Complete job	﻿2026-11-29T10:54:00.6675098Z Cleaning up orphan processes

@@ -21,6 +21,10 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+    ignore:
+      # Codec 1.x requires Node.js 26. Keep compatible patch/minor and security updates.
+      - dependency-name: lino-objects-codec
+        update-types: ['version-update:semver-major']
     groups:
       npm:
         patterns: ['*']

@@ -47,6 +47,31 @@ describe('issue 170: long letter runs', () => {
     }
   });
 
+  it('preserves absolute credential offsets after long unrelated lines', () => {
+    const value = 'xx-private-42';
+    for (const separator of ['\n', '\r\n']) {
+      const prefix = run('a-', 32 * 1024) + separator;
+      const cases = [
+        `password：${value}`,
+        `password for staging is ${value}`,
+        `appClientSecret = "${value}"`,
+        `'password' => '${value}'`,
+        `<password${separator} data-id="1">${value}</password>`,
+      ];
+      for (const body of cases) {
+        const text = prefix + body;
+        const start = text.indexOf(value);
+        expect(values(text)).toEqual([value]);
+        expect(
+          detect(text).every(
+            (finding) =>
+              finding.start === start && finding.end === start + value.length
+          )
+        ).toBe(true);
+      }
+    }
+  });
+
   it('keeps original CRLF offsets and detects multiline element values', () => {
     const text =
       'header\r\nPrivateValue=extended-private\r\n<password>\nother-value</password>';

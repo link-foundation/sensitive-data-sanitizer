@@ -1,0 +1,1566 @@
+﻿2026-11-29T13:01:57.5326260Z Current runner version: '2.338.2'
+2026-11-29T13:01:57.5409160Z ##[group]Runner Image Provisioner
+2026-11-29T13:01:57.5412020Z Hosted Compute Agent
+2026-11-29T13:01:57.5413870Z Version: 20260819.586
+2026-11-29T13:01:57.5415830Z Commit: 3cc4a88dfa507ef76119ad1bb3eccc6378bb2b76
+2026-11-29T13:01:57.5419140Z Build Date: 2026-08-18T23:20:18Z
+2026-11-29T13:01:57.5421570Z Worker ID: {0c6f9adf-f07a-4ccd-b6d7-7dabf68fbe56}
+2026-11-29T13:01:57.5437850Z Azure Region: westus
+2026-11-29T13:01:57.5439730Z ##[endgroup]
+2026-11-29T13:01:57.5449070Z ##[group]Operating System
+2026-11-29T13:01:57.5451530Z macOS
+2026-11-29T13:01:57.5453020Z 26.6.1
+2026-11-29T13:01:57.5454430Z 25G76
+2026-11-29T13:01:57.5456800Z ##[endgroup]
+2026-11-29T13:01:57.5459210Z ##[group]Runner Image
+2026-11-29T13:01:57.5461100Z Image: macos-26
+2026-11-29T13:01:57.5463580Z Version: 20260824.0517.1
+2026-11-29T13:01:57.5471650Z Included Software: https://github.com/actions/runner-images/blob/macos-26/20260824.0517/images/macos/macos-26-Readme.md
+2026-11-29T13:01:57.5484530Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-26%2F20260824.0517
+2026-11-29T13:01:57.5498730Z ##[endgroup]
+2026-11-29T13:01:57.5503410Z ##[group]GITHUB_TOKEN Permissions
+2026-11-29T13:01:57.5510370Z Contents: read
+2026-11-29T13:01:57.5512650Z Metadata: read
+2026-11-29T13:01:57.5514350Z ##[endgroup]
+2026-11-29T13:01:57.5520400Z Secret source: Actions
+2026-11-29T13:01:57.5523560Z Cache mode: write
+2026-11-29T13:01:57.5551970Z Prepare workflow directory
+2026-11-29T13:01:57.8362440Z Prepare all required actions
+2026-11-29T13:01:57.8609940Z Getting action download info
+2026-11-29T13:01:58.6001530Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-29T13:01:59.4142550Z Download action repository 'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+2026-11-29T13:02:00.2384950Z Download action repository 'denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed' (SHA:22d081ff2d3a40755e97629de92e3bcbfa7cf2ed)
+2026-11-29T13:02:01.3497920Z Complete job name: Test runtimes (macos-26-intel, node, 2/4, 24.22.3)
+2026-11-29T13:02:01.7705300Z ##[group]Run actions/checkout@v7.0.1
+2026-11-29T13:02:01.7708800Z with:
+2026-11-29T13:02:01.7710730Z   fetch-depth: 0
+2026-11-29T13:02:01.7712750Z   persist-credentials: false
+2026-11-29T13:02:01.7715200Z   repository: link-foundation/sensitive-data-sanitizer
+2026-11-29T13:02:01.7729000Z   token: ***
+2026-11-29T13:02:01.7730920Z   ssh-strict: true
+2026-11-29T13:02:01.7732850Z   ssh-user: git
+2026-11-29T13:02:01.7734740Z   clean: true
+2026-11-29T13:02:01.7736730Z   sparse-checkout-cone-mode: true
+2026-11-29T13:02:01.7738990Z   fetch-tags: false
+2026-11-29T13:02:01.7741080Z   show-progress: true
+2026-11-29T13:02:01.7743360Z   lfs: false
+2026-11-29T13:02:01.7745700Z   submodules: false
+2026-11-29T13:02:01.7748430Z   set-safe-directory: true
+2026-11-29T13:02:01.7772110Z   allow-unsafe-pr-checkout: false
+2026-11-29T13:02:01.7776460Z env:
+2026-11-29T13:02:01.7778510Z   GIT_CONFIG_COUNT: 1
+2026-11-29T13:02:01.7780890Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-11-29T13:02:01.7783490Z   GIT_CONFIG_VALUE_0: main
+2026-11-29T13:02:01.7785660Z   TEST_SHARD: 2/4
+2026-11-29T13:02:01.7787650Z ##[endgroup]
+2026-11-29T13:02:03.2502720Z Syncing repository: link-foundation/sensitive-data-sanitizer
+2026-11-29T13:02:03.2524990Z ##[group]Getting Git version info
+2026-11-29T13:02:03.2529390Z Working directory is '/Users/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer'
+2026-11-29T13:02:03.2539100Z [command]/usr/local/bin/git version
+2026-11-29T13:02:03.2977490Z git version 2.55.0
+2026-11-29T13:02:03.3085630Z ##[endgroup]
+2026-11-29T13:02:03.3123620Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/65b1a691-1f1a-4686-bc09-41f766b56921/.gitconfig'
+2026-11-29T13:02:03.3160200Z Temporarily overriding HOME='/Users/runner/work/_temp/65b1a691-1f1a-4686-bc09-41f766b56921' before making global git config changes
+2026-11-29T13:02:03.3170880Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T13:02:03.3181640Z [command]/usr/local/bin/git config --global --add safe.directory /Users/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer
+2026-11-29T13:02:03.3588490Z Deleting the contents of '/Users/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer'
+2026-11-29T13:02:03.3594720Z ##[group]Determining repository object format
+2026-11-29T13:02:03.3602010Z ##[endgroup]
+2026-11-29T13:02:03.3605990Z ##[group]Initializing the repository
+2026-11-29T13:02:03.3610370Z [command]/usr/local/bin/git init /Users/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer
+2026-11-29T13:02:03.4412680Z Initialized empty Git repository in /Users/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/
+2026-11-29T13:02:03.4442930Z [command]/usr/local/bin/git remote add origin https://github.com/link-foundation/sensitive-data-sanitizer
+2026-11-29T13:02:03.4780400Z ##[endgroup]
+2026-11-29T13:02:03.4786650Z ##[group]Disabling automatic garbage collection
+2026-11-29T13:02:03.4792780Z [command]/usr/local/bin/git config --local gc.auto 0
+2026-11-29T13:02:03.5154470Z ##[endgroup]
+2026-11-29T13:02:03.5163060Z ##[group]Setting up auth
+2026-11-29T13:02:03.5167590Z Removing SSH command configuration
+2026-11-29T13:02:03.5173050Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T13:02:03.5500340Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T13:02:04.1113250Z Removing HTTP extra header
+2026-11-29T13:02:04.1541930Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T13:02:04.2872070Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T13:02:04.9961970Z Removing includeIf entries pointing to credentials config files
+2026-11-29T13:02:05.0020010Z [command]/usr/local/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T13:02:05.0242100Z [command]/usr/local/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T13:02:05.8077070Z [command]/usr/local/bin/git config --file /Users/runner/work/_temp/git-credentials-0b48b747-46b2-46c1-ba2e-a65cc6664c02.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-29T13:02:05.9084190Z [command]/usr/local/bin/git config --local includeIf.gitdir:/Users/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path /Users/runner/work/_temp/git-credentials-0b48b747-46b2-46c1-ba2e-a65cc6664c02.config
+2026-11-29T13:02:05.9508580Z [command]/usr/local/bin/git config --local includeIf.gitdir:/Users/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path /Users/runner/work/_temp/git-credentials-0b48b747-46b2-46c1-ba2e-a65cc6664c02.config
+2026-11-29T13:02:05.9698900Z [command]/usr/local/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-0b48b747-46b2-46c1-ba2e-a65cc6664c02.config
+2026-11-29T13:02:05.9987730Z [command]/usr/local/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-0b48b747-46b2-46c1-ba2e-a65cc6664c02.config
+2026-11-29T13:02:06.0551560Z ##[endgroup]
+2026-11-29T13:02:06.0828150Z ##[group]Fetching the repository
+2026-11-29T13:02:06.1031590Z [command]/usr/local/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +69e8f92109ee3568227c3960d327ecd4c45afd07:refs/remotes/pull/248/merge
+2026-11-29T13:02:15.3375460Z From https://github.com/link-foundation/sensitive-data-sanitizer
+2026-11-29T13:02:15.3635480Z  * [new branch]      dependabot/npm_and_yarn/npm-7c64ed5ea8   -> origin/dependabot/npm_and_yarn/npm-7c64ed5ea8
+2026-11-29T13:02:15.3839990Z  * [new branch]      dependabot/pip/dev/log/issues/102/pulls/103/research/benchmark-520bbeda52 -> origin/dependabot/pip/dev/log/issues/102/pulls/103/research/benchmark-520bbeda52
+2026-11-29T13:02:15.3954970Z  * [new branch]      issue-1-b188f503edf3                     -> origin/issue-1-b188f503edf3
+2026-11-29T13:02:15.4019390Z  * [new branch]      issue-100-3ee178fbdee1                   -> origin/issue-100-3ee178fbdee1
+2026-11-29T13:02:15.4277170Z  * [new branch]      issue-102-b6ecf86c9f05                   -> origin/issue-102-b6ecf86c9f05
+2026-11-29T13:02:15.4619290Z  * [new branch]      issue-106-e528442ca6c2                   -> origin/issue-106-e528442ca6c2
+2026-11-29T13:02:15.4772440Z  * [new branch]      issue-118-bfb692598f84                   -> origin/issue-118-bfb692598f84
+2026-11-29T13:02:15.4927160Z  * [new branch]      issue-120-75801fa5c894                   -> origin/issue-120-75801fa5c894
+2026-11-29T13:02:15.5051100Z  * [new branch]      issue-122-34f73532cdd3                   -> origin/issue-122-34f73532cdd3
+2026-11-29T13:02:15.5390650Z  * [new branch]      issue-124-e3156f13f3cd                   -> origin/issue-124-e3156f13f3cd
+2026-11-29T13:02:15.5564370Z  * [new branch]      issue-126-5ea993b133e4                   -> origin/issue-126-5ea993b133e4
+2026-11-29T13:02:15.5684250Z  * [new branch]      issue-128-e3cb1240cec3                   -> origin/issue-128-e3cb1240cec3
+2026-11-29T13:02:15.5803170Z  * [new branch]      issue-13-ae4189325e07                    -> origin/issue-13-ae4189325e07
+2026-11-29T13:02:15.5929410Z  * [new branch]      issue-142-5e0e1a2b2a47                   -> origin/issue-142-5e0e1a2b2a47
+2026-11-29T13:02:15.6032130Z  * [new branch]      issue-144-8601a000905a                   -> origin/issue-144-8601a000905a
+2026-11-29T13:02:15.6091900Z  * [new branch]      issue-146-eadba84d290c                   -> origin/issue-146-eadba84d290c
+2026-11-29T13:02:15.6183340Z  * [new branch]      issue-148-2aee718b2627                   -> origin/issue-148-2aee718b2627
+2026-11-29T13:02:15.6385200Z  * [new branch]      issue-149-cc1e74298dbb                   -> origin/issue-149-cc1e74298dbb
+2026-11-29T13:02:15.6421900Z  * [new branch]      issue-150-2b7b7513a315                   -> origin/issue-150-2b7b7513a315
+2026-11-29T13:02:15.6593250Z  * [new branch]      issue-151-91ceeb862285                   -> origin/issue-151-91ceeb862285
+2026-11-29T13:02:15.6650400Z  * [new branch]      issue-152-98b329eb0b4d                   -> origin/issue-152-98b329eb0b4d
+2026-11-29T13:02:15.6761050Z  * [new branch]      issue-153-251074c8d373                   -> origin/issue-153-251074c8d373
+2026-11-29T13:02:15.6844870Z  * [new branch]      issue-154-9dd4e45be37f                   -> origin/issue-154-9dd4e45be37f
+2026-11-29T13:02:15.6900420Z  * [new branch]      issue-162-90da9a9fbec6                   -> origin/issue-162-90da9a9fbec6
+2026-11-29T13:02:15.6958180Z  * [new branch]      issue-166-1c3a0db28af9                   -> origin/issue-166-1c3a0db28af9
+2026-11-29T13:02:15.6989520Z  * [new branch]      issue-168-b786a429c41d                   -> origin/issue-168-b786a429c41d
+2026-11-29T13:02:15.7051290Z  * [new branch]      issue-170-49405b384e0c                   -> origin/issue-170-49405b384e0c
+2026-11-29T13:02:15.7143270Z  * [new branch]      issue-174-f268fc455254                   -> origin/issue-174-f268fc455254
+2026-11-29T13:02:15.7493550Z  * [new branch]      issue-178-5b158e6082cf                   -> origin/issue-178-5b158e6082cf
+2026-11-29T13:02:15.7541050Z  * [new branch]      issue-180-aafece4fff0c                   -> origin/issue-180-aafece4fff0c
+2026-11-29T13:02:15.7587740Z  * [new branch]      issue-184-e5d0caea945a                   -> origin/issue-184-e5d0caea945a
+2026-11-29T13:02:15.7917420Z  * [new branch]      issue-190-544583eaa070                   -> origin/issue-190-544583eaa070
+2026-11-29T13:02:15.7992200Z  * [new branch]      issue-198-c131c7c54d68                   -> origin/issue-198-c131c7c54d68
+2026-11-29T13:02:15.7998310Z  * [new branch]      issue-203-8585ba428494                   -> origin/issue-203-8585ba428494
+2026-11-29T13:02:15.8032400Z  * [new branch]      issue-208-a358b536b075                   -> origin/issue-208-a358b536b075
+2026-11-29T13:02:15.8066380Z  * [new branch]      issue-210-7890678e36a7                   -> origin/issue-210-7890678e36a7
+2026-11-29T13:02:15.8134600Z  * [new branch]      issue-218-deb2d4333c0f                   -> origin/issue-218-deb2d4333c0f
+2026-11-29T13:02:15.8157760Z  * [new branch]      issue-220-b44e2c91f4b1                   -> origin/issue-220-b44e2c91f4b1
+2026-11-29T13:02:15.8228750Z  * [new branch]      issue-223-f7aee62ca003                   -> origin/issue-223-f7aee62ca003
+2026-11-29T13:02:15.8379190Z  * [new branch]      issue-229-124366172e5a                   -> origin/issue-229-124366172e5a
+2026-11-29T13:02:15.8386450Z  * [new branch]      issue-231-96e14e48830c                   -> origin/issue-231-96e14e48830c
+2026-11-29T13:02:15.8467450Z  * [new branch]      issue-239-e09aaa739220                   -> origin/issue-239-e09aaa739220
+2026-11-29T13:02:15.8499770Z  * [new branch]      issue-24-4efef94003ab                    -> origin/issue-24-4efef94003ab
+2026-11-29T13:02:15.8820050Z  * [new branch]      issue-243-74fa8a820e45                   -> origin/issue-243-74fa8a820e45
+2026-11-29T13:02:15.9017050Z  * [new branch]      issue-244-1871a02f2976                   -> origin/issue-244-1871a02f2976
+2026-11-29T13:02:15.9047210Z  * [new branch]      issue-245-edb07f8db628                   -> origin/issue-245-edb07f8db628
+2026-11-29T13:02:15.9060170Z  * [new branch]      issue-32-18721f994a02                    -> origin/issue-32-18721f994a02
+2026-11-29T13:02:15.9085450Z  * [new branch]      issue-34-979b472b0be1                    -> origin/issue-34-979b472b0be1
+2026-11-29T13:02:15.9121920Z  * [new branch]      issue-36-581486aaaa3f                    -> origin/issue-36-581486aaaa3f
+2026-11-29T13:02:15.9148590Z  * [new branch]      issue-38-bc8becdd8d18                    -> origin/issue-38-bc8becdd8d18
+2026-11-29T13:02:15.9201100Z  * [new branch]      issue-43-840a44177950                    -> origin/issue-43-840a44177950
+2026-11-29T13:02:15.9243690Z  * [new branch]      issue-48-91ec9d5d4db8                    -> origin/issue-48-91ec9d5d4db8
+2026-11-29T13:02:15.9313630Z  * [new branch]      issue-52-5379832e5bd4                    -> origin/issue-52-5379832e5bd4
+2026-11-29T13:02:15.9366320Z  * [new branch]      issue-56-4276380c7297                    -> origin/issue-56-4276380c7297
+2026-11-29T13:02:15.9435520Z  * [new branch]      issue-65-41acbb882c38                    -> origin/issue-65-41acbb882c38
+2026-11-29T13:02:15.9471680Z  * [new branch]      issue-71-63a050a5595f                    -> origin/issue-71-63a050a5595f
+2026-11-29T13:02:15.9568150Z  * [new branch]      issue-75-bf955ea89a1c                    -> origin/issue-75-bf955ea89a1c
+2026-11-29T13:02:15.9581160Z  * [new branch]      issue-84-7c4f150def22                    -> origin/issue-84-7c4f150def22
+2026-11-29T13:02:15.9609870Z  * [new branch]      issue-89-9faef95b7b9a                    -> origin/issue-89-9faef95b7b9a
+2026-11-29T13:02:15.9650870Z  * [new branch]      issue-92-255abc3c67f8                    -> origin/issue-92-255abc3c67f8
+2026-11-29T13:02:15.9663950Z  * [new branch]      issue-95-5445009fe5d0                    -> origin/issue-95-5445009fe5d0
+2026-11-29T13:02:15.9671400Z  * [new branch]      main                                     -> origin/main
+2026-11-29T13:02:15.9682780Z  * [new tag]         v0.12.0                                  -> v0.12.0
+2026-11-29T13:02:15.9689920Z  * [new tag]         v0.12.1                                  -> v0.12.1
+2026-11-29T13:02:15.9700440Z  * [new tag]         v0.12.2                                  -> v0.12.2
+2026-11-29T13:02:15.9703500Z  * [new tag]         v0.13.0                                  -> v0.13.0
+2026-11-29T13:02:15.9706140Z  * [new tag]         v0.14.0                                  -> v0.14.0
+2026-11-29T13:02:15.9710870Z  * [new tag]         v0.15.0                                  -> v0.15.0
+2026-11-29T13:02:15.9713440Z  * [new tag]         v0.16.0                                  -> v0.16.0
+2026-11-29T13:02:15.9715940Z  * [new tag]         v0.16.1                                  -> v0.16.1
+2026-11-29T13:02:15.9727020Z  * [new tag]         v0.16.2                                  -> v0.16.2
+2026-11-29T13:02:15.9758540Z  * [new tag]         v0.17.0                                  -> v0.17.0
+2026-11-29T13:02:15.9789240Z  * [new tag]         v0.17.1                                  -> v0.17.1
+2026-11-29T13:02:15.9825770Z  * [new tag]         v0.18.0                                  -> v0.18.0
+2026-11-29T13:02:15.9862610Z  * [new tag]         v0.19.0                                  -> v0.19.0
+2026-11-29T13:02:15.9886100Z  * [new tag]         v0.19.1                                  -> v0.19.1
+2026-11-29T13:02:15.9889150Z  * [new tag]         v0.19.2                                  -> v0.19.2
+2026-11-29T13:02:15.9891410Z  * [new tag]         v0.19.3                                  -> v0.19.3
+2026-11-29T13:02:15.9921480Z  * [new tag]         v0.20.0                                  -> v0.20.0
+2026-11-29T13:02:15.9996990Z  * [new tag]         v0.21.0                                  -> v0.21.0
+2026-11-29T13:02:16.0100210Z  * [new tag]         v0.21.1                                  -> v0.21.1
+2026-11-29T13:02:16.0648180Z  * [new tag]         v0.21.2                                  -> v0.21.2
+2026-11-29T13:02:16.0675320Z  * [new tag]         v0.21.3                                  -> v0.21.3
+2026-11-29T13:02:16.0677750Z  * [new tag]         v0.21.4                                  -> v0.21.4
+2026-11-29T13:02:16.1686660Z  * [new tag]         v0.21.5                                  -> v0.21.5
+2026-11-29T13:02:16.3224220Z  * [new tag]         v0.21.6                                  -> v0.21.6
+2026-11-29T13:02:16.4059780Z  * [new tag]         v0.21.7                                  -> v0.21.7
+2026-11-29T13:02:16.4098390Z  * [new tag]         v0.21.8                                  -> v0.21.8
+2026-11-29T13:02:16.4126650Z  * [new tag]         v0.22.0                                  -> v0.22.0
+2026-11-29T13:02:16.4161260Z  * [new tag]         v0.22.1                                  -> v0.22.1
+2026-11-29T13:02:16.4163410Z  * [new tag]         v0.22.2                                  -> v0.22.2
+2026-11-29T13:02:16.4244170Z  * [new tag]         v0.22.3                                  -> v0.22.3
+2026-11-29T13:02:16.4313140Z  * [new tag]         v0.22.4                                  -> v0.22.4
+2026-11-29T13:02:16.4347140Z  * [new tag]         v0.22.5                                  -> v0.22.5
+2026-11-29T13:02:16.4384440Z  * [new tag]         v0.23.0                                  -> v0.23.0
+2026-11-29T13:02:16.4440870Z  * [new tag]         v0.24.0                                  -> v0.24.0
+2026-11-29T13:02:16.4504820Z  * [new tag]         v1.0.0                                   -> v1.0.0
+2026-11-29T13:02:16.4536190Z  * [new tag]         v2.0.0                                   -> v2.0.0
+2026-11-29T13:02:16.4569830Z  * [new tag]         v2.1.0                                   -> v2.1.0
+2026-11-29T13:02:16.4606520Z  * [new ref]         69e8f92109ee3568227c3960d327ecd4c45afd07 -> pull/248/merge
+2026-11-29T13:02:16.4737730Z ##[endgroup]
+2026-11-29T13:02:16.4771520Z ##[group]Determining the checkout info
+2026-11-29T13:02:16.4855800Z ##[endgroup]
+2026-11-29T13:02:16.4915970Z [command]/usr/local/bin/git sparse-checkout disable
+2026-11-29T13:02:16.5085010Z [command]/usr/local/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-29T13:02:16.6819620Z ##[group]Checking out the ref
+2026-11-29T13:02:16.6946080Z [command]/usr/local/bin/git checkout --progress --force refs/remotes/pull/248/merge
+2026-11-29T13:02:16.7748660Z Updating files:   2% (69/2426)
+2026-11-29T13:02:16.8517010Z Updating files:   3% (73/2426)
+2026-11-29T13:02:16.9544900Z Updating files:   4% (98/2426)
+2026-11-29T13:02:16.9915210Z Updating files:   5% (122/2426)
+2026-11-29T13:02:17.1707380Z Updating files:   6% (146/2426)
+2026-11-29T13:02:17.1951420Z Updating files:   7% (170/2426)
+2026-11-29T13:02:17.2495230Z Updating files:   8% (195/2426)
+2026-11-29T13:02:17.3908520Z Updating files:   9% (219/2426)
+2026-11-29T13:02:17.4810980Z Updating files:  10% (243/2426)
+2026-11-29T13:02:17.6209230Z Updating files:  11% (267/2426)
+2026-11-29T13:02:17.7252720Z Updating files:  12% (292/2426)
+2026-11-29T13:02:17.8029390Z Updating files:  12% (300/2426)
+2026-11-29T13:02:17.8099670Z Updating files:  13% (316/2426)
+2026-11-29T13:02:17.8157920Z Updating files:  14% (340/2426)
+2026-11-29T13:02:18.0144680Z Updating files:  15% (364/2426)
+2026-11-29T13:02:19.1011620Z Updating files:  16% (389/2426)
+2026-11-29T13:02:19.1381270Z Updating files:  16% (394/2426)
+2026-11-29T13:02:19.2522290Z Updating files:  17% (413/2426)
+2026-11-29T13:02:19.3848920Z Updating files:  18% (437/2426)
+2026-11-29T13:02:19.7097290Z Updating files:  19% (461/2426)
+2026-11-29T13:02:19.7814950Z Updating files:  19% (474/2426)
+2026-11-29T13:02:20.1633240Z Updating files:  20% (486/2426)
+2026-11-29T13:02:20.3664580Z Updating files:  21% (510/2426)
+2026-11-29T13:02:20.4899970Z Updating files:  22% (534/2426)
+2026-11-29T13:02:20.6563850Z Updating files:  23% (558/2426)
+2026-11-29T13:02:20.7355770Z Updating files:  23% (565/2426)
+2026-11-29T13:02:20.7905370Z Updating files:  24% (583/2426)
+2026-11-29T13:02:21.0193180Z Updating files:  25% (607/2426)
+2026-11-29T13:02:21.3237760Z Updating files:  26% (631/2426)
+2026-11-29T13:02:21.5225400Z Updating files:  27% (656/2426)
+2026-11-29T13:02:21.5693100Z Updating files:  28% (680/2426)
+2026-11-29T13:02:21.6095990Z Updating files:  28% (691/2426)
+2026-11-29T13:02:21.7764340Z Updating files:  29% (704/2426)
+2026-11-29T13:02:21.8395780Z Updating files:  30% (728/2426)
+2026-11-29T13:02:21.9633260Z Updating files:  31% (753/2426)
+2026-11-29T13:02:22.0733910Z Updating files:  32% (777/2426)
+2026-11-29T13:02:22.3021820Z Updating files:  33% (801/2426)
+2026-11-29T13:02:22.6775670Z Updating files:  34% (825/2426)
+2026-11-29T13:02:22.7301130Z Updating files:  34% (837/2426)
+2026-11-29T13:02:22.7459030Z Updating files:  35% (850/2426)
+2026-11-29T13:02:22.7583990Z Updating files:  36% (874/2426)
+2026-11-29T13:02:22.7880250Z Updating files:  37% (898/2426)
+2026-11-29T13:02:22.8068220Z Updating files:  38% (922/2426)
+2026-11-29T13:02:22.8511820Z Updating files:  39% (947/2426)
+2026-11-29T13:02:22.9512980Z Updating files:  40% (971/2426)
+2026-11-29T13:02:22.9894930Z Updating files:  41% (995/2426)
+2026-11-29T13:02:23.1055540Z Updating files:  42% (1019/2426)
+2026-11-29T13:02:23.1337590Z Updating files:  43% (1044/2426)
+2026-11-29T13:02:23.1613490Z Updating files:  44% (1068/2426)
+2026-11-29T13:02:23.1826620Z Updating files:  45% (1092/2426)
+2026-11-29T13:02:23.1962870Z Updating files:  46% (1116/2426)
+2026-11-29T13:02:23.2097560Z Updating files:  47% (1141/2426)
+2026-11-29T13:02:23.2293740Z Updating files:  48% (1165/2426)
+2026-11-29T13:02:23.2640930Z Updating files:  49% (1189/2426)
+2026-11-29T13:02:23.2970920Z Updating files:  50% (1213/2426)
+2026-11-29T13:02:23.3233370Z Updating files:  51% (1238/2426)
+2026-11-29T13:02:23.3478220Z Updating files:  52% (1262/2426)
+2026-11-29T13:02:23.3742130Z Updating files:  53% (1286/2426)
+2026-11-29T13:02:23.3926140Z Updating files:  54% (1311/2426)
+2026-11-29T13:02:23.4102710Z Updating files:  55% (1335/2426)
+2026-11-29T13:02:23.4679200Z Updating files:  56% (1359/2426)
+2026-11-29T13:02:23.5159040Z Updating files:  57% (1383/2426)
+2026-11-29T13:02:23.5602750Z Updating files:  58% (1408/2426)
+2026-11-29T13:02:23.5616380Z Updating files:  59% (1432/2426)
+2026-11-29T13:02:23.6061260Z Updating files:  59% (1433/2426)
+2026-11-29T13:02:23.6526190Z Updating files:  60% (1456/2426)
+2026-11-29T13:02:23.9260210Z Updating files:  61% (1480/2426)
+2026-11-29T13:02:24.0022300Z Updating files:  62% (1505/2426)
+2026-11-29T13:02:24.0567920Z Updating files:  63% (1529/2426)
+2026-11-29T13:02:24.0627410Z Updating files:  64% (1553/2426)
+2026-11-29T13:02:24.0628480Z Updating files:  65% (1577/2426)
+2026-11-29T13:02:24.0659180Z Updating files:  66% (1602/2426)
+2026-11-29T13:02:24.0681650Z Updating files:  67% (1626/2426)
+2026-11-29T13:02:24.0703940Z Updating files:  68% (1650/2426)
+2026-11-29T13:02:24.0722030Z Updating files:  69% (1674/2426)
+2026-11-29T13:02:24.0760690Z Updating files:  70% (1699/2426)
+2026-11-29T13:02:24.1769930Z Updating files:  71% (1723/2426)
+2026-11-29T13:02:24.2128640Z Updating files:  72% (1747/2426)
+2026-11-29T13:02:24.2280370Z Updating files:  73% (1771/2426)
+2026-11-29T13:02:24.2303860Z Updating files:  74% (1796/2426)
+2026-11-29T13:02:24.2330160Z Updating files:  75% (1820/2426)
+2026-11-29T13:02:24.2351470Z Updating files:  76% (1844/2426)
+2026-11-29T13:02:24.2387930Z Updating files:  77% (1869/2426)
+2026-11-29T13:02:24.2412060Z Updating files:  78% (1893/2426)
+2026-11-29T13:02:24.2637710Z Updating files:  79% (1917/2426)
+2026-11-29T13:02:24.3026960Z Updating files:  80% (1941/2426)
+2026-11-29T13:02:24.3164850Z Updating files:  81% (1966/2426)
+2026-11-29T13:02:24.3614790Z Updating files:  82% (1990/2426)
+2026-11-29T13:02:24.3636400Z Updating files:  83% (2014/2426)
+2026-11-29T13:02:24.3875200Z Updating files:  84% (2038/2426)
+2026-11-29T13:02:24.4203850Z Updating files:  85% (2063/2426)
+2026-11-29T13:02:24.4452760Z Updating files:  86% (2087/2426)
+2026-11-29T13:02:24.4962440Z Updating files:  87% (2111/2426)
+2026-11-29T13:02:24.5967690Z Updating files:  88% (2135/2426)
+2026-11-29T13:02:24.6103730Z Updating files:  89% (2160/2426)
+2026-11-29T13:02:24.6132650Z Updating files:  89% (2175/2426)
+2026-11-29T13:02:24.6164560Z Updating files:  90% (2184/2426)
+2026-11-29T13:02:24.6599170Z Updating files:  91% (2208/2426)
+2026-11-29T13:02:24.6942390Z Updating files:  92% (2232/2426)
+2026-11-29T13:02:24.7156010Z Updating files:  93% (2257/2426)
+2026-11-29T13:02:24.7361840Z Updating files:  94% (2281/2426)
+2026-11-29T13:02:24.7722650Z Updating files:  95% (2305/2426)
+2026-11-29T13:02:24.8818140Z Updating files:  96% (2329/2426)
+2026-11-29T13:02:24.9421490Z Updating files:  97% (2354/2426)
+2026-11-29T13:02:24.9698610Z Updating files:  98% (2378/2426)
+2026-11-29T13:02:25.0136200Z Updating files:  99% (2402/2426)
+2026-11-29T13:02:25.0138400Z Updating files: 100% (2426/2426)
+2026-11-29T13:02:25.0140360Z Updating files: 100% (2426/2426), done.
+2026-11-29T13:02:25.0385990Z HEAD is now at 69e8f92 Merge dcd6c91c459225e3919c85739fe174d930da40be into 39662ceb52be4594a5b878df90e0db752d0bc29d
+2026-11-29T13:02:25.0794630Z ##[endgroup]
+2026-11-29T13:02:25.1310960Z [command]/usr/local/bin/git log -1 --format=%H
+2026-11-29T13:02:25.1912730Z 69e8f92109ee3568227c3960d327ecd4c45afd07
+2026-11-29T13:02:25.1931570Z ##[group]Removing auth
+2026-11-29T13:02:25.1933740Z Removing SSH command configuration
+2026-11-29T13:02:25.1942590Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T13:02:25.2225690Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T13:02:25.8481610Z Removing HTTP extra header
+2026-11-29T13:02:25.8500090Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T13:02:25.8744930Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T13:02:26.5531000Z Removing includeIf entries pointing to credentials config files
+2026-11-29T13:02:26.5621800Z [command]/usr/local/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T13:02:26.5624920Z includeif.gitdir:/Users/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path
+2026-11-29T13:02:26.5643830Z includeif.gitdir:/Users/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path
+2026-11-29T13:02:26.5692180Z includeif.gitdir:/github/workspace/.git.path
+2026-11-29T13:02:26.5881670Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-29T13:02:26.7678690Z [command]/usr/local/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path
+2026-11-29T13:02:26.8683080Z /Users/runner/work/_temp/git-credentials-0b48b747-46b2-46c1-ba2e-a65cc6664c02.config
+2026-11-29T13:02:26.9990610Z [command]/usr/local/bin/git config --local --unset includeif.gitdir:/Users/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git.path \/Users\/runner\/work\/_temp\/git\-credentials\-0b48b747\-46b2\-46c1\-ba2e\-a65cc6664c02\.config
+2026-11-29T13:02:27.0243910Z [command]/usr/local/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path
+2026-11-29T13:02:27.0273200Z /Users/runner/work/_temp/git-credentials-0b48b747-46b2-46c1-ba2e-a65cc6664c02.config
+2026-11-29T13:02:27.1288010Z [command]/usr/local/bin/git config --local --unset includeif.gitdir:/Users/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/.git/worktrees/*.path \/Users\/runner\/work\/_temp\/git\-credentials\-0b48b747\-46b2\-46c1\-ba2e\-a65cc6664c02\.config
+2026-11-29T13:02:27.1616460Z [command]/usr/local/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-29T13:02:27.1677870Z /github/runner_temp/git-credentials-0b48b747-46b2-46c1-ba2e-a65cc6664c02.config
+2026-11-29T13:02:27.1881820Z [command]/usr/local/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-0b48b747\-46b2\-46c1\-ba2e\-a65cc6664c02\.config
+2026-11-29T13:02:27.1999940Z [command]/usr/local/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-29T13:02:27.2024440Z /github/runner_temp/git-credentials-0b48b747-46b2-46c1-ba2e-a65cc6664c02.config
+2026-11-29T13:02:27.2643510Z [command]/usr/local/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-0b48b747\-46b2\-46c1\-ba2e\-a65cc6664c02\.config
+2026-11-29T13:02:27.2867270Z [command]/usr/local/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T13:02:27.3655860Z Removing credentials config '/Users/runner/work/_temp/git-credentials-0b48b747-46b2-46c1-ba2e-a65cc6664c02.config'
+2026-11-29T13:02:27.3784250Z ##[endgroup]
+2026-11-29T13:02:27.4663500Z ##[group]Run bash scripts/simulate-fresh-merge.sh
+2026-11-29T13:02:27.4665340Z [36;1mbash scripts/simulate-fresh-merge.sh[0m
+2026-11-29T13:02:27.4920300Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T13:02:27.4921600Z env:
+2026-11-29T13:02:27.4922310Z   GIT_CONFIG_COUNT: 1
+2026-11-29T13:02:27.4923200Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-11-29T13:02:27.4924370Z   GIT_CONFIG_VALUE_0: main
+2026-11-29T13:02:27.4956630Z   TEST_SHARD: 2/4
+2026-11-29T13:02:27.4957560Z   BASE_REF: main
+2026-11-29T13:02:27.4958210Z ##[endgroup]
+2026-11-29T13:02:27.5953350Z === Synchronizing PR with latest main ===
+2026-11-29T13:02:27.6194360Z This prevents stale merge preview issues (see docs/case-studies/issue-23)
+2026-11-29T13:02:27.6265540Z 
+2026-11-29T13:02:27.6858320Z Fetching latest main...
+2026-11-29T13:02:28.1171760Z From https://github.com/link-foundation/sensitive-data-sanitizer
+2026-11-29T13:02:28.1271130Z  * branch            main       -> FETCH_HEAD
+2026-11-29T13:02:28.1976120Z Current checkout (merge preview): 69e8f92109ee3568227c3960d327ecd4c45afd07
+2026-11-29T13:02:28.2020440Z Latest base branch (main): 39662ceb52be4594a5b878df90e0db752d0bc29d
+2026-11-29T13:02:28.2049620Z 
+2026-11-29T13:02:28.2686270Z Merge preview is up-to-date with main. No simulation needed.
+2026-11-29T13:02:28.2746390Z 
+2026-11-29T13:02:28.3754510Z Prepare all required actions
+2026-11-29T13:02:28.3756640Z Getting action download info
+2026-11-29T13:02:28.5397510Z Download action repository 'actions/setup-node@v7.1.0' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+2026-11-29T13:02:29.8445590Z ##[group]Run ./.github/actions/setup-node
+2026-11-29T13:02:29.8447170Z with:
+2026-11-29T13:02:29.8448050Z   node-version: 24.22.3
+2026-11-29T13:02:29.8449130Z env:
+2026-11-29T13:02:29.8454290Z   GIT_CONFIG_COUNT: 1
+2026-11-29T13:02:29.8455600Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-11-29T13:02:29.8456940Z   GIT_CONFIG_VALUE_0: main
+2026-11-29T13:02:29.8457990Z   TEST_SHARD: 2/4
+2026-11-29T13:02:29.8460000Z ##[endgroup]
+2026-11-29T13:02:29.8789180Z ##[start-action display=Run actions/setup-node@v7.1.0;id=__self.__actions_setup-node]
+2026-11-29T13:02:29.9589740Z ##[group]Run actions/setup-node@v7.1.0
+2026-11-29T13:02:29.9590850Z with:
+2026-11-29T13:02:29.9591570Z   node-version: 24.22.3
+2026-11-29T13:02:29.9593990Z   package-manager-cache: false
+2026-11-29T13:02:29.9599650Z   check-latest: false
+2026-11-29T13:02:29.9620150Z   token: ***
+2026-11-29T13:02:29.9621120Z env:
+2026-11-29T13:02:29.9622940Z   GIT_CONFIG_COUNT: 1
+2026-11-29T13:02:29.9624140Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-11-29T13:02:29.9625920Z   GIT_CONFIG_VALUE_0: main
+2026-11-29T13:02:29.9626820Z   TEST_SHARD: 2/4
+2026-11-29T13:02:29.9627560Z ##[endgroup]
+2026-11-29T13:02:31.3490240Z Attempting to download 24.22.3...
+2026-11-29T13:02:32.9261720Z Acquiring 24.22.3 - x64 from https://github.com/actions/node-versions/releases/download/24.22.3-43134179821/node-24.22.3-darwin-x64.tar.gz
+2026-11-29T13:02:38.3354360Z Extracting ...
+2026-11-29T13:02:38.6201930Z [command]/usr/bin/tar xz --strip 1 -C /Users/runner/work/_temp/86a8577e-dfc3-462e-9132-6b0ffd3edcc4 -f /Users/runner/work/_temp/73e7863f-74af-481a-bb30-577bc7b3536b
+2026-11-29T13:02:54.9846910Z Adding to the cache ...
+2026-11-29T13:03:27.6139380Z ##[group]Environment details
+2026-11-29T13:03:29.3881970Z node: v24.22.3
+2026-11-29T13:03:29.3937290Z npm: 11.19.1
+2026-11-29T13:03:29.3972520Z yarn: 1.22.22
+2026-11-29T13:03:29.3996540Z ##[endgroup]
+2026-11-29T13:03:29.4302350Z ##[end-action id=__self.__actions_setup-node;outcome=success;conclusion=success;duration_ms=59550]
+2026-11-29T13:03:29.4351860Z ##[start-action display=Install reviewed npm;id=__self.__run]
+2026-11-29T13:03:29.4504350Z ##[group]Run bash scripts/run-with-budget-warning.sh 120 "Reviewed npm install" bash scripts/install-reviewed-npm.sh 12.2.3
+2026-11-29T13:03:29.4508120Z [36;1mbash scripts/run-with-budget-warning.sh 120 "Reviewed npm install" bash scripts/install-reviewed-npm.sh 12.2.3[0m
+2026-11-29T13:03:29.5015010Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T13:03:29.5018100Z env:
+2026-11-29T13:03:29.5019660Z   GIT_CONFIG_COUNT: 1
+2026-11-29T13:03:29.5020740Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-11-29T13:03:29.5022660Z   GIT_CONFIG_VALUE_0: main
+2026-11-29T13:03:29.5023660Z   TEST_SHARD: 2/4
+2026-11-29T13:03:29.5024620Z   INSTALL_NPM_VERBOSE: 0
+2026-11-29T13:03:29.5025610Z ##[endgroup]
+2026-11-29T13:03:29.8353150Z Running Reviewed npm install with a 120s budget (warning at 84s).
+2026-11-29T13:03:32.8530660Z Installing npm 12.2.3 into the selected Node.js installation.
+2026-11-29T13:04:06.0248790Z 
+2026-11-29T13:04:06.1285050Z removed 8 packages, and changed 77 packages in 32s
+2026-11-29T13:04:11.4908920Z npm 12.2.3 is in effect for top-level and nested npm commands.
+2026-11-29T13:04:11.6450360Z Reviewed npm install finished in 42s of its 120s budget (exit 0).
+2026-11-29T13:04:11.6941310Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=42258]
+2026-11-29T13:04:11.6955460Z ##[start-action display=Enable npm debug logging;id=__self.__run_2]
+2026-11-29T13:04:11.7028290Z ##[end-action id=__self.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-11-29T13:04:11.7047270Z ##[start-action display=Restore requested package cache with current npm;id=__self.__actions_setup-node_2]
+2026-11-29T13:04:11.7100320Z ##[end-action id=__self.__actions_setup-node_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-11-29T13:04:11.7760850Z ##[group]Run bash scripts/run-with-budget-warning.sh 60 "Dependency install" npm ci
+2026-11-29T13:04:11.7764820Z [36;1mbash scripts/run-with-budget-warning.sh 60 "Dependency install" npm ci[0m
+2026-11-29T13:04:11.8151600Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T13:04:11.8153360Z env:
+2026-11-29T13:04:11.8154320Z   GIT_CONFIG_COUNT: 1
+2026-11-29T13:04:11.8155900Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-11-29T13:04:11.8157270Z   GIT_CONFIG_VALUE_0: main
+2026-11-29T13:04:11.8160070Z   TEST_SHARD: 2/4
+2026-11-29T13:04:11.8161080Z   BUDGET_ATTEMPTS: 2
+2026-11-29T13:04:11.8162020Z   npm_config_engine_strict: true
+2026-11-29T13:04:11.8163150Z ##[endgroup]
+2026-11-29T13:04:12.2248610Z Running Dependency install with a 60s budget (warning at 42s).
+2026-11-29T13:04:55.3962540Z ##[warning]Dependency install has run for 43s of its 60s budget.
+2026-11-29T13:05:14.3027380Z ##[warning]Dependency install did not finish within its 60s budget, so termination was requested. Shorten the step or raise its budget (keeping it below the job's timeout-minutes backstop).
+2026-11-29T13:05:14.4045840Z npm notice run @link-foundation/sensitive-data-sanitizer@2.1.0 prepare
+2026-11-29T13:05:14.5061740Z npm notice run node scripts/install-git-hooks.mjs
+2026-11-29T13:05:16.9459420Z Processes still running when the 60s budget expired (pid user command):
+2026-11-29T13:05:16.9901530Z 7828 runner bash scripts/run-with-budget-warning.sh 60 Dependency install npm ci
+2026-11-29T13:05:17.1129610Z 7829 runner npm ci
+2026-11-29T13:05:17.1767660Z 8782 runner (node)
+2026-11-29T13:05:18.5677370Z scripts/run-with-budget-warning.sh: line 248:  7828 Terminated: 15          { "$@"; command_status=$?; printf '%s\n' "${command_status}" > "${status_file}.partial"; mv "${status_file}.partial" "${status_file}"; } > "${stdout_file}" 2> "${stderr_file}"
+2026-11-29T13:05:22.2189800Z 
+2026-11-29T13:05:22.2511200Z added 275 packages, and audited 276 packages in 1m
+2026-11-29T13:05:22.2595770Z 
+2026-11-29T13:05:22.3744960Z 65 packages are looking for funding
+2026-11-29T13:05:22.3749970Z   run `npm fund` for details
+2026-11-29T13:05:22.4241520Z 
+2026-11-29T13:05:22.4359330Z found 0 vulnerabilities
+2026-11-29T13:05:22.4537040Z ##[warning]Dependency install attempt 1 of 2 exited 124; trying again in 10s.
+2026-11-29T13:05:32.7612140Z Running Dependency install with a 60s budget (warning at 42s).
+2026-11-29T13:06:15.3933000Z ##[warning]Dependency install has run for 43s of its 60s budget.
+2026-11-29T13:06:25.4983450Z 
+2026-11-29T13:06:25.5989620Z npm notice run @link-foundation/sensitive-data-sanitizer@2.1.0 prepare
+2026-11-29T13:06:25.5992080Z added 275 packages, and audited 276 packages in 51s
+2026-11-29T13:06:25.6996350Z npm notice run node scripts/install-git-hooks.mjs
+2026-11-29T13:06:25.6997600Z 
+2026-11-29T13:06:25.7447370Z 65 packages are looking for funding
+2026-11-29T13:06:25.7514780Z   run `npm fund` for details
+2026-11-29T13:06:25.7571290Z 
+2026-11-29T13:06:25.7664020Z found 0 vulnerabilities
+2026-11-29T13:06:26.8532940Z Dependency install finished in 54s of its 60s budget (exit 0).
+2026-11-29T13:06:27.0376150Z ##[group]Run bash scripts/run-with-budget-warning.sh 300 "Node.js test suite" node scripts/run-test-shard.mjs node "$TEST_SHARD"
+2026-11-29T13:06:27.0401230Z [36;1mbash scripts/run-with-budget-warning.sh 300 "Node.js test suite" node scripts/run-test-shard.mjs node "$TEST_SHARD"[0m
+2026-11-29T13:06:27.0747910Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T13:06:27.0749270Z env:
+2026-11-29T13:06:27.0750020Z   GIT_CONFIG_COUNT: 1
+2026-11-29T13:06:27.0750950Z   GIT_CONFIG_KEY_0: init.defaultBranch
+2026-11-29T13:06:27.0752110Z   GIT_CONFIG_VALUE_0: main
+2026-11-29T13:06:27.0753910Z   TEST_SHARD: 2/4
+2026-11-29T13:06:27.0754760Z ##[endgroup]
+2026-11-29T13:06:27.4102530Z Running Node.js test suite with a 300s budget (warning at 210s).
+2026-11-29T13:06:29.5754910Z Running node shard 2/4: 54 test files
+2026-11-29T13:06:38.6947650Z ▶ archive and test discovery boundaries
+2026-11-29T13:06:38.7957780Z   ✔ rejects unusable failed-checker evidence null (518.766993ms)
+2026-11-29T13:06:38.8974890Z   ✔ rejects unusable failed-checker evidence "" (504.807736ms)
+2026-11-29T13:06:38.9981620Z   ✔ rejects unusable failed-checker evidence "not a lychee report" (782.425756ms)
+2026-11-29T13:06:39.0990870Z   ✔ rejects unusable failed-checker evidence "# Link Checker Report\n\n| Errors | broken |" (730.210282ms)
+2026-11-29T13:06:39.1469530Z   ✔ rejects unusable failed-checker evidence "malformed report\n- [404] https://broken.example/recovered\n" (1013.856811ms)
+2026-11-29T13:06:39.1474700Z   ✔ rejects unusable failed-checker evidence "# Link Checker Report\n\n| Errors | 0 |\n- [404] https://broken.example/recovered\n" (636.788793ms)
+2026-11-29T13:06:39.1479190Z   ✔ rejects unusable failed-checker evidence "unreadable-directory" (875.425796ms)
+2026-11-29T13:06:39.1484010Z   ✔ pins the real hook arguments while keeping maintained source checked (2887.169623ms)
+2026-11-29T13:06:39.2494190Z   ﹣ uses the real Bun config to exclude archive and generated sentinels [skipped: Bun is not installed; Bun CI exercises discovery] (0.444687ms) # SKIP
+2026-11-29T13:06:39.3506390Z ✔ archive and test discovery boundaries (7958.556421ms)
+2026-11-29T13:06:39.4513940Z ▶ github-actions[bot] commit attribution
+2026-11-29T13:06:39.5514450Z   ✔ uses the prefixed bot e-mail in version-and-commit.mjs (6.201742ms)
+2026-11-29T13:06:39.6538430Z   ✔ uses the prefixed bot e-mail in simulate-fresh-merge.sh (0.854687ms)
+2026-11-29T13:06:39.7842950Z   ✔ never configures the unprefixed bot e-mail in scripts or workflows (262.274599ms)
+2026-11-29T13:06:39.9042230Z ✔ github-actions[bot] commit attribution (272.687214ms)
+2026-11-29T13:06:39.9990220Z ▶ collectPackages
+2026-11-29T13:06:40.0997700Z   ✔ lists each installed registry version once (198.82093ms)
+2026-11-29T13:06:40.2111990Z   ✔ rejects a lockfile without a packages map (0.657635ms)
+2026-11-29T13:06:40.3116750Z ✔ collectPackages (202.976683ms)
+2026-11-29T13:06:40.3493710Z ▶ fetchDeprecation
+2026-11-29T13:06:40.4154500Z   ✔ returns the live deprecation message (5.658508ms)
+2026-11-29T13:06:40.5170530Z   ✔ retries a transient failure and then answers (47.957064ms)
+2026-11-29T13:06:40.6184300Z   ✔ fails without retrying a missing version (2.676428ms)
+2026-11-29T13:06:40.7189380Z   ✔ fails after the last retry (4.810778ms)
+2026-11-29T13:06:40.8194160Z ✔ fetchDeprecation (63.500716ms)
+2026-11-29T13:06:40.9208210Z ▶ render
+2026-11-29T13:06:40.9466390Z   ✔ warns about a deprecation without failing by default (15.176854ms)
+2026-11-29T13:06:40.9642320Z   ✔ fails closed when a package goes unanswered (3.035099ms)
+2026-11-29T13:06:41.0191170Z   ✔ escapes workflow commands in registry text (3.712951ms)
+2026-11-29T13:06:41.1196040Z ✔ render (26.185132ms)
+2026-11-29T13:06:41.2199990Z ▶ security workflow
+2026-11-29T13:06:41.3209520Z   ✔ checks every audited lockfile against the live registry (249.001304ms)
+2026-11-29T13:06:41.4218270Z ✔ security workflow (249.565637ms)
+2026-11-29T13:06:41.4876490Z ▶ compressed evidence secrets
+2026-11-29T13:06:41.5430390Z   ✔ scans secrets in log.gz (18.467278ms)
+2026-11-29T13:06:41.6245820Z   ✔ scans secrets in json.gz (1.134869ms)
+2026-11-29T13:06:41.7325160Z   ✔ scans secrets in tar.gz (117.857614ms)
+2026-11-29T13:06:41.7718120Z   ✔ scans secrets in tgz (7.342525ms)
+2026-11-29T13:06:41.7859810Z   ✔ scans every regular tar entry without extracting traversal paths (11.727516ms)
+2026-11-29T13:06:41.8950720Z   ✔ scans gzip nested in tar, including GNU long names (2.131407ms)
+2026-11-29T13:06:42.0019660Z   ✔ uses PAX path records when identifying compressed members (5.428959ms)
+2026-11-29T13:06:42.0984610Z   ✔ fails closed on archive formats nested where gzip is expected (6.378926ms)
+2026-11-29T13:06:42.1994600Z   ✔ fails closed on corrupt gzip and truncated or invalid tar (7.977407ms)
+2026-11-29T13:06:42.3002390Z   ✔ bounds decompression with a tiny finite fixture (1.574185ms)
+2026-11-29T13:06:42.3709120Z ✔ compressed evidence secrets (192.305493ms)
+2026-11-29T13:06:42.3973920Z ▶ tracked secrets the working-tree scan cannot read
+2026-11-29T13:06:42.4090810Z   ✔ finds a secret inside a gzip file (1406.424594ms)
+2026-11-29T13:06:42.4501970Z   ✔ finds a secret inside a tar.gz member (633.484876ms)
+2026-11-29T13:06:42.4634130Z   ✔ passes clean archives (512.971945ms)
+2026-11-29T13:06:42.4871010Z   ✔ fails closed on a corrupt archive (727.180917ms)
+2026-11-29T13:06:42.5190600Z   ✔ fails closed on an oversized archive (1265.975836ms)
+2026-11-29T13:06:42.5283470Z   ✔ rejects archive formats it cannot decode (284.816464ms)
+2026-11-29T13:06:42.5679880Z   ✔ skips archives that .secretlintignore names (328.818662ms)
+2026-11-29T13:06:42.5916270Z   ✔ scans tracked files that .gitignore matches (402.87786ms)
+2026-11-29T13:06:42.6003390Z ✔ tracked secrets the working-tree scan cannot read (5563.961475ms)
+2026-11-29T13:06:42.6142120Z ▶ CI audit regressions
+2026-11-29T13:06:42.6268520Z   ✔ records a decision for every dependency install script in . (201.68716ms)
+2026-11-29T13:06:42.6338680Z   ✔ records a decision for every dependency install script in examples/universal-app (14.753945ms)
+2026-11-29T13:06:42.7347280Z   ✔ records a decision for every dependency install script in .github/actions/artifact-transport (13.745383ms)
+2026-11-29T13:06:42.8390390Z   ✔ records Deno decisions separately from npm install-script decisions (7.303105ms)
+2026-11-29T13:06:42.9415890Z   ✔ includes shipped applications in CodeQL analysis (2.994135ms)
+2026-11-29T13:06:43.0101010Z   ✔ keeps Pages deployment permissions and preconditions (2.246051ms)
+2026-11-29T13:06:43.0451310Z   ✔ installs artifact dependencies without deprecated packages (59.901227ms)
+2026-11-29T13:06:43.1576480Z   ✔ syntax gate rejects incomplete evidence: src/index.js (1852.546312ms)
+2026-11-29T13:06:43.2516740Z   ✔ syntax gate rejects incomplete evidence: scripts/nested/adapter.cjs (1537.371776ms)
+2026-11-29T13:06:43.2845470Z   ✔ syntax gate rejects incomplete evidence: tests/nested/check.mjs (1650.273758ms)
+2026-11-29T13:06:43.3833900Z   ✔ syntax gate rejects incomplete evidence: empty repository (844.488493ms)
+2026-11-29T13:06:43.4059830Z   ✔ syntax gate accepts valid nested shipped code (2384.354405ms)
+2026-11-29T13:06:43.4787760Z ✔ CI audit regressions (8581.306856ms)
+2026-11-29T13:06:43.5707640Z ▶ implied install scripts
+2026-11-29T13:06:43.6168770Z   ✔ counts a binding.gyp without an install script as an install script (10.427717ms)
+2026-11-29T13:06:43.6357970Z ✔ implied install scripts (11.00802ms)
+2026-11-29T13:06:43.6478490Z $ git commit -m 1.2.3 "quoted" \ path $HOME $(printf nope) `printf nope`
+2026-11-29T13:06:43.6682900Z [main (root-commit) 16d2473] 1.2.3 "quoted" \ path $HOME $(printf nope) `printf nope`
+2026-11-29T13:06:43.7706110Z  1 file changed, 1 insertion(+)
+2026-11-29T13:06:43.7836590Z  create mode 100644 file
+2026-11-29T13:06:43.7986380Z $ git commit -m 1.2.3 "quoted" \ path $HOME $(printf nope) `printf nope`
+2026-11-29T13:06:43.8955090Z ▶ exact release commit message
+2026-11-29T13:06:43.9833970Z   ✔ preserves an exact Git commit message with LF source endings (932.957898ms)
+2026-11-29T13:06:43.9991760Z [main (root-commit) 5a2f6dd] 1.2.3 "quoted" \ path $HOME $(printf nope) `printf nope`
+2026-11-29T13:06:44.0215990Z  1 file changed, 1 insertion(+)
+2026-11-29T13:06:44.0588490Z  create mode 100644 file
+2026-11-29T13:06:44.0829310Z   ✔ preserves an exact Git commit message with CRLF source endings (966.354944ms)
+2026-11-29T13:06:44.0996820Z ✔ exact release commit message (1903.25841ms)
+2026-11-29T13:06:44.1283780Z ▶ Dependabot health
+2026-11-29T13:06:44.1512720Z   ✔ reads every page and reports stale bot requests and repeated rebase banners (245.638199ms)
+2026-11-29T13:06:44.1660340Z   ✔ propagates invalid GitHub responses as a failed scan (1.286937ms)
+2026-11-29T13:06:44.1739810Z ✔ Dependabot health (255.16681ms)
+2026-11-29T13:06:44.2436630Z ▶ deploy-pages: creating the deployment
+2026-11-29T13:06:44.2560050Z   ✔ retries an HTTP 500 and publishes the same artifact once (19.830817ms)
+2026-11-29T13:06:44.2679080Z   ✔ retries HTTP 429 and network failures too (4.266276ms)
+2026-11-29T13:06:44.2912340Z   ✔ fails a permanent 4xx at once, naming the status and request ID (169.349428ms)
+2026-11-29T13:06:44.3007060Z   ✔ gives up after the bounded number of transient failures (6.059288ms)
+2026-11-29T13:06:44.3338720Z   ✔ adopts a deployment whose creation response was lost (2.515971ms)
+2026-11-29T13:06:44.3420050Z   ✔ creates a new deployment when the earlier one of this commit failed (2.57513ms)
+2026-11-29T13:06:44.3621590Z   ✔ refuses a missing artifact ID before calling the API (0.839441ms)
+2026-11-29T13:06:44.3723810Z ✔ deploy-pages: creating the deployment (210.779619ms)
+2026-11-29T13:06:44.3760870Z ▶ deploy-pages: waiting for the deployment
+2026-11-29T13:06:44.3833270Z   ✔ fails the step on every final failed state (2.073149ms)
+2026-11-29T13:06:44.3922790Z   ✔ cancels the deployment after too many errors reading its status (1.373549ms)
+2026-11-29T13:06:44.4112070Z   ✔ cancels and fails at once on a permanent error reading the status (1.786278ms)
+2026-11-29T13:06:44.4522030Z   ✔ cancels a deployment that does not finish in time (0.833885ms)
+2026-11-29T13:06:44.5102870Z   ✔ reports which deployment it created so a cancelled job can cancel it (0.471141ms)
+2026-11-29T13:06:44.5350410Z ✔ deploy-pages: waiting for the deployment (7.853791ms)
+2026-11-29T13:06:44.5902790Z ▶ deploy-pages: GitHub clients
+2026-11-29T13:06:44.5987500Z   ✔ keeps request IDs out of the message and in the description (0.510396ms)
+2026-11-29T13:06:44.6114050Z   ✔ classifies only 429, 5xx, timeouts and network failures as transient (0.467211ms)
+2026-11-29T13:06:44.6276840Z   ✔ sends the GitHub headers and raises HTTP errors with their request ID (434.763876ms)
+2026-11-29T13:06:44.6365600Z   ✔ requests the OIDC token like core.getIDToken (5.563959ms)
+2026-11-29T13:06:44.6400890Z   ✔ reports a failure as one encoded error annotation (1.487398ms)
+2026-11-29T13:06:44.6448850Z ✔ deploy-pages: GitHub clients (444.438038ms)
+2026-11-29T13:06:44.6505500Z ▶ printing untrusted CI log text
+2026-11-29T13:06:44.6602080Z   ✔ prints ordinary local output without workflow markers (10.777932ms)
+2026-11-29T13:06:44.6719320Z   ✔ brackets the complete value while GitHub interprets log commands (0.582127ms)
+2026-11-29T13:06:44.7732470Z   ✔ uses a fresh unpredictable 128-bit token for each print (13.626753ms)
+2026-11-29T13:06:44.8683310Z   ✔ routes every changeset or operator-authored body through the guard (5.008905ms)
+2026-11-29T13:06:44.9690500Z ✔ printing untrusted CI log text (39.773393ms)
+2026-11-29T13:06:45.0013250Z ▶ repository-wide workflow audit coverage
+2026-11-29T13:06:45.0180610Z   ✔ triggers on all GitHub configs/actions and every script the jobs execute (3.382174ms)
+2026-11-29T13:06:45.1202570Z   ✔ reproduces the regular action audit against the entire repository (0.757279ms)
+2026-11-29T13:06:45.2030800Z   ✔ authenticates the pedantic audit and scans the entire repository (0.586068ms)
+2026-11-29T13:06:45.2164820Z ✔ repository-wide workflow audit coverage (19.623337ms)
+2026-11-29T13:06:45.2729910Z ▶ link checker input selection
+2026-11-29T13:06:45.3731750Z   ✔ walks hidden Markdown and HTML while retaining ignore/exclusion rules (197.737868ms)
+2026-11-29T13:06:45.4708770Z ✔ link checker input selection (198.713847ms)
+2026-11-29T13:06:45.5045930Z ▶ npm install script policies
+2026-11-29T13:06:45.5173410Z   ✔ requires an explicit decision for every install script, including optional OS packages (17.004442ms)
+2026-11-29T13:06:45.5429720Z ✔ npm install script policies (17.547012ms)
+2026-11-29T13:06:45.6558030Z ▶ npm propagation tail
+2026-11-29T13:06:45.7566660Z   ✔ verifies a version visible after 950 seconds without publishing twice (14.730885ms)
+2026-11-29T13:06:45.8569640Z   ✔ bounds absent-version verification at 25.5 minutes and reports elapsed wait (4.265833ms)
+2026-11-29T13:06:45.9685810Z   ✔ gives smoke/Docker waits the same 25.5-minute polling span (9.184248ms)
+2026-11-29T13:06:46.0035160Z ✔ npm propagation tail (29.34416ms)
+2026-11-29T13:06:46.0224020Z ▶ quiet, effective tooling configuration
+2026-11-29T13:06:46.0450530Z   ✔ uses jscpd 5 weak mode to omit comments (0.722416ms)
+2026-11-29T13:06:46.1118810Z   ✔ the installed jscpd parser accepts every config field (568.523751ms)
+2026-11-29T13:06:46.1329410Z   ✔ retains captured failure analysis without replaying live publish output (1.04948ms)
+2026-11-29T13:06:46.1690100Z ✔ quiet, effective tooling configuration (570.834235ms)
+2026-11-29T13:06:47.9098730Z ▶ issue 92 whitespace scanning
+2026-11-29T13:06:48.0100560Z   ✔ bounds the booking CodeQL witness (2354.171873ms)
+2026-11-29T13:06:50.2812580Z   ✔ bounds the ticket CodeQL witness (2093.556169ms)
+2026-11-29T13:06:53.4466290Z   ✔ bounds the visa CodeQL witness (2306.648155ms)
+2026-11-29T13:06:55.9308480Z   ✔ bounds the postal CodeQL witness (3490.847584ms)
+2026-11-29T13:06:56.0350270Z   ✔ preserves travel values after " " (42.835686ms)
+2026-11-29T13:06:56.0736750Z   ✔ preserves travel values after "\t" (3.519ms)
+2026-11-29T13:06:56.0955240Z   ✔ preserves travel values after ":" (0.739136ms)
+2026-11-29T13:06:56.1071340Z   ✔ preserves travel values after " : " (2.693489ms)
+2026-11-29T13:06:56.1267270Z   ✔ preserves travel values after "=" (9.647595ms)
+2026-11-29T13:06:56.1333000Z   ✔ preserves travel values after "：\t" (24.992496ms)
+2026-11-29T13:06:56.1358920Z   ✔ preserves city and postal code address extents (444.14661ms)
+2026-11-29T13:06:56.1546810Z ✔ issue 92 whitespace scanning (10782.724483ms)
+2026-11-29T13:06:56.2552770Z ▶ issue 200: per-test bounds
+2026-11-29T13:06:56.3487610Z   ✔ lets a test run past the runner-wide bound within its own (2331.610005ms)
+2026-11-29T13:06:56.4044410Z   ✔ still fails a test that runs past its own bound (2097.774339ms)
+2026-11-29T13:06:56.4403030Z ✔ issue 200: per-test bounds (4436.205692ms)
+2026-11-29T13:06:56.4869400Z ▶ network integration skip diagnostics
+2026-11-29T13:06:56.5044350Z   ✔ reports Deno prompt permission without sending a request (4.873837ms)
+2026-11-29T13:06:56.5472100Z   ✔ reports Deno denied permission without sending a request (0.762089ms)
+2026-11-29T13:06:56.5639640Z   ✔ sends a bounded HEAD request when permission is granted (1.053767ms)
+2026-11-29T13:06:56.5698670Z   ✔ reports HTTP failure status separately from transport errors (0.543554ms)
+2026-11-29T13:06:56.5769350Z   ✔ preserves the underlying transport error (0.632797ms)
+2026-11-29T13:06:56.6027100Z ✔ network integration skip diagnostics (17.324567ms)
+2026-11-29T13:06:56.6187910Z ▶ npm audit report
+2026-11-29T13:06:56.6350360Z   ✔ reports each advisory once, not once per dependent package (4.946101ms)
+2026-11-29T13:06:56.6461700Z   ✔ keeps a green high gate but names the moderate advisory it accepted (4.876898ms)
+2026-11-29T13:06:56.6777880Z   ✔ fails at the configured level and annotates the blocking advisory as an error (11.436967ms)
+2026-11-29T13:06:56.6970720Z   ✔ fails the scheduled run on a moderate advisory only when a non-breaking fix exists (1.842779ms)
+2026-11-29T13:06:56.7206230Z   ✔ treats only a fix without --force as non-breaking (0.491137ms)
+2026-11-29T13:06:56.7358270Z   ✔ fails closed when npm cannot produce a report (1.881971ms)
+2026-11-29T13:06:56.7544530Z   ✔ rejects execution failures even when stdout contains a clean report (0.960318ms)
+2026-11-29T13:06:56.7713180Z   ✔ rejects malformed vulnerability maps and unresolved advisory references (28.623417ms)
+2026-11-29T13:06:56.8734150Z   ✔ keeps workflow command data on one line (25.729333ms)
+2026-11-29T13:06:56.8935010Z ✔ npm audit report (215.496526ms)
+2026-11-29T13:06:56.9137770Z ▶ publishable package metadata
+2026-11-29T13:06:56.9810850Z   ✔ uses the sensitive-data-sanitizer package name (61.989836ms)
+2026-11-29T13:06:56.9939690Z   ✔ defines a globally installable CLI command (1.193201ms)
+2026-11-29T13:06:57.0957260Z   ✔ supports the retained arithmetic package under browser resolution (417.427843ms)
+2026-11-29T13:06:57.1959210Z   ✔ runs package functions through the CLI command (0.774352ms)
+2026-11-29T13:06:57.3017930Z   ✔ runs when invoked through an npm-style bin symlink (459.951838ms)
+2026-11-29T13:06:57.4025750Z   ✔ publishes only the package runtime surface (0.614384ms)
+2026-11-29T13:06:57.5034770Z ✔ publishable package metadata (949.321199ms)
+2026-11-29T13:06:57.6125850Z ▶ preview container environment
+2026-11-29T13:06:57.6188170Z   ✔ checks the same container on pull requests before the main writer (5.495241ms)
+2026-11-29T13:06:57.6362120Z   ✔ verifies the pinned release bytes before extracting or exposing the CLI (1.491982ms)
+2026-11-29T13:06:57.7552790Z   ✔ reports a missing CLI before attempting credential setup (252.982113ms)
+2026-11-29T13:06:57.8576250Z   ﹣ stops a bad download before extraction or PATH registration [skipped: Linux-only behaviour, runner is darwin] (0.710689ms) # SKIP
+2026-11-29T13:06:57.9540700Z ✔ preview container environment (275.743566ms)
+2026-11-29T13:07:02.8998460Z ▶ push-main-with-rebase-retry.mjs
+2026-11-29T13:07:03.0013880Z   ✔ rebases and retries when a generated-artifact push races another main writer (5071.779007ms)
+2026-11-29T13:07:03.0185270Z   ✔ lands the commit through a pull request when a ruleset declines the direct push (6670.949155ms)
+2026-11-29T13:07:03.0453720Z   ✔ fails fast on a rejection that neither a rebase nor a pull request can fix (1812.325697ms)
+2026-11-29T13:07:03.0606850Z ✔ push-main-with-rebase-retry.mjs (13589.322483ms)
+2026-11-29T13:07:03.0752570Z ▶ required release API evidence
+2026-11-29T13:07:03.1502070Z   ✔ format-github-release refuses 401 without writing (4184.839414ms)
+2026-11-29T13:07:03.2004180Z   ✔ format-github-release refuses 403 without writing (4122.775686ms)
+2026-11-29T13:07:03.2192870Z   ✔ format-github-release refuses 404 without writing (4389.072374ms)
+2026-11-29T13:07:07.5260020Z   ✔ format-github-release refuses 429 without writing (4124.446572ms)
+2026-11-29T13:07:11.4291030Z   ✔ format-github-release refuses 500 without writing (4928.693034ms)
+2026-11-29T13:07:15.3804740Z   ✔ format-github-release refuses ENOTFOUND without writing (3464.137591ms)
+2026-11-29T13:07:18.1856550Z   ✔ format-github-release rejects malformed release "{" (2622.884265ms)
+2026-11-29T13:07:22.5253660Z   ✔ format-github-release rejects malformed release null (4102.783864ms)
+2026-11-29T13:07:24.4791550Z   ✔ format-github-release rejects malformed release {} (3341.633704ms)
+2026-11-29T13:07:28.6507680Z   ✔ format-github-release rejects malformed release {"id":123,"tag_name":"v1.2.3","body":7} (3175.189081ms)
+2026-11-29T13:07:32.5748070Z   ✔ format-release-notes refuses 401 without writing (3788.138755ms)
+2026-11-29T13:07:36.7111350Z   ✔ format-release-notes refuses 403 without writing (3326.124842ms)
+2026-11-29T13:07:40.9598420Z   ✔ format-release-notes refuses 404 without writing (4734.862174ms)
+2026-11-29T13:07:44.4338560Z   ✔ format-release-notes refuses 429 without writing (4232.027424ms)
+2026-11-29T13:07:48.8959510Z   ✔ format-release-notes refuses 500 without writing (3737.423103ms)
+2026-11-29T13:07:50.8661580Z   ✔ format-release-notes refuses ENOTFOUND without writing (3444.17519ms)
+2026-11-29T13:07:56.4202380Z   ✔ format-release-notes rejects malformed release "{" (3027.756411ms)
+2026-11-29T13:07:58.5693520Z   ✔ format-release-notes rejects malformed release null (4684.377107ms)
+2026-11-29T13:08:02.4470800Z   ✔ format-release-notes rejects malformed release {} (2364.270963ms)
+2026-11-29T13:08:04.6909660Z   ✔ format-release-notes rejects malformed release {"id":123,"tag_name":"v1.2.3","body":7} (2353.058199ms)
+2026-11-29T13:08:06.8463360Z   ✔ aborts before PATCH for refused or malformed PR pages {"code":1,"body":"","error":"HTTP 403"} (3083.027229ms)
+2026-11-29T13:08:11.2029870Z   ✔ aborts before PATCH for refused or malformed PR pages {"body":"{"} (4349.357266ms)
+2026-11-29T13:08:14.9080200Z   ✔ aborts before PATCH for refused or malformed PR pages {"body":[{}]} (3196.812467ms)
+2026-11-29T13:08:17.1947590Z   ✔ aborts before PATCH for refused or malformed PR pages {"body":[[{"title":"feature"}]]} (2862.411227ms)
+2026-11-29T13:08:21.0591410Z   ✔ aborts before PATCH for refused or malformed PR pages {"body":[[{"title":"feature","number":1}],{}]} (3066.432232ms)
+2026-11-29T13:08:27.7944900Z   ✔ includes page 31 and all relevant PRs, deduplicating and preserving notes (7455.00132ms)
+2026-11-29T13:08:34.6983370Z   ✔ accepts a valid empty PR page and succeeds after a refused attempt (7243.319226ms)
+2026-11-29T13:08:34.7988260Z ✔ required release API evidence (105426.187912ms)
+2026-11-29T13:08:34.8991870Z 83d741fb02a1e03da219b5ebbad507bc19752fed
+2026-11-29T13:08:34.9997250Z 75dde9316b60d61b07e1da3c0d622f418e9b042f
+2026-11-29T13:08:35.1004520Z D .changeset/fix.md M package.json 83d741fb02a1e03da219b5ebbad507bc19752fed
+2026-11-29T13:08:35.2008810Z 75dde9316b60d61b07e1da3c0d622f418e9b042f
+2026-11-29T13:08:35.3024300Z 3dad45bdc4f0d5d1e8b39f7081ac3abfd7af3a67
+2026-11-29T13:08:35.3505860Z 83d741fb02a1e03da219b5ebbad507bc19752fed
+2026-11-29T13:08:35.4471510Z M src.js ▶ release metadata attestation
+2026-11-29T13:08:35.4929580Z   ✔ checks a real version commit against its validated parent (2020.771935ms)
+2026-11-29T13:08:35.5512410Z ✔ release metadata attestation (2024.758441ms)
+2026-11-29T13:08:35.5889870Z a25b74dcd03ba71554c3551b6c3ab1cd00f72f1a
+2026-11-29T13:08:35.6328140Z From /var/folders/fq/bhsbs5bd52791c8x2z6s3dh40000gn/T/release-publication-DHcZU8/origin
+2026-11-29T13:08:35.6657530Z  * branch            main       -> FETCH_HEAD
+2026-11-29T13:08:35.7661950Z c51898f7f8e847676ca74cbbec81e252b3effa88
+2026-11-29T13:08:35.8668860Z c51898f7f8e847676ca74cbbec81e252b3effa88
+2026-11-29T13:08:35.9680830Z a25b74dcd03ba71554c3551b6c3ab1cd00f72f1a
+2026-11-29T13:08:36.0690150Z M source.js 1955a0ff16a8d7b7810d03a486049a9bacf5fd87
+2026-11-29T13:08:36.1696420Z 1955a0ff16a8d7b7810d03a486049a9bacf5fd87
+2026-11-29T13:08:36.2706480Z a25b74dcd03ba71554c3551b6c3ab1cd00f72f1a
+2026-11-29T13:08:36.3731430Z M package-lock.json M package.json {"name":"fixture","version":"1.0.0","dependencies":{"fixture":"1.0.0"}}
+2026-11-29T13:08:36.4506140Z {"name":"fixture","version":"1.0.0","lockfileVersion":3,"packages":{"":{"name":"fixture","version":"1.0.0","dependencies":{"fixture":"1.0.0"}}}}
+2026-11-29T13:08:36.5518950Z {"name":"fixture","version":"1.0.1","dependencies":{"fixture":"1.0.0"}}
+2026-11-29T13:08:36.6540820Z {"name":"fixture","version":"1.0.1","lockfileVersion":3,"packages":{"":{"name":"fixture","version":"1.0.1","dependencies":{"fixture":"1.0.0"}}}}
+2026-11-29T13:08:36.7245800Z 1955a0ff16a8d7b7810d03a486049a9bacf5fd87
+2026-11-29T13:08:36.7547280Z 1955a0ff16a8d7b7810d03a486049a9bacf5fd87
+2026-11-29T13:08:36.7768800Z a25b74dcd03ba71554c3551b6c3ab1cd00f72f1a
+2026-11-29T13:08:36.7882400Z M package-lock.json M package.json {"name":"fixture","version":"1.0.0","dependencies":{"fixture":"1.0.0"}}
+2026-11-29T13:08:36.8023630Z {"name":"fixture","version":"1.0.0","lockfileVersion":3,"packages":{"":{"name":"fixture","version":"1.0.0","dependencies":{"fixture":"1.0.0"}}}}
+2026-11-29T13:08:36.8188580Z {"name":"fixture","version":"1.0.1","dependencies":{"fixture":"1.0.0"}}
+2026-11-29T13:08:36.9008560Z {"name":"fixture","version":"1.0.1","lockfileVersion":3,"packages":{"":{"name":"fixture","version":"1.0.1","dependencies":{"fixture":"1.0.0"}}}}
+2026-11-29T13:08:37.0059750Z 8c8083530959145b5f6498db6b1b450ed5b02673
+2026-11-29T13:08:37.0361010Z 8c8083530959145b5f6498db6b1b450ed5b02673
+2026-11-29T13:08:37.0485480Z a25b74dcd03ba71554c3551b6c3ab1cd00f72f1a
+2026-11-29T13:08:37.0760580Z M package-lock.json M package.json {"name":"fixture","version":"1.0.0","dependencies":{"fixture":"1.0.0"}}
+2026-11-29T13:08:37.1614560Z {"name":"fixture","version":"1.0.0","lockfileVersion":3,"packages":{"":{"name":"fixture","version":"1.0.0","dependencies":{"fixture":"1.0.0"}}}}
+2026-11-29T13:08:37.2075090Z {"name":"fixture","version":"1.0.1","dependencies":{"fixture":"2.0.0"}}
+2026-11-29T13:08:37.2506650Z {"name":"fixture","version":"1.0.1","lockfileVersion":3,"packages":{"":{"name":"fixture","version":"1.0.1","dependencies":{"fixture":"1.0.0"}}}}
+2026-11-29T13:08:37.2861990Z ▶ publication uses validated code
+2026-11-29T13:08:37.3028310Z   ✔ never pulls a newer source commit and recovers only version metadata (5710.45636ms)
+2026-11-29T13:08:37.3365040Z ✔ publication uses validated code (5713.998367ms)
+2026-11-29T13:08:37.3977020Z ✔ covers complete review-corpus spans with default settings and retains benign controls (14503.199696ms)
+2026-11-29T13:08:37.4279590Z ▶ context-specific complete spans
+2026-11-29T13:08:37.4431630Z   ✔ handles a finite hostile whitespace run without polynomial matching (2145.477717ms)
+2026-11-29T13:08:37.4533090Z   ✔ preserves structure in password: a b&c,d;e (3294.469213ms)
+2026-11-29T13:08:37.5098010Z   ✔ preserves structure in https://example.org/?password= (194.778497ms)
+2026-11-29T13:08:37.5438040Z   ✔ preserves structure in PASS=one OTHER=two (19.443748ms)
+2026-11-29T13:08:37.5692820Z   ✔ preserves structure in PGPASSWORD=xyz psql (34.517766ms)
+2026-11-29T13:08:37.6289270Z   ✔ preserves structure in APP_PW=xyz (32.989467ms)
+2026-11-29T13:08:37.6351580Z   ✔ preserves structure in PASSPHRASE="my phrase" (164.380817ms)
+2026-11-29T13:08:37.6530050Z   ✔ preserves structure in CREDENTIALS=short (39.186664ms)
+2026-11-29T13:08:37.6955230Z   ✔ preserves structure in curl -u user:pass https://exam (493.253327ms)
+2026-11-29T13:08:37.7194770Z   ✔ preserves structure in mysql -P 3306 (9.307784ms)
+2026-11-29T13:08:37.7390720Z   ✔ preserves structure in psql -p 5432 (10.3919ms)
+2026-11-29T13:08:37.7542190Z   ✔ preserves structure in {"password":"a\"b\\c\nd"} (27.084651ms)
+2026-11-29T13:08:37.7612860Z   ✔ preserves structure in {"stdout":"{\"password\":\"a\\ (227.842936ms)
+2026-11-29T13:08:37.7785270Z ✔ context-specific complete spans (6704.868502ms)
+2026-11-29T13:08:37.7997130Z ▶ offline multilingual names and non-Latin digits
+2026-11-29T13:08:37.8188280Z   ✔ detects a free-text en name by default (1052.381943ms)
+2026-11-29T13:08:37.8347920Z   ✔ detects a free-text es name by default (108.25337ms)
+2026-11-29T13:08:37.8437670Z   ✔ detects a free-text fr name by default (33.639733ms)
+2026-11-29T13:08:37.9041530Z   ✔ detects a free-text de name by default (72.810388ms)
+2026-11-29T13:08:37.9613920Z   ✔ detects a free-text pt name by default (22.761182ms)
+2026-11-29T13:08:37.9723450Z   ✔ detects a free-text ru name by default (19.818743ms)
+2026-11-29T13:08:38.0143130Z   ✔ detects a free-text ja name by default (74.172746ms)
+2026-11-29T13:08:38.0371070Z   ✔ detects a free-text zh name by default (29.902392ms)
+2026-11-29T13:08:38.0507350Z   ✔ detects a free-text zh-Hant name by default (26.487734ms)
+2026-11-29T13:08:38.1494110Z   ✔ detects a free-text ko name by default (121.715584ms)
+2026-11-29T13:08:38.1766930Z   ✔ detects a free-text ar name by default (56.487874ms)
+2026-11-29T13:08:38.2774080Z   ✔ detects a free-text he name by default (26.402762ms)
+2026-11-29T13:08:38.3378030Z   ✔ detects a free-text hi name by default (16.006181ms)
+2026-11-29T13:08:38.3582070Z   ✔ detects a free-text tr name by default (36.621002ms)
+2026-11-29T13:08:38.3786750Z   ✔ detects a free-text id name by default (56.03297ms)
+2026-11-29T13:08:38.4030880Z   ✔ detects a free-text vi name by default (18.91101ms)
+2026-11-29T13:08:38.4372590Z   ✔ detects a free-text th name by default (112.139347ms)
+2026-11-29T13:08:38.4629000Z   ✔ maps phone and ID digit system 660 (288.192761ms)
+2026-11-29T13:08:38.4743670Z   ✔ maps phone and ID digit system 6f0 (198.535265ms)
+2026-11-29T13:08:38.5749140Z   ✔ maps phone and ID digit system 966 (152.25865ms)
+2026-11-29T13:08:38.5995760Z   ✔ maps phone and ID digit system 9e6 (37.666783ms)
+2026-11-29T13:08:38.6345160Z   ✔ maps phone and ID digit system e50 (69.839225ms)
+2026-11-29T13:08:38.6541140Z ✔ offline multilingual names and non-Latin digits (2636.102279ms)
+2026-11-29T13:08:38.6665130Z ▶ automatic public classification priority
+2026-11-29T13:08:38.7026430Z   ✔ preserves public names, organizations, resolver and role contacts (16.847292ms)
+2026-11-29T13:08:38.7433730Z   ✔ keeps private/unknown-domain mail and private namesakes protected (20.89769ms)
+2026-11-29T13:08:38.8097530Z   ✔ lets callers force private treatment and never exempts credentials (85.35826ms)
+2026-11-29T13:08:38.8757380Z ✔ automatic public classification priority (124.068948ms)
+2026-11-29T13:08:38.9098040Z ▶ document entity profile (#55)
+2026-11-29T13:08:38.9428520Z   ✔ has employer, school and city fixtures for every supported locale (17.339065ms)
+2026-11-29T13:08:38.9714070Z   ✔ detects list-form entities in en and supports reversible replacements (6352.547382ms)
+2026-11-29T13:08:39.0409590Z   ✔ detects list-form entities in es and supports reversible replacements (810.742506ms)
+2026-11-29T13:08:39.0587910Z   ✔ detects list-form entities in fr and supports reversible replacements (310.458607ms)
+2026-11-29T13:08:39.0708980Z   ✔ detects list-form entities in de and supports reversible replacements (179.966392ms)
+2026-11-29T13:08:39.0885040Z   ✔ detects list-form entities in pt and supports reversible replacements (278.106261ms)
+2026-11-29T13:08:39.1016810Z   ✔ detects list-form entities in ru and supports reversible replacements (137.169848ms)
+2026-11-29T13:08:39.2032000Z   ✔ detects list-form entities in ja and supports reversible replacements (287.253728ms)
+2026-11-29T13:08:39.3028180Z   ✔ detects list-form entities in zh and supports reversible replacements (301.000624ms)
+2026-11-29T13:08:39.3776950Z   ✔ detects list-form entities in zh-Hant and supports reversible replacements (253.695825ms)
+2026-11-29T13:08:39.4007590Z   ✔ detects list-form entities in ko and supports reversible replacements (485.641637ms)
+2026-11-29T13:08:39.4383690Z   ✔ detects list-form entities in ar and supports reversible replacements (116.265937ms)
+2026-11-29T13:08:39.4577100Z   ✔ detects list-form entities in he and supports reversible replacements (249.282744ms)
+2026-11-29T13:08:39.4665020Z   ✔ detects list-form entities in hi and supports reversible replacements (340.822772ms)
+2026-11-29T13:08:39.4800170Z   ✔ detects list-form entities in tr and supports reversible replacements (375.946134ms)
+2026-11-29T13:08:39.5027400Z   ✔ detects list-form entities in id and supports reversible replacements (188.728551ms)
+2026-11-29T13:08:39.5539440Z   ✔ detects list-form entities in vi and supports reversible replacements (445.417733ms)
+2026-11-29T13:08:39.6344020Z   ✔ detects list-form entities in th and supports reversible replacements (258.322562ms)
+2026-11-29T13:08:39.6507740Z   ✔ detects legal forms in either order with and without quotes (1878.528707ms)
+2026-11-29T13:08:39.6797210Z   ✔ detects labelled unknown places and bounded regions (19.959998ms)
+2026-11-29T13:08:39.7078030Z   ✔ exposes lower confidence, threshold control and an explicit off switch (203.267825ms)
+2026-11-29T13:08:39.7219170Z   ✔ keeps reviewed public entities while knownPersonal overrides the exemption (283.96347ms)
+2026-11-29T13:08:39.7452090Z ✔ document entity profile (#55) (13787.182884ms)
+2026-11-29T13:08:39.7926700Z ✔ exempts contained legacy company findings and lets private policy override (52.128986ms)
+2026-11-29T13:08:39.8066090Z ▶ required local subprocess adapters
+2026-11-29T13:08:39.8284350Z   ✔ joins local NER with native detection and verifies the result (6838.96237ms)
+2026-11-29T13:08:39.8546300Z   ✔ blocks publication when a required scanner returns error (692.322704ms)
+2026-11-29T13:08:39.8742360Z   ✔ blocks publication when a required scanner returns large (331.945243ms)
+2026-11-29T13:08:39.8964620Z   ✔ blocks publication when a required scanner returns malformed (734.008227ms)
+2026-11-29T13:08:39.9243720Z   ✔ blocks publication when a required scanner returns slow (179.988638ms)
+2026-11-29T13:08:39.9436850Z ✔ required local subprocess adapters (8784.739902ms)
+2026-11-29T13:08:39.9777200Z ✔ retains complete vendored generic credential matches through keyword-window boundaries (3474.968958ms)
+2026-11-29T13:08:40.0041260Z ✔ keeps authress-service-client-access-key (scauth_123) inside long surrounding records (1144.854473ms)
+2026-11-29T13:08:40.0222250Z ✔ keeps atlassian-api-token (JIRA = "Ab) inside long surrounding records (1521.078664ms)
+2026-11-29T13:08:40.0355920Z ✔ keeps atlassian-api-token (ATATT3Ab1c) inside long surrounding records (216.665944ms)
+2026-11-29T13:08:40.0578110Z ✔ keeps etsy-access-token (etsy = "Ab) inside long surrounding records (104.364144ms)
+2026-11-29T13:08:40.1048190Z ✔ keeps new-relic-user-api-key (newrelic =) inside long surrounding records (460.349214ms)
+2026-11-29T13:08:40.1406780Z ✔ keeps okta-access-token (okta = "00) inside long surrounding records (193.200097ms)
+2026-11-29T13:08:40.1860530Z ✔ keeps snyk-api-token (snyk-token) inside long surrounding records (659.481495ms)
+2026-11-29T13:08:40.2267630Z ✔ keeps sonar-api-token (sonar_toke) inside long surrounding records (390.321187ms)
+2026-11-29T13:08:40.3126410Z ✔ scans complete records larger than the WASM heap without truncating credentials (4560.551459ms)
+2026-11-29T13:08:40.3855720Z ▶ issue 104 complete reported document forms
+2026-11-29T13:08:40.4540670Z   ✔ text and JSON: Менеджер, Ромашка, Лютик (2019-05-01 — 2021-03-01) (7163.904973ms)
+2026-11-29T13:08:40.5546710Z   ✔ text and JSON: Менеджер, Ромашка (Лютик) (2019-05-01 — 2021-03-01) (306.673827ms)
+2026-11-29T13:08:40.5872530Z   ✔ text and JSON: Менеджер, Romashka, LLC (2019-05-01 — 2021-03-01) (211.810385ms)
+2026-11-29T13:08:40.6078840Z   ✔ text and JSON: Менеджер, Ромашка / Лютик (2019-05-01 — 2021-03-01) (301.907803ms)
+2026-11-29T13:08:40.6697250Z   ✔ text and JSON: Маркетолог, Ромашка, Лютик (2019-05-01 — 2021-03-01) (254.342597ms)
+2026-11-29T13:08:40.7705660Z   ✔ text and JSON: Маркетолог, Ромашка (Лютик) (2019-05-01 — 2021-03-01) (312.10942ms)
+2026-11-29T13:08:40.8118070Z   ✔ text and JSON: Маркетолог, Romashka, LLC (2019-05-01 — 2021-03-01) (209.456315ms)
+2026-11-29T13:08:40.8423900Z   ✔ text and JSON: Маркетолог, Ромашка / Лютик (2019-05-01 — 2021-03-01) (129.471265ms)
+2026-11-29T13:08:40.8677110Z   ✔ text and JSON: Архивариус, Ромашка, Лютик (2019-05-01 — 2021-03-01) (207.927166ms)
+2026-11-29T13:08:40.8958090Z   ✔ text and JSON: Архивариус, Ромашка (Лютик) (2019-05-01 — 2021-03-01) (149.200043ms)
+2026-11-29T13:08:40.9113950Z   ✔ text and JSON: Архивариус, Romashka, LLC (2019-05-01 — 2021-03-01) (301.163287ms)
+2026-11-29T13:08:40.9197130Z   ✔ text and JSON: Архивариус, Ромашка / Лютик (2019-05-01 — 2021-03-01) (283.298173ms)
+2026-11-29T13:08:40.9351350Z   ✔ text and JSON: Сценограф, Ромашка, Лютик (2019-05-01 — 2021-03-01) (96.364366ms)
+2026-11-29T13:08:40.9437440Z   ✔ text and JSON: Сценограф, Ромашка (Лютик) (2019-05-01 — 2021-03-01) (285.264643ms)
+2026-11-29T13:08:40.9648480Z   ✔ text and JSON: Сценограф, Romashka, LLC (2019-05-01 — 2021-03-01) (71.202405ms)
+2026-11-29T13:08:41.0305420Z   ✔ text and JSON: Сценограф, Ромашка / Лютик (2019-05-01 — 2021-03-01) (125.705693ms)
+2026-11-29T13:08:41.0420310Z   ✔ text and JSON: Cartographer, Ромашка, Лютик (2019-05-01 — 2021-03-01) (235.92169ms)
+2026-11-29T13:08:41.0715510Z   ✔ text and JSON: Cartographer, Ромашка (Лютик) (2019-05-01 — 2021-03-01) (96.03737ms)
+2026-11-29T13:08:41.0727730Z   ✔ text and JSON: Cartographer, Romashka, LLC (2019-05-01 — 2021-03-01) (149.728439ms)
+2026-11-29T13:08:41.1175360Z   ✔ text and JSON: Cartographer, Ромашка / Лютик (2019-05-01 — 2021-03-01) (116.591741ms)
+2026-11-29T13:08:41.1460720Z   ✔ text and JSON: Marketer, Ромашка, Лютик (2019-05-01 — 2021-03-01) (64.921551ms)
+2026-11-29T13:08:41.1732100Z   ✔ text and JSON: Marketer, Ромашка (Лютик) (2019-05-01 — 2021-03-01) (130.084174ms)
+2026-11-29T13:08:41.2143080Z   ✔ text and JSON: Marketer, Romashka, LLC (2019-05-01 — 2021-03-01) (56.64786ms)
+2026-11-29T13:08:41.2431040Z   ✔ text and JSON: Marketer, Ромашка / Лютик (2019-05-01 — 2021-03-01) (79.011909ms)
+2026-11-29T13:08:41.2994220Z   ✔ text and JSON: Основатель, консультант, Ромашка (2019-05-01 — 2021-03-01) (123.250311ms)
+2026-11-29T13:08:41.3164490Z   ✔ text and JSON: Founder, consultant, Ромашка (2019-05-01 — 2021-03-01) (73.660107ms)
+2026-11-29T13:08:41.3539890Z   ✔ text and JSON: Маркетолог (B2B), Ромашка (2019-05-01 — 2021-03-01) (256.830262ms)
+2026-11-29T13:08:41.3691230Z   ✔ text and JSON: Опыт: директор, основатель, Ромашка (2019-05-01 — 2021-03-01) (150.676871ms)
+2026-11-29T13:08:41.4093570Z   ✔ text and JSON: Опыт работы: Менеджер, консультант, Ромашка (2019-05-01 — 2021-03-01) (241.335207ms)
+2026-11-29T13:08:41.4241380Z   ✔ text and JSON: Опыт: менеджер (b2b), Ромашка (2019-05-01 — 2021-03-01) (93.861587ms)
+2026-11-29T13:08:41.4438200Z   ✔ text and JSON: Стаж = 5 лет: Менеджер, Ромашка (2019-05-01 — 2021-03-01) (71.960308ms)
+2026-11-29T13:08:41.4668370Z   ✔ text and JSON: = 3 года, Менеджер, Ромашка (2019-05-01 — 2021-03-01) (137.901218ms)
+2026-11-29T13:08:41.4927100Z   ✔ text and JSON: Менеджер, Лютик (2019-05-01 — 2021-03-01). Директор, Ромашка (2019-05-01 — 2021-03-01) (92.487607ms)
+2026-11-29T13:08:41.5255690Z   ✔ text and JSON: Менеджер, Ромашка | маркетинг, продажи (2019-05-01 — 2021-03-01) (85.613148ms)
+2026-11-29T13:08:41.5695710Z   ✔ text and JSON: Менеджер, Ромашка Лютик | IT, связь (2019-05-01 — 2021-03-01) (171.770524ms)
+2026-11-29T13:08:41.5885950Z   ✔ text and JSON: Маркетолог, ГК «Ромашка Лютик» (2019-05-01 — 2021-03-01) (140.222502ms)
+2026-11-29T13:08:41.6129180Z   ✔ text and JSON: ГК «Ромашка» (2019-05-01 — 2021-03-01) (220.22265ms)
+2026-11-29T13:08:41.6272190Z   ✔ text and JSON: ГК Ромашка, менеджер (127.362195ms)
+2026-11-29T13:08:41.6795010Z   ✔ text and JSON: группа компаний Ромашка (119.007826ms)
+2026-11-29T13:08:41.7230520Z   ✔ text and JSON: Группа компаний "ромашка лютик" (457.399089ms)
+2026-11-29T13:08:41.7603400Z   ✔ text and JSON: ГК “Ромашка Лютик” (187.804579ms)
+2026-11-29T13:08:41.8025250Z   ✔ text and JSON: Анна работала в Лютике, потом в Ромашке, затем в Васильке. (145.025253ms)
+2026-11-29T13:08:41.8141970Z   ✔ text and JSON: Анна работала в Blue Sky, потом в Acme Labs. (514.818526ms)
+2026-11-29T13:08:41.8696800Z   ✔ text and JSON: Анна работала в Лютике, потом в Ромашке. (64.922786ms)
+2026-11-29T13:08:41.8774050Z   ✔ text and JSON: Анна, 89161234567, жду ответа (103.047651ms)
+2026-11-29T13:08:41.9672950Z   ✔ text and JSON: Anna, 89161234567, жду ответа (88.186583ms)
+2026-11-29T13:08:41.9971200Z   ✔ text and JSON: Письмо, 89161234567, жду ответа (100.948215ms)
+2026-11-29T13:08:42.0718720Z   ✔ text and JSON: Letter, 89161234567, жду ответа (80.204525ms)
+2026-11-29T13:08:42.1724420Z   ✔ text and JSON: Анна, 89161234567 (125.104546ms)
+2026-11-29T13:08:42.1916900Z   ✔ text and JSON: Anna, 89161234567 (105.417203ms)
+2026-11-29T13:08:42.2016030Z   ✔ text and JSON: Letter, 89161234567, waiting for a reply (371.776424ms)
+2026-11-29T13:08:42.2438190Z   ✔ text and JSON: Иванова А., 79161234567, Москва (72.827036ms)
+2026-11-29T13:08:42.3139620Z   ✔ text and JSON: (МГУ, 2012) (97.37012ms)
+2026-11-29T13:08:42.3304490Z   ✔ text and JSON: Образование (МГУ) (116.797851ms)
+2026-11-29T13:08:42.3600780Z   ✔ text and JSON: в МГТУ им. Баумана (166.598373ms)
+2026-11-29T13:08:42.3850190Z   ✔ text and JSON: Обучение: Skillbox, 2020 (218.844014ms)
+2026-11-29T13:08:42.4680500Z   ✔ text and JSON: https://drive.google.com/file/d/1aBcDeFgHiJkLmNo/view?usp=sharing (155.852233ms)
+2026-11-29T13:08:42.4891730Z   ✔ text and JSON: https://docs.example.org/document/d/1AbCdEf/edit (165.684308ms)
+2026-11-29T13:08:42.5032050Z   ✔ text and JSON: https://any.example/d/x (100.769323ms)
+2026-11-29T13:08:42.5788260Z   ✔ text and JSON: Опыт: 3 года, 5 месяцев (91.077158ms)
+2026-11-29T13:08:42.6087350Z   ✔ text and JSON: Директор, руководитель отдела (42.469609ms)
+2026-11-29T13:08:42.6342150Z   ✔ text and JSON: Встреча, понедельник (2019-05-01 — 2021-03-01) (37.617531ms)
+2026-11-29T13:08:42.7302010Z   ✔ text and JSON: Отпуск (2019-05-01 — 2021-03-01) (30.417704ms)
+2026-11-29T13:08:42.7705250Z   ✔ text and JSON: order 89161234567 shipped (44.532383ms)
+2026-11-29T13:08:42.8446410Z   ✔ text and JSON: id 79161234567 (81.449278ms)
+2026-11-29T13:08:42.8908580Z   ✔ text and JSON: Встреча в понедельник с Романом (37.819718ms)
+2026-11-29T13:08:42.9006980Z   ✔ text and JSON: Использовал Kubernetes и PostgreSQL (29.736899ms)
+2026-11-29T13:08:42.9339300Z   ✔ text and JSON: опыт в Python и Go (124.492274ms)
+2026-11-29T13:08:42.9529100Z   ✔ text and JSON: опыт в SQL, Excel и Power BI (37.184707ms)
+2026-11-29T13:08:42.9742070Z   ✔ text and JSON: Kubernetes (5 лет) (25.147187ms)
+2026-11-29T13:08:42.9821540Z   ✔ text and JSON: Python (2 года), Go (3 года) (136.290484ms)
+2026-11-29T13:08:43.0219590Z   ✔ text and JSON: проекты для Telegram (427.104159ms)
+2026-11-29T13:08:43.0378900Z   ✔ text and JSON: Роль в Scrum: мастер (31.668327ms)
+2026-11-29T13:08:43.0876630Z   ✔ text and JSON: Релиз, Kubernetes (2019-05-01 — 2021-03-01) (40.658779ms)
+2026-11-29T13:08:43.1247140Z   ✔ text and JSON: Менеджер, romashka (2019-05-01 — 2021-03-01) (53.461373ms)
+2026-11-29T13:08:43.1424910Z   ✔ text and JSON: Менеджер, ромашка (2019-05-01 — 2021-03-01) (53.465051ms)
+2026-11-29T13:08:43.1574170Z   ✔ text and JSON: Manager, romashka (2019-05-01 — 2021-03-01) (39.120925ms)
+2026-11-29T13:08:43.1923660Z   ✔ normalizes declared sensitive names and keeps relative location paths (513.11383ms)
+2026-11-29T13:08:43.2180810Z ✔ issue 104 complete reported document forms (18820.734966ms)
+2026-11-29T13:08:43.2655520Z ▶ issue 105 opt-in structural prose
+2026-11-29T13:08:43.2751550Z   ✔ isolates and repeats: Работал в Ромашке менеджером по продажам. (1369.399648ms)
+2026-11-29T13:08:43.3289460Z   ✔ isolates and repeats: Опыт: работал в Ромашке 5 лет (1735.132876ms)
+2026-11-29T13:08:43.3746170Z   ✔ isolates and repeats: Маркетолог, ГК «ромашка лютик» (2019-05-01 — 2021-03-01) (1032.065ms)
+2026-11-29T13:08:43.4144030Z   ✔ isolates and repeats: Founder, consultant, Romashka (2019-2021) (993.327242ms)
+2026-11-29T13:08:43.4564320Z   ✔ isolates and repeats: Сотрудник работал в Romashka три года. (856.383958ms)
+2026-11-29T13:08:43.4612780Z   ✔ isolates and repeats: Живу в Твери (795.512796ms)
+2026-11-29T13:08:43.5019210Z   ✔ isolates and repeats: текст Санкт-Петербург A.B iPhone eBay (824.92655ms)
+2026-11-29T13:08:43.5373850Z   ✔ isolates and repeats: текст «ромашка лютик» “лютик” „ромашка“ (778.574277ms)
+2026-11-29T13:08:43.5822440Z   ✔ isolates and repeats: текст example.org/path https://other.example/ 89161234567 (777.10399ms)
+2026-11-29T13:08:43.6279890Z   ✔ isolates and repeats: Anna, 89161234567 (1116.100667ms)
+2026-11-29T13:08:43.6453940Z   ✔ isolates and repeats: https://docs.example/d/x Anna (755.694286ms)
+2026-11-29T13:08:43.7115660Z   ✔ isolates and repeats: Ромашка: менеджер (579.727372ms)
+2026-11-29T13:08:43.7744730Z   ✔ isolates and repeats: Worked at Romashka for three years. (740.149998ms)
+2026-11-29T13:08:43.8599680Z   ✔ isolates and repeats: текст apps/SomePath /Opt/Apps C:\Some\Path Label: слово (806.792398ms)
+2026-11-29T13:08:43.9005750Z   ✔ isolates and repeats: Connection to Postgres lost, retrying (797.43959ms)
+2026-11-29T13:08:43.9589300Z   ✔ isolates and repeats: order 89161234567 shipped (893.224183ms)
+2026-11-29T13:08:43.9807260Z   ✔ isolates and repeats: Window Closed (2026-01-15T10:30:00.000Z) (632.904967ms)
+2026-11-29T13:08:44.0280370Z   ✔ isolates and repeats: https://anna-smirnova.example.org/ (1232.736402ms)
+2026-11-29T13:08:44.1297040Z   ✔ isolates and repeats: ромашка работает (800.787558ms)
+2026-11-29T13:08:44.1710290Z   ✔ isolates and repeats: 1991-03-12 (868.10603ms)
+2026-11-29T13:08:44.1988620Z   ✔ is off by default and supports explicitly selected scripts (92.367927ms)
+2026-11-29T13:08:44.2461630Z   ✔ preserves Unicode and escaped JSON keys and source formatting (168.963783ms)
+2026-11-29T13:08:44.2523100Z   ✔ rejects invalid mode/script configuration (1.147924ms)
+2026-11-29T13:08:44.2711840Z ✔ issue 105 opt-in structural prose (18653.994269ms)
+2026-11-29T13:08:44.2842430Z ▶ issue 113 optional in-process offline recognition
+2026-11-29T13:08:44.3081940Z   ✔ recognizes the acceptance corpus with exact UTF-16 spans, synchronously after loading (8447.410295ms)
+2026-11-29T13:08:44.3599980Z   ✔ honors languages and rejects invalid configuration (7.92048ms)
+2026-11-29T13:08:44.3779630Z ✔ issue 113 optional in-process offline recognition (8459.80836ms)
+2026-11-29T13:09:14.5036810Z ▶ issue 126 strict attributes (text)
+2026-11-29T13:09:14.6042560Z   ✔ кандидат инвалид (6146.655619ms)
+2026-11-29T13:09:14.7064950Z   ✔ является инвалидом 2 группы (168.540808ms)
+2026-11-29T13:09:14.8098330Z   ✔ по национальности армянин (109.147135ms)
+2026-11-29T13:09:14.9119040Z   ✔ она еврейка (91.408086ms)
+2026-11-29T13:09:15.0125670Z   ✔ он казах (132.993773ms)
+2026-11-29T13:09:15.1136370Z   ✔ христианин, верующий (281.224382ms)
+2026-11-29T13:09:15.1818940Z   ✔ исповедует ислам (87.951477ms)
+2026-11-29T13:09:15.2857820Z   ✔ иудей (1852.358118ms)
+2026-11-29T13:09:15.3733720Z   ✔ болеет эпилепсией (47.104031ms)
+2026-11-29T13:09:15.3949030Z   ✔ астма с детства (356.842079ms)
+2026-11-29T13:09:15.4804200Z   ✔ перенес онкологию (56.045461ms)
+2026-11-29T13:09:15.5118230Z   ✔ туберкулез в анамнезе (153.575264ms)
+2026-11-29T13:09:15.5678240Z   ✔ на учете у психиатра (68.466869ms)
+2026-11-29T13:09:15.5831810Z   ✔ депрессия, лечится (220.106962ms)
+2026-11-29T13:09:15.6054130Z   ✔ гепатит C (385.59848ms)
+2026-11-29T13:09:15.6274510Z   ✔ нетрадиционная ориентация (341.237324ms)
+2026-11-29T13:09:15.6590000Z   ✔ гей (49.015701ms)
+2026-11-29T13:09:15.7104490Z   ✔ отбывал наказание (106.771093ms)
+2026-11-29T13:09:15.7712860Z   ✔ epilepsy since 2010 (100.327227ms)
+2026-11-29T13:09:15.8257480Z   ✔ is gay (120.917145ms)
+2026-11-29T13:09:15.8664030Z   ✔ Armenian by birth (60.350211ms)
+2026-11-29T13:09:15.9196160Z   ✔ справка об инвалидности (160.624437ms)
+2026-11-29T13:09:15.9784260Z   ✔ инвалидность 3 группы (188.233541ms)
+2026-11-29T13:09:16.0383620Z   ✔ была судима (125.487164ms)
+2026-11-29T13:09:16.0545640Z   ✔ ВИЧ-инфицирован (189.702249ms)
+2026-11-29T13:09:16.0899540Z   ✔ беременность 20 недель (276.562219ms)
+2026-11-29T13:09:16.1275080Z   ✔ has a disability (69.708536ms)
+2026-11-29T13:09:16.1637880Z   ✔ candidate is diabetic (138.962365ms)
+2026-11-29T13:09:16.1803730Z   ✔ preserves the module is disabled (28.480591ms)
+2026-11-29T13:09:16.2251440Z   ✔ preserves feature flag disabled for vacancy (24.663728ms)
+2026-11-29T13:09:16.2508450Z   ✔ preserves single run finished (67.3521ms)
+2026-11-29T13:09:16.3151400Z   ✔ preserves single-flight lock acquired (103.163628ms)
+2026-11-29T13:09:16.3882560Z   ✔ preserves retry on a single worker (21.790016ms)
+2026-11-29T13:09:16.4385040Z   ✔ preserves man page missing (19.606596ms)
+2026-11-29T13:09:16.4527720Z   ✔ preserves locale russian selected (109.641069ms)
+2026-11-29T13:09:16.5129460Z   ✔ preserves asian region endpoint (361.529295ms)
+2026-11-29T13:09:16.5151000Z ✔ issue 126 strict attributes (text) (12833.161251ms)
+2026-11-29T13:09:16.5240910Z ▶ issue 126 strict attributes (json)
+2026-11-29T13:09:16.5749710Z   ✔ кандидат инвалид (483.97883ms)
+2026-11-29T13:09:16.5954520Z   ✔ является инвалидом 2 группы (251.560935ms)
+2026-11-29T13:09:16.6294660Z   ✔ по национальности армянин (298.585872ms)
+2026-11-29T13:09:16.6477670Z   ✔ она еврейка (445.996298ms)
+2026-11-29T13:09:16.6865530Z   ✔ он казах (429.30057ms)
+2026-11-29T13:09:16.7041760Z   ✔ христианин, верующий (594.407509ms)
+2026-11-29T13:09:16.7479550Z   ✔ исповедует ислам (352.094028ms)
+2026-11-29T13:09:16.7632330Z   ✔ иудей (442.429942ms)
+2026-11-29T13:09:16.7976540Z   ✔ болеет эпилепсией (438.33391ms)
+2026-11-29T13:09:16.8716520Z   ✔ астма с детства (209.786863ms)
+2026-11-29T13:09:16.8895120Z   ✔ перенес онкологию (214.579402ms)
+2026-11-29T13:09:16.9902240Z   ✔ туберкулез в анамнезе (198.058241ms)
+2026-11-29T13:09:17.0458560Z   ✔ на учете у психиатра (215.09172ms)
+2026-11-29T13:09:17.0827120Z   ✔ депрессия, лечится (338.719845ms)
+2026-11-29T13:09:17.0921220Z   ✔ гепатит C (255.783025ms)
+2026-11-29T13:09:17.1206240Z   ✔ нетрадиционная ориентация (409.94651ms)
+2026-11-29T13:09:17.1467590Z   ✔ гей (158.72779ms)
+2026-11-29T13:09:17.1735810Z   ✔ отбывал наказание (375.498433ms)
+2026-11-29T13:09:17.1996970Z   ✔ epilepsy since 2010 (205.735347ms)
+2026-11-29T13:09:17.2208640Z   ✔ is gay (163.113762ms)
+2026-11-29T13:09:17.2424470Z   ✔ Armenian by birth (157.339571ms)
+2026-11-29T13:09:17.2745300Z   ✔ справка об инвалидности (268.752364ms)
+2026-11-29T13:09:17.3669300Z   ✔ инвалидность 3 группы (277.506142ms)
+2026-11-29T13:09:17.4685860Z   ✔ была судима (401.715137ms)
+2026-11-29T13:09:17.5695190Z   ✔ ВИЧ-инфицирован (285.640042ms)
+2026-11-29T13:09:17.5913260Z   ✔ беременность 20 недель (533.935108ms)
+2026-11-29T13:09:17.6014360Z   ✔ has a disability (132.785624ms)
+2026-11-29T13:09:17.6288950Z   ✔ candidate is diabetic (339.398047ms)
+2026-11-29T13:09:17.7300990Z   ✔ preserves the module is disabled (178.614638ms)
+2026-11-29T13:09:17.7692960Z   ✔ preserves feature flag disabled for vacancy (51.283569ms)
+2026-11-29T13:09:17.8381930Z   ✔ preserves single run finished (116.428611ms)
+2026-11-29T13:09:17.8639630Z   ✔ preserves single-flight lock acquired (227.111325ms)
+2026-11-29T13:09:17.8819760Z   ✔ preserves retry on a single worker (51.508831ms)
+2026-11-29T13:09:17.9114820Z   ✔ preserves man page missing (199.163617ms)
+2026-11-29T13:09:17.9930750Z   ✔ preserves locale russian selected (144.139469ms)
+2026-11-29T13:09:18.0118670Z   ✔ preserves asian region endpoint (49.1232ms)
+2026-11-29T13:09:18.1126680Z ✔ issue 126 strict attributes (json) (9901.423349ms)
+2026-11-29T13:09:18.1472380Z ▶ issue 126 strict attributes (jsonl)
+2026-11-29T13:09:18.2124880Z   ✔ кандидат инвалид (249.817771ms)
+2026-11-29T13:09:18.2488900Z   ✔ является инвалидом 2 группы (502.871723ms)
+2026-11-29T13:09:18.2633340Z   ✔ по национальности армянин (215.269698ms)
+2026-11-29T13:09:18.2788560Z   ✔ она еврейка (183.528081ms)
+2026-11-29T13:09:18.3121440Z   ✔ он казах (184.751763ms)
+2026-11-29T13:09:18.3280340Z   ✔ христианин, верующий (171.558923ms)
+2026-11-29T13:09:18.3602230Z   ✔ исповедует ислам (104.099071ms)
+2026-11-29T13:09:18.3870280Z   ✔ иудей (337.462961ms)
+2026-11-29T13:09:18.4144610Z   ✔ болеет эпилепсией (233.962126ms)
+2026-11-29T13:09:18.4417560Z   ✔ астма с детства (286.385641ms)
+2026-11-29T13:09:18.5039890Z   ✔ перенес онкологию (310.756015ms)
+2026-11-29T13:09:18.5131360Z   ✔ туберкулез в анамнезе (424.398067ms)
+2026-11-29T13:09:18.5437490Z   ✔ на учете у психиатра (137.964119ms)
+2026-11-29T13:09:18.6447410Z   ✔ депрессия, лечится (237.031665ms)
+2026-11-29T13:09:18.6924730Z   ✔ гепатит C (161.810596ms)
+2026-11-29T13:09:18.7235280Z   ✔ нетрадиционная ориентация (244.260028ms)
+2026-11-29T13:09:18.7589740Z   ✔ гей (401.282982ms)
+2026-11-29T13:09:18.8139090Z   ✔ отбывал наказание (267.027646ms)
+2026-11-29T13:09:18.8353400Z   ✔ epilepsy since 2010 (127.908329ms)
+2026-11-29T13:09:18.8801200Z   ✔ is gay (200.47734ms)
+2026-11-29T13:09:18.8929100Z   ✔ Armenian by birth (163.844919ms)
+2026-11-29T13:09:18.9413710Z   ✔ справка об инвалидности (192.313856ms)
+2026-11-29T13:09:18.9678520Z   ✔ инвалидность 3 группы (192.061425ms)
+2026-11-29T13:09:18.9958170Z   ✔ была судима (257.466189ms)
+2026-11-29T13:09:19.0233510Z   ✔ ВИЧ-инфицирован (230.790592ms)
+2026-11-29T13:09:19.0615830Z   ✔ беременность 20 недель (241.264208ms)
+2026-11-29T13:09:19.0831140Z   ✔ has a disability (322.152935ms)
+2026-11-29T13:09:19.1148400Z   ✔ candidate is diabetic (238.776238ms)
+2026-11-29T13:09:19.2153220Z   ✔ preserves the module is disabled (64.915924ms)
+2026-11-29T13:09:19.3219890Z   ✔ preserves feature flag disabled for vacancy (92.050783ms)
+2026-11-29T13:09:19.3496760Z   ✔ preserves single run finished (58.312135ms)
+2026-11-29T13:09:19.3856000Z   ✔ preserves single-flight lock acquired (133.578088ms)
+2026-11-29T13:09:19.4687380Z   ✔ preserves retry on a single worker (42.470643ms)
+2026-11-29T13:09:19.4979560Z   ✔ preserves man page missing (111.412143ms)
+2026-11-29T13:09:19.5140690Z   ✔ preserves locale russian selected (101.759172ms)
+2026-11-29T13:09:19.5328250Z   ✔ preserves asian region endpoint (242.139851ms)
+2026-11-29T13:09:19.6272020Z ✔ issue 126 strict attributes (jsonl) (7673.040639ms)
+2026-11-29T13:09:19.6957610Z ✔ preserves json status disabled (68.557291ms)
+2026-11-29T13:09:19.7446520Z ✔ preserves json status single (80.906753ms)
+2026-11-29T13:09:19.7631490Z ✔ preserves json status Russian (183.333312ms)
+2026-11-29T13:09:19.7934130Z ✔ preserves jsonl status disabled (119.962137ms)
+2026-11-29T13:09:19.8437200Z ✔ preserves jsonl status single (86.715915ms)
+2026-11-29T13:09:19.8575130Z ✔ preserves jsonl status Russian (111.032876ms)
+2026-11-29T13:09:19.8641860Z ▶ issue 126 context and boundaries (text)
+2026-11-29T13:09:19.8917840Z   ✔ he is disabled (78.041253ms)
+2026-11-29T13:09:19.9270100Z   ✔ candidate is single (53.137798ms)
+2026-11-29T13:09:19.9486280Z   ✔ she is a Russian (96.068907ms)
+2026-11-29T13:09:19.9938950Z   ✔ they are asian (158.346153ms)
+2026-11-29T13:09:20.0051350Z   ✔ I am a man (103.384165ms)
+2026-11-29T13:09:20.0228060Z   ✔ disabled applicant (67.71973ms)
+2026-11-29T13:09:20.0571260Z   ✔ gender: male (58.34906ms)
+2026-11-29T13:09:20.1149670Z   ✔ male (27.500402ms)
+2026-11-29T13:09:20.1325610Z   ✔ female (58.958706ms)
+2026-11-29T13:09:20.1420260Z   ✔ marital status: single (38.668903ms)
+2026-11-29T13:09:20.1734150Z   ✔ nationality: russian (77.093107ms)
+2026-11-29T13:09:20.2742050Z   ✔ по национальности эвенк (44.321114ms)
+2026-11-29T13:09:20.3574680Z   ✔ исповедует синтоизм (150.049123ms)
+2026-11-29T13:09:20.4578770Z   ✔ болеет акромегалией (75.36675ms)
+2026-11-29T13:09:20.4770100Z   ✔ на учёте у нарколога (207.781216ms)
+2026-11-29T13:09:20.4953850Z   ✔ diagnosed with sarcoidosis (172.239718ms)
+2026-11-29T13:09:20.5124230Z   ✔ suffers from fibromyalgia (214.320277ms)
+2026-11-29T13:09:20.5326150Z   ✔ татарином (40.904775ms)
+2026-11-29T13:09:20.6336570Z   ✔ мусульманами (213.786169ms)
+2026-11-29T13:09:20.6906700Z   ✔ православному (65.444392ms)
+2026-11-29T13:09:20.7318100Z   ✔ украинцами (38.627822ms)
+2026-11-29T13:09:20.7803000Z   ✔ диабетический (223.513088ms)
+2026-11-29T13:09:20.8037470Z   ✔ буддистками (206.09658ms)
+2026-11-29T13:09:20.8165590Z   ✔ католиками (335.171905ms)
+2026-11-29T13:09:20.8589150Z   ✔ атеистами (71.006488ms)
+2026-11-29T13:09:20.9625770Z   ✔ белорусами (197.88104ms)
+2026-11-29T13:09:21.0631660Z   ✔ судимостью (47.313248ms)
+2026-11-29T13:09:21.1650560Z   ✔ армянином (261.619188ms)
+2026-11-29T13:09:21.2022180Z   ✔ еврейкой (192.262886ms)
+2026-11-29T13:09:21.2627650Z   ✔ казахами (133.727558ms)
+2026-11-29T13:09:21.3641390Z   ✔ христианами (273.16293ms)
+2026-11-29T13:09:21.4477900Z   ✔ иудеями (52.491878ms)
+2026-11-29T13:09:21.4942660Z   ✔ эпилепсия (51.984919ms)
+2026-11-29T13:09:21.5713380Z   ✔ астмой (42.558493ms)
+2026-11-29T13:09:21.5742650Z   ✔ онкологии (202.475983ms)
+2026-11-29T13:09:21.6369960Z   ✔ туберкулёзом (76.987318ms)
+2026-11-29T13:09:21.6533670Z   ✔ психиатром (204.201995ms)
+2026-11-29T13:09:21.6704550Z   ✔ депрессией (37.934268ms)
+2026-11-29T13:09:21.6988260Z   ✔ гепатитом (167.30912ms)
+2026-11-29T13:09:21.7175710Z   ✔ keeps candidate replied; the module is disabled (11.824481ms)
+2026-11-29T13:09:21.7553300Z   ✔ keeps he is ready
+2026-11-29T13:09:21.7712530Z single run finished (19.240322ms)
+2026-11-29T13:09:21.7942490Z   ✔ keeps she is ready. locale russian selected (151.912679ms)
+2026-11-29T13:09:21.8200300Z   ✔ keeps it is a single-flight lock (77.869278ms)
+2026-11-29T13:09:21.8537420Z   ✔ keeps disabled-feature enabled (10.941106ms)
+2026-11-29T13:09:21.8800360Z   ✔ keeps single_worker (79.775598ms)
+2026-11-29T13:09:21.9123960Z   ✔ keeps superman (32.696531ms)
+2026-11-29T13:09:21.9240150Z   ✔ keeps гейзер (21.700187ms)
+2026-11-29T13:09:21.9458810Z   ✔ keeps болеет
+2026-11-29T13:09:21.9955500Z retry scheduled (40.121862ms)
+2026-11-29T13:09:22.0138070Z ✔ issue 126 context and boundaries (text) (5283.787075ms)
+2026-11-29T13:09:22.0403310Z ▶ issue 126 context and boundaries (json)
+2026-11-29T13:09:22.0699280Z   ✔ he is disabled (439.892259ms)
+2026-11-29T13:09:22.0779610Z   ✔ candidate is single (178.563785ms)
+2026-11-29T13:09:22.1502300Z   ✔ she is a Russian (427.490501ms)
+2026-11-29T13:09:22.1824240Z   ✔ they are asian (295.576703ms)
+2026-11-29T13:09:22.2008570Z   ✔ I am a man (264.042905ms)
+2026-11-29T13:09:22.2777520Z   ✔ disabled applicant (295.695702ms)
+2026-11-29T13:09:22.3043300Z   ✔ gender: male (262.396625ms)
+2026-11-29T13:09:22.3756960Z   ✔ male (315.858794ms)
+2026-11-29T13:09:22.4818660Z   ✔ female (156.386375ms)
+2026-11-29T13:09:22.5123660Z   ✔ marital status: single (270.917382ms)
+2026-11-29T13:09:22.5793610Z   ✔ nationality: russian (422.698822ms)
+2026-11-29T13:09:22.6815150Z   ✔ по национальности эвенк (98.260038ms)
+2026-11-29T13:09:22.7832170Z   ✔ исповедует синтоизм (430.04505ms)
+2026-11-29T13:09:22.8837230Z   ✔ болеет акромегалией (286.952353ms)
+2026-11-29T13:09:22.9572000Z   ✔ на учёте у нарколога (360.707463ms)
+2026-11-29T13:09:23.0291470Z   ✔ diagnosed with sarcoidosis (258.021577ms)
+2026-11-29T13:09:23.0822840Z   ✔ suffers from fibromyalgia (447.931589ms)
+2026-11-29T13:09:23.1554310Z   ✔ татарином (366.216533ms)
+2026-11-29T13:09:23.2044300Z   ✔ мусульманами (274.779495ms)
+2026-11-29T13:09:23.2710920Z   ✔ православному (331.091855ms)
+2026-11-29T13:09:23.3349250Z   ✔ украинцами (217.71049ms)
+2026-11-29T13:09:23.4353430Z   ✔ диабетический (237.171134ms)
+2026-11-29T13:09:23.5358030Z   ✔ буддистками (123.31316ms)
+2026-11-29T13:09:23.5740000Z   ✔ католиками (186.447128ms)
+2026-11-29T13:09:23.6760980Z   ✔ атеистами (202.978946ms)
+2026-11-29T13:09:23.7768120Z   ✔ белорусами (178.76327ms)
+2026-11-29T13:09:23.8274960Z   ✔ судимостью (316.635981ms)
+2026-11-29T13:09:23.8812500Z   ✔ армянином (292.326888ms)
+2026-11-29T13:09:23.9485250Z   ✔ еврейкой (247.329861ms)
+2026-11-29T13:09:24.0480240Z   ✔ казахами (145.531266ms)
+2026-11-29T13:09:24.1498780Z   ✔ христианами (169.841518ms)
+2026-11-29T13:09:24.1750450Z   ✔ иудеями (233.547183ms)
+2026-11-29T13:09:24.1968960Z   ✔ эпилепсия (214.983051ms)
+2026-11-29T13:09:24.2981100Z   ✔ астмой (407.241889ms)
+2026-11-29T13:09:24.3345310Z   ✔ онкологии (176.983948ms)
+2026-11-29T13:09:24.3569570Z   ✔ туберкулёзом (287.675033ms)
+2026-11-29T13:09:24.3730320Z   ✔ психиатром (330.384991ms)
+2026-11-29T13:09:24.4140020Z   ✔ депрессией (266.164073ms)
+2026-11-29T13:09:24.4566490Z   ✔ гепатитом (356.73679ms)
+2026-11-29T13:09:24.4936510Z   ✔ keeps candidate replied; the module is disabled (108.592983ms)
+2026-11-29T13:09:24.5453600Z   ✔ keeps he is ready
+2026-11-29T13:09:24.5972700Z single run finished (29.671124ms)
+2026-11-29T13:09:24.6980010Z   ✔ keeps she is ready. locale russian selected (15.010976ms)
+2026-11-29T13:09:24.7607030Z   ✔ keeps it is a single-flight lock (26.532019ms)
+2026-11-29T13:09:24.7823320Z   ✔ keeps disabled-feature enabled (63.540499ms)
+2026-11-29T13:09:24.7980460Z   ✔ keeps single_worker (180.59601ms)
+2026-11-29T13:09:24.8067530Z   ✔ keeps superman (28.080189ms)
+2026-11-29T13:09:24.8200920Z   ✔ keeps гейзер (99.412017ms)
+2026-11-29T13:09:24.8466470Z   ✔ keeps болеет
+2026-11-29T13:09:24.8912700Z retry scheduled (41.341922ms)
+2026-11-29T13:09:24.9139910Z ✔ issue 126 context and boundaries (json) (11413.194047ms)
+2026-11-29T13:09:24.9242900Z ▶ issue 126 context and boundaries (jsonl)
+2026-11-29T13:09:24.9390810Z   ✔ he is disabled (469.284901ms)
+2026-11-29T13:09:24.9567430Z   ✔ candidate is single (304.397507ms)
+2026-11-29T13:09:24.9670110Z   ✔ she is a Russian (372.086443ms)
+2026-11-29T13:09:24.9762260Z   ✔ they are asian (377.061875ms)
+2026-11-29T13:09:25.0651040Z   ✔ I am a man (243.568811ms)
+2026-11-29T13:09:25.1488460Z   ✔ disabled applicant (206.719281ms)
+2026-11-29T13:09:25.2760090Z   ✔ gender: male (152.332212ms)
+2026-11-29T13:09:25.3286600Z   ✔ male (252.349114ms)
+2026-11-29T13:09:25.3932950Z   ✔ female (381.971957ms)
+2026-11-29T13:09:25.4996690Z   ✔ marital status: single (310.995624ms)
+2026-11-29T13:09:25.5452130Z   ✔ nationality: russian (122.40337ms)
+2026-11-29T13:09:25.5997560Z   ✔ по национальности эвенк (124.981812ms)
+2026-11-29T13:09:25.6873680Z   ✔ исповедует синтоизм (212.141092ms)
+2026-11-29T13:09:25.7891660Z   ✔ болеет акромегалией (158.086222ms)
+2026-11-29T13:09:25.8564990Z   ✔ на учёте у нарколога (116.909562ms)
+2026-11-29T13:09:25.9652730Z   ✔ diagnosed with sarcoidosis (421.740665ms)
+2026-11-29T13:09:26.0656930Z   ✔ suffers from fibromyalgia (173.081091ms)
+2026-11-29T13:09:26.1662520Z   ✔ татарином (177.71276ms)
+2026-11-29T13:09:26.2667150Z   ✔ мусульманами (239.765082ms)
+2026-11-29T13:09:26.3675410Z   ✔ православному (348.993397ms)
+2026-11-29T13:09:26.4535630Z   ✔ украинцами (125.71318ms)
+2026-11-29T13:09:26.5546500Z   ✔ диабетический (102.317418ms)
+2026-11-29T13:09:26.6554740Z   ✔ буддистками (191.491767ms)
+2026-11-29T13:09:26.7572380Z   ✔ католиками (174.169858ms)
+2026-11-29T13:09:26.8577630Z   ✔ атеистами (182.671903ms)
+2026-11-29T13:09:26.9008320Z   ✔ белорусами (387.924102ms)
+2026-11-29T13:09:27.0029490Z   ✔ судимостью (251.414294ms)
+2026-11-29T13:09:27.0675640Z   ✔ армянином (227.225777ms)
+2026-11-29T13:09:27.1431150Z   ✔ еврейкой (183.49628ms)
+2026-11-29T13:09:27.2079620Z   ✔ казахами (160.203257ms)
+2026-11-29T13:09:27.3218440Z   ✔ христианами (150.728498ms)
+2026-11-29T13:09:27.3871120Z   ✔ иудеями (202.038368ms)
+2026-11-29T13:09:27.4890600Z   ✔ эпилепсия (185.766003ms)
+2026-11-29T13:09:27.5902700Z   ✔ астмой (214.58098ms)
+2026-11-29T13:09:27.6912360Z   ✔ онкологии (182.088361ms)
+2026-11-29T13:09:27.7396690Z   ✔ туберкулёзом (281.724899ms)
+2026-11-29T13:09:27.7850090Z   ✔ психиатром (218.125593ms)
+2026-11-29T13:09:27.8506480Z   ✔ депрессией (282.790028ms)
+2026-11-29T13:09:27.9572220Z   ✔ гепатитом (289.600204ms)
+2026-11-29T13:09:28.0184870Z   ✔ keeps candidate replied; the module is disabled (21.88424ms)
+2026-11-29T13:09:28.0526770Z   ✔ keeps he is ready
+2026-11-29T13:09:28.1409720Z single run finished (23.757357ms)
+2026-11-29T13:09:28.2326180Z   ✔ keeps she is ready. locale russian selected (34.689601ms)
+2026-11-29T13:09:28.2639880Z   ✔ keeps it is a single-flight lock (39.310418ms)
+2026-11-29T13:09:28.3082910Z   ✔ keeps disabled-feature enabled (30.626754ms)
+2026-11-29T13:09:28.3555280Z   ✔ keeps single_worker (32.566717ms)
+2026-11-29T13:09:28.3853380Z   ✔ keeps superman (16.477138ms)
+2026-11-29T13:09:28.4893860Z   ✔ keeps гейзер (28.723559ms)
+2026-11-29T13:09:28.5546990Z   ✔ keeps болеет
+2026-11-29T13:09:28.6453140Z retry scheduled (81.099772ms)
+2026-11-29T13:09:28.7393820Z ✔ issue 126 context and boundaries (jsonl) (9531.175219ms)
+2026-11-29T13:09:28.8409100Z ▶ issue 126 policy compatibility
+2026-11-29T13:09:28.8637690Z   ✔ keeps strict detection opt-in and honors rule/type controls (234.813446ms)
+2026-11-29T13:09:28.9656730Z   ✔ preserves status while protecting explicitly known personal values (183.208393ms)
+2026-11-29T13:09:29.0375540Z   ✔ reports value-free opt-in diagnostic counts (8.41975ms)
+2026-11-29T13:09:29.0843400Z   ✔ protects personal JSON label gender (39.256505ms)
+2026-11-29T13:09:29.1027840Z   ✔ protects personal JSON label nationality (80.683573ms)
+2026-11-29T13:09:29.2091740Z   ✔ protects personal JSON label ethnicity (190.674223ms)
+2026-11-29T13:09:29.2274380Z   ✔ protects personal JSON label maritalStatus (54.630282ms)
+2026-11-29T13:09:29.3282490Z ✔ issue 126 policy compatibility (792.507566ms)
+2026-11-29T13:09:29.4024720Z ✔ keeps personal cues inside their own json values (60.117075ms)
+2026-11-29T13:09:29.4517980Z ✔ detects escaped json attribute values (296.739515ms)
+2026-11-29T13:09:29.4635690Z ✔ protects an unfamiliar diagnosis in a json label (35.383886ms)
+2026-11-29T13:09:29.5048680Z ✔ keeps personal cues inside their own jsonl values (42.940868ms)
+2026-11-29T13:09:29.5758950Z ✔ detects escaped jsonl attribute values (351.462213ms)
+2026-11-29T13:09:29.5931120Z ✔ protects an unfamiliar diagnosis in a jsonl label (38.999757ms)
+2026-11-29T13:09:29.6938730Z ▶ configuration settings stay readable (issue 134)
+2026-11-29T13:09:29.7150140Z   ✔ keeps numeric and boolean values of configuration names (1858.209056ms)
+2026-11-29T13:09:29.7222550Z   ✔ still masks credential names and non-flag values (1472.867036ms)
+2026-11-29T13:09:29.7495290Z ✔ configuration settings stay readable (issue 134) (3335.738794ms)
+2026-11-29T13:09:29.7759750Z ▶ exempt hook (issue 135)
+2026-11-29T13:09:29.8056080Z   ✔ keeps an exempted span and catches the same value elsewhere (669.456153ms)
+2026-11-29T13:09:29.8256010Z   ✔ awaits an async hook in the async engine (54.978322ms)
+2026-11-29T13:09:29.8494220Z   ✔ keeps a value without ERR_RESIDUAL where a callback cannot (1140.057491ms)
+2026-11-29T13:09:29.8679570Z   ✔ passes a read-only finding with its value (34.91656ms)
+2026-11-29T13:09:29.8874580Z   ✔ never offers declared known secrets (1274.646198ms)
+2026-11-29T13:09:29.9162610Z   ✔ rejects invalid hooks and results (145.162065ms)
+2026-11-29T13:09:30.0249040Z ✔ exempt hook (issue 135) (3321.341249ms)
+2026-11-29T13:09:30.1256390Z ▶ environment secret selection (issue 141)
+2026-11-29T13:09:30.1570080Z   ✔ skips guards, counters, limits, paths, names and identifiers (7.862163ms)
+2026-11-29T13:09:30.1986450Z   ✔ selects credential suffixes without a separator and cookies (1.778888ms)
+2026-11-29T13:09:30.2384720Z   ✔ selects git configuration values that hold credentials (0.544683ms)
+2026-11-29T13:09:30.2582980Z   ✔ accepts an optional minimum value length (1.860256ms)
+2026-11-29T13:09:30.2683120Z ✔ environment secret selection (issue 141) (13.392668ms)
+2026-11-29T13:09:30.2975460Z ▶ existing placeholders (issue 130)
+2026-11-29T13:09:30.3266180Z   ✔ still rejects namespace tokens by default (6169.669696ms)
+2026-11-29T13:09:30.3565880Z   ✔ keeps tokens and numbers new values after the highest kept number (2680.221003ms)
+2026-11-29T13:09:30.3817950Z   ✔ keeps tokens in structured values and restores the new ones exactly (2631.518832ms)
+2026-11-29T13:09:30.3941590Z   ✔ rejects unknown existing modes and mixed policies (4.050096ms)
+2026-11-29T13:09:30.4202620Z ✔ existing placeholders (issue 130) (11594.002707ms)
+2026-11-29T13:09:30.4500850Z ▶ typed structured placeholders (issue 130)
+2026-11-29T13:09:30.4837820Z   ✔ types whole JSON values in placeholder mode (898.623426ms)
+2026-11-29T13:09:30.5108500Z   ✔ restores the original JSON values exactly (145.704402ms)
+2026-11-29T13:09:30.5865870Z   ✔ keeps redaction for JSON values in other modes (203.039753ms)
+2026-11-29T13:09:30.6546490Z ✔ typed structured placeholders (issue 130) (1248.198564ms)
+2026-11-29T13:09:30.7374460Z ▶ placeholder namespace (issue 130)
+2026-11-29T13:09:30.7884450Z   ✔ exports a complete, stable list of reserved types (3.594585ms)
+2026-11-29T13:09:30.8383360Z   ✔ recognizes whole tokens of any format and custom types (296.467122ms)
+2026-11-29T13:09:30.8832010Z   ✔ compiles the namespace pattern once per format (0.561363ms)
+2026-11-29T13:09:30.9418950Z ✔ placeholder namespace (issue 130) (301.35527ms)
+2026-11-29T13:09:30.9658140Z ▶ readable proper-name placeholders (issue 130)
+2026-11-29T13:09:30.9851610Z   ✔ keeps sentence words and cue words outside the replacements (981.372865ms)
+2026-11-29T13:09:31.0093750Z   ✔ still replaces names that look like listed words (302.168942ms)
+2026-11-29T13:09:31.0390530Z   ✔ types organizations and places named by their cues (165.278665ms)
+2026-11-29T13:09:31.1045750Z   ✔ links oblique surname forms to the fullest name (483.125689ms)
+2026-11-29T13:09:31.1289460Z   ✔ does not type prose under a url key as one value (465.595175ms)
+2026-11-29T13:09:31.1589170Z ✔ readable proper-name placeholders (issue 130) (2399.387977ms)
+2026-11-29T13:09:31.2622320Z ▶ special-category vocabulary (issue 130)
+2026-11-29T13:09:31.3464990Z   ✔ replaces every special-category row of the issue in strict mode (1277.957183ms)
+2026-11-29T13:09:31.3752740Z   ✔ keeps operational and language uses of the same words (29.538454ms)
+2026-11-29T13:09:31.3968130Z   ✔ extends the strict rule with caller stems (120.760907ms)
+2026-11-29T13:09:31.4099640Z ✔ special-category vocabulary (issue 130) (1429.589256ms)
+2026-11-29T13:09:31.5106990Z ▶ masked credential context boundaries (issue 148)
+2026-11-29T13:09:31.6125460Z   ✔ preserves the original vendor mask and sentence on repeated passes (1868.32593ms)
+2026-11-29T13:09:31.6343120Z   ✔ still masks a later credential on the same line (405.461712ms)
+2026-11-29T13:09:31.6559100Z   ✔ recognizes complete masks before punctuation and whitespace (504.598308ms)
+2026-11-29T13:09:31.6721120Z   ✔ preserves prose and masks later credentials through repeated base64 passes (279.18688ms)
+2026-11-29T13:09:31.7320660Z   ✔ preserves prose and masks later credentials through repeated base64url passes (53.28378ms)
+2026-11-29T13:09:31.7627760Z   ✔ preserves prose and masks later credentials through repeated hex passes (73.200688ms)
+2026-11-29T13:09:31.7735880Z   ✔ preserves prose and masks later credentials through repeated percent passes (70.942278ms)
+2026-11-29T13:09:31.8013960Z   ✔ does not exempt masks glued to literal credential material (504.062828ms)
+2026-11-29T13:09:31.8285470Z   ✔ keeps exact known secrets authoritative even when they look masked (37.922316ms)
+2026-11-29T13:09:31.8879070Z   ✔ reports the existing template diagnostic without exposing values (63.512158ms)
+2026-11-29T13:09:31.9135600Z ✔ masked credential context boundaries (issue 148) (3871.906679ms)
+2026-11-29T13:09:31.9859780Z ▶ private-key type overrides (#154)
+2026-11-29T13:09:32.0218440Z   ✔ reserves the native private-key placeholder namespace (155.449328ms)
+2026-11-29T13:09:32.0321000Z   ✔ fully redacts PRIVATE KEY through both sync entries and the async engine (4006.36044ms)
+2026-11-29T13:09:32.0387220Z   ✔ fully redacts RSA PRIVATE KEY through both sync entries and the async engine (158.048615ms)
+2026-11-29T13:09:32.0535550Z   ✔ fully redacts EC PRIVATE KEY through both sync entries and the async engine (90.608486ms)
+2026-11-29T13:09:32.0870960Z   ✔ fully redacts DSA PRIVATE KEY through both sync entries and the async engine (95.455235ms)
+2026-11-29T13:09:32.1158380Z   ✔ fully redacts OPENSSH PRIVATE KEY through both sync entries and the async engine (389.541779ms)
+2026-11-29T13:09:32.1361060Z   ✔ fully redacts ENCRYPTED PRIVATE KEY through both sync entries and the async engine (247.756988ms)
+2026-11-29T13:09:32.1453560Z   ✔ fully redacts PEM with "\r\n" through both sync entries and the async engine (145.956838ms)
+2026-11-29T13:09:32.1657210Z   ✔ fully redacts PEM with "\\n" through both sync entries and the async engine (135.336558ms)
+2026-11-29T13:09:32.1856570Z   ✔ fully redacts PuTTY v2 through both sync entries and the async engine (298.182936ms)
+2026-11-29T13:09:32.2383150Z   ✔ fully redacts PuTTY v3 through both sync entries and the async engine (118.63762ms)
+2026-11-29T13:09:32.2607040Z   ✔ preserves default redaction and explicit private-key hive masking (7.90351ms)
+2026-11-29T13:09:32.3005170Z   ✔ fully redacts an unterminated PEM body (3.08033ms)
+2026-11-29T13:09:32.3544820Z   ✔ applies the override to decoded payloads and structured JSON strings (97.30463ms)
+2026-11-29T13:09:32.4448280Z   ✔ applies the override across small stream chunks (46.711903ms)
+2026-11-29T13:09:32.4702340Z ✔ private-key type overrides (#154) (6004.843812ms)
+2026-11-29T13:09:59.2683510Z ##[warning]Node.js test suite has run for 212s of its 300s budget.
+2026-11-29T13:10:09.8518080Z ▶ issue 170: long letter runs
+2026-11-29T13:10:09.9559390Z   ✔ scans 12 MiB capital and separated runs without overflowing (5857.309548ms)
+2026-11-29T13:10:10.1765490Z   ✔ keeps the separated-key scan linear on `a-` and `a.` runs (147.564221ms)
+2026-11-29T13:10:10.1846490Z   ✔ preserves absolute credential offsets after long unrelated lines (335.544319ms)
+2026-11-29T13:10:10.2750880Z   ✔ sanitizes the issue reproduction through the public API (17095.888499ms)
+2026-11-29T13:10:10.3756960Z   ✔ still finds camelCase keys of any shape and length (1212.104495ms)
+2026-11-29T13:10:10.4454820Z   ✔ still finds separated keys with up to 16 words on each side (47.525399ms)
+2026-11-29T13:10:10.4506780Z   ✔ scans a 12 MiB dotted run for obfuscated e-mail without overflowing (4692.070307ms)
+2026-11-29T13:10:10.5521880Z   ✔ scans 12 MiB percent-encoded and wrapped runs without overflowing (5236.457255ms)
+2026-11-29T13:10:10.5529770Z   ✔ masks a 12 MiB percent-encoded run through the public API (17204.454945ms)
+2026-11-29T13:10:10.5532720Z   ✔ projects 12 MiB `U+0041` and CSS `\41` escape runs without overflowing (17768.367573ms)
+2026-11-29T13:10:10.5535460Z   ✔ finds a WordPress key with an 8 MiB value without overflowing (273.600111ms)
+2026-11-29T13:10:10.5537630Z ✔ issue 170: long letter runs (69927.25623ms)
+2026-11-29T13:11:29.5554220Z ##[error]Node.js test suite did not finish within its 300s budget, so termination was requested. Shorten the step or raise its budget (keeping it below the job's timeout-minutes backstop).
+2026-11-29T13:11:31.7803930Z Processes still running when the 300s budget expired (pid user command):
+2026-11-29T13:11:31.8811050Z 9933 runner bash scripts/run-with-budget-warning.sh 300 Node.js test suite node scripts/run-test-shard.mjs node 2/4
+2026-11-29T13:11:31.9838010Z 9935 runner node scripts/run-test-shard.mjs node 2/4
+2026-11-29T13:11:32.0089840Z 9964 runner node --test --test-timeout=30000 tests/archive-and-discovery.test.js tests/bot-commit-attribution.test.js tests/check-deprecated-packages.test.js tests/check-secrets.test.js tests/ci-audit-regressions.test.js tests/commit-message.test.js tests/dependabot-health.test.js tests/deploy-pages.test.js tests/github-actions-log.test.js tests/issue-228-regressions.test.js tests/issue-92-whitespace.test.js tests/long-test.test.js tests/network-skip-reason.test.js tests/npm-audit-report.test.js tests/package-metadata.test.js tests/preview-tools.test.js tests/push-main-with-rebase-retry.test.js tests/release-api-integrity.test.js tests/release-metadata.test.js tests/release-publication.test.js tests/sanitizer-benchmark.test.js tests/sanitizer-context.test.js tests/sanitizer-document-entities.test.js tests/sanitizer-external.test.js tests/sanitizer-gitleaks-windows.test.js tests/sanitizer-issue-106.test.js tests/sanitizer-issue-118-ner.test.js tests/sanitizer-issue-126.test.js tests/sanitizer-issue-142-config.test.js tests/sanitizer-issue-142-placeholders.test.js tests/sanitizer-issue-148.test.js tests/sanitizer-issue-154.test.js tests/sanitizer-issue-170.test.js tests/sanitizer-issue-172-file.test.js tests/sanitizer-issue-173.test.js tests/sanitizer-issue-198.test.js tests/sanitizer-issue-220.test.js tests/sanitizer-issue-237.test.js tests/sanitizer-issue-36.test.js tests/sanitizer-issue-50.test.js tests/sanitizer-issue-89.test.js tests/sanitizer-live-reply.test.js tests/sanitizer-long-logs.test.js tests/sanitizer-placeholder-escaping.test.js tests/sanitizer-restore-stream.test.js tests/sanitizer-rules.test.js tests/sanitizer-stream.test.js tests/sanitizer.test.js tests/setup-deno-retry.test.js tests/status-gate-coverage.test.js tests/transient-links.test.js tests/version-and-commit.test.js tests/wait-for-npm.test.js tests/workflow-reliability.test.js
+2026-11-29T13:11:32.0453920Z 14655 runner /Users/runner/hostedtoolcache/node/24.22.3/x64/bin/node --test-concurrency=0 --heap-prof-interval=524288 --stack-trace-limit=10 --report-signal=SIGUSR2 --heapsnapshot-near-heap-limit=0 --tls-cipher-list=TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256:TLS_AES_128_GCM_SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-SHA256:DHE-RSA-AES128-SHA256:ECDHE-RSA-AES256-SHA384:DHE-RSA-AES256-SHA384:ECDHE-RSA-AES256-SHA256:DHE-RSA-AES256-SHA256:HIGH:!aNULL:!eNULL:!EXPORT:!DES:!RC4:!MD5:!PSK:!SRP:!CAMELLIA --watch-kill-signal=SIGTERM --inspect-publish-uid=stderr,http --test-isolation=process --test-coverage-lines=0 --cpu-prof-interval=1000 --test-coverage-functions=0 --max-http-header-size=16384 --test-timeout=30000 --inspect-port=127.0.0.1:9229 --use-largepages=off --experimental-addon-modules --test-coverage-branches=0 --network-family-autoselection-attempt-timeout=250 --secure-heap-min=2 --v8-pool-size=4 --secure-heap=0 --node-snapshot --trace-event-file-pattern=node_trace.${rotation}.log --test-timeout=30000 tests/sanitizer-issue-172-file.test.js
+2026-11-29T13:11:32.0544420Z 15372 runner /Users/runner/hostedtoolcache/node/24.22.3/x64/bin/node --test-concurrency=0 --heap-prof-interval=524288 --stack-trace-limit=10 --report-signal=SIGUSR2 --heapsnapshot-near-heap-limit=0 --tls-cipher-list=TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256:TLS_AES_128_GCM_SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-SHA256:DHE-RSA-AES128-SHA256:ECDHE-RSA-AES256-SHA384:DHE-RSA-AES256-SHA384:ECDHE-RSA-AES256-SHA256:DHE-RSA-AES256-SHA256:HIGH:!aNULL:!eNULL:!EXPORT:!DES:!RC4:!MD5:!PSK:!SRP:!CAMELLIA --watch-kill-signal=SIGTERM --inspect-publish-uid=stderr,http --test-isolation=process --test-coverage-lines=0 --cpu-prof-interval=1000 --test-coverage-functions=0 --max-http-header-size=16384 --test-timeout=30000 --inspect-port=127.0.0.1:9229 --use-largepages=off --experimental-addon-modules --test-coverage-branches=0 --network-family-autoselection-attempt-timeout=250 --secure-heap-min=2 --v8-pool-size=4 --secure-heap=0 --node-snapshot --trace-event-file-pattern=node_trace.${rotation}.log --test-timeout=30000 tests/sanitizer-issue-220.test.js
+2026-11-29T13:11:32.1500570Z 17313 runner /Users/runner/hostedtoolcache/node/24.22.3/x64/bin/node /Users/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer/bin/sensitive-data-sanitizer.js scan --native-only --format json /var/folders/fq/bhsbs5bd52791c8x2z6s3dh40000gn/T/sds-scan-HBoKIj/fixture.txt --baseline /var/folders/fq/bhsbs5bd52791c8x2z6s3dh40000gn/T/sds-scan-HBoKIj/baseline.lino
+2026-11-29T13:11:32.2610970Z 17319 runner /Users/runner/hostedtoolcache/node/24.22.3/x64/bin/node --test-concurrency=0 --heap-prof-interval=524288 --stack-trace-limit=10 --report-signal=SIGUSR2 --heapsnapshot-near-heap-limit=0 --tls-cipher-list=TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256:TLS_AES_128_GCM_SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-SHA256:DHE-RSA-AES128-SHA256:ECDHE-RSA-AES256-SHA384:DHE-RSA-AES256-SHA384:ECDHE-RSA-AES256-SHA256:DHE-RSA-AES256-SHA256:HIGH:!aNULL:!eNULL:!EXPORT:!DES:!RC4:!MD5:!PSK:!SRP:!CAMELLIA --watch-kill-signal=SIGTERM --inspect-publish-uid=stderr,http --test-isolation=process --test-coverage-lines=0 --cpu-prof-interval=1000 --test-coverage-functions=0 --max-http-header-size=16384 --test-timeout=30000 --inspect-port=127.0.0.1:9229 --use-largepages=off --experimental-addon-modules --test-coverage-branches=0 --network-family-autoselection-attempt-timeout=250 --secure-heap-min=2 --v8-pool-size=4 --secure-heap=0 --node-snapshot --trace-event-file-pattern=node_trace.${rotation}.log --test-timeout=30000 tests/sanitizer-issue-50.test.js
+2026-11-29T13:11:32.9600030Z scripts/run-with-budget-warning.sh: line 248:  9933 Terminated: 15          { "$@"; command_status=$?; printf '%s\n' "${command_status}" > "${status_file}.partial"; mv "${status_file}.partial" "${status_file}"; } > "${stdout_file}" 2> "${stderr_file}"
+2026-11-29T13:11:35.3814350Z 
+2026-11-29T13:11:35.4084670Z Interrupted while running:
+2026-11-29T13:11:35.4307640Z 
+2026-11-29T13:11:35.4674720Z ⚠ tests/sanitizer-issue-172-file.test.js (tests/sanitizer-issue-172-file.test.js:1:1)
+2026-11-29T13:11:35.4829980Z ⚠ tests/sanitizer-issue-173.test.js (tests/sanitizer-issue-173.test.js:1:1)
+2026-11-29T13:11:35.4992630Z ⚠ tests/sanitizer-issue-198.test.js (tests/sanitizer-issue-198.test.js:1:1)
+2026-11-29T13:11:35.5107810Z ⚠ tests/sanitizer-issue-220.test.js (tests/sanitizer-issue-220.test.js:1:1)
+2026-11-29T13:11:35.5267560Z ⚠ tests/sanitizer-issue-237.test.js (tests/sanitizer-issue-237.test.js:1:1)
+2026-11-29T13:11:35.5271580Z ⚠ tests/sanitizer-issue-36.test.js (tests/sanitizer-issue-36.test.js:1:1)
+2026-11-29T13:11:35.5342720Z ⚠ tests/sanitizer-issue-50.test.js (tests/sanitizer-issue-50.test.js:1:1)
+2026-11-29T13:11:35.5408150Z ✖ tests/sanitizer-issue-172-file.test.js (152828.876331ms)
+2026-11-29T13:11:35.5451120Z ▶ issue 173: long credential values
+2026-11-29T13:11:35.5519700Z   ✔ scans `*** and a 1 MiB value close to plain-text speed (5363.575643ms)
+2026-11-29T13:11:35.5657090Z   ✔ still redacts a whole long high-entropy value after a keyword (3998.840942ms)
+2026-11-29T13:11:35.6277170Z   ✔ shortens only long base64 runs and maps offsets back (2.346829ms)
+2026-11-29T13:11:35.6383970Z   ✔ keeps entropy bit-identical with the character-count formula (3.251268ms)
+2026-11-29T13:11:35.6601240Z ✔ issue 173: long credential values (9372.645289ms)
+2026-11-29T13:11:35.6864730Z ▶ issue 192: punctuation between the parts of a name
+2026-11-29T13:11:35.7007850Z   ✔ finds a name across separator punctuation (668.022001ms)
+2026-11-29T13:11:35.7073510Z   ✔ keeps paragraphs, hyphenated words and apostrophes apart (123.747805ms)
+2026-11-29T13:11:35.7127430Z   ✔ replaces each part on its own so cells and quotes stay (605.218902ms)
+2026-11-29T13:11:35.7175990Z   ✔ keeps one value and a commented line break whole (102.872595ms)
+2026-11-29T13:11:35.7247490Z ✔ issue 192: punctuation between the parts of a name (1505.557292ms)
+2026-11-29T13:11:35.7380300Z ▶ issue 193: a name split over the fields of one record
+2026-11-29T13:11:35.7483810Z   ✔ finds every field in text and structured input (135.62907ms)
+2026-11-29T13:11:35.7567050Z   ✔ reads common record formats (276.291382ms)
+2026-11-29T13:11:35.7603160Z   ✔ does not join separate records or a single part (15.85088ms)
+2026-11-29T13:11:35.7679770Z   ✔ gives every field one person in placeholder and fake modes (220.958576ms)
+2026-11-29T13:11:35.7738260Z   ✔ reads the role of a field key (0.647073ms)
+2026-11-29T13:11:35.7853540Z ✔ issue 193: a name split over the fields of one record (653.909146ms)
+2026-11-29T13:11:35.7996010Z ▶ issue 194: an initial needs an upper-case letter
+2026-11-29T13:11:35.8104300Z   ✔ matches upper-case initials only (151.473845ms)
+2026-11-29T13:11:35.8237590Z   ✔ still matches inflected and lower-case surnames (28.909185ms)
+2026-11-29T13:11:35.8333190Z ✔ issue 194: an initial needs an upper-case letter (180.853434ms)
+2026-11-29T13:11:35.8365010Z ▶ issue 195: initials before or after the surname
+2026-11-29T13:11:35.8483210Z   ✔ finds every initials form (13.827495ms)
+2026-11-29T13:11:35.8496160Z   ✔ needs the initial of a listed given name (0.975375ms)
+2026-11-29T13:11:35.8632100Z ✔ issue 195: initials before or after the surname (15.187821ms)
+2026-11-29T13:11:35.8962240Z ▶ issue 196: plural surnames
+2026-11-29T13:11:35.9134670Z   ✔ matches the plural forms of a listed surname (44.461358ms)
+2026-11-29T13:11:35.9209910Z ✔ issue 196: plural surnames (44.701714ms)
+2026-11-29T13:11:35.9310240Z ▶ issue 197: encoded and decorated names
+2026-11-29T13:11:35.9354590Z   ✔ finds the name and covers the encoded characters (64.102173ms)
+2026-11-29T13:11:35.9409350Z   ✔ replaces an encoded name with its person (245.618374ms)
+2026-11-29T13:11:35.9465240Z   ✔ keeps encodings with decode: false but normalizes words (3.127493ms)
+2026-11-29T13:11:35.9653380Z   ✔ leaves other text alone (1.501592ms)
+2026-11-29T13:11:35.9735530Z   ✔ maps invalid UTF-8 escapes to themselves (0.417216ms)
+2026-11-29T13:11:35.9778410Z ✔ issue 197: encoded and decorated names (315.377087ms)
+2026-11-29T13:11:35.9818220Z ▶ issue 198: bounded cost
+2026-11-29T13:11:35.9873980Z   ✔ scans a large mixed text with a bounded cost (3181.206731ms)
+2026-11-29T13:11:35.9924380Z ✔ issue 198: bounded cost (3182.974123ms)
+2026-11-29T13:11:36.0008500Z ▶ CLI languages and Links Notation
+2026-11-29T13:11:36.0087570Z   ✔ provides localized help and diagnostics in the four requested languages (162.722132ms)
+2026-11-29T13:11:36.0141320Z ✖ tests/sanitizer-issue-220.test.js (112338.348637ms)
+2026-11-29T13:11:36.0215120Z ▶ custom replacement of opaque encoded content (issue 237)
+2026-11-29T13:11:36.0263160Z   ✔ replaces an opaque span in the synchronous and asynchronous engines (188.115588ms)
+2026-11-29T13:11:36.0349490Z   ✔ rejects both unchanged opaque content and a different opaque replacement (93.614486ms)
+2026-11-29T13:11:36.0420070Z ✔ custom replacement of opaque encoded content (issue 237) (300.110218ms)
+2026-11-29T13:11:36.0516160Z ▶ issue 36 public session reproductions
+2026-11-29T13:11:36.0558100Z   ✔ publishes null literal through native and required engines (4732.887069ms)
+2026-11-29T13:11:36.0611140Z   ✔ publishes null literal across two-pass batches (1 workers) (1572.338633ms)
+2026-11-29T13:11:36.0683980Z   ✔ publishes Rust nom path through native and required engines (879.342352ms)
+2026-11-29T13:11:36.0794540Z   ✔ publishes Rust nom path across two-pass batches (1 workers) (560.212691ms)
+2026-11-29T13:11:36.0915170Z   ✔ publishes rate limit keys through native and required engines (964.878318ms)
+2026-11-29T13:11:36.1076840Z   ✔ publishes rate limit keys across two-pass batches (1 workers) (1827.914629ms)
+2026-11-29T13:11:36.1259340Z   ✔ publishes Rust codec path through native and required engines (696.538361ms)
+2026-11-29T13:11:36.1299810Z   ✔ publishes Rust codec path across two-pass batches (1 workers) (887.431274ms)
+2026-11-29T13:11:36.1412570Z   ✔ publishes Rust Coding identifier through native and required engines (931.955424ms)
+2026-11-29T13:11:36.1471050Z   ✔ publishes Rust Coding identifier across two-pass batches (1 workers) (1151.499203ms)
+2026-11-29T13:11:36.1560510Z   ✔ publishes Claude tool schemas through native and required engines (1656.872699ms)
+2026-11-29T13:11:36.1654560Z   ✔ publishes Claude tool schemas across two-pass batches (1 workers) (1611.498082ms)
+2026-11-29T13:11:36.1769140Z   ✔ publishes escaped public figure through native and required engines (581.936512ms)
+2026-11-29T13:11:36.1847320Z   ✔ publishes escaped public figure across two-pass batches (1 workers) (639.131821ms)
+2026-11-29T13:11:36.1927930Z   ✔ publishes escaped empty cookie through native and required engines (1014.012752ms)
+2026-11-29T13:11:36.1963190Z   ✔ publishes escaped empty cookie across two-pass batches (1 workers) (1126.82055ms)
+2026-11-29T13:11:36.2039660Z   ✔ publishes empty authorization through native and required engines (1501.506614ms)
+2026-11-29T13:11:36.2078840Z   ✔ publishes empty authorization across two-pass batches (1 workers) (1268.044628ms)
+2026-11-29T13:11:36.2122840Z   ✔ publishes jq state expression through native and required engines (194.252655ms)
+2026-11-29T13:11:36.2186260Z   ✔ publishes jq state expression across two-pass batches (1 workers) (415.125845ms)
+2026-11-29T13:11:36.2248830Z   ✔ publishes tel and fax HTML through native and required engines (1118.810745ms)
+2026-11-29T13:11:36.2316380Z   ✔ publishes tel and fax HTML across two-pass batches (1 workers) (863.98422ms)
+2026-11-29T13:11:36.2460560Z   ✔ publishes national tel HTML through native and required engines (2092.148843ms)
+2026-11-29T13:11:36.2544570Z   ✔ publishes national tel HTML across two-pass batches (1 workers) (735.90118ms)
+2026-11-29T13:11:36.2549890Z   ✔ publishes Vietnamese phone label through native and required engines (566.746249ms)
+2026-11-29T13:11:36.2616250Z   ✔ publishes Vietnamese phone label across two-pass batches (1 workers) (329.641863ms)
+2026-11-29T13:11:36.2703330Z   ✔ publishes the complete reproductions with four ordered workers (20973.293038ms)
+2026-11-29T13:11:36.2928290Z ✔ issue 36 public session reproductions (50936.980579ms)
+2026-11-29T13:11:36.3195040Z ▶ issue 36 label boundaries
+2026-11-29T13:11:36.3315640Z   ✔ protects phone context Fax:0281234567 (25.111089ms)
+2026-11-29T13:11:36.3421720Z   ✔ protects phone context ĐT 028 12 345 678 (21.307082ms)
+2026-11-29T13:11:36.3498920Z   ✔ protects phone context fax: 028 12 345 678 (20.067342ms)
+2026-11-29T13:11:36.3645350Z   ✔ protects phone context tel:112 (16.206755ms)
+2026-11-29T13:11:36.3776720Z   ✔ protects phone context tel:+84812345678 (15.540976ms)
+2026-11-29T13:11:36.4014650Z   ✔ does not confirm state code .[0].status (82.967587ms)
+2026-11-29T13:11:36.4074110Z   ✔ does not confirm state code == (8.368142ms)
+2026-11-29T13:11:36.4105640Z   ✔ does not confirm state code check (6.807837ms)
+2026-11-29T13:11:36.4137590Z   ✔ does not confirm state code completed (9.36813ms)
+2026-11-29T13:11:36.4326820Z   ✔ does not confirm state code null (10.925515ms)
+2026-11-29T13:11:36.4381990Z   ✔ does not confirm state code state (11.031163ms)
+2026-11-29T13:11:36.4466100Z   ✔ still protects labelled place California (40.934739ms)
+2026-11-29T13:11:36.4538470Z   ✔ still protects labelled place New York (22.38468ms)
+2026-11-29T13:11:36.4544060Z   ✔ still protects labelled place CA (48.345169ms)
+2026-11-29T13:11:36.4603290Z   ✔ still protects labelled place Québec (146.24314ms)
+2026-11-29T13:11:36.4724690Z   ✔ still protects labelled place 東京都 (18.007653ms)
+2026-11-29T13:11:36.4795890Z   ✔ does not confirm name token null (50.187643ms)
+2026-11-29T13:11:36.4921990Z   ✔ does not confirm name token true (216.89432ms)
+2026-11-29T13:11:36.5094530Z   ✔ does not confirm name token false (30.546083ms)
+2026-11-29T13:11:36.5164170Z   ✔ does not confirm name token undefined (166.061571ms)
+2026-11-29T13:11:36.5242190Z   ✔ does not confirm name token codec (141.259092ms)
+2026-11-29T13:11:36.5328720Z   ✔ does not confirm name token Coding (90.853033ms)
+2026-11-29T13:11:36.5446060Z   ✔ does not confirm name token Claude (192.020599ms)
+2026-11-29T13:11:36.5584790Z   ✔ does not confirm name token Codex (36.941743ms)
+2026-11-29T13:11:36.5714380Z   ✔ does not confirm name token ... (36.319474ms)
+2026-11-29T13:11:36.5823840Z   ✔ does not confirm name token name (186.563456ms)
+2026-11-29T13:11:36.6274040Z   ✔ does not confirm name token :{ (45.40001ms)
+2026-11-29T13:11:36.6373330Z   ✔ does not confirm name token == (112.424166ms)
+2026-11-29T13:11:36.6468000Z   ✔ does not confirm name token check (182.264689ms)
+2026-11-29T13:11:36.6582120Z   ✔ still confirms plausible person John Smith (185.73195ms)
+2026-11-29T13:11:36.6668260Z   ✔ still confirms plausible person Qazvela Zorveta (294.016961ms)
+2026-11-29T13:11:36.6742140Z   ✔ still confirms plausible person Zo-rina Velenska (323.936794ms)
+2026-11-29T13:11:36.6799100Z   ✔ still confirms plausible person Иван Петров (858.548799ms)
+2026-11-29T13:11:36.6880130Z   ✔ still confirms plausible person 山田太郎 (65.357294ms)
+2026-11-29T13:11:36.7227790Z   ✔ still confirms plausible person محمد علي (322.887005ms)
+2026-11-29T13:11:36.7242520Z ✔ issue 36 label boundaries (4048.759509ms)
+2026-11-29T13:11:36.7244710Z ▶ issue 36 propagation and encoding boundaries
+2026-11-29T13:11:36.7297280Z   ✔ confines inferred propagation to string contents even for punctuation and literals (1613.387201ms)
+2026-11-29T13:11:36.7326200Z   ✔ canonicalizes whitespace before comparing stream confirmations (27.35177ms)
+2026-11-29T13:11:36.7332310Z   ✔ redacts an additional confirmation in the complete second pass (22.2724ms)
+2026-11-29T13:11:36.7335190Z   ✔ preserves Rust paths while still detecting actual IPv6 addresses (345.637399ms)
+2026-11-29T13:11:36.7338480Z   ✔ respects public policy in escaped text and still removes private namesakes (4560.754115ms)
+2026-11-29T13:11:36.7346690Z   ✔ redacts nonempty escaped authorization and cookie headers without losing surrounding text (2474.784405ms)
+2026-11-29T13:11:36.7351060Z ✔ issue 36 propagation and encoding boundaries (9045.657848ms)
+2026-11-29T13:11:36.7354920Z ✖ tests/sanitizer-issue-50.test.js (8112.520698ms)
+2026-11-29T13:11:36.7358390Z ✖ tests/sanitizer-issue-89.test.js
+2026-11-29T13:11:36.7362260Z ✖ tests/sanitizer-live-reply.test.js
+2026-11-29T13:11:36.7365210Z ✖ tests/sanitizer-long-logs.test.js
+2026-11-29T13:11:36.7368580Z ✖ tests/sanitizer-placeholder-escaping.test.js
+2026-11-29T13:11:36.7372840Z ✖ tests/sanitizer-restore-stream.test.js
+2026-11-29T13:11:36.7376220Z ✖ tests/sanitizer-rules.test.js
+2026-11-29T13:11:36.7377740Z ✖ tests/sanitizer-stream.test.js
+2026-11-29T13:11:36.7379050Z ✖ tests/sanitizer.test.js
+2026-11-29T13:11:36.7380630Z ✖ tests/setup-deno-retry.test.js
+2026-11-29T13:11:36.7382180Z ✖ tests/status-gate-coverage.test.js
+2026-11-29T13:11:36.7383710Z ✖ tests/transient-links.test.js
+2026-11-29T13:11:36.7385240Z ✖ tests/version-and-commit.test.js
+2026-11-29T13:11:36.7386780Z ✖ tests/wait-for-npm.test.js
+2026-11-29T13:11:36.7388380Z ✖ tests/workflow-reliability.test.js
+2026-11-29T13:11:36.7391520Z ℹ tests 787
+2026-11-29T13:11:36.7392420Z ℹ suites 69
+2026-11-29T13:11:36.7393230Z ℹ pass 768
+2026-11-29T13:11:36.7394020Z ℹ fail 0
+2026-11-29T13:11:36.7394840Z ℹ cancelled 17
+2026-11-29T13:11:36.7395810Z ℹ skipped 2
+2026-11-29T13:11:36.7396600Z ℹ todo 0
+2026-11-29T13:11:36.7397710Z ℹ duration_ms 302400.834252
+2026-11-29T13:11:36.7398360Z 
+2026-11-29T13:11:36.7474290Z ✖ failing tests:
+2026-11-29T13:11:36.7474990Z 
+2026-11-29T13:11:36.7484740Z test at tests/sanitizer-issue-172-file.test.js:1:1
+2026-11-29T13:11:36.7489780Z ✖ tests/sanitizer-issue-172-file.test.js (152828.876331ms)
+2026-11-29T13:11:36.7492370Z   'Promise resolution is still pending but the event loop has already resolved'
+2026-11-29T13:11:36.7493940Z 
+2026-11-29T13:11:36.7494830Z test at tests/sanitizer-issue-220.test.js:1:1
+2026-11-29T13:11:36.7497020Z ✖ tests/sanitizer-issue-220.test.js (112338.348637ms)
+2026-11-29T13:11:36.7502080Z   'Promise resolution is still pending but the event loop has already resolved'
+2026-11-29T13:11:36.7587600Z 
+2026-11-29T13:11:36.7588570Z test at tests/sanitizer-issue-50.test.js:1:1
+2026-11-29T13:11:36.7591640Z ✖ tests/sanitizer-issue-50.test.js (8112.520698ms)
+2026-11-29T13:11:36.7595020Z   'Promise resolution is still pending but the event loop has already resolved'
+2026-11-29T13:11:36.7597210Z 
+2026-11-29T13:11:36.7598040Z test at tests/sanitizer-issue-89.test.js:1:1
+2026-11-29T13:11:36.7600580Z ✖ tests/sanitizer-issue-89.test.js
+2026-11-29T13:11:36.7602730Z   'Promise resolution is still pending but the event loop has already resolved'
+2026-11-29T13:11:36.7604210Z 
+2026-11-29T13:11:36.7605080Z test at tests/sanitizer-live-reply.test.js:1:1
+2026-11-29T13:11:36.7607170Z ✖ tests/sanitizer-live-reply.test.js
+2026-11-29T13:11:36.7609310Z   'Promise resolution is still pending but the event loop has already resolved'
+2026-11-29T13:11:36.7610790Z 
+2026-11-29T13:11:36.7611600Z test at tests/sanitizer-long-logs.test.js:1:1
+2026-11-29T13:11:36.7613370Z ✖ tests/sanitizer-long-logs.test.js
+2026-11-29T13:11:36.7615560Z   'Promise resolution is still pending but the event loop has already resolved'
+2026-11-29T13:11:36.7617000Z 
+2026-11-29T13:11:36.7618020Z test at tests/sanitizer-placeholder-escaping.test.js:1:1
+2026-11-29T13:11:36.7620120Z ✖ tests/sanitizer-placeholder-escaping.test.js
+2026-11-29T13:11:36.7622250Z   'Promise resolution is still pending but the event loop has already resolved'
+2026-11-29T13:11:36.7623710Z 
+2026-11-29T13:11:36.7624580Z test at tests/sanitizer-restore-stream.test.js:1:1
+2026-11-29T13:11:36.7626580Z ✖ tests/sanitizer-restore-stream.test.js
+2026-11-29T13:11:36.7628590Z   'Promise resolution is still pending but the event loop has already resolved'
+2026-11-29T13:11:36.7630030Z 
+2026-11-29T13:11:36.7630740Z test at tests/sanitizer-rules.test.js:1:1
+2026-11-29T13:11:36.7632290Z ✖ tests/sanitizer-rules.test.js
+2026-11-29T13:11:36.7635840Z   'Promise resolution is still pending but the event loop has already resolved'
+2026-11-29T13:11:36.7637670Z 
+2026-11-29T13:11:36.7638520Z test at tests/sanitizer-stream.test.js:1:1
+2026-11-29T13:11:36.7641340Z ✖ tests/sanitizer-stream.test.js
+2026-11-29T13:11:36.7643300Z   'Promise resolution is still pending but the event loop has already resolved'
+2026-11-29T13:11:36.7644750Z 
+2026-11-29T13:11:36.7645410Z test at tests/sanitizer.test.js:1:1
+2026-11-29T13:11:36.7646770Z ✖ tests/sanitizer.test.js
+2026-11-29T13:11:36.7649220Z   'Promise resolution is still pending but the event loop has already resolved'
+2026-11-29T13:11:36.7724330Z 
+2026-11-29T13:11:36.7733370Z test at tests/setup-deno-retry.test.js:1:1
+2026-11-29T13:11:36.7735460Z ✖ tests/setup-deno-retry.test.js
+2026-11-29T13:11:36.7741100Z   'Promise resolution is still pending but the event loop has already resolved'
+2026-11-29T13:11:36.7742700Z 
+2026-11-29T13:11:36.7746470Z test at tests/status-gate-coverage.test.js:1:1
+2026-11-29T13:11:36.7750110Z ✖ tests/status-gate-coverage.test.js
+2026-11-29T13:11:36.7753920Z   'Promise resolution is still pending but the event loop has already resolved'
+2026-11-29T13:11:36.7757640Z 
+2026-11-29T13:11:36.7758440Z test at tests/transient-links.test.js:1:1
+2026-11-29T13:11:36.7760350Z ✖ tests/transient-links.test.js
+2026-11-29T13:11:36.7762580Z   'Promise resolution is still pending but the event loop has already resolved'
+2026-11-29T13:11:36.7764010Z 
+2026-11-29T13:11:36.7764900Z test at tests/version-and-commit.test.js:1:1
+2026-11-29T13:11:36.7766580Z ✖ tests/version-and-commit.test.js
+2026-11-29T13:11:36.7770080Z   'Promise resolution is still pending but the event loop has already resolved'
+2026-11-29T13:11:36.7771790Z 
+2026-11-29T13:11:36.7772550Z test at tests/wait-for-npm.test.js:1:1
+2026-11-29T13:11:36.7774240Z ✖ tests/wait-for-npm.test.js
+2026-11-29T13:11:36.7776410Z   'Promise resolution is still pending but the event loop has already resolved'
+2026-11-29T13:11:36.7778000Z 
+2026-11-29T13:11:36.7778890Z test at tests/workflow-reliability.test.js:1:1
+2026-11-29T13:11:36.7780910Z ✖ tests/workflow-reliability.test.js
+2026-11-29T13:11:36.7783020Z   'Promise resolution is still pending but the event loop has already resolved'
+2026-11-29T13:11:36.7792720Z ##[error]Process completed with exit code 124.
+2026-11-29T13:11:36.9475120Z Post job cleanup.
+2026-11-29T13:11:36.9503430Z ##[start-action display=Run actions/setup-node@v7.1.0;id=__dd26b801-1f8a-4b48-835b-1330daa53073.__actions_setup-node]
+2026-11-29T13:11:36.9514030Z ##[end-action id=__dd26b801-1f8a-4b48-835b-1330daa53073.__actions_setup-node;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-11-29T13:11:37.0675560Z Post job cleanup.
+2026-11-29T13:11:38.4874300Z [command]/usr/local/bin/git version
+2026-11-29T13:11:38.5797910Z git version 2.55.0
+2026-11-29T13:11:38.6566370Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/dbd30993-09cb-4c3c-bb0c-13dfc2440ca2/.gitconfig'
+2026-11-29T13:11:38.7400740Z Temporarily overriding HOME='/Users/runner/work/_temp/dbd30993-09cb-4c3c-bb0c-13dfc2440ca2' before making global git config changes
+2026-11-29T13:11:38.7500740Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T13:11:38.7668750Z [command]/usr/local/bin/git config --global --add safe.directory /Users/runner/work/sensitive-data-sanitizer/sensitive-data-sanitizer
+2026-11-29T13:11:38.8096630Z Removing SSH command configuration
+2026-11-29T13:11:38.8340280Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T13:11:38.9150520Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T13:11:39.5610600Z Removing HTTP extra header
+2026-11-29T13:11:39.6616510Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T13:11:39.7865540Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T13:11:40.2386520Z Removing includeIf entries pointing to credentials config files
+2026-11-29T13:11:40.2530070Z [command]/usr/local/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T13:11:40.3285110Z [command]/usr/local/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T13:11:41.1261900Z Cleaning up orphan processes
