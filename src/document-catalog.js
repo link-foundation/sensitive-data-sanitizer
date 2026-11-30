@@ -205,10 +205,10 @@ const rules = [
   ],
 ];
 
-export function detectDocumentCatalog(text, emit) {
+export function detectDocumentCatalog(text, emit, numeric) {
   for (const [type, rule, pattern, group] of rules) {
     collectMatches(
-      text,
+      type === 'AGE' || type === 'DATE_OF_BIRTH' ? numeric : text,
       pattern,
       emit,
       { type, rule, category: 'personal', confidence: 0.85 },

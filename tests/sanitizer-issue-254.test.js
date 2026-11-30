@@ -164,6 +164,23 @@ describe('issue 250: sentence-final periods in name spans', () => {
       );
     }
   });
+
+  it('preserves periods in prose adjacent to dated employers and inside quoted names', () => {
+    const dates = '2020 - 2021';
+    const options = { profile: 'documents' };
+    for (const suffix of [`Later (${dates})`, `Later, ${dates}`]) {
+      expect(sanitize(`Manager, Acme. ${suffix}`, options).text).toBe(
+        `Manager, [REDACTED]. ${suffix}`
+      );
+    }
+    expect(
+      spans(
+        `Manager, «Acme. Holdings» (${dates})`,
+        options,
+        'organization-experience'
+      )
+    ).toEqual(['«Acme. Holdings»']);
+  });
 });
 
 describe('issue 251: placeholder indexes are outside numeric findings', () => {
@@ -215,6 +232,20 @@ describe('issue 251: placeholder indexes are outside numeric findings', () => {
         'birth-context'
       )
     ).toEqual(['3 January 2025']);
+  });
+
+  it('does not let the document rules use an index as a birth year or postal code', () => {
+    const options = {
+      profile: 'documents',
+      transformation: { ...keep, format: '{n} {Type}' },
+    };
+    for (const input of ['д.р. 1/02/2025 Person', 'индекс 123456 Person']) {
+      expect(inspect(input, options)).toEqual([]);
+      expect(sanitize(input, options).text).toBe(input);
+    }
+    expect(sanitize('д.р. 1/02/2024, 2025 Person.', options).text).toBe(
+      'д.р. 1 Date, 2025 Person.'
+    );
   });
 });
 

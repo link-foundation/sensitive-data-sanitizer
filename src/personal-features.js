@@ -38,20 +38,12 @@ function numericView(text, options) {
   return parts.join('') + text.slice(end);
 }
 
-const numericTypes = new Set(['AGE', 'DATE', 'DATE_OF_BIRTH']);
 function detectPersonalData(text, emit, options) {
   const numeric = numericView(text, options);
-  const emitPersonal = (finding) => {
-    if (
-      numericTypes.has(finding.type) &&
-      text[finding.start] !== numeric[finding.start]
-    ) {
-      return;
-    }
-    emit(finding);
-  };
   detectPersonal(text, emit);
-  detectProseAndDocuments(text, emitPersonal, options, detectDocumentEntities);
+  detectProseAndDocuments(text, emit, options, (source, found, config) =>
+    detectDocumentEntities(source, found, config, numeric)
+  );
   detectCatalog(text, emit);
   detectIdentity(text, emit);
   detectNational(text, emit);

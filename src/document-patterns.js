@@ -190,19 +190,18 @@ const rules = [
   ],
 ];
 
-export function detectDocumentPatterns(text, emit) {
+export function detectDocumentPatterns(text, emit, numeric) {
   for (const [type, rule, pattern, group] of rules) {
-    for (const match of scanMatches(text, pattern)) {
+    const subject =
+      type === 'AGE' || type === 'DATE_OF_BIRTH' || rule === 'postal-code'
+        ? numeric
+        : text;
+    for (const match of scanMatches(subject, pattern)) {
       const value =
         group === -1
           ? match.slice(1).find((part) => part !== undefined)
           : match[group].trim();
-      if (
-        !documentValueAllowed(rule, value) ||
-        (rule === 'profile-attribute' &&
-          /^Дети[ \t]*:/iu.test(match[0]) &&
-          /^нет$/iu.test(value))
-      ) {
+      if (!documentValueAllowed(rule, value, match[0])) {
         continue;
       }
       const start =
@@ -247,7 +246,7 @@ export function detectDocumentPatterns(text, emit) {
   }
 }
 
-function documentValueAllowed(rule, value) {
+function documentValueAllowed(rule, value, match) {
   return (
     Boolean(value) &&
     value !== '[REDACTED]' &&
@@ -257,7 +256,8 @@ function documentValueAllowed(rule, value) {
     ) &&
     !(
       rule === 'profile-attribute' &&
-      /^(?:не указан[оаы]?|not specified|unknown|n\/a)$/iu.test(value)
+      (/^(?:не указан[оаы]?|not specified|unknown|n\/a)$/iu.test(value) ||
+        (/^Дети[ \t]*:/iu.test(match) && /^нет$/iu.test(value)))
     ) &&
     !(
       rule === 'messenger-label' && /^(?:недоступен|unavailable)$/i.test(value)

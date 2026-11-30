@@ -1,4 +1,5 @@
 import { compiledVocabulary } from './vocabulary.js';
+import { documentNameEnd } from './document-name-pattern.js';
 
 const technology = new Set(
   [
@@ -72,8 +73,12 @@ function employerSpan(prefix, roles) {
   if (!part || !/^(?:[\p{Lu}«“"]|\d{1,4}-?\p{L})/u.test(part.text)) {
     return undefined;
   }
-  const end = index === 0 ? content.indexOf(',') : content.trimEnd().length;
   const start = part.start + content.slice(part.start).search(/\S/u);
+  const end = documentNameEnd(
+    prefix,
+    start,
+    index === 0 ? content.indexOf(',') : content.trimEnd().length
+  );
   return isDocumentTechnology(content.slice(start, end))
     ? undefined
     : { start, end };
