@@ -1,0 +1,5 @@
+dependency,location,baseline,latest,selected,reason,registry
+detect-secrets,experiments/benchmark/requirements.txt,1.5.0,1.5.0,1.5.0,Current PyPI release,https://pypi.org/pypi/detect-secrets/json
+presidio-analyzer,experiments/benchmark/requirements.txt,2.2.366,2.2.366,https://github.com/data-privacy-stack/presidio/archive/ab2dd2af2efca2b49a5025e4e04d741840ff7d57.tar.gz#subdirectory=presidio-analyzer,"Hash-locked upstream source with NumPy, preshed and logging privacy fixes missing from PyPI",https://pypi.org/pypi/presidio-analyzer/json
+scrubadub,experiments/benchmark/requirements.txt,2.0.1,2.0.1,2.0.1,Current PyPI release,https://pypi.org/pypi/scrubadub/json
+spacy,experiments/benchmark/requirements.txt,3.8.18,3.8.18,3.8.18,Current PyPI release,https://pypi.org/pypi/spacy/json

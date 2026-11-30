@@ -10,7 +10,7 @@
   },
   "overrides": {
     "archiver-utils": {
-      "glob": "14.0.6"
+      "glob": "14.0.7"
     },
     "@actions/artifact": {
       "unzip-stream": "0.3.4"

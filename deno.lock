@@ -4,7 +4,7 @@
     "npm:@changesets/cli@^3.1.0": "3.1.0",
     "npm:@eslint/js@^10.0.1": "10.0.1_eslint@10.16.0",
     "npm:@faker-js/faker@^10.6.0": "10.6.0",
-    "npm:@nlpjs/ner@4.27.0": "4.27.0",
+    "npm:@nlpjs/ner@5.0.0-alpha.5": "5.0.0-alpha.5",
     "npm:@secretlint/core@14.1.0": "14.1.0",
     "npm:@secretlint/profiler@14.1.0": "14.1.0",
     "npm:browser-commander@0.35.0": "0.35.0_playwright@1.65.1",
@@ -19,7 +19,7 @@
     "npm:links-notation@0.32.0": "0.32.0",
     "npm:lino-arguments@0.4.1": "0.4.1",
     "npm:lino-i18n@0.6.1": "0.6.1_eslint@10.16.0",
-    "npm:lino-objects-codec@0.9.6": "0.9.6",
+    "npm:lino-objects-codec@1.2.0": "1.2.0",
     "npm:lint-staged@^17.6.3": "17.6.3",
     "npm:mrz@^5.0.2": "5.0.2",
     "npm:playwright@1.65.1": "1.65.1",
@@ -407,22 +407,22 @@
         "yaml"
       ]
     },
-    "@nlpjs/core@4.26.1": {
-      "integrity": "sha512-M/PeFddsi3y7Z1piFJxsLGm5/xdMhcrpOsml7s6CTEgYo8iduaT30HDd61tZxDyvvJseU6uFqlXSn7XKkAcC1g=="
+    "@nlpjs/core@5.0.0-alpha.5": {
+      "integrity": "sha512-6KER6Jsy/KLVNor2isRsYV5XjVtYVaYLLqEmQt69Nmw2tIYyzzhzPxZPmOaU++OWfiUaZWGMgNueJHAmK6sApw=="
     },
-    "@nlpjs/language-min@4.25.0": {
-      "integrity": "sha512-g8jtbDbqtRm+dlD/1Vnb4VWfKbKteApEGVTqIMxYkk6N/HMhvLZ5J2svrxzrB98a/HZ0fb//YBfFgymnz9Oukg=="
+    "@nlpjs/language-min@5.0.0-alpha.5": {
+      "integrity": "sha512-O4tnPFqiSxK2Ukv0WD+NhviaBSjW8xq2GJFzQo3dKEief0JJQVK0McYzkahgyInhy0J/q4z9KGFzGs5VEVgwfA=="
     },
-    "@nlpjs/ner@4.27.0": {
-      "integrity": "sha512-ptwkxriJdmgHSH9TfP10JQ1jviaSl2SupSFGUvTuWkuJhobQd3hbnlSq40V6XYvJNmqh9M9zEab/AKeghxYOTA==",
+    "@nlpjs/ner@5.0.0-alpha.5": {
+      "integrity": "sha512-abtdWNXqEmWmRwRFCLnv72g2wMgcmWcEes6kL895GmevS/NseOE8j87ufTwPuk77Fgcga/z794eQaFU7Wn2HTA==",
       "dependencies": [
         "@nlpjs/core",
         "@nlpjs/language-min",
         "@nlpjs/similarity"
       ]
     },
-    "@nlpjs/similarity@4.26.1": {
-      "integrity": "sha512-QutSBFGo/huNuz60PgqCjub0oBd9S8MLrjme33U5GzxuSvToQzXtn9/ynIia8qDm009D09VXV+LPeNE4h7yuSg=="
+    "@nlpjs/similarity@5.0.0-alpha.5": {
+      "integrity": "sha512-xgEjMXnwieZTXV/cRHnsFL72s6EvFxohOU2jWhXMgtaiV6bpglnJJTzvtFl8ZeLCzqfZqY3pfGmsvtWaR3vujw=="
     },
     "@peggyjs/from-mem@3.1.3": {
       "integrity": "sha512-LLlgtfXIaeYXoOYovOI0spLM8ZXaqkAlmcRRrLzHJzLMqkU6Sw0R4KMoCoHx1PjaP815pSCBlS+BN6aD8t1Jgg==",
@@ -702,8 +702,8 @@
     "bplist-parser@0.5.0": {
       "integrity": "sha512-owgQ0RGbndIGNrQkpHe99HVSslIK59t31nVyAPDRqhq9mNDc2kRl5HwYO292GuKjHqiJRdJNiaI63a02hjLFIQ=="
     },
-    "brace-expansion@5.1.0": {
-      "integrity": "sha512-aa11Dv491GKnYqxaul3aRJ0szew7yMJMfZPnqD44NjGrZXoj62l41OEDDpdpC4eE2P88vBFfLuSyRhpG91NUvg==",
+    "brace-expansion@5.1.2": {
+      "integrity": "sha512-ELhY3JEerIBbhgW+rh0/8glkZAaMqn1x3BAvp3yTULSEGozMK/5PT6WTdBgsdvJqwwmv7MAQNOydfYbvK1Vgfw==",
       "dependencies": [
         "balanced-match"
       ]
@@ -1260,8 +1260,8 @@
       ],
       "bin": true
     },
-    "lino-objects-codec@0.9.6": {
-      "integrity": "sha512-KyZX1jkGQlmyN/8lwuUBhmZFXW0c7SR43qJaAzTiMG+rMhxXBMq4fpr7nIlCe5HiuP1eKCZ+k+5ax19KbPzrAA==",
+    "lino-objects-codec@1.2.0": {
+      "integrity": "sha512-uAVQGue/lV98JRY570U7eZtVYnoU2KX2zHNvxcVteyFBGjP1fnfs3DPAFFoQqMfQ956tz+0ydqCQnTL4mhsBOg==",
       "dependencies": [
         "links-notation@0.31.8"
       ]
@@ -1356,8 +1356,8 @@
         "p-limit"
       ]
     },
-    "package-manager-detector@1.9.0": {
-      "integrity": "sha512-zAMfbta9nPA8AKkA4WdmNAT8R8s6Dk0/xwPsqNnRidMFcLo1YkLuPDTgs2f64XdzS8vbLNnoJ+uUIkgbz7oRHA=="
+    "package-manager-detector@1.10.0": {
+      "integrity": "sha512-FlC7wr4YYRfVyk1E3u3qwi7Vh6qVvPowYkHQSDEoSKCN0o0F7w0TzNfJSBb/1rwEQbU3c96Exx/2vMYiCIx+wQ=="
     },
     "pako@1.0.11": {
       "integrity": "sha512-4hLB8Py4zZce5s4yd9XzopqwVv/yGNhV1Bl8NTmCq1763HeK2+EwVTv+leGeL13Dnh2wfbqowVPXCIO0z4taYw=="
@@ -1679,7 +1679,7 @@
         "npm:@changesets/cli@^3.1.0",
         "npm:@eslint/js@^10.0.1",
         "npm:@faker-js/faker@^10.6.0",
-        "npm:@nlpjs/ner@4.27.0",
+        "npm:@nlpjs/ner@5.0.0-alpha.5",
         "npm:@secretlint/core@14.1.0",
         "npm:@secretlint/profiler@14.1.0",
         "npm:browser-commander@0.35.0",
@@ -1694,7 +1694,7 @@
         "npm:links-notation@0.32.0",
         "npm:lino-arguments@0.4.1",
         "npm:lino-i18n@0.6.1",
-        "npm:lino-objects-codec@0.9.6",
+        "npm:lino-objects-codec@1.2.0",
         "npm:lint-staged@^17.6.3",
         "npm:mrz@^5.0.2",
         "npm:playwright@1.65.1",

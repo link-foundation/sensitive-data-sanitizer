@@ -1,0 +1,2 @@
+dependency,location,baseline,latest,selected,reason,registry
+poetry-core,experiments/benchmark/requirements-build.txt,,2.5.0,2.5.0,Current PyPI release,https://pypi.org/pypi/poetry-core/json

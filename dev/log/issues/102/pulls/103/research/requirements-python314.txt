@@ -757,8 +757,8 @@ preshed==3.0.15 \
     --hash=sha256:f2cf6dabe6430b9b7b98255ad9275ea71ad0ef9cf39de649b88ff656cdf29b17 \
     --hash=sha256:f39b0fa932d791d5cbd0cc5d8becdf00c8359e382951176d2d4d689cb57335e8 \
     --hash=sha256:f497429c2575768e18ab13bd23c919c2bf8ad5928311730cb46ef202bcafb953
-presidio-analyzer @ https://github.com/data-privacy-stack/presidio/archive/24c8d8f3c3d435f55a8b9d9f32bb1edd4f635777.tar.gz#subdirectory=presidio-analyzer \
-    --hash=sha256:3b6ce8bfbd9a926a004aa6daaa41512ce0656eae794514b9b1d34acce444b9b5
+presidio-analyzer @ https://github.com/data-privacy-stack/presidio/archive/ab2dd2af2efca2b49a5025e4e04d741840ff7d57.tar.gz#subdirectory=presidio-analyzer \
+    --hash=sha256:8688cd8fb8d974d48ef9ec520d51ae979a0c45ee5ba2a5a84a8d61ded7158f09
 pydantic==2.14.4 \
     --hash=sha256:653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc \
     --hash=sha256:7c19f1d46f8accf55a4617a6116e1ade64840870f397b846a2c53fb9019414ba

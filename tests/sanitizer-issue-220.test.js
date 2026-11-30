@@ -72,7 +72,7 @@ function git(root, args, env = {}) {
 describe('CLI languages and Links Notation', () => {
   it('rejects compact graphs, duplicate keys, excessive nesting and excess bytes', () => {
     const nested = `${'(a: '.repeat(33)}1${')'.repeat(33)}`;
-    const unicode = '(o: (key "é"))';
+    const unicode = '(o: (key "строка (())"))';
     for (const [text, maxBytes] of [
       ['  \n', 4096],
       [encodeCompact({ obj: { key: 'value' } }), 4096],
@@ -81,6 +81,7 @@ describe('CLI languages and Links Notation', () => {
       ['(\n  key first\n  (escaped "k%65y") second\n)', 4096],
       ['(o: ((escaped "k%65y") first) (key second))', 4096],
       [`(o: (key ${nested}))`, 4096],
+      ['(o: (key "unterminated))', 4096],
       [unicode, unicode.length],
     ]) {
       let code;
@@ -91,7 +92,9 @@ describe('CLI languages and Links Notation', () => {
       }
       expect(code).toBe('ERR_CONFIG');
     }
-    expect(decodeLinoObject(unicode, 4096)).toEqual({ key: 'é' });
+    expect(decodeLinoObject(unicode, Buffer.byteLength(unicode))).toEqual({
+      key: 'строка (())',
+    });
     const plain = decodeLinoObject('(o: (__proto__ (o: (key value))))', 4096);
     expect(Object.getPrototypeOf(plain)).toBe(Object.prototype);
     expect(Object.hasOwn(plain, '__proto__')).toBe(true);
