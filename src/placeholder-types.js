@@ -1,7 +1,11 @@
 import { catalogTypes } from './entities.js';
 import { escapePattern, failure } from './detection.js';
 import { jsonStringLiterals } from './json-string-runs.js';
-import { placeholderToken, validatePlaceholderFormat } from './restore-map.js';
+import {
+  placeholderToken,
+  validatePlaceholderFormat,
+  validateTypeLabels,
+} from './restore-map.js';
 
 // Native types that the shared vendor-label catalog does not already list. The
 // national identifier types are spelled out here so that this module does not
@@ -91,12 +95,19 @@ export function reservedPlaceholderTypes() {
 const defaultFormat = '{Type}-{n}';
 const patterns = new Map();
 const patternCacheSize = 64;
-// The namespace pattern depends only on the format and on the types beyond the
-// reserved list, so it is compiled once per format and cached.
-export function namespacePattern(format = defaultFormat, extraTypes = []) {
+// The namespace pattern depends only on the format, the custom type labels and
+// the types beyond the reserved list, so it is compiled once and cached.
+export function namespacePattern(
+  format = defaultFormat,
+  extraTypes = [],
+  typeLabels = undefined
+) {
   const base = (reservedSet ??= new Set(reservedPlaceholderTypes()));
   const extra = [...new Set(extraTypes)].filter((type) => !base.has(type));
-  const key = `${format}\0${extra.sort().join('\0')}`;
+  const labels = Object.entries(typeLabels ?? {})
+    .map((pair) => pair.join('='))
+    .sort();
+  const key = `${format}\0${extra.sort().join('\0')}\0\0${labels.join('\0')}`;
   const cached = patterns.get(key);
   if (cached) {
     return cached;
@@ -105,7 +116,7 @@ export function namespacePattern(format = defaultFormat, extraTypes = []) {
   const typed = before.match(/\{(?:Type|TYPE|type)\}/) ? before : after;
   const types = new Map();
   for (const type of [...base, ...extra]) {
-    const part = placeholderToken(type, 1, typed);
+    const part = placeholderToken(type, 1, typed, typeLabels);
     types.set(part, [...(types.get(part) ?? []), type]);
   }
   const alternation = [...types.keys()]
@@ -192,12 +203,14 @@ export function isPlaceholderToken(text, options = {}) {
   ) {
     throw failure('ERR_CONFIG');
   }
+  validateTypeLabels(options.typeLabels, options.types);
   if (typeof text !== 'string') {
     return false;
   }
   const pattern = namespacePattern(
     validatePlaceholderFormat(options.format ?? defaultFormat),
-    options.types ?? []
+    options.types ?? [],
+    options.typeLabels
   );
   return new RegExp(`^(?:${pattern.source})$`, 'u').test(text);
 }
