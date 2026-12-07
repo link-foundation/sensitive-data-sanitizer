@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.3.0
+
+### Minor Changes
+
+- 0c50c08: Support custom placeholder labels in restore maps and expose strict UTF-8
+  decoding for publication callers. Redact encoding-limit spans in full while
+  preserving value-free finding metadata. Fix transformed CommonJS loading,
+  document detection regressions, and refresh the runtime dependencies.
+
 ## 2.2.1
 
 ### Patch Changes
