@@ -9,7 +9,6 @@ export const serviceRules = [
     'firebase',
     /(?<![A-Za-z0-9_-])AAAA[A-Za-z0-9_-]{6}[A-Za-z0-9_-]*:APA91b[A-Za-z0-9_-]{32}[A-Za-z0-9_-]*/g,
   ],
-  ['github', /(?:github_pat_|gh[pousr]_)[A-Za-z0-9_]{16}[A-Za-z0-9_]*/g],
   [
     'gitlab',
     /(?:glpat|gloas|gldt|glrt|glrtr|glcbt|glptt|glft|glimt|glagent|glwt|glsoat|glffct)-[A-Za-z0-9_-]{16}[A-Za-z0-9_-]*/g,
@@ -68,10 +67,6 @@ export const serviceRules = [
   ['linear', /lin_api_[A-Za-z0-9]{20}[A-Za-z0-9]*/g],
   ['notion', /(?:secret_|ntn_)[A-Za-z0-9]{32}[A-Za-z0-9]*/g],
   ['vercel', /vercel_[A-Za-z0-9_-]{20}[A-Za-z0-9_-]*/g],
-  [
-    'jwt',
-    /eyJ[A-Za-z0-9_-]{8}[A-Za-z0-9_-]*\.eyJ[A-Za-z0-9_-]{8}[A-Za-z0-9_-]*\.[A-Za-z0-9_-]{8}[A-Za-z0-9_-]*/g,
-  ],
 ];
 
 // Label recognition is deliberately separate from general free-text NER.

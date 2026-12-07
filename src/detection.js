@@ -22,10 +22,14 @@ import { builtInEnabled } from './policy.js';
 import { feature } from './features.js';
 import { tokenChecksum } from './token-checksum.js';
 import { refineCredentialSpans, cookieValues } from './credential-spans.js';
-import { unicodeRun } from './unicode-runs.js';
 import { escapePattern } from './escape-pattern.js';
 import { reservedPlaceholderTypes } from './placeholder-types.js';
 import { candidateLines } from './candidate-lines.js';
+import {
+  detectCredentialGrammar,
+  detectDotMailboxes,
+  detectQuotedMailboxes,
+} from './grammar-detection.js';
 
 export const REDACTED = '[REDACTED]';
 const residualStages = new Set([
@@ -460,6 +464,7 @@ function detectNative(text, options, emit) {
   for (const [rule, pattern] of serviceRules) {
     collectMatches(text, pattern, checked, { ...credential, rule });
   }
+  detectCredentialGrammar(text, checked);
   detectContext(text, emit, options.credentialsOnly);
   if (!options.credentialsOnly) {
     feature('detectPersonalData')(text, emit, options);
@@ -548,30 +553,18 @@ function emailAfterMention(text, finding) {
     : { ...finding, start: finding.start - 1 };
 }
 
-// The local part is a `unicodeRun`: a plain `[\p{L}…]+` loop pushed one
-// backtracking entry per character on a two-byte string, so a long letter
-// run overflowed V8's regular-expression stack (#172).
-const email = new RegExp(
-  `(?<![\\p{L}\\p{N}_.!#$%&'*+/?^\`{|}~-])${unicodeRun("[\\p{L}\\p{N}_.!#$%&'*+/?^`{|}~-]")}@[\\p{L}\\p{N}](?:[\\p{L}\\p{N}.-]{0,252})\\.[\\p{L}]{2,63}(?![\\p{L}\\p{N}_-])`,
-  'gu'
-);
 function detectPersonalFormats(text, options, emit) {
-  collectLineMatches(
-    text,
-    /@/,
-    email,
-    (finding) => {
-      // `https://user:password@host` is URL user info, not an address.
-      if (
-        !/[a-z][a-z0-9+.-]*:\/\/[^\s/@]*:$/i.test(
-          text.slice(Math.max(0, finding.start - 256), finding.start)
-        )
-      ) {
-        emit(emailAfterMention(text, finding));
-      }
-    },
-    { type: 'EMAIL', category: 'personal', rule: 'email' }
-  );
+  detectQuotedMailboxes(text, emit);
+  detectDotMailboxes(text, (finding) => {
+    // `https://user:password@host` is URL user info, not an address.
+    if (
+      !/[a-z][a-z0-9+.-]*:\/\/[^\s/@]*:$/i.test(
+        text.slice(Math.max(0, finding.start - 256), finding.start)
+      )
+    ) {
+      emit(emailAfterMention(text, finding));
+    }
+  });
   collectMatches(
     text,
     /(?<!\d)\+\d[\d ()-]{6,24}\d(?!\d)/g,

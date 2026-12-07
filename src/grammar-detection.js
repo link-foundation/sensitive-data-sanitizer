@@ -1,0 +1,262 @@
+import { isIP } from 'node:net';
+import { sensitivePrefixes } from './sensitive-grammar.js';
+import { grammarFinding } from './sensitive-ontology.js';
+
+const github = sensitivePrefixes.get('github_token');
+const jwt = sensitivePrefixes.get('jwt_token');
+const jwtSegment = sensitivePrefixes.get('jwt_segment');
+const githubFinding = grammarFinding('github_token', 'github');
+const jwtFinding = grammarFinding('jwt_token', 'jwt');
+
+export function detectCredentialGrammar(text, emit) {
+  for (let cursor = 0; (cursor = text.indexOf('gh', cursor)) >= 0;) {
+    const end = github(text, cursor);
+    if (end < 0) {
+      cursor += 2;
+      continue;
+    }
+    emit({ ...githubFinding, start: cursor, end });
+    cursor = end;
+  }
+  for (let cursor = 0; (cursor = text.indexOf('eyJ', cursor)) >= 0;) {
+    const end = jwt(text, cursor);
+    if (end < 0) {
+      // Another prefix inside this segment cannot match. It has the same
+      // following segments and fewer characters before the first separator.
+      cursor = jwtSegment(text, cursor);
+      continue;
+    }
+    emit({ ...jwtFinding, start: cursor, end });
+    cursor = end;
+  }
+}
+
+const quotedMailbox = sensitivePrefixes.get('quoted_mailbox');
+const mailboxFinding = grammarFinding('quoted_mailbox', 'email');
+const addressAtom = sensitivePrefixes.get('address_atom');
+const dotMailboxFinding = grammarFinding('dot_mailbox', 'email');
+const mailboxBoundary = /[\p{L}\p{N}_-]/u;
+const alphanumeric = /[\p{L}\p{N}]/u;
+const letter = /\p{L}/u;
+
+function codePointAt(text, index) {
+  const point = text.codePointAt(index);
+  return point === undefined ? '' : String.fromCodePoint(point);
+}
+
+function escapedQuote(text, index, floor) {
+  let start = index;
+  while (start > floor && text[start - 1] === '\\') {
+    start--;
+  }
+  return (index - start) % 2 !== 0;
+}
+
+function openingQuote(text, close) {
+  const floor = Math.max(0, close - 320);
+  if (!escapedQuote(text, close, floor)) {
+    for (let index = close - 1; index >= floor; index--) {
+      const character = text[index];
+      if (character === '\n' || character === '\r') {
+        break;
+      }
+      if (character === '"' && !escapedQuote(text, index, floor)) {
+        return index;
+      }
+    }
+  }
+  return -1;
+}
+
+function mailboxDomain(domain) {
+  if (!domain.startsWith('[')) {
+    const suffix = domain.slice(domain.lastIndexOf('.') + 1);
+    return suffix.length >= 2 && suffix.length <= 63;
+  }
+  const address = domain.slice(1, -1);
+  return address.slice(0, 5).toLowerCase() === 'ipv6:'
+    ? isIP(address.slice(5)) === 6
+    : isIP(address) === 4;
+}
+
+export function detectQuotedMailboxes(text, emit) {
+  let close = text.indexOf('"@');
+  while (close >= 0) {
+    const start = openingQuote(text, close);
+    const next = close + 2;
+    if (start >= 0) {
+      const value = text.slice(start, next + 255);
+      const end = start + quotedMailbox(value, 0);
+      if (
+        end > next &&
+        !mailboxBoundary.test(codePointAt(text, end)) &&
+        mailboxDomain(text.slice(next, end))
+      ) {
+        emit({ ...mailboxFinding, start, end });
+      }
+    }
+    close = text.indexOf('"@', next);
+  }
+}
+
+// Scan the last complete alphabetic suffix within the historic domain
+// window, including partially copied domains that are invalid in SMTP.
+function mailDomainEnd(text, start) {
+  if (!alphanumeric.test(codePointAt(text, start))) {
+    return -1;
+  }
+  let suffixSize = 0;
+  let end = -1;
+  let dot = false;
+  let cursor = start;
+  for (let count = 0; count <= 317; count++) {
+    const character = codePointAt(text, cursor);
+    if (letter.test(character)) {
+      suffixSize++;
+    } else {
+      if (
+        dot &&
+        suffixSize >= 2 &&
+        suffixSize <= 63 &&
+        !mailboxBoundary.test(character)
+      ) {
+        end = cursor;
+      }
+      if (
+        character !== '.' &&
+        character !== '-' &&
+        !alphanumeric.test(character)
+      ) {
+        break;
+      }
+      dot = character === '.' && count <= 253;
+      suffixSize = 0;
+    }
+    cursor += character.length;
+  }
+  return end;
+}
+
+function localPartStart(text, at) {
+  let start = at;
+  while (start > 0) {
+    let previous = start - 1;
+    const trailing = text.charCodeAt(previous);
+    if (trailing >= 0xdc00 && trailing <= 0xdfff && previous > 0) {
+      const leading = text.charCodeAt(previous - 1);
+      if (leading >= 0xd800 && leading <= 0xdbff) {
+        previous--;
+      }
+    }
+    if (addressAtom(text, previous) < 0) {
+      break;
+    }
+    start = previous;
+  }
+  return start;
+}
+
+export function detectDotMailboxes(text, emit) {
+  let cursor = 0;
+  let at;
+  while ((at = text.indexOf('@', cursor)) >= 0) {
+    const start = localPartStart(text, at);
+    const end =
+      start < at && start >= cursor ? mailDomainEnd(text, at + 1) : -1;
+    if (end > 0) {
+      emit({ ...dotMailboxFinding, start, end });
+    }
+    cursor = end > 0 ? end : at + 1;
+  }
+}
+
+const globalSubscriber = sensitivePrefixes.get('international_subscriber');
+const localSubscriber = sensitivePrefixes.get('local_subscriber');
+const phoneContext = sensitivePrefixes.get('phone_context');
+const telephoneFinding = {
+  ...grammarFinding('international_subscriber', 'tel-uri'),
+  confidence: 0.9,
+};
+const telephoneScheme = /(?<![\p{L}\p{N}_])tel:[ \t]*/giu;
+const telephoneDigit = /[0-9]/;
+const visualNumberUnit = /[0-9(). -]/;
+const telephoneBoundary = /[\p{L}\p{N}_]/u;
+
+function telephoneEnd(value, global) {
+  const end = (global ? globalSubscriber : localSubscriber)(value, 0);
+  if (end < 0 || /[\p{L}\p{N}_%+#*]/u.test(codePointAt(value, end))) {
+    return -1;
+  }
+  const subscriber = value.slice(0, end);
+  const extension = subscriber.indexOf(';');
+  const number = extension < 0 ? subscriber : subscriber.slice(0, extension);
+  const digits = number.replace(global ? /\D/g : /[^\da-f#*]/gi, '').length;
+  if (digits < (global ? 8 : 1) || digits > 15) {
+    return -1;
+  }
+  if (!global && phoneContext(value, end) <= end) {
+    return -1;
+  }
+  const tail = extension < 0 ? 0 : subscriber.indexOf('=', extension) + 1;
+  return trimTelephonePunctuation(value, tail, end);
+}
+
+function trimTelephonePunctuation(value, tail, end) {
+  // An unmatched closing parenthesis or a full stop can delimit prose.
+  let trimmed = end;
+  let parentheses = 0;
+  for (let index = tail; index < end; index++) {
+    if (value[index] === '(') {
+      parentheses++;
+    } else if (value[index] === ')') {
+      parentheses--;
+    }
+  }
+  while (
+    value[trimmed - 1] === '.' ||
+    value[trimmed - 1] === '-' ||
+    (value[trimmed - 1] === ')' && parentheses < 0)
+  ) {
+    if (value[trimmed - 1] === ')') {
+      parentheses++;
+    }
+    trimmed--;
+  }
+  return trimmed;
+}
+
+// Recovered log spellings (including spaces, missing context, and partial
+// numbers) keep the existing tel-uri rule and its 40-character bound.
+function recoveredTelephoneEnd(value) {
+  const start = value.startsWith('+') ? 1 : 0;
+  if (!telephoneDigit.test(value[start] ?? '')) {
+    return -1;
+  }
+  let end = -1;
+  for (let cursor = start; cursor < start + 40; cursor++) {
+    const character = value[cursor] ?? '';
+    if (!visualNumberUnit.test(character)) {
+      break;
+    }
+    if (
+      telephoneDigit.test(character) &&
+      !telephoneBoundary.test(codePointAt(value, cursor + 1))
+    ) {
+      end = cursor + 1;
+    }
+  }
+  return end;
+}
+
+export function detectTelephoneUris(text, emit) {
+  for (const scheme of text.matchAll(telephoneScheme)) {
+    const start = scheme.index + scheme[0].length;
+    const value = text.slice(start, start + 257);
+    const parsed = telephoneEnd(value, value.startsWith('+'));
+    const recovered = recoveredTelephoneEnd(value);
+    const end = parsed <= 256 ? Math.max(parsed, recovered) : recovered;
+    if (end > 0) {
+      emit({ ...telephoneFinding, start, end: start + end });
+    }
+  }
+}

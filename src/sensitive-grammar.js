@@ -1,0 +1,136 @@
+import { GrammarBuilder } from 'meta-language';
+import { compilePrefixes } from './grammar-prefix.js';
+
+const { literal, charClass, ref, seq, choice, repeat0, repeat1, optional } =
+  GrammarBuilder;
+const charset = (alphabet, minimum) => {
+  const character = charClass(alphabet);
+  return seq(
+    ...Array.from({ length: minimum }, () => character),
+    repeat0(character)
+  );
+};
+
+const alphanumeric = charClass(String.raw`\p{L}\p{N}`);
+const addressAtom = charClass("\\p{L}\\p{N}_.!#$%&'*+/?^`{|}~\\-");
+const label = seq(
+  alphanumeric,
+  repeat0(choice(alphanumeric, seq(repeat1(literal('-')), alphanumeric)))
+);
+const keyword = (value) =>
+  seq(
+    ...Array.from(value, (char) =>
+      char.toUpperCase() === char
+        ? literal(char)
+        : charClass(char + char.toUpperCase())
+    )
+  );
+const visualSeparator = charClass('().\\-');
+const numberDigits = charClass('0-9');
+const numberUnits = charClass('0-9().\\-');
+const extension = seq(keyword(';ext='), ref('global_number'));
+const githubAlphabet = 'a-zA-Z0-9_';
+const jwtAlphabet = 'a-zA-Z0-9_\\-';
+
+export const sensitiveGrammar = new GrammarBuilder('sensitive_value')
+  .nonterminal(
+    'sensitive_value',
+    choice(
+      ref('quoted_mailbox'),
+      ref('telephone_uri'),
+      ref('github_token'),
+      ref('jwt_token'),
+      ref('dot_mailbox')
+    )
+  )
+  // RFC 5321 quoted strings and address literals, also accepting SMTPUTF8
+  // non-ASCII text. The caller validates IPv4/IPv6 address literals.
+  .nonterminal(
+    'quoted_mailbox',
+    seq(
+      literal('"'),
+      repeat0(
+        choice(
+          charClass(String.raw`\x20-\x21\x23-\x5B\x5D-\x7E\u0080-\u{10FFFF}`),
+          seq(literal('\\'), charClass(String.raw`\x20-\x7E`))
+        )
+      ),
+      literal('"@'),
+      choice(ref('domain_literal'), ref('mail_domain'))
+    )
+  )
+  .nonterminal(
+    'dot_mailbox',
+    seq(repeat1(addressAtom), literal('@'), ref('mail_domain'))
+  )
+  .terminal('address_atom', addressAtom)
+  .nonterminal(
+    'domain_literal',
+    seq(literal('['), repeat1(charClass('a-fA-F0-9IiPpVv.:')), literal(']'))
+  )
+  .nonterminal(
+    'mail_domain',
+    seq(ref('domain_label'), repeat1(seq(literal('.'), ref('domain_label'))))
+  )
+  .nonterminal('domain_label', label)
+  // RFC 3966 subscriber numbers share visual separators. The scanner uses
+  // the URI scheme and requires phone-context for local numbers.
+  .nonterminal(
+    'telephone_uri',
+    seq(
+      keyword('tel:'),
+      choice(
+        ref('international_subscriber'),
+        seq(ref('local_subscriber'), ref('phone_context'))
+      )
+    )
+  )
+  .nonterminal(
+    'international_subscriber',
+    seq(literal('+'), ref('global_number'), optional(extension))
+  )
+  .nonterminal(
+    'global_number',
+    seq(repeat0(visualSeparator), numberDigits, repeat0(numberUnits))
+  )
+  .nonterminal(
+    'local_subscriber',
+    seq(repeat1(charClass('0-9a-fA-F#*().\\-')), optional(extension))
+  )
+  .nonterminal(
+    'phone_context',
+    seq(
+      keyword(';phone-context='),
+      choice(
+        seq(literal('+'), ref('global_number')),
+        ref('mail_domain'),
+        ref('domain_label')
+      )
+    )
+  )
+  // Preserve the established detection minima for incomplete credentials.
+  .nonterminal(
+    'github_token',
+    seq(
+      choice(
+        literal('github_pat_'),
+        seq(literal('gh'), charClass('pousr'), literal('_'))
+      ),
+      charset(githubAlphabet, 16)
+    )
+  )
+  .nonterminal(
+    'jwt_token',
+    seq(
+      ref('jwt_object'),
+      literal('.'),
+      ref('jwt_object'),
+      literal('.'),
+      charset(jwtAlphabet, 8)
+    )
+  )
+  .nonterminal('jwt_object', seq(literal('eyJ'), charset(jwtAlphabet, 8)))
+  .nonterminal('jwt_segment', repeat1(charClass(jwtAlphabet)))
+  .build();
+
+export const sensitivePrefixes = compilePrefixes(sensitiveGrammar);
