@@ -347,6 +347,11 @@ const placeholderType = (finding) => {
       : finding.type;
   return type === 'DATE_OF_BIRTH' ? 'DATE' : type;
 };
+function configuredLabels(map, transform) {
+  return map
+    ? map.typeLabels
+    : (transform?.typeLabels ?? transform?.map?.typeLabels);
+}
 // Types beyond the reserved list that this call can turn into tokens.
 function callPattern(findings, options) {
   const transform = transforms(options)[0];
@@ -358,7 +363,7 @@ function callPattern(findings, options) {
       ...(options.knownPersonal ?? []).map((e) => e.type),
       ...(map?.entries ?? []).map((e) => e.type),
     ],
-    map ? map.typeLabels : (transform?.typeLabels ?? transform?.map?.typeLabels)
+    configuredLabels(map, transform)
   );
 }
 const keepsExisting = (options) => transforms(options)[0]?.existing === 'keep';
@@ -552,6 +557,20 @@ function rememberListedParts(entry, value, options) {
     }
   }
 }
+function newPlaceholderToken(map, type, number) {
+  if (map.typeLabels && !map.entries.some((entry) => entry.type === type)) {
+    validateTypeLabels(map.typeLabels, [type], 'ERR_PLACEHOLDER_COLLISION');
+  }
+  const token = placeholderToken(type, number, map.format, map.typeLabels);
+  if (
+    !Number.isSafeInteger(number) ||
+    map.entries.some((entry) => entry.token === token)
+  ) {
+    throw failure('ERR_PLACEHOLDER_COLLISION');
+  }
+  return token;
+}
+
 export function placeholderReplacement(value, finding, transform, options) {
   if (finding.category === 'credential' && !transform.credentials) {
     return REDACTED;
@@ -582,17 +601,7 @@ export function placeholderReplacement(value, finding, transform, options) {
         (n, e) => (e.type === type ? Math.max(n, e.number) : n),
         state.floors?.get(type) ?? 0
       );
-    if (map.typeLabels && !map.entries.some((e) => e.type === type)) {
-      // A new type may not spell the custom label of another type.
-      validateTypeLabels(map.typeLabels, [type], 'ERR_PLACEHOLDER_COLLISION');
-    }
-    const token = placeholderToken(type, number, map.format, map.typeLabels);
-    if (
-      !Number.isSafeInteger(number) ||
-      map.entries.some((e) => e.token === token)
-    ) {
-      throw failure('ERR_PLACEHOLDER_COLLISION');
-    }
+    const token = newPlaceholderToken(map, type, number);
     entry = {
       type,
       number,

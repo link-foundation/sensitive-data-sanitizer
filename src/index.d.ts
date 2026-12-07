@@ -497,6 +497,7 @@ export declare function isPlaceholderToken(
     format?: string;
     /** Extra custom types, e.g. those of `createPatternDetector`. */
     types?: readonly string[];
+    typeLabels?: Record<string, string>;
   }
 ): boolean;
 export interface StreamOptions extends SanitizerOptions {

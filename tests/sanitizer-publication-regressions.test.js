@@ -120,7 +120,7 @@ describe('publication regressions', () => {
       ['пол: ', '2'],
       ['пол=', 'женский'],
     ]) {
-      expect(documents.sanitize(key + value).text).toBe(key + 'Gender-1');
+      expect(documents.sanitize(`${key}${value}`).text).toBe(`${key}Gender-1`);
     }
     const structured = createSyncSanitizer({
       profile: 'documents',
