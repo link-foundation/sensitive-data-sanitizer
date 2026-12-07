@@ -55,6 +55,22 @@ describe('publication regressions', () => {
     expect(sanitizer.sanitize(result.text).text).toBe(result.text);
   });
 
+  it('publishes a 105 MiB block with one bounded encoded span', () => {
+    const encoded = '%20'.repeat(35 * 1024 * 1024);
+    const input = `before ${encoded} after`;
+    const sanitizer = credentials.createSyncSanitizer({
+      maxInputLength: input.length,
+      preserveEncoding: true,
+      transformation: { mode: 'hive-mask' },
+    });
+    const result = sanitizer.sanitize(input);
+    expect(result.text.length).toBe(23);
+    expect(result.text).toBe('before [REDACTED] after');
+    expect(
+      result.findings.map(({ start, end, rule }) => [start, end, rule])
+    ).toEqual([[7, 7 + encoded.length, 'encoded-limit']]);
+  });
+
   it('uses custom labels with canonical types and persisted restoration', () => {
     const map = createRestoreMap({
       format: '[[Example_{Type}_{n}]]',
