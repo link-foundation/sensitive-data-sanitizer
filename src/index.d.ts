@@ -310,6 +310,8 @@ export declare function knownSecretsFromEnv(
   }
 ): string[];
 /** Reversible UTF-8 view: invalid bytes use unpaired U+DC80..U+DCFF. */
+/** Returns null for invalid UTF-8 or NUL-containing evidence. */
+export declare function decodeUtf8Log(input: Uint8Array): string | null;
 export declare function decodeLogBytes(bytes: Uint8Array): string;
 /** Encode sanitized text while restoring surrogate-escaped invalid bytes. */
 export declare function encodeLogText(text: string): Uint8Array;
@@ -370,6 +372,7 @@ export type Transformation =
       mode: 'placeholder';
       map?: RestoreMap | false;
       format?: string;
+      typeLabels?: Record<string, string>;
       credentials?: boolean;
       /**
        * Tokens of the namespace already in the input: `'error'` (default)
@@ -420,6 +423,7 @@ export interface RestoreMap {
   kind: 'sensitive-data-restore-map';
   version: 1;
   format: string;
+  typeLabels?: Record<string, string>;
   entries: Array<{
     token: string;
     type: string;
@@ -441,6 +445,7 @@ export interface RestoreMap {
 }
 export declare function createRestoreMap(options?: {
   format?: string;
+  typeLabels?: Record<string, string>;
 }): RestoreMap;
 export declare function serializeRestoreMap(
   map: RestoreMap,

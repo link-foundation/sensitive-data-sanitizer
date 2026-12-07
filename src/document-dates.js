@@ -1,4 +1,4 @@
-import { escapePattern } from './detection.js';
+import { escapePattern } from './escape-pattern.js';
 import { months } from './personal-context.js';
 
 const boundary = '[\\p{L}\\p{M}\\p{N}_]';

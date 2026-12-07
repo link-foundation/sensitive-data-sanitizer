@@ -25,9 +25,10 @@ describe('runtime dependency locks', () => {
     }
   });
 
-  it('keeps required npm packages compatible with every declared minimum Node.js version', () => {
+  it('keeps required npm packages compatible with their Node.js install runtimes', () => {
     const { engines } = JSON.parse(read('package.json'));
     const { packages } = JSON.parse(read('package-lock.json'));
+    const installNode = read('.nvmrc').trim();
     const minimums = engines.node
       .split('||')
       .map((range) => semver.minVersion(range));
@@ -36,7 +37,9 @@ describe('runtime dependency locks', () => {
       if (dependency.optional || !dependency.engines?.node) {
         continue;
       }
-      for (const version of minimums) {
+      // The packing toolchain installs bundled entries. The runtime matrix
+      // checks strict consumer installation and execution from the tarball.
+      for (const version of dependency.inBundle ? [installNode] : minimums) {
         if (!semver.satisfies(version, dependency.engines.node)) {
           incompatible.push(
             `${path || 'root'} requires ${dependency.engines.node}; project supports Node.js ${version}`

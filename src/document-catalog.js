@@ -135,7 +135,7 @@ const rules = [
     'ORGANIZATION',
     'document-at-employer',
     new RegExp(
-      `(?<!${b})at[ \\t]+([A-Z][a-z](?:[\\p{L}-]|${namePeriod}){0,45})(?!${b})`,
+      `(?<!${b})at[ \\t]+([A-Z][a-z](?:[\\p{L}-]|${namePeriod}){0,45})(?!${b}|\\.(?:<anonymous>|[A-Za-z_$][\\w$]*)[ \\t]+\\(|<anonymous>)`,
       'gu'
     ),
     1,

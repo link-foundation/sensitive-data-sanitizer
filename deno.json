@@ -5,6 +5,6 @@
     "exclude": ["examples/", "node_modules/"]
   },
   "allowScripts": {
-    "deny": ["npm:node-pty@1.1.0"]
+    "deny": ["npm:better-sqlite3@13.2.0", "npm:node-pty@1.1.0"]
   }
 }

@@ -343,6 +343,9 @@ export function renderReplacement(
     (options.identityMask && isIdentityType(finding.type)
       ? { mode: 'mask', keepStart: 2, keepEnd: 2, marker: '***', minLength: 5 }
       : undefined);
+  if (finding.type === 'ENCODED_LIMIT' && transform?.mode === 'hive-mask') {
+    return redactionMarker(options);
+  }
   if (finding.type === 'ENCODED_SENSITIVE') {
     const raw = text.slice(finding.start, finding.end);
     const run = encodedValue(raw);

@@ -40,6 +40,7 @@ describe('smoke-test-package.mjs', () => {
       jsRoot: '',
       maxAttempts: 2,
       packageName: '@scope/pkg',
+      packageTarball: '',
       packageVersion: '1.2.3',
       serverArgs: ['serve', '--port', '38217'],
       serverBin: 'pkg',
@@ -49,6 +50,12 @@ describe('smoke-test-package.mjs', () => {
       skipLibrary: false,
       sleepSeconds: 1,
     });
+  });
+
+  it('accepts a local tarball without a published version', () => {
+    const config = parseArgs(['--package-tarball', 'dist/package.tgz'], {});
+    expect(config.packageTarball).toBe('dist/package.tgz');
+    expect(config.packageVersion).toBe('');
   });
 
   it('accepts JSON arrays for command arguments', () => {

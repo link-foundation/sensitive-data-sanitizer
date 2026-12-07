@@ -1,7 +1,8 @@
 import google from './vendor/entities/google.json' with { type: 'json' };
 import azure from './vendor/entities/azure.json' with { type: 'json' };
 import aws from './vendor/entities/aws.json' with { type: 'json' };
-import { escapePattern, collectMatches } from './detection.js';
+import { collectMatches } from './detection.js';
+import { escapePattern } from './escape-pattern.js';
 import { numericNoise, epochNumber } from './confidence.js';
 import { cryptoAddress } from './crypto-addresses.js';
 import { valueRange, personalValueAllowed } from './context.js';

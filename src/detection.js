@@ -27,8 +27,6 @@ import { escapePattern } from './escape-pattern.js';
 import { reservedPlaceholderTypes } from './placeholder-types.js';
 import { candidateLines } from './candidate-lines.js';
 
-export { escapePattern };
-
 export const REDACTED = '[REDACTED]';
 const residualStages = new Set([
   'callback-output',

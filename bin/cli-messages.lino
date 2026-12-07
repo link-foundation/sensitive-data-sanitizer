@@ -42,6 +42,7 @@ en
     --map PATH          Private .lino restore map; reuse it across files/runs
     --no-map            Discard placeholder mapping after full anonymization
     --placeholder-format TEMPLATE  Default {Type}-{n}; also [{TYPE}_{n}]
+    --placeholder-labels LIST TYPE=Label pairs, e.g. ORGANIZATION=Company
     --map-format FORMAT lino (default); .json paths or json use legacy JSON
     --format FORMAT     Reports: lino (default), json; scan also sarif, csv or junit
     --report-path PATH  Create a private report file (default stdout)
@@ -113,6 +114,7 @@ ru
     --map PATH          Закрытая карта восстановления .lino
     --no-map            Удалить карту после обезличивания
     --placeholder-format TEMPLATE Шаблон меток (по умолчанию {Type}-{n})
+    --placeholder-labels LIST Подписи типов, например ORGANIZATION=Company
     --map-format FORMAT lino по умолчанию, json для совместимости
     --format FORMAT     Отчёты: lino по умолчанию, json, для scan также sarif, csv и junit
     --report-path PATH  Записать закрытый отчёт в новый файл
@@ -182,6 +184,7 @@ zh
     --map PATH          私有 .lino 还原映射
     --no-map            匿名化后丢弃映射
     --placeholder-format TEMPLATE 默认 {Type}-{n}
+    --placeholder-labels LIST 类型标签，如 ORGANIZATION=Company
     --map-format FORMAT 默认 lino，json 用于兼容
     --format FORMAT     报告默认为 lino，也支持 json，scan 还支持 sarif、csv 和 junit
     --report-path PATH  将私有报告写入新文件
@@ -251,6 +254,7 @@ hi
     --map PATH          निजी .lino पुनर्स्थापन मैप
     --no-map            डेटा अनाम करने के बाद मैप छोड़ दें
     --placeholder-format TEMPLATE डिफ़ॉल्ट {Type}-{n}
+    --placeholder-labels LIST प्रकार लेबल, जैसे ORGANIZATION=Company
     --map-format FORMAT डिफ़ॉल्ट lino, संगतता के लिए json
     --format FORMAT     रिपोर्ट: डिफ़ॉल्ट lino, json, scan के लिए sarif, csv और junit भी
     --report-path PATH  नई फ़ाइल में निजी रिपोर्ट लिखें

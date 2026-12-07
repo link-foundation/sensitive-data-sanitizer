@@ -8,6 +8,7 @@ export {
   inspect,
   sanitize,
   redact,
+  decodeUtf8Log,
   createSanitizer,
   createSyncSanitizer,
   REDACTED,

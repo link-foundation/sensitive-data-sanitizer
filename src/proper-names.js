@@ -255,7 +255,10 @@ export function detectProperNames(text, emit, options) {
   );
   let range = ranges.next().value;
   for (const { start, end: rawEnd } of proseTokens(text)) {
-    const raw = text.slice(start, rawEnd);
+    const token = text.slice(start, rawEnd);
+    const assignment = /^\p{Ll}[\p{Ll}\p{M}_]*=/u.exec(token);
+    const valueStart = assignment ? start + assignment[0].length : start;
+    const raw = text.slice(valueStart, rawEnd);
     // Leave sentence punctuation outside the replacement. Classification runs
     // once on a maximal token, including hostile tokens without spaces.
     let length = raw.length;
@@ -263,17 +266,18 @@ export function detectProperNames(text, emit, options) {
       length--;
     }
     const value = raw.slice(0, length);
-    const end = start + value.length;
+    const end = valueStart + value.length;
     while (range && range.index + range[0].length <= start) {
       range = ranges.next().value;
     }
     const type = tokenType(value);
     if (
       type &&
-      !preserveToken(text, raw, value, start, end, range) &&
-      !keepsProseWord(text, value, start, end, options)
+      !(assignment && /^ok$/i.test(value)) &&
+      !preserveToken(text, raw, value, valueStart, end, range) &&
+      !keepsProseWord(text, value, valueStart, end, options)
     ) {
-      found(start, end, type);
+      found(valueStart, end, type);
     }
   }
   options.debug?.({ event: 'proper-name-prose', count });
@@ -289,6 +293,16 @@ function preserveToken(text, raw, value, start, end, range) {
     !value ||
     (range && start >= range.index && end <= range.index + range[0].length) ||
     (value === 'REDACTED' && text[start - 1] === '[' && text[end] === ']') ||
+    (/^(?:Object|Module|Function|Promise|Array)$/u.test(value) &&
+      /^(?:[ \t]*at[ \t]+)$/u.test(
+        text.slice(
+          Math.max(text.lastIndexOf('\n', start - 1) + 1, start - 128),
+          start
+        )
+      ) &&
+      /^\.(?:<anonymous>|[A-Za-z_$][\w$]*)[ \t]+\(/u.test(
+        text.slice(end, end + 128)
+      )) ||
     ((raw.endsWith(':') || text[next] === ':') &&
       (!/^[А-ЯЁа-яё-]+$/u.test(value) || proseLabels.has(value.toLowerCase())))
   );

@@ -51,7 +51,7 @@ export {
 } from './outbound.js';
 export { knownSecretsFromGitHubAuth } from './known.js';
 export { knownSecretsFromGitHubConfig } from './known.js';
-export { decodeLogBytes, encodeLogText } from './log-bytes.js';
+export { decodeLogBytes, decodeUtf8Log, encodeLogText } from './log-bytes.js';
 export { rewriteGitHistory } from './history-rewrite.js';
 export {
   restore,

@@ -1,4 +1,5 @@
-import { eachMatch, escapePattern, failure } from './detection.js';
+import { eachMatch, failure } from './detection.js';
+import { escapePattern } from './escape-pattern.js';
 import {
   isStandaloneRussianSurname,
   russianNameRoles,

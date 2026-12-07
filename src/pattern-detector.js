@@ -1,4 +1,5 @@
-import { failure, escapePattern } from './detection.js';
+import { failure } from './detection.js';
+import { escapePattern } from './escape-pattern.js';
 
 // Declarative recognizers in the style of Presidio's PatternRecognizer
 // (patterns with scores, deny lists, context words, validate_result) and

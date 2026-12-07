@@ -88,6 +88,7 @@ function parseArgs(argv, defaultConfigPath) {
     ['--map', 'map'],
     ['--map-format', 'mapFormat'],
     ['--placeholder-format', 'placeholderFormat'],
+    ['--placeholder-labels', 'placeholderLabels'],
     ['--format', 'format'],
     ['--report-path', 'reportPath'],
     ['--baseline', 'baseline'],

@@ -1,4 +1,5 @@
-import { collectMatches, escapePattern } from './detection.js';
+import { collectMatches } from './detection.js';
+import { escapePattern } from './escape-pattern.js';
 import { firstNames } from './names.js';
 import { labels } from './rules.js';
 import { transliteratedGivenNames } from './transliteration.js';
@@ -265,7 +266,7 @@ export function detectPersonal(text, emit) {
   );
   collectMatches(
     text,
-    /(?<![\d(])(?:[78][ -]?)?\(\d{3}\)[ -]?\d{3}[ -]\d{2}[ -]?\d{2}(?!\d)|(?<![\d-])(?:(?<![\p{L}_.])1[.-])?(?:\d{3}[.-]){2}\d{4}(?!\d|-[\p{L}\p{N}])/gu,
+    /(?<![+\d(])(?:[78][ -]?)?\(\d{3}\)[ -]?\d{3}[ -]\d{2}[ -]?\d{2}(?!\d)|(?<![\d-])(?:(?<![\p{L}_.])1[.-])?(?:\d{3}[.-]){2}\d{4}(?!\d|-[\p{L}\p{N}])/gu,
     emit,
     details('PHONE', 'national-phone')
   );
