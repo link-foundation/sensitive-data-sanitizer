@@ -164,6 +164,41 @@ describe('sensitive value grammars', () => {
     );
   });
 
+  it('finds compact JWS and JWE without relying on the encoded payload prefix', () => {
+    const encode = (value) => Buffer.from(value).toString('base64url');
+    const tokenParts = [
+      [
+        encode(' {"alg":"HS256"}'),
+        encode('fixture'),
+        encode('signature-bytes'),
+      ],
+      [encode('{"alg":"none"}'), encode('{"sub":"fixture"}'), ''],
+      [
+        encode('{"alg":"dir","enc":"A256GCM"}'),
+        '',
+        encode('iv-bytes'),
+        encode('ciphertext'),
+        encode('tag-bytes'),
+      ],
+    ];
+    for (const parts of tokenParts) {
+      const value = parts.join('.');
+      const production = parts.length === 5 ? 'jwe_compact' : 'jws_compact';
+      expect(sensitivePrefixes.get(production)(value, 0)).toBe(value.length);
+      expect(sensitivePrefixes.get(sensitiveGrammar.start)(value, 0)).toBe(
+        value.length
+      );
+      const input = `🙂 compact [${value}] next`;
+      expect(
+        inspect(input).find(
+          (finding) =>
+            finding.rule === 'jwt' && finding.start === input.indexOf(value)
+        )?.end
+      ).toBe(input.indexOf(value) + value.length);
+      expect(sanitize(input).text).toBe('🙂 compact [[REDACTED]] next');
+    }
+  });
+
   it('checks a Markdown fence containing JSON with an encoded mailbox', async () => {
     let payload = mailbox;
     for (let layer = 0; layer < 4; layer++) {

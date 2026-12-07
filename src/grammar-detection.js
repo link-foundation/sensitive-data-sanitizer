@@ -1,3 +1,4 @@
+import { Buffer } from 'node:buffer';
 import { isIP } from 'node:net';
 import { providerCredentials } from './credential-grammar.js';
 import { escapePattern } from './escape-pattern.js';
@@ -51,6 +52,7 @@ const providerMarker = [...providersByMarker]
 export function detectCredentialGrammar(text, emit) {
   detectProviderCredentials(text, emit);
   detectSegmentedCredentials(text, emit);
+  detectCompactJose(text, emit);
 }
 
 function detectProviderCredentials(text, emit) {
@@ -100,6 +102,68 @@ function detectSegmentedCredentials(text, emit) {
         emit({ ...finding, start, end });
       }
     }
+  }
+}
+
+const MAX_PROTECTED_HEADER = 4096;
+const base64url = /[A-Za-z0-9_-]/;
+const headerPrefix = /[eICD]/;
+const signedCompact = sensitivePrefixes.get('jws_compact');
+const encryptedCompact = sensitivePrefixes.get('jwe_compact');
+const signedFinding = grammarFinding('jws_compact', 'jwt');
+const encryptedFinding = grammarFinding('jwe_compact', 'jwt');
+
+function parseProtectedHeader(raw) {
+  const bytes = Buffer.from(raw, 'base64url');
+  const json = bytes.toString('utf8');
+  if (
+    !json.trimStart().startsWith('{') ||
+    bytes.toString('base64url') !== raw
+  ) {
+    return undefined;
+  }
+  try {
+    const header = JSON.parse(json);
+    return typeof header.alg === 'string' && header.alg ? header : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function protectedHeaderStart(text, dot) {
+  let start = dot;
+  while (
+    dot - start <= MAX_PROTECTED_HEADER &&
+    base64url.test(text[start - 1] ?? '')
+  ) {
+    start--;
+  }
+  // JSON starts with a brace or ASCII whitespace, even before decoding.
+  return dot - start >= 12 &&
+    dot - start <= MAX_PROTECTED_HEADER &&
+    headerPrefix.test(text[start])
+    ? start
+    : -1;
+}
+
+function detectCompactJose(text, emit) {
+  let dot = text.indexOf('.');
+  while (dot >= 0) {
+    const start = protectedHeaderStart(text, dot);
+    const header =
+      start >= 0 ? parseProtectedHeader(text.slice(start, dot)) : undefined;
+    let end = -1;
+    if (header) {
+      const encrypted = typeof header.enc === 'string' && header.enc;
+      end = (encrypted ? encryptedCompact : signedCompact)(text, start);
+      if (
+        end > dot &&
+        (encrypted || header.alg === 'none' || text[end - 1] !== '.')
+      ) {
+        emit({ ...(encrypted ? encryptedFinding : signedFinding), start, end });
+      }
+    }
+    dot = text.indexOf('.', Math.max(dot + 1, end));
   }
 }
 

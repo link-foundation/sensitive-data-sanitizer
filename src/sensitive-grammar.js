@@ -31,8 +31,10 @@ const grammar = new GrammarBuilder('sensitive_value')
       ref('quoted_mailbox'),
       ref('telephone_uri'),
       ref('provider_credential'),
-      ref('jwt_token'),
-      ref('dot_mailbox')
+      ref('dot_mailbox'),
+      ref('jwe_compact'),
+      ref('jws_compact'),
+      ref('jwt_token')
     )
   )
   // RFC 5321 quoted strings and address literals, also accepting SMTPUTF8
@@ -117,6 +119,28 @@ const grammar = new GrammarBuilder('sensitive_value')
   )
   .nonterminal('jwt_object', seq(literal('eyJ'), characters(jwtAlphabet, 8)))
   .nonterminal('jwt_segment', repeat1(charClass(jwtAlphabet)))
+  // RFC 7515 and RFC 7516 encode each compact component as base64url.
+  // The caller distinguishes the layouts by decoding the protected header.
+  .nonterminal(
+    'jws_compact',
+    seq(ref('jose_header'), ref('compact_field'), ref('compact_field'))
+  )
+  .nonterminal(
+    'jwe_compact',
+    seq(
+      ref('jose_header'),
+      ref('compact_field'),
+      ref('compact_field'),
+      ref('compact_field'),
+      literal('.'),
+      ref('jwt_segment')
+    )
+  )
+  .nonterminal('jose_header', characters(jwtAlphabet, 12))
+  .nonterminal(
+    'compact_field',
+    seq(literal('.'), repeat0(charClass(jwtAlphabet)))
+  )
   .nonterminal(
     'provider_credential',
     choice(...providerCredentials.map(({ name }) => ref(name)))

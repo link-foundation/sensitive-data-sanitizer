@@ -19,6 +19,8 @@ dot_mailbox: mailbox mailbox_policy
 international_subscriber: telephone_number telephone_policy
 local_subscriber: telephone_number telephone_policy
 jwt_token: compact_token credential_policy
+jws_compact: compact_token credential_policy
+jwe_compact: compact_token credential_policy
 ${providerCredentials.map(({ name }) => `${name}: provider_credential credential_policy`).join('\n')}
 `;
 
