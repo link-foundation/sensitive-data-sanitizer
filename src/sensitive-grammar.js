@@ -1,16 +1,9 @@
 import { GrammarBuilder } from 'meta-language';
 import { compilePrefixes } from './grammar-prefix.js';
+import { characters, providerCredentials } from './credential-grammar.js';
 
 const { literal, charClass, ref, seq, choice, repeat0, repeat1, optional } =
   GrammarBuilder;
-const charset = (alphabet, minimum) => {
-  const character = charClass(alphabet);
-  return seq(
-    ...Array.from({ length: minimum }, () => character),
-    repeat0(character)
-  );
-};
-
 const alphanumeric = charClass(String.raw`\p{L}\p{N}`);
 const addressAtom = charClass("\\p{L}\\p{N}_.!#$%&'*+/?^`{|}~\\-");
 const label = seq(
@@ -29,16 +22,15 @@ const visualSeparator = charClass('().\\-');
 const numberDigits = charClass('0-9');
 const numberUnits = charClass('0-9().\\-');
 const extension = seq(keyword(';ext='), ref('global_number'));
-const githubAlphabet = 'a-zA-Z0-9_';
 const jwtAlphabet = 'a-zA-Z0-9_\\-';
 
-export const sensitiveGrammar = new GrammarBuilder('sensitive_value')
+const grammar = new GrammarBuilder('sensitive_value')
   .nonterminal(
     'sensitive_value',
     choice(
       ref('quoted_mailbox'),
       ref('telephone_uri'),
-      ref('github_token'),
+      ref('provider_credential'),
       ref('jwt_token'),
       ref('dot_mailbox')
     )
@@ -56,14 +48,18 @@ export const sensitiveGrammar = new GrammarBuilder('sensitive_value')
         )
       ),
       literal('"@'),
-      choice(ref('domain_literal'), ref('mail_domain'))
+      ref('address_domain')
     )
   )
   .nonterminal(
     'dot_mailbox',
-    seq(repeat1(addressAtom), literal('@'), ref('mail_domain'))
+    seq(repeat1(addressAtom), literal('@'), ref('address_domain'))
   )
   .terminal('address_atom', addressAtom)
+  .nonterminal(
+    'address_domain',
+    choice(ref('domain_literal'), ref('mail_domain'))
+  )
   .nonterminal(
     'domain_literal',
     seq(literal('['), repeat1(charClass('a-fA-F0-9IiPpVv.:')), literal(']'))
@@ -110,27 +106,25 @@ export const sensitiveGrammar = new GrammarBuilder('sensitive_value')
   )
   // Preserve the established detection minima for incomplete credentials.
   .nonterminal(
-    'github_token',
-    seq(
-      choice(
-        literal('github_pat_'),
-        seq(literal('gh'), charClass('pousr'), literal('_'))
-      ),
-      charset(githubAlphabet, 16)
-    )
-  )
-  .nonterminal(
     'jwt_token',
     seq(
       ref('jwt_object'),
       literal('.'),
       ref('jwt_object'),
       literal('.'),
-      charset(jwtAlphabet, 8)
+      characters(jwtAlphabet, 8)
     )
   )
-  .nonterminal('jwt_object', seq(literal('eyJ'), charset(jwtAlphabet, 8)))
+  .nonterminal('jwt_object', seq(literal('eyJ'), characters(jwtAlphabet, 8)))
   .nonterminal('jwt_segment', repeat1(charClass(jwtAlphabet)))
-  .build();
+  .nonterminal(
+    'provider_credential',
+    choice(...providerCredentials.map(({ name }) => ref(name)))
+  );
+
+for (const { name, expression } of providerCredentials) {
+  grammar.nonterminal(name, expression);
+}
+export const sensitiveGrammar = grammar.build();
 
 export const sensitivePrefixes = compilePrefixes(sensitiveGrammar);

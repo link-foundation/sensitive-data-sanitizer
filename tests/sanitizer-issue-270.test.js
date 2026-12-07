@@ -53,6 +53,58 @@ describe('sensitive values in mixed input', () => {
       '🙂 unknown-frame {[ body [REDACTED] ; tail'
     );
   });
+
+  it('keeps native provider rule IDs and spans in mixed text', () => {
+    const alphanumeric = 'A0b1c2D3e4F5g6H7i8J9';
+    const urlSafe = `_-x9${alphanumeric.repeat(5)}`;
+    const hex = '123abcef4567890d'.repeat(4);
+    const cases = [
+      ['github', `github_pat_${alphanumeric}`],
+      ['gitlab-runner', `GR1348941${urlSafe.slice(0, 20)}`],
+      [
+        'firebase',
+        `AAAA${alphanumeric.slice(0, 10)}:APA91b${urlSafe.slice(0, 32)}`,
+      ],
+      ['gitlab', `glrtr-${urlSafe.slice(0, 20)}`],
+      ['openai', `sk-${urlSafe.slice(0, 20)}`],
+      ['anthropic', `sk-ant-api03-${urlSafe.slice(0, 20)}`],
+      ['yandex', `YCAJE${urlSafe.slice(0, 20)}`],
+      ['yandex', `YCAJE${urlSafe.slice(0, 35)}`],
+      ['yandex', `YC${urlSafe.slice(0, 38)}`],
+      ['yandex', `t1.${urlSafe.slice(0, 10)}==.${urlSafe.slice(0, 86)}=`],
+      ['aws', `A3TZ${alphanumeric.slice(0, 16).toUpperCase()}`],
+      ['google', `AIza${urlSafe.slice(0, 35)}`],
+      ['slack', `xoxp-${alphanumeric}`],
+      ['stripe', `whsec_${alphanumeric}`],
+      ['sendgrid', `SG.${urlSafe.slice(0, 10)}.${urlSafe.slice(0, 23)}`],
+      ['twilio', `SK${hex.slice(0, 32)}`],
+      ['npm', `npm_${alphanumeric}`],
+      ['pypi', `pypi-${urlSafe.slice(0, 30)}`],
+      ['telegram', `123456789012:${urlSafe.slice(0, 30)}`],
+      ['discord', `M${urlSafe.slice(0, 23)}.Ab03dE.${urlSafe.slice(0, 20)}`],
+      ['huggingface', `hf_${alphanumeric}`],
+      ['shopify', `shpat_${hex.slice(0, 32)}`],
+      ['databricks', `dapi${hex.slice(0, 32)}`],
+      ['square', `sq0atp-${urlSafe.slice(0, 20)}`],
+      ['mailchimp', `${hex.slice(0, 32)}-us16`],
+      ['digitalocean', `dopat_v1_${hex}`],
+      ['vault', `hvr.${urlSafe.slice(0, 16)}`],
+      ['grafana', `glsa_${urlSafe.slice(0, 20)}`],
+      ['linear', `lin_api_${urlSafe.slice(0, 20)}`],
+      ['notion', `ntn_${urlSafe.slice(0, 32)}`],
+      ['vercel', `vercel_${urlSafe.slice(0, 20)}`],
+    ];
+    const input = `🙂 ${cases.map(([, value]) => value).join('; ')}`;
+    const findings = inspect(input);
+    for (const [rule, value] of cases) {
+      const start = input.indexOf(value);
+      expect(
+        findings.find(
+          (finding) => finding.rule === rule && finding.start === start
+        )?.end
+      ).toBe(start + value.length);
+    }
+  });
 });
 
 describe('sensitive value grammars', () => {
@@ -80,6 +132,8 @@ describe('sensitive value grammars', () => {
       String.raw`"nói \"x\""@vídụ.example`,
       '"a b"@[192.0.2.1]',
       '"a b"@[IPv6:2001:db8::1]',
+      'alex.fixture@[192.0.2.1]',
+      'alex.fixture@[IPv6:2001:db8::1]',
     ]) {
       const input = `🙂 mailto:${value}; next`;
       expect(

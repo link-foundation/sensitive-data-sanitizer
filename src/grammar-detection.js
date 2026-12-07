@@ -1,39 +1,112 @@
 import { isIP } from 'node:net';
+import { providerCredentials } from './credential-grammar.js';
+import { escapePattern } from './escape-pattern.js';
 import { sensitivePrefixes } from './sensitive-grammar.js';
 import { grammarFinding } from './sensitive-ontology.js';
 
-const github = sensitivePrefixes.get('github_token');
-const jwt = sensitivePrefixes.get('jwt_token');
-const jwtSegment = sensitivePrefixes.get('jwt_segment');
-const githubFinding = grammarFinding('github_token', 'github');
-const jwtFinding = grammarFinding('jwt_token', 'jwt');
+const tokenSegment = sensitivePrefixes.get('jwt_segment');
+const segmentedCredentials = [
+  ['jwt', /eyJ/g],
+  ['discord', /[MN][A-Za-z0-9_-]{23}/g],
+].map(([rule, marker]) => ({
+  marker,
+  match: sensitivePrefixes.get(`${rule}_token`),
+  finding: grammarFinding(`${rule}_token`, rule),
+}));
+const providersByMarker = new Map();
+for (const {
+  rule,
+  name,
+  markers,
+  leftBoundary,
+  rightBoundary,
+  spanStart,
+} of providerCredentials) {
+  const provider = {
+    match: sensitivePrefixes.get(name),
+    finding: grammarFinding(name, rule),
+    leftBoundary,
+    rightBoundary,
+    spanStart,
+  };
+  for (const marker of markers) {
+    const providers = providersByMarker.get(marker) ?? [];
+    providers.push(provider);
+    providersByMarker.set(marker, providers);
+  }
+}
+const providerMarker = [...providersByMarker]
+  .map(([marker, providers]) => {
+    const guard = providers[0].leftBoundary?.source;
+    const anchored =
+      guard &&
+      providers.every(
+        (provider) =>
+          !provider.spanStart && provider.leftBoundary?.source === guard
+      );
+    return `${anchored ? `(?<!${guard})` : ''}${escapePattern(marker)}`;
+  })
+  .join('|');
 
 export function detectCredentialGrammar(text, emit) {
-  for (let cursor = 0; (cursor = text.indexOf('gh', cursor)) >= 0;) {
-    const end = github(text, cursor);
-    if (end < 0) {
-      cursor += 2;
-      continue;
+  detectProviderCredentials(text, emit);
+  detectSegmentedCredentials(text, emit);
+}
+
+function detectProviderCredentials(text, emit) {
+  // Marker discovery allows overlapping prefixes. Each provider keeps its own
+  // last end so non-overlapping findings match its former scanner behavior.
+  const lastEnd = new Map();
+  const candidates = new RegExp(providerMarker, 'g');
+  let candidate;
+  while ((candidate = candidates.exec(text))) {
+    candidates.lastIndex = candidate.index + 1;
+    for (const {
+      match,
+      finding,
+      leftBoundary,
+      rightBoundary,
+      spanStart,
+    } of providersByMarker.get(candidate[0])) {
+      const start = spanStart
+        ? spanStart(text, candidate.index)
+        : candidate.index;
+      if (
+        start < (lastEnd.get(finding.rule) ?? 0) ||
+        leftBoundary?.test(text[start - 1] ?? '')
+      ) {
+        continue;
+      }
+      const end = match(text, start);
+      if (end > start && !rightBoundary?.test(text[end] ?? '')) {
+        lastEnd.set(finding.rule, end);
+        emit({ ...finding, start, end });
+      }
     }
-    emit({ ...githubFinding, start: cursor, end });
-    cursor = end;
   }
-  for (let cursor = 0; (cursor = text.indexOf('eyJ', cursor)) >= 0;) {
-    const end = jwt(text, cursor);
-    if (end < 0) {
-      // Another prefix inside this segment cannot match. It has the same
-      // following segments and fewer characters before the first separator.
-      cursor = jwtSegment(text, cursor);
-      continue;
+}
+
+function detectSegmentedCredentials(text, emit) {
+  for (const { marker, match, finding } of segmentedCredentials) {
+    const candidates = new RegExp(marker);
+    let candidate;
+    while ((candidate = candidates.exec(text))) {
+      const start = candidate.index;
+      const end = match(text, start);
+      // Another prefix inside a failed segment has the same following
+      // segments and fewer characters before the first separator.
+      candidates.lastIndex = end > start ? end : tokenSegment(text, start);
+      if (end > start) {
+        emit({ ...finding, start, end });
+      }
     }
-    emit({ ...jwtFinding, start: cursor, end });
-    cursor = end;
   }
 }
 
 const quotedMailbox = sensitivePrefixes.get('quoted_mailbox');
 const mailboxFinding = grammarFinding('quoted_mailbox', 'email');
 const addressAtom = sensitivePrefixes.get('address_atom');
+const domainLiteral = sensitivePrefixes.get('domain_literal');
 const dotMailboxFinding = grammarFinding('dot_mailbox', 'email');
 const mailboxBoundary = /[\p{L}\p{N}_-]/u;
 const alphanumeric = /[\p{L}\p{N}]/u;
@@ -102,6 +175,12 @@ export function detectQuotedMailboxes(text, emit) {
 // Scan the last complete alphabetic suffix within the historic domain
 // window, including partially copied domains that are invalid in SMTP.
 function mailDomainEnd(text, start) {
+  if (text[start] === '[') {
+    const end = domainLiteral(text.slice(start, start + 255), 0);
+    return end > 0 && mailboxDomain(text.slice(start, start + end))
+      ? start + end
+      : -1;
+  }
   if (!alphanumeric.test(codePointAt(text, start))) {
     return -1;
   }
