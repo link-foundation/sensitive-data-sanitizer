@@ -419,6 +419,23 @@ export function containsKnownSecret(text, values) {
   return found;
 }
 
+function quotedEntropy(text, value, offset) {
+  const hex = /^[a-f0-9]+$/i.test(value);
+  // A named SHA-256 field is explicit checksum metadata. Exact known secrets
+  // and credential-specific detectors are independent of this heuristic.
+  if (
+    hex &&
+    (value.length === 40 ||
+      (value.length === 64 &&
+        /"sha256"[ \t]*:[ \t]*$/i.test(
+          text.slice(Math.max(0, offset - 64), offset)
+        )))
+  ) {
+    return false;
+  }
+  return entropy(value) >= (hex ? 3 : 4.5);
+}
+
 function detectNative(text, options, emit) {
   const credential = { type: 'SECRET', category: 'credential' };
   detectKnownSecrets(text, options.knownSecrets ?? [], emit);
@@ -456,9 +473,7 @@ function detectNative(text, options, emit) {
     emit,
     { ...credential, rule: 'quoted-entropy' },
     1,
-    (value) =>
-      !/^[a-f0-9]{40}$/i.test(value) &&
-      entropy(value) >= (/^[a-f0-9]+$/i.test(value) ? 3 : 4.5)
+    (value, match) => quotedEntropy(text, value, match.index)
   );
   collectMatches(
     text,

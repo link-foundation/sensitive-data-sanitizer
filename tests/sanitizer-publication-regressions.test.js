@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { describe, expect, it } from 'test-anywhere';
 import {
@@ -69,6 +70,24 @@ describe('publication regressions', () => {
     expect(
       result.findings.map(({ start, end, rule }) => [start, end, rule])
     ).toEqual([[7, 7 + encoded.length, 'encoded-limit']]);
+  });
+
+  it('keeps a SHA-256 checksum while detecting the same hex in credential contexts', () => {
+    const digest = createHash('sha256')
+      .update('synthetic artifact')
+      .digest('hex');
+    const checksum = JSON.stringify({ sha256: digest });
+    const nested = JSON.stringify(checksum);
+    for (const text of [checksum, nested]) {
+      expect(credentials.sanitize(text).text).toBe(text);
+      expect(
+        credentials
+          .sanitize(text, { knownSecrets: [digest] })
+          .text.includes(digest)
+      ).toBe(false);
+    }
+    const secret = JSON.stringify({ api_key: digest });
+    expect(credentials.sanitize(secret).text.includes(digest)).toBe(false);
   });
 
   it('uses custom labels with canonical types and persisted restoration', () => {
