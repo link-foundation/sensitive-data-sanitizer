@@ -60,3 +60,5 @@ export function createSanitizer(options) {
 export function createSyncSanitizer(options) {
   return createSync(credentialOptions(options));
 }
+
+export { decodeUtf8Log } from './log-bytes.js';

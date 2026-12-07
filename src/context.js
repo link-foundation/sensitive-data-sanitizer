@@ -1,5 +1,6 @@
 import { labels } from './rules.js';
-import { escapePattern, REDACTED } from './detection.js';
+import { REDACTED } from './detection.js';
+import { escapePattern } from './escape-pattern.js';
 import { flatRegExp, unicodeRun } from './unicode-runs.js';
 import { matchCandidateLines } from './candidate-lines.js';
 // Value checks; their loops stay flat on long values (#172).

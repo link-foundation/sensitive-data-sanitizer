@@ -1,4 +1,5 @@
-import { failure, collectMatches, escapePattern } from './detection.js';
+import { failure, collectMatches } from './detection.js';
+import { escapePattern } from './escape-pattern.js';
 import { wordPattern } from './personal-variants.js';
 import { fieldSuffixes, normalizeFieldName } from './document-fields.js';
 import { documentNameWord } from './name-syntax.js';

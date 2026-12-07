@@ -74,8 +74,9 @@
       "rimraf": "file:../../compat/temp-rimraf"
     },
     "electron-winstaller": "5.4.4",
-    "minimatch@>=7 <11": "^11.0.9",
-    "glob@>=9 <14": "^14.0.6"
+    "glob@>=9 <14": "^14.0.6",
+    "minimatch@>=7": "^11.0.10",
+    "tar": "^8.0.2"
   },
   "author": "Link Foundation"
 }

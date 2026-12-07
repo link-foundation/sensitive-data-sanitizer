@@ -1,4 +1,5 @@
-import { failure, escapePattern } from './detection.js';
+import { failure } from './detection.js';
+import { escapePattern } from './escape-pattern.js';
 import { codePointRange } from './projection.js';
 import { decodedRuns } from './encoded.js';
 import { sanitizeFinding } from './sanitizer.js';

@@ -1,8 +1,10 @@
 import { createHash } from 'node:crypto';
 import { Parser, Link } from 'links-notation';
-import { failure, escapePattern } from './detection.js';
+import { failure } from './detection.js';
+import { escapePattern } from './escape-pattern.js';
 import { atomicWrite, readTextFile } from './files.js';
 import { decodeLinoObject, encodeLinoObject } from './lino-object.js';
+import { reservedPlaceholderTypes } from './placeholder-types.js';
 
 export const restoreMapKind = 'sensitive-data-restore-map';
 export const documentDigest = (text) =>
@@ -30,29 +32,109 @@ export function validatePlaceholderFormat(format = defaultFormat) {
   }
   return format;
 }
-export function placeholderToken(type, number, format = defaultFormat) {
-  const title = type
-    .toLowerCase()
-    .split('_')
-    .filter(Boolean)
-    .map((word) => word[0].toUpperCase() + word.slice(1))
-    .join('');
+const typeGrammar = /^[A-Z][A-Z0-9_]{0,63}$/;
+// A label is one or more ASCII words of letters and digits joined by single
+// underscores, so that every case variant of the format stays a plain word.
+const labelGrammar = /^[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)*$/;
+const maxLabelLength = 64;
+const maxTypeLabels = 1024;
+// Spellings that differ only by case or underscores could not be told apart in
+// every format, so labels are compared by this key.
+const labelKey = (label) => label.toUpperCase().replaceAll('_', '');
+// The display label of a type: its custom label, or the type itself.
+export const typeLabel = (type, typeLabels) =>
+  (typeLabels && Object.hasOwn(typeLabels, type) && typeLabels[type]) || type;
+// Validates optional `typeLabels`, such as `{ ORGANIZATION: 'Company' }`. A
+// label may not spell the same word as the label of another type: the types of
+// the built-in rules, those labelled, and any `types` already in use.
+export function validateTypeLabels(
+  typeLabels,
+  types = [],
+  code = 'ERR_CONFIG'
+) {
+  if (typeLabels === undefined) {
+    return typeLabels;
+  }
+  if (
+    typeLabels === null ||
+    typeof typeLabels !== 'object' ||
+    Array.isArray(typeLabels) ||
+    ![Object.prototype, null].includes(Object.getPrototypeOf(typeLabels))
+  ) {
+    throw failure(code);
+  }
+  const labelled = Object.keys(typeLabels);
+  if (
+    labelled.length > maxTypeLabels ||
+    Object.getOwnPropertySymbols(typeLabels).length ||
+    labelled.some(
+      (type) =>
+        !typeGrammar.test(type) ||
+        typeof typeLabels[type] !== 'string' ||
+        typeLabels[type].length > maxLabelLength ||
+        !labelGrammar.test(typeLabels[type])
+    )
+  ) {
+    throw failure(code);
+  }
+  if (!labelled.length) {
+    return typeLabels;
+  }
+  const owners = new Map();
+  for (const type of new Set([
+    ...reservedPlaceholderTypes(),
+    ...labelled,
+    ...types,
+  ])) {
+    const key = labelKey(typeLabel(type, typeLabels));
+    owners.set(key, [...(owners.get(key) ?? []), type]);
+  }
+  if (
+    labelled.some((type) => owners.get(labelKey(typeLabels[type])).length > 1)
+  ) {
+    throw failure(code);
+  }
+  return typeLabels;
+}
+// A word keeps its own capitals when it has lowercase letters, so `Company`
+// and `CreditCard` stay as written while `CREDIT_CARD` becomes `CreditCard`.
+const titleWord = (word) =>
+  /[a-z]/.test(word)
+    ? word[0].toUpperCase() + word.slice(1)
+    : word[0] + word.slice(1).toLowerCase();
+export function placeholderToken(
+  type,
+  number,
+  format = defaultFormat,
+  typeLabels = undefined
+) {
+  const label = typeLabel(type, typeLabels);
+  const title = label.split('_').filter(Boolean).map(titleWord).join('');
   return format.replace(
     /\{(Type|TYPE|type|n)\}/g,
     (_, key) =>
       ({
         Type: title,
-        TYPE: type,
-        type: type.toLowerCase(),
+        TYPE: label.toUpperCase(),
+        type: label.toLowerCase(),
         n: String(number),
       })[key]
   );
 }
-export function createRestoreMap({ format = defaultFormat } = {}) {
+export function createRestoreMap({
+  format = defaultFormat,
+  typeLabels = undefined,
+} = {}) {
+  validateTypeLabels(typeLabels);
   return {
     kind: restoreMapKind,
     version: 1,
     format: validatePlaceholderFormat(format),
+    // Saved without the setting, a map keeps the default labels and its
+    // earlier serialized form.
+    ...(typeLabels && Object.keys(typeLabels).length
+      ? { typeLabels: { ...typeLabels } }
+      : {}),
     entries: [],
     documents: [],
   };
@@ -70,6 +152,13 @@ export function validateRestoreMap(map) {
     throw failure('ERR_MAP');
   }
   validatePlaceholderFormat(map.format);
+  validateTypeLabels(
+    map.typeLabels,
+    map.entries
+      .map((entry) => entry?.type)
+      .filter((type) => typeof type === 'string'),
+    'ERR_MAP'
+  );
   validateEntries(map);
   for (const doc of map.documents) {
     validateDocument(doc);
@@ -81,10 +170,16 @@ function validateEntries(map) {
   for (const entry of map.entries) {
     if (
       !entry ||
-      !/^[A-Z][A-Z0-9_]{0,63}$/.test(entry.type) ||
+      !typeGrammar.test(entry.type) ||
       !Number.isSafeInteger(entry.number) ||
       entry.number < 1 ||
-      entry.token !== placeholderToken(entry.type, entry.number, map.format) ||
+      entry.token !==
+        placeholderToken(
+          entry.type,
+          entry.number,
+          map.format,
+          map.typeLabels
+        ) ||
       tokens.has(entry.token) ||
       !nonemptyStrings(entry.values) ||
       !Array.isArray(entry.aliases) ||

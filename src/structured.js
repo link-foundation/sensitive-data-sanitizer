@@ -497,7 +497,7 @@ function declaredValueFinding(text, token, options) {
     options.exactFields
   );
   const type = configuredFieldType(token.property, options);
-  if (!declared && !['AGE', 'DATE_OF_BIRTH'].includes(type)) {
+  if (!declared && !['AGE', 'DATE_OF_BIRTH', 'GENDER'].includes(type)) {
     return undefined;
   }
   let start = token.start + token.raw.length;

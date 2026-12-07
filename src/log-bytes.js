@@ -1,6 +1,25 @@
 import { TextDecoder } from 'node:util';
 import { sequenceWidth, validSequence } from './utf8.js';
 
+// Publication callers can dispatch non-text evidence without transcoding it.
+export function decodeUtf8Log(input) {
+  const bytes = new Uint8Array(
+    input.buffer,
+    input.byteOffset,
+    input.byteLength
+  );
+  if (bytes.includes(0)) {
+    return null;
+  }
+  try {
+    return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(
+      bytes
+    );
+  } catch {
+    return null;
+  }
+}
+
 // Surrogate escape: invalid bytes use unpaired U+DC80..U+DCFF in the internal
 // text view. Valid UTF-8 (including non-BMP characters) keeps its Unicode form.
 // encodeLogText restores those bytes after sanitization; no lossy replacement.

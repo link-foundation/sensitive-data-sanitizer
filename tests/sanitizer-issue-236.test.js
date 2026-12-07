@@ -33,7 +33,7 @@ describe('resume identifiers and recording false positives (issue 236)', () => {
       );
     }
     assert.ok(
-      !inspect(`other.hh.ru/resume/${id}`, documents).some(
+      !inspect(`not-hh.ru/resume/${id}`, documents).some(
         ({ rule }) => rule === 'document-share-link'
       )
     );

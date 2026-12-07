@@ -20,8 +20,8 @@ const labels = new Set(
     ' '
   )
 );
-const russianLabel =
-  /(?<![\p{L}\p{M}\p{N}_])(?:имя|фио|фамилия|кандидат|соискатель)[ \t]*:[ \t]*/giu;
+const explicitLabel =
+  /(?<![\p{L}\p{M}\p{N}_])(?:имя|фио|фамилия|кандидат(?:ка)?|соискатель(?:ница)?|candidate|full[ \t]+name)[ \t]*:[ \t]*/giu;
 const labelledWord = "[\\p{L}\\p{M}]{1,48}(?:[-’'][\\p{L}\\p{M}]{1,48})?";
 const labelledEnd = "(?![\\p{L}\\p{M}\\p{N}_@’'-]|[ \\t]*:)";
 const labelledName = new RegExp(
@@ -44,7 +44,7 @@ export function detectDocumentPersonCues(text, emit) {
     1,
     (value) => !labels.has(value.toLowerCase())
   );
-  for (const cue of text.matchAll(russianLabel)) {
+  for (const cue of text.matchAll(explicitLabel)) {
     const start = cue.index + cue[0].length;
     if (
       /^(?:нет|не[ \t]+указан[оаы]?|unknown)(?![\p{L}\p{M}])/iu.test(
@@ -55,7 +55,7 @@ export function detectDocumentPersonCues(text, emit) {
     }
     labelledName.lastIndex = start;
     const match = labelledName.exec(text);
-    if (match) {
+    if (match && !labels.has(match[0].toLowerCase())) {
       emit({ start, end: start + match[0].length, ...details });
     }
   }

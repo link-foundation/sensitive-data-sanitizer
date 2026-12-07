@@ -1344,3 +1344,24 @@ endpoints and primary documentation links. Verification is disabled unless
 [the verification guide](VERIFICATION.md) for the twelve provider contracts,
 limits, statuses and explicit unsupported token types. Never use an invalid or
 inconclusive result to keep a detected credential in published text.
+
+### Log publication
+
+`decodeUtf8Log(bytes)` returns a UTF-8 string or `null` for invalid UTF-8
+or NUL-containing data. It is also available from the credentials entry.
+Classify compressed evidence before decoding. Scan extracted text under a
+size cap and preserve the original bytes until an explicit archive-handling
+step succeeds.
+
+Credential sanitation reports `ENCODED_LIMIT` with `start`, `end`,
+`type`, and `rule` when a decoder cannot safely inspect an entire span.
+Offsets are UTF-16 code units within the supplied input. The default and
+`hive-mask` transformations replace the whole unverified span. Use the
+original offsets to locate a span for diagnosis while keeping unpublished
+source data private.
+
+Restore maps accept optional `typeLabels`, such as
+`{ ORGANIZATION: 'Company' }`. With `[[Example_{Type}_{n}]]`, this generates
+`[[Example_Company_1]]` while the restore entry still records
+`ORGANIZATION`. Labels persist when a map is serialized, and colliding
+labels are rejected.

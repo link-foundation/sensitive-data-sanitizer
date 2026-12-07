@@ -12,7 +12,7 @@ const groups = {
   ],
   AGE: ['age'],
   DATE_OF_BIRTH: ['birthday', 'birthdate', 'birthyear'],
-  GENDER: ['sex'],
+  GENDER: ['gender', 'sex', 'пол'],
   PERSONAL_ATTRIBUTE: ['citizenship', 'nationality'],
   ORGANIZATION: ['company', 'companyname', 'employer'],
   EDUCATION: ['university', 'school'],

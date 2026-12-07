@@ -10,11 +10,11 @@
   },
   "overrides": {
     "archiver-utils": {
-      "glob": "14.0.6"
+      "glob": "14.0.7"
     },
     "@actions/artifact": {
       "unzip-stream": "0.3.4"
     },
-    "minimatch@>=7 <11": "^11.0.9"
+    "minimatch@>=7": "^11.0.10"
   }
 }

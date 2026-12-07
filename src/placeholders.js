@@ -1,4 +1,5 @@
-import { failure, REDACTED, escapePattern } from './detection.js';
+import { failure, REDACTED } from './detection.js';
+import { escapePattern } from './escape-pattern.js';
 import {
   namespacePattern,
   placeholderTokens,
@@ -15,6 +16,7 @@ import {
   placeholderToken,
   documentDigest,
   validatePlaceholderFormat,
+  validateTypeLabels,
 } from './restore-map.js';
 
 export const placeholderState = Symbol('placeholder-state');
@@ -40,8 +42,17 @@ const transforms = (options) =>
   ].filter((t) => t?.mode === 'placeholder');
 
 const existingModes = new Set(['error', 'keep']);
+const labelPairs = (typeLabels) =>
+  JSON.stringify(
+    Object.entries(typeLabels ?? {}).sort(([a], [b]) => (a < b ? -1 : 1))
+  );
+// Options that leave `typeLabels` out take the labels of their map.
+const sameLabels = (transform, map) =>
+  transform.typeLabels === undefined ||
+  labelPairs(transform.typeLabels) === labelPairs(map.typeLabels);
 export function validatePlaceholder(transform) {
   validatePlaceholderFormat(transform.format ?? transform.map?.format);
+  validateTypeLabels(transform.typeLabels);
   if (
     transform.existing !== undefined &&
     !existingModes.has(transform.existing)
@@ -57,8 +68,9 @@ export function validatePlaceholder(transform) {
   if (transform.map !== undefined && transform.map !== false) {
     validateRestoreMap(transform.map);
     if (
-      transform.format !== undefined &&
-      transform.format !== transform.map.format
+      (transform.format !== undefined &&
+        transform.format !== transform.map.format) ||
+      !sameLabels(transform, transform.map)
     ) {
       throw failure('ERR_CONFIG');
     }
@@ -70,15 +82,15 @@ export function initializePlaceholders(options) {
     return options;
   }
   const first = selected[0];
-  const map =
-    first.map === false
-      ? createRestoreMap({ format: first.format })
-      : (first.map ?? createRestoreMap({ format: first.format }));
+  const created = () =>
+    createRestoreMap({ format: first.format, typeLabels: first.typeLabels });
+  const map = first.map === false ? created() : (first.map ?? created());
   if (
     selected.some(
       (t) =>
         (t.map !== undefined && t.map !== first.map) ||
         (t.format !== undefined && t.format !== map.format) ||
+        !sameLabels(t, map) ||
         (t.existing ?? 'error') !== (first.existing ?? 'error')
     )
   ) {
@@ -335,6 +347,11 @@ const placeholderType = (finding) => {
       : finding.type;
   return type === 'DATE_OF_BIRTH' ? 'DATE' : type;
 };
+function configuredLabels(map, transform) {
+  return map
+    ? map.typeLabels
+    : (transform?.typeLabels ?? transform?.map?.typeLabels);
+}
 // Types beyond the reserved list that this call can turn into tokens.
 function callPattern(findings, options) {
   const transform = transforms(options)[0];
@@ -345,7 +362,8 @@ function callPattern(findings, options) {
       ...findings.map(placeholderType),
       ...(options.knownPersonal ?? []).map((e) => e.type),
       ...(map?.entries ?? []).map((e) => e.type),
-    ]
+    ],
+    configuredLabels(map, transform)
   );
 }
 const keepsExisting = (options) => transforms(options)[0]?.existing === 'keep';
@@ -539,6 +557,20 @@ function rememberListedParts(entry, value, options) {
     }
   }
 }
+function newPlaceholderToken(map, type, number) {
+  if (map.typeLabels && !map.entries.some((entry) => entry.type === type)) {
+    validateTypeLabels(map.typeLabels, [type], 'ERR_PLACEHOLDER_COLLISION');
+  }
+  const token = placeholderToken(type, number, map.format, map.typeLabels);
+  if (
+    !Number.isSafeInteger(number) ||
+    map.entries.some((entry) => entry.token === token)
+  ) {
+    throw failure('ERR_PLACEHOLDER_COLLISION');
+  }
+  return token;
+}
+
 export function placeholderReplacement(value, finding, transform, options) {
   if (finding.category === 'credential' && !transform.credentials) {
     return REDACTED;
@@ -569,13 +601,7 @@ export function placeholderReplacement(value, finding, transform, options) {
         (n, e) => (e.type === type ? Math.max(n, e.number) : n),
         state.floors?.get(type) ?? 0
       );
-    const token = placeholderToken(type, number, map.format);
-    if (
-      !Number.isSafeInteger(number) ||
-      map.entries.some((e) => e.token === token)
-    ) {
-      throw failure('ERR_PLACEHOLDER_COLLISION');
-    }
+    const token = newPlaceholderToken(map, type, number);
     entry = {
       type,
       number,

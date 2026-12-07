@@ -23,7 +23,7 @@ const duration = new RegExp(
   'gu'
 );
 const documentShareLink = flatRegExp(
-  /(?<![\p{L}\p{M}\p{N}_./@-])(?:(?:https?:\/\/)?(?:www\.)?hh\.ru\/resume\/[A-Za-z0-9_-]{1,128}\/?|https?:\/\/[^\s/"'<>]+\/(?:[^\s/?#"'<>]{1,64}\/){0,5}[A-Za-z0-9_-]{24,128}(?:\/[^\s?&#"'<>\\]{0,64})?)(?![\p{L}\p{N}_-])(?:[?#][^\s"'<>\\)\]}]*[^\s"'<>\\)\]}.,;!])?/giu
+  /(?<![\p{L}\p{M}\p{N}_./@-])(?:(?:https?:\/\/)?(?:[a-z0-9-]{1,63}\.){0,3}hh\.(?:ru|kz|uz|by)\/(?:resume\/[A-Za-z0-9_-]{1,128}\/?|applicant\/resumes\/view(?=\?resume=[A-Za-z0-9_-]))|https?:\/\/[^\s/"'<>]+\/(?:[^\s/?#"'<>]{1,64}\/){0,5}[A-Za-z0-9_-]{24,128}(?:\/[^\s?&#"'<>\\]{0,64})?)(?![\p{L}\p{N}_-])(?:[?#][^\s"'<>\\)\]}]*[^\s"'<>\\)\]}.,;!])?/giu
 );
 export function detectDocumentExtras(text, emit, range, debug, options) {
   for (const [type, rule, pattern, group] of [

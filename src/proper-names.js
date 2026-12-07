@@ -255,29 +255,40 @@ export function detectProperNames(text, emit, options) {
   );
   let range = ranges.next().value;
   for (const { start, end: rawEnd } of proseTokens(text)) {
-    const raw = text.slice(start, rawEnd);
+    const valueStart = assignmentValueStart(text, start, rawEnd);
+    const raw = text.slice(valueStart, rawEnd);
     // Leave sentence punctuation outside the replacement. Classification runs
     // once on a maximal token, including hostile tokens without spaces.
-    let length = raw.length;
-    while (length && (raw[length - 1] === '.' || raw[length - 1] === ':')) {
-      length--;
-    }
-    const value = raw.slice(0, length);
-    const end = start + value.length;
+    const value = trimToken(raw);
+    const end = valueStart + value.length;
     while (range && range.index + range[0].length <= start) {
       range = ranges.next().value;
     }
-    const type = tokenType(value);
+    const type =
+      valueStart > start && /^ok$/i.test(value) ? undefined : tokenType(value);
     if (
       type &&
-      !preserveToken(text, raw, value, start, end, range) &&
-      !keepsProseWord(text, value, start, end, options)
+      !preserveToken(text, raw, value, valueStart, end, range) &&
+      !keepsProseWord(text, value, valueStart, end, options)
     ) {
-      found(start, end, type);
+      found(valueStart, end, type);
     }
   }
   options.debug?.({ event: 'proper-name-prose', count });
   return true;
+}
+
+function trimToken(token) {
+  let end = token.length;
+  while (end && (token[end - 1] === '.' || token[end - 1] === ':')) {
+    end--;
+  }
+  return token.slice(0, end);
+}
+
+function assignmentValueStart(text, start, end) {
+  const match = /^\p{Ll}[\p{Ll}\p{M}_]*=/u.exec(text.slice(start, end));
+  return start + (match?.[0].length ?? 0);
 }
 
 function preserveToken(text, raw, value, start, end, range) {
@@ -289,8 +300,23 @@ function preserveToken(text, raw, value, start, end, range) {
     !value ||
     (range && start >= range.index && end <= range.index + range[0].length) ||
     (value === 'REDACTED' && text[start - 1] === '[' && text[end] === ']') ||
+    isStackReceiver(text, value, start, end) ||
     ((raw.endsWith(':') || text[next] === ':') &&
       (!/^[А-ЯЁа-яё-]+$/u.test(value) || proseLabels.has(value.toLowerCase())))
+  );
+}
+function isStackReceiver(text, value, start, end) {
+  return (
+    /^(?:Object|Module|Function|Promise|Array)$/u.test(value) &&
+    /^(?:[ \t]*at[ \t]+)$/u.test(
+      text.slice(
+        Math.max(text.lastIndexOf('\n', start - 1) + 1, start - 128),
+        start
+      )
+    ) &&
+    /^\.(?:<anonymous>|[A-Za-z_$][\w$]*)[ \t]+\(/u.test(
+      text.slice(end, end + 128)
+    )
   );
 }
 function tokenType(value) {

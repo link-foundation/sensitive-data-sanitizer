@@ -24,6 +24,9 @@ export async function placeholderOptions(config, options) {
   if (config.placeholderFormat) {
     transform.format = config.placeholderFormat;
   }
+  if (config.placeholderLabels) {
+    transform.typeLabels = parseTypeLabels(config.placeholderLabels);
+  }
   if (config.mapCredentials) {
     transform.credentials = true;
   }
@@ -40,7 +43,10 @@ export async function placeholderOptions(config, options) {
       if (error.code !== 'ENOENT') {
         throw error;
       }
-      transform.map = createRestoreMap({ format: transform.format });
+      transform.map = createRestoreMap({
+        format: transform.format,
+        typeLabels: transform.typeLabels,
+      });
     }
   } else if (transform.map !== false) {
     // The CLI cannot return a private map alongside stdout safely.
@@ -53,12 +59,26 @@ function validatePlaceholderFlags(config, transform) {
     (config.map ||
       config.noMap ||
       config.placeholderFormat ||
+      config.placeholderLabels ||
       config.mapCredentials ||
       config.mapFormat) &&
     transform?.mode !== 'placeholder'
   ) {
     throw failure('ERR_ARGUMENT');
   }
+}
+// `ORGANIZATION=Company,PERSON=Name` becomes the `typeLabels` object, which
+// the transformation validates.
+function parseTypeLabels(list) {
+  const typeLabels = Object.create(null);
+  for (const pair of list.split(',')) {
+    const [type, label, ...rest] = pair.split('=');
+    if (!type || !label || rest.length || Object.hasOwn(typeLabels, type)) {
+      throw failure('ERR_ARGUMENT');
+    }
+    typeLabels[type] = label;
+  }
+  return { ...typeLabels };
 }
 function validateMapArgs(config) {
   if (config.map && config.noMap) {

@@ -280,6 +280,9 @@ function transformed(value, finding, transform, options) {
     return REDACTED;
   }
   if (transform.mode === 'hive-mask') {
+    if (finding.type === 'ENCODED_LIMIT') {
+      return redactionMarker(options);
+    }
     const chars = Array.from(value);
     return chars.length > 12
       ? `${chars.slice(0, 3).join('')}…${chars.slice(-3).join('')}`

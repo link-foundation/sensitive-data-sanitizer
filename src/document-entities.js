@@ -1,4 +1,5 @@
-import { collectMatches, escapePattern } from './detection.js';
+import { collectMatches } from './detection.js';
+import { escapePattern } from './escape-pattern.js';
 import { firstNames } from './names.js';
 import { organizationCore, personalRegex } from './personal-variants.js';
 import { documentVocabulary } from './document-vocabulary.js';
@@ -28,7 +29,7 @@ const name = `(?:${latinName}|${uncased}(?:[ \\t]+${uncased}){0,3})`;
 const quoted = `(?:«[^«»\\r\\n]{1,160}»|“[^“”\\r\\n]{1,160}”|"[^"\\r\\n]{1,160}"|「[^「」\\r\\n]{1,160}」|『[^『』\\r\\n]{1,160}』|${name})`;
 const boundary = '[\\p{L}\\p{M}\\p{N}_]';
 const organizations = new RegExp(
-  `(?<!${boundary})(?:(?:${legal})[ \\t]*${quoted}|${quoted}[ \\t]*(?:${legal}))(?!${boundary})`,
+  `(?<!${boundary})(?:(?:${legal})(?:[ \\t]+|(?=[«“"「『])|(?=[\\p{Script=Han}\\p{Script=Thai}]))${quoted}|${quoted}(?:[ \\t]+|(?<=[»”"」』])|(?<=[\\p{Script=Han}\\p{Script=Thai}]))(?:${legal}))(?!${boundary})`,
   'gu'
 );
 const schools = new RegExp(

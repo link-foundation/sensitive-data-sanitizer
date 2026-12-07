@@ -87,6 +87,26 @@ describe('private map CLI and stream integration', () => {
       }
     );
   }
+  it('applies custom labels through the CLI without emitting credential findings', async () => {
+    const result = await cli(
+      [
+        'redact',
+        '-',
+        '--native-only',
+        '--placeholder',
+        '--no-map',
+        '--placeholder-labels',
+        'ORGANIZATION=Company',
+        '--profile',
+        'documents',
+      ],
+      'ACME AG'
+    );
+    expect(result.code).toBe(0);
+    expect(result.output.trim()).toBe('Company-1');
+    expect(result.errors).toBe('');
+  });
+
   it('requires explicit CLI map retention or discard, with no map in stdout', async () => {
     expect(
       (await cli(['redact', '--placeholder', '--native-only'], 'Jane Doe')).code
