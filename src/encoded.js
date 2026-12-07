@@ -7,6 +7,8 @@ import { jsonStringRuns } from './json-string-runs.js';
 // remaining candidates as `encoded-limit` runs, without blocking the text.
 const WINDOW = 65536;
 const WINDOW_CANDIDATES = 4096;
+const MAX_EMBEDDING_DEPTH = 8;
+const MAX_EMBEDDED_VIEWS = 128;
 // Inspect a complete bounded binary payload, including any embedded text.
 // Ordinary text detection retains its 8 KiB cap.
 const WRAPPED_BINARY_LIMIT = 256 * 1024;
@@ -28,10 +30,50 @@ const PERCENT_ESCAPE = /%[\da-fA-F]{2}/g;
 const PERCENT_STOP = /[\s"'<>?=&:/]/;
 const PERCENT_GAP = 128;
 
-export function* decodedRuns(text, depth = 0) {
-  if (depth >= 2) {
-    return;
+export function* decodedRuns(text) {
+  for (const root of immediateRuns(text)) {
+    yield { ...root, depth: 0 };
+    if (root.limited) {
+      continue;
+    }
+    const budget = {
+      views: MAX_EMBEDDED_VIEWS,
+      units: Math.max(4096, root.text.length * 4),
+      exhausted: false,
+    };
+    for (const run of nestedRuns(root.text, 1, budget)) {
+      yield run.limited
+        ? { start: root.start, end: root.end, limited: true, depth: run.depth }
+        : { ...root, text: run.text, depth: run.depth };
+    }
   }
+}
+
+// Keep a single source envelope across decoding layers. Branches share a
+// budget so ambiguous encodings cannot multiply the amount of rescanning.
+function* nestedRuns(text, depth, budget) {
+  for (const run of immediateRuns(text)) {
+    if (
+      run.limited ||
+      depth >= MAX_EMBEDDING_DEPTH ||
+      budget.views === 0 ||
+      run.text.length > budget.units
+    ) {
+      budget.exhausted = true;
+      yield { limited: true, depth };
+      return;
+    }
+    budget.views--;
+    budget.units -= run.text.length;
+    yield { ...run, depth };
+    yield* nestedRuns(run.text, depth + 1, budget);
+    if (budget.exhausted) {
+      return;
+    }
+  }
+}
+
+function* immediateRuns(text) {
   // Wrapped runs come first: a line inside a decoded wrapped run is covered
   // by the run's own finding and is not decoded again.
   const patterns = [
@@ -42,7 +84,7 @@ export function* decodedRuns(text, depth = 0) {
     /(?:\\x[\da-fA-F]{2}){2,2048}/g,
     undefined, // JSON candidates use a linear scanner below.
   ];
-  const scan = { depth, seen: new Set(), counts: new Map(), covered: [] };
+  const scan = { seen: new Set(), counts: new Map(), covered: [] };
   for (const [index, pattern] of patterns.entries()) {
     const marker = ['\n', '', '%', '&', '\\x', '"'][index];
     if (marker && !text.includes(marker)) {
@@ -72,7 +114,7 @@ function* matchRuns(match, wrapped, scan) {
   const raw = match[0];
   const start = match.index;
   const end = start + raw.length;
-  const limited = { start, end, limited: true, depth: scan.depth };
+  const limited = { start, end, limited: true };
   const candidates = runCandidates(raw, wrapped);
   if (!candidates) {
     if (isLimitedTextRun(raw, wrapped)) {
@@ -99,20 +141,13 @@ function* matchRuns(match, wrapped, scan) {
       scan.covered.push({ start, end });
     }
     const inset = encoding === 'json-content' ? 1 : 0;
-    const run = {
+    yield {
       start: start + inset,
       end: end - inset,
       text: decoded,
       encoding,
-      depth: scan.depth,
       ...(candidate.layout && { layout: candidate.layout }),
     };
-    yield run;
-    for (const inner of decodedRuns(decoded, scan.depth + 1)) {
-      yield inner.limited
-        ? { ...limited, depth: inner.depth }
-        : { ...run, text: inner.text, depth: inner.depth };
-    }
   }
 }
 
@@ -463,8 +498,8 @@ function wrap(encoded, layout) {
 }
 
 export function encodedValue(raw) {
-  for (const run of decodedRuns(raw)) {
-    if (run.start === 0 && run.end === raw.length && run.depth === 0) {
+  for (const run of immediateRuns(raw)) {
+    if (run.start === 0 && run.end === raw.length) {
       return run;
     }
   }

@@ -53,11 +53,13 @@ describe('long tool logs (issues 41/42)', () => {
   });
 });
 
-it('handles rollout-sized runs without overflowing the regex stack', async () => {
-  const { serviceRules } = await import('../src/rules.js');
+it('handles rollout-sized runs in grammar detection and encoding discovery', async () => {
+  const { detectCredentialGrammar } =
+    await import('../src/grammar-detection.js');
   const { decodedRuns } = await import('../src/encoded.js');
   const text = 'A'.repeat(15700000);
-  const regex = serviceRules.find(([name]) => name === 'firebase')[1];
-  expect(new RegExp(regex).test(text)).toBe(false);
+  const findings = [];
+  detectCredentialGrammar(text, (finding) => findings.push(finding));
+  expect(findings).toEqual([]);
   expect([...decodedRuns(text)]).toEqual([]);
 });
