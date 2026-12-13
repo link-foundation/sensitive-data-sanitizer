@@ -6,6 +6,7 @@ import {
 import { isDocumentShareLink } from './proper-names.js';
 import { flatRegExp } from './unicode-runs.js';
 import { documentNameWord } from './name-syntax.js';
+import { numericMeasurement, numericNoise } from './confidence.js';
 // A value-shaped e-mail; the loops stay flat on long values (#172).
 const emailValue = flatRegExp(/^[^\s@]+@[^\s@]+\.[\p{L}]{2,63}$/u);
 
@@ -25,7 +26,35 @@ const duration = new RegExp(
 const documentShareLink = flatRegExp(
   /(?<![\p{L}\p{M}\p{N}_./@-])(?:(?:https?:\/\/)?(?:[a-z0-9-]{1,63}\.){0,3}hh\.(?:ru|kz|uz|by)\/(?:resume\/[A-Za-z0-9_-]{1,128}\/?|applicant\/resumes\/view(?=\?resume=[A-Za-z0-9_-]))|https?:\/\/[^\s/"'<>]+\/(?:[^\s/?#"'<>]{1,64}\/){0,5}[A-Za-z0-9_-]{24,128}(?:\/[^\s?&#"'<>\\]{0,64})?)(?![\p{L}\p{N}_-])(?:[?#][^\s"'<>\\)\]}]*[^\s"'<>\\)\]}.,;!])?/giu
 );
+
+// Keep context on the same line and within the current quoted log field.
+function hasMobileProse(text, start, end) {
+  const boundary = /\\+[nr]|[\r\n"]/u;
+  const before = text
+    .slice(Math.max(0, start - 128), start)
+    .split(boundary)
+    .at(-1);
+  const after = text.slice(end, end + 128).split(boundary)[0];
+  return /\p{L}/u.test(before) || /\p{L}/u.test(after);
+}
+
 export function detectDocumentExtras(text, emit, range, debug, options) {
+  collectMatches(
+    text,
+    /(?<![\p{L}\p{M}\p{N}_+])9\d{9}(?![\p{L}\p{M}\p{N}_])/gu,
+    emit,
+    {
+      type: 'PHONE',
+      rule: 'document-mobile-bare',
+      category: 'personal',
+      confidence: 0.85,
+    },
+    0,
+    (value, { index }) =>
+      !numericMeasurement(text, index, index + value.length) &&
+      !numericNoise(text, index) &&
+      hasMobileProse(text, index, index + value.length)
+  );
   for (const [type, rule, pattern, group] of [
     ['PHONE', 'document-mobile-bare', /^[ \t]*([78]9\d{9})[ \t]*\r?$/gm, 1],
     [

@@ -11,7 +11,10 @@ import {
   parseArgs,
   parseCommandArgs,
   resolveBinShim,
+  smokeTestPackage,
 } from '../scripts/smoke-test-package.mjs';
+import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 
 describe('smoke-test-package.mjs', () => {
   it('parses package smoke test options', () => {
@@ -146,7 +149,9 @@ describe('smoke-test-package entry point checks', () => {
           '@scope/pkg@1.2.3',
           '--no-audit',
           '--no-fund',
-          '--package-lock=false',
+          '--engine-strict',
+          '--ignore-scripts',
+          '--package-lock',
         ]);
         expect(options.cwd).toBe('/tmp/work');
 
@@ -164,6 +169,36 @@ describe('smoke-test-package entry point checks', () => {
 
     expect(attempts).toBe(2);
     expect(sleeps).toEqual([2]);
+  });
+
+  it('uses the consumer lock before checking an installed artifact', async () => {
+    const calls = [];
+    const workspace = mkdtempSync(join(tmpdir(), 'locked-consumer-'));
+    await smokeTestPackage({
+      packageName: 'pkg',
+      packageTarball: 'pkg.tgz',
+      workspaceFactory: () => workspace,
+      skipCli: true,
+      skipLibrary: true,
+      stdout() {},
+      runCommandFn(command, args, { cwd }) {
+        calls.push([command, args[0]]);
+        expect(cwd).toBe(workspace);
+        if (args[0] === 'ci') {
+          expect(args).toContain('--engine-strict');
+          expect(args).toContain('--ignore-scripts');
+          const path = join(cwd, 'node_modules', 'pkg');
+          mkdirSync(path, { recursive: true });
+          writeFileSync(join(path, 'package.json'), '{}');
+        } else {
+          expect(args).toContain('--package-lock');
+        }
+      },
+    });
+    expect(calls).toEqual([
+      ['npm', 'install'],
+      ['npm', 'ci'],
+    ]);
   });
 
   it('captures CLI output before previewing it', () => {
