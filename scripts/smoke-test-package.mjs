@@ -255,7 +255,9 @@ export async function installFromNpm({
           packageSpec,
           '--no-audit',
           '--no-fund',
-          '--package-lock=false',
+          '--engine-strict',
+          '--ignore-scripts',
+          '--package-lock',
         ],
         { cwd, stdio: 'inherit' }
       );
@@ -471,6 +473,12 @@ export async function smokeTestPackage({
       sleepSeconds,
       stdout,
     });
+
+    runCommandFn(
+      'npm',
+      ['ci', '--engine-strict', '--ignore-scripts', '--no-audit', '--no-fund'],
+      { cwd: workspace, stdio: 'inherit' }
+    );
 
     const installedPackageJson = readJsonFile(
       getInstalledPackageJsonPath(workspace, packageName)
