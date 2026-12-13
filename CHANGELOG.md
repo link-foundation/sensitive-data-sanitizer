@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.3.1
+
+### Patch Changes
+
+- Restore strict locked npm installs on supported Node.js releases. Detect standalone Russian mobile numbers in documents, preserve ordinary Russian résumé headings, and keep large JSON log records and credential lookups in source readable.
+
+  Recognize quoted mailboxes, mailbox IP address literals, and telephone URI extensions. Use composable grammars for mailbox, telephone URI, native provider credential, and compact JOSE detection, and inspect deeper combinations of supported encodings with a shared work limit.
+
 ## 2.3.0
 
 ### Minor Changes
