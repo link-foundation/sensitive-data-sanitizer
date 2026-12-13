@@ -287,7 +287,7 @@ jobs:
         run: node scripts/check-npm-tarball-size.mjs
 
       - name: Run fast API and dependency tests
-        run: node --test tests/sanitizer-context.test.js tests/dependency-locks.test.js tests/universal-app.test.js
+        run: node --test tests/sanitizer-context.test.js tests/dependency-locks.test.js tests/universal-app.test.js tests/preview-tools.test.js tests/pipeline-requirements.test.js
 
       # The locked devDependency, not `npx --yes`: an ad-hoc install resolves
       # secretlint's dependencies afresh, outside the lockfile, the audit and

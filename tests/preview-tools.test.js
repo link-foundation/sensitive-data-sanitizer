@@ -23,7 +23,10 @@ describe('preview container environment', () => {
     const writer = workflow.jobs['preview-regen'];
     expect(Boolean(tools)).toBe(true);
     expect(tools.container).toEqual(writer.container);
-    expect(tools.if).toBe(undefined);
+    expect(workflow.on.workflow_dispatch.inputs['verify-native'].default).toBe(
+      false
+    );
+    expect(tools.if).toBe('!inputs.verify-native');
     expect(tools.permissions ?? workflow.permissions).toEqual({
       contents: 'read',
     });

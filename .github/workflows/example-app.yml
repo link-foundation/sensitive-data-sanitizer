@@ -189,7 +189,7 @@ jobs:
         run: node --throw-deprecation scripts/deploy-pages.mjs
 
   desktop-package:
-    name: Package desktop app (${{ matrix.os }})
+    name: Package desktop app
     if: '!inputs.verify-native'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
