@@ -20,6 +20,8 @@
 
 The snapshot was collected on 2026-12-13 UTC. The tables compare the baseline against the public npm dist-tag, PyPI package metadata, GitHub releases or tags, and the relevant vendor index. A repeated version can come from independent upstream ranges. Lock table rows identify the file or installed location and its consumer constraints. The historical benchmark lock is still referenced by security CI and is refreshed together with the primary lock.
 
+A clean Deno resolution refreshed 19 transitive versions that the incremental update retained. The one-off resolution used `deno install --lockfile-only --minimum-dependency-age=0` against the root manifest in an empty directory to include the releases published within the past 24 hours. Frozen installation and auditing use the normal Deno configuration. [Deno dependency age](https://docs.deno.com/go/minimum-dependency-age)
+
 The reusable snapshot and table scripts are under `experiments/issue-245/`. To repeat the inventory from the repository root:
 
 ```sh

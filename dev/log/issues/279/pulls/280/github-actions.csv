@@ -12,30 +12,30 @@ actions/setup-node,v7.1.0,v7.2.0,v7.2.0,.github/actions/setup-node/action.yml:43
 actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/dependabot-health.yml:37,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
 actions/setup-python,v7.1.0,v7.1.0,v7.1.0,.github/workflows/dependabot-health.yml:41,Current release pinned to its full version.,https://github.com/actions/setup-python/releases/tag/v7.1.0
 actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/dependabot-health.yml:68,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
-actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/example-app.yml:98,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
-./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/example-app.yml:103,Repository-owned composite.,./.github/actions/setup-node
-actions/configure-pages,v6.0.0,v6.0.0,v6.0.0,.github/workflows/example-app.yml:119,Current release pinned to its full version.,https://github.com/actions/configure-pages/releases/tag/v6.0.0
-./.github/actions/artifact-transport,same branch,same branch,same branch,.github/workflows/example-app.yml:134,Repository-owned composite.,./.github/actions/artifact-transport
-./.github/actions/artifact-transport,same branch,same branch,same branch,.github/workflows/example-app.yml:143,Repository-owned composite.,./.github/actions/artifact-transport
-actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/example-app.yml:172,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
-./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/example-app.yml:176,Repository-owned composite.,./.github/actions/setup-node
-actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/example-app.yml:202,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
-./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/example-app.yml:207,Repository-owned composite.,./.github/actions/setup-node
-./.github/actions/artifact-transport,same branch,same branch,same branch,.github/workflows/example-app.yml:240,Repository-owned composite.,./.github/actions/artifact-transport
-actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/example-app.yml:255,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
-./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/example-app.yml:260,Repository-owned composite.,./.github/actions/setup-node
-actions/setup-java,v6.3.0,v6.3.0,v6.3.0,.github/workflows/example-app.yml:266,Current release pinned to its full version.,https://github.com/actions/setup-java/releases/tag/v6.3.0
-android-actions/setup-android,v4.0.4,v4.0.4,v4.0.4 (be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd),.github/workflows/example-app.yml:273,Current release pinned to its commit.,https://github.com/android-actions/setup-android/releases/tag/v4.0.4
-./.github/actions/artifact-transport,same branch,same branch,same branch,.github/workflows/example-app.yml:301,Repository-owned composite.,./.github/actions/artifact-transport
-actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/example-app.yml:318,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
-./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/example-app.yml:323,Repository-owned composite.,./.github/actions/setup-node
-actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/example-app.yml:363,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
-./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/example-app.yml:368,Repository-owned composite.,./.github/actions/setup-node
-actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/example-app.yml:419,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
-./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/example-app.yml:433,Repository-owned composite.,./.github/actions/setup-node
-./.github/actions/artifact-transport,same branch,same branch,same branch,.github/workflows/example-app.yml:515,Repository-owned composite.,./.github/actions/artifact-transport
-actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/example-app.yml:575,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
-./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/example-app.yml:580,Repository-owned composite.,./.github/actions/setup-node
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/example-app.yml:99,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/example-app.yml:104,Repository-owned composite.,./.github/actions/setup-node
+actions/configure-pages,v6.0.0,v6.0.0,v6.0.0,.github/workflows/example-app.yml:120,Current release pinned to its full version.,https://github.com/actions/configure-pages/releases/tag/v6.0.0
+./.github/actions/artifact-transport,same branch,same branch,same branch,.github/workflows/example-app.yml:135,Repository-owned composite.,./.github/actions/artifact-transport
+./.github/actions/artifact-transport,same branch,same branch,same branch,.github/workflows/example-app.yml:144,Repository-owned composite.,./.github/actions/artifact-transport
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/example-app.yml:173,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/example-app.yml:177,Repository-owned composite.,./.github/actions/setup-node
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/example-app.yml:204,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/example-app.yml:209,Repository-owned composite.,./.github/actions/setup-node
+./.github/actions/artifact-transport,same branch,same branch,same branch,.github/workflows/example-app.yml:242,Repository-owned composite.,./.github/actions/artifact-transport
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/example-app.yml:257,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/example-app.yml:262,Repository-owned composite.,./.github/actions/setup-node
+actions/setup-java,v6.3.0,v6.3.0,v6.3.0,.github/workflows/example-app.yml:268,Current release pinned to its full version.,https://github.com/actions/setup-java/releases/tag/v6.3.0
+android-actions/setup-android,v4.0.4,v4.0.4,v4.0.4 (be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd),.github/workflows/example-app.yml:275,Current release pinned to its commit.,https://github.com/android-actions/setup-android/releases/tag/v4.0.4
+./.github/actions/artifact-transport,same branch,same branch,same branch,.github/workflows/example-app.yml:303,Repository-owned composite.,./.github/actions/artifact-transport
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/example-app.yml:320,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/example-app.yml:325,Repository-owned composite.,./.github/actions/setup-node
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/example-app.yml:366,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/example-app.yml:371,Repository-owned composite.,./.github/actions/setup-node
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/example-app.yml:422,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/example-app.yml:436,Repository-owned composite.,./.github/actions/setup-node
+./.github/actions/artifact-transport,same branch,same branch,same branch,.github/workflows/example-app.yml:518,Repository-owned composite.,./.github/actions/artifact-transport
+actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/example-app.yml:578,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
+./.github/actions/setup-node,same branch,same branch,same branch,.github/workflows/example-app.yml:583,Repository-owned composite.,./.github/actions/setup-node
 actions/checkout,v7.0.1,v7.0.1,v7.0.1,.github/workflows/links.yml:75,Current release pinned to its full version.,https://github.com/actions/checkout/releases/tag/v7.0.1
 actions/cache/restore,v6.1.0,v6.1.0,v6.1.0,.github/workflows/links.yml:90,Current release pinned to its full version.,https://github.com/actions/cache/releases/tag/v6.1.0
 actions/cache/save,v6.1.0,v6.1.0,v6.1.0,.github/workflows/links.yml:145,Current release pinned to its full version.,https://github.com/actions/cache/releases/tag/v6.1.0
