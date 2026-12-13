@@ -28,7 +28,7 @@ BuildKit image,0.35.1,0.35.2,0.35.2,.github/actions/setup-buildx-resilient/actio
 Temurin JDK,21.0.13+2.1,27.0.1.1+4,27.0.1.1+4,.github/workflows/example-app.yml,Current Java release supported by Capacitor's Gradle wrapper,https://github.com/adoptium/temurin27-binaries/releases/tag/jdk-27.0.1.1%2B4
 Android CLI tools,15859902,17093898,17093898,.github/workflows/example-app.yml,Current SDK launcher explicitly overrides action default,https://dl.google.com/android/repository/repository2-3.xml
 Android Platform Tools,SDK-managed,37.0.4,SDK-managed 37.0.4,.github/workflows/example-app.yml,SDK manager resolves current stable release,https://dl.google.com/android/repository/repository2-3.xml
-Android SDK,SDK action default,API 37.0,API 37.0,.github/workflows/example-app.yml,Capacitor 9 compile and target SDK,https://dl.google.com/android/repository/repository2-3.xml
+Android SDK,SDK action default,API 37.2,API 37.0,.github/workflows/example-app.yml,Capacitor 9 generated project compiles and targets API 37.0,https://dl.google.com/android/repository/repository2-3.xml
 Android Build Tools,SDK action default,37.0.0,37.0.0,.github/workflows/example-app.yml,Current SDK tooling,https://dl.google.com/android/repository/repository2-3.xml
 Gradle,9.8.2,9.9.4,9.8.2,Capacitor 9.2.0 generated Android project,Wrapper is maintained and released by Capacitor with the matching Android Gradle Plugin,https://github.com/gradle/gradle/releases/tag/v9.9.4
 Android Gradle Plugin,9.4.1,9.5.3,9.4.1,Capacitor 9.2.0 generated Android project,Generated wrapper and plugin are upstream-tested together,https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/maven-metadata.xml
