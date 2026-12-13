@@ -80,6 +80,7 @@ env:
 jobs:
   web-build:
     name: Build web app
+    if: '!inputs.verify-native'
     runs-on: ubuntu-26.04
     timeout-minutes: 18
     concurrency:
@@ -189,6 +190,7 @@ jobs:
 
   desktop-package:
     name: Package desktop app (${{ matrix.os }})
+    if: '!inputs.verify-native'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     concurrency:
@@ -349,6 +351,7 @@ jobs:
   # Exercise the same publishing environment on PRs, where the writer is skipped.
   preview-tools:
     name: Verify preview container tools
+    if: '!inputs.verify-native'
     runs-on: ubuntu-26.04
     container:
       image: mcr.microsoft.com/playwright@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe # v1.66.0-noble
@@ -406,7 +409,7 @@ jobs:
       queue: max
     if: |
       (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
-      github.event_name == 'workflow_dispatch'
+      (github.event_name == 'workflow_dispatch' && !inputs.verify-native)
     permissions:
       contents: write
     env:

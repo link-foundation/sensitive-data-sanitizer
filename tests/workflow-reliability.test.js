@@ -414,6 +414,9 @@ describe('workflow reliability policy', () => {
     );
 
     expect(previewRegenJob).toContain('container:');
+    expect(previewRegenJob).toContain(
+      "(github.event_name == 'workflow_dispatch' && !inputs.verify-native)"
+    );
     expect(images.length).toBe(2);
     expect(images[0][1]).toBe(images[1][1]);
     expect(images[0][2]).toBe(devDependencies.playwright);
