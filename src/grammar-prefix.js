@@ -1,7 +1,7 @@
 // The published meta-language IR describes full grammars. This adapter uses
 // its deterministic choice semantics but returns an end offset for matches
-// inside a larger string. It allocates no tree and consumes character runs in
-// one lexical operation. The grammar is trusted application code.
+// inside a larger string. It allocates no tree. The grammar is trusted
+// application code.
 export function compilePrefixes(grammar) {
   const rules = new Map(
     [...grammar.rules].map(([name, { expression }]) => [
@@ -21,7 +21,7 @@ export function compilePrefixes(grammar) {
             ? start + expression.value.length
             : -1;
       case 'charClass':
-        return characterRun(expression.value, '');
+        return characterTerminal(expression.value);
       case 'seq': {
         const parts = expression.items.map(compile);
         return (text, start) => {
@@ -54,7 +54,7 @@ export function compilePrefixes(grammar) {
       case 'repeat1': {
         const required = expression.kind === 'repeat1';
         if (expression.item.kind === 'charClass') {
-          return characterRun(expression.item.value, required ? '+' : '*');
+          return characterRun(expression.item.value, required);
         }
         const match = compile(expression.item);
         return (text, start) => {
@@ -74,10 +74,31 @@ export function compilePrefixes(grammar) {
   }
 }
 
-function characterRun(alphabet, repetition) {
-  const terminal = new RegExp(`[${alphabet}]${repetition}`, 'uy');
+function characterTerminal(alphabet) {
+  const terminal = new RegExp(`[${alphabet}]`, 'uy');
   return (text, start) => {
     terminal.lastIndex = start;
     return terminal.test(text) ? terminal.lastIndex : -1;
+  };
+}
+
+const CHARACTER_RUN_CHUNK = 4096;
+
+function characterRun(alphabet, required) {
+  // Node.js 22 and 24 can exhaust the regex stack even for ASCII ranges
+  // when a Unicode regex sees a two-byte input. Repeat in bounded chunks
+  // and continue at the sticky match's UTF-16 end.
+  const terminal = new RegExp(`[${alphabet}]{1,${CHARACTER_RUN_CHUNK}}`, 'uy');
+  return (text, start) => {
+    let cursor = start;
+    terminal.lastIndex = cursor;
+    while (terminal.test(text)) {
+      const end = terminal.lastIndex;
+      if (end - cursor < CHARACTER_RUN_CHUNK) {
+        return end;
+      }
+      cursor = end;
+    }
+    return required && cursor === start ? -1 : cursor;
   };
 }

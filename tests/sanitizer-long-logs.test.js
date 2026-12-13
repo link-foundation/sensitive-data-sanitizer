@@ -57,7 +57,7 @@ it('handles rollout-sized runs in grammar detection and encoding discovery', asy
   const { detectCredentialGrammar } =
     await import('../src/grammar-detection.js');
   const { decodedRuns } = await import('../src/encoded.js');
-  const text = 'A'.repeat(15700000);
+  const text = `${'A'.repeat(15700000)}\n🙂`;
   const findings = [];
   detectCredentialGrammar(text, (finding) => findings.push(finding));
   expect(findings).toEqual([]);
