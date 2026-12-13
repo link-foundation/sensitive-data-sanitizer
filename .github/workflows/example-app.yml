@@ -261,11 +261,13 @@ jobs:
         uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin
-          java-version: '21.0.13+2.1'
+          java-version: '27.0.1.1+4'
           problem-matcher: true
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: 'platform-tools platforms;android-37.0 build-tools;37.0.0'
 
       - name: Install app dependencies
         shell: bash
@@ -291,7 +293,7 @@ jobs:
   ios-build:
     name: Build iOS app
     if: github.event_name == 'workflow_dispatch' && vars.EXAMPLE_APP_ENABLE_IOS_BUILD == 'true'
-    runs-on: macos-26-intel
+    runs-on: xcode-27
     timeout-minutes: 30
     concurrency:
       group: check-${{ github.workflow }}-${{ github.ref }}-ios-build-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || github.run_id }}
@@ -324,7 +326,7 @@ jobs:
     name: Verify preview container tools
     runs-on: ubuntu-26.04
     container:
-      image: mcr.microsoft.com/playwright@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5 # v1.65.2-noble
+      image: mcr.microsoft.com/playwright@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe # v1.66.0-noble
     timeout-minutes: 12
     concurrency:
       group: check-${{ github.workflow }}-${{ github.ref }}-preview-tools-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || github.run_id }}
@@ -371,7 +373,7 @@ jobs:
       # Pinned by digest (a mutable tag is arbitrary code execution in a job
       # that holds contents: write). Re-resolve when bumping:
       #   docker buildx imagetools inspect mcr.microsoft.com/playwright:<tag>
-      image: mcr.microsoft.com/playwright@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5 # v1.65.2-noble
+      image: mcr.microsoft.com/playwright@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe # v1.66.0-noble
     timeout-minutes: 20
     concurrency:
       group: main-writer-${{ github.repository }}-main

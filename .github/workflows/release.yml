@@ -287,7 +287,7 @@ jobs:
         run: node scripts/check-npm-tarball-size.mjs
 
       - name: Run fast API and dependency tests
-        run: node --test tests/sanitizer-context.test.js tests/dependency-locks.test.js
+        run: node --test tests/sanitizer-context.test.js tests/dependency-locks.test.js tests/universal-app.test.js
 
       # The locked devDependency, not `npx --yes`: an ad-hoc install resolves
       # secretlint's dependencies afresh, outside the lockfile, the audit and
@@ -477,7 +477,7 @@ jobs:
         continue-on-error: true # Retried below; the retry has no exception.
         uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
         with:
-          deno-version: v2.9.8
+          deno-version: v2.9.9
 
       - name: Wait before retrying the Deno download
         if: matrix.runtime == 'deno' && steps.setup-deno.outcome == 'failure'
@@ -491,7 +491,7 @@ jobs:
         timeout-minutes: 2
         uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
         with:
-          deno-version: v2.9.8
+          deno-version: v2.9.9
 
       - name: Prepare Deno dependencies
         if: matrix.runtime == 'deno'

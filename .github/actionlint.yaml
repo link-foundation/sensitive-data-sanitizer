@@ -1,4 +1,4 @@
-# Remove when actionlint recognizes the hosted Ubuntu 26.04 labels.
+# Remove labels as actionlint adds them to its hosted runner list.
 # https://github.com/rhysd/actionlint/issues/682
 self-hosted-runner:
-  labels: [ubuntu-26.04, ubuntu-26.04-arm]
+  labels: [ubuntu-26.04, ubuntu-26.04-arm, xcode-27]

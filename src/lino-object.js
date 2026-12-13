@@ -2,22 +2,7 @@ import { decode, encode } from 'lino-objects-codec';
 import { failure } from './detection.js';
 
 export function encodeLinoObject(object) {
-  return `${encode({ obj: serializableTree(object) })}\n`;
-}
-
-// Reports use optional properties, which were omitted by the JSON writer.
-function serializableTree(value) {
-  if (Array.isArray(value)) {
-    return value.map((item) => serializableTree(item ?? null));
-  }
-  if (value && typeof value === 'object') {
-    return Object.fromEntries(
-      Object.entries(value)
-        .filter(([, child]) => child !== undefined)
-        .map(([key, child]) => [key, serializableTree(child)])
-    );
-  }
-  return value;
+  return `${encode({ obj: object, undefinedValues: 'json' })}\n`;
 }
 
 // Limit nesting before using the object codec's recursive reader. Restrict

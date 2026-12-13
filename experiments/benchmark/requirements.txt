@@ -1,5 +1,5 @@
 detect-secrets==1.5.0
 # Includes the merged NumPy, preshed and logging privacy fixes pending a PyPI release.
-presidio-analyzer @ https://github.com/data-privacy-stack/presidio/archive/ab2dd2af2efca2b49a5025e4e04d741840ff7d57.tar.gz#subdirectory=presidio-analyzer
+presidio-analyzer @ https://github.com/data-privacy-stack/presidio/archive/49e7011093502c7143942f73d26763386b90dbd3.tar.gz#subdirectory=presidio-analyzer
 scrubadub==2.0.1
-spacy==3.8.18
+spacy==3.8.21
