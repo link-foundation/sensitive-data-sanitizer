@@ -126,6 +126,14 @@ describe('sensitive value grammars', () => {
     }
   });
 
+  it('continues a Unicode character run across chunks at its UTF-16 offsets', () => {
+    const localPart = '\u{10400}'.repeat(4200);
+    const input = `🙂 ${localPart}@example.net;`;
+    const dotMailbox = sensitivePrefixes.get('dot_mailbox');
+    expect(dotMailbox(input, 3)).toBe(input.length - 1);
+    expect(dotMailbox(input, input.indexOf('@'))).toBe(-1);
+  });
+
   it('recognizes escaped and internationalized quoted mailboxes and IP domain literals', () => {
     for (const value of [
       mailbox,
@@ -217,6 +225,25 @@ describe('sensitive value grammars', () => {
     const engine = createSanitizer({ secretlint: false });
     expect((await engine.sanitize(source)).text).toBe(expected);
     expect(sanitize(source, { decode: false }).text).toBe(source);
+  });
+
+  it('applies declared personal values inside mixed encoding layers', async () => {
+    const name = 'Taylor Quinn';
+    const options = {
+      knownPersonal: [{ type: 'PERSON', value: name }],
+      secretlint: false,
+    };
+    const base64 = Buffer.from(name).toString('base64');
+    const payload = Array.from(
+      base64,
+      (character) => `%${character.charCodeAt(0).toString(16)}`
+    ).join('');
+    const source = `🙂 body "${payload}" end`;
+    const expected = '🙂 body "[REDACTED]" end';
+    expect(sanitize(source, options).text).toBe(expected);
+    expect((await createSanitizer(options).sanitize(source)).text).toBe(
+      expected
+    );
   });
 
   it('redacts the source envelope when nested decodes reach their work limit', () => {
