@@ -73,4 +73,6 @@ submission requires the normal Google Play signing and service account setup.
 
 The workflow includes gated Android and iOS build jobs. Set
 `EXAMPLE_APP_ENABLE_ANDROID_BUILD=true` or `EXAMPLE_APP_ENABLE_IOS_BUILD=true`
-as repository variables before enabling those native CI paths.
+as repository variables to enable signed builds. To check compilation with
+no release credentials, dispatch the Example app workflow with `verify-native`
+enabled. It builds an Android debug APK and an iOS simulator app.

@@ -61,6 +61,11 @@ on:
       - 'scripts/artifact-transport.mjs'
       - 'scripts/artifact-files.mjs'
   workflow_dispatch:
+    inputs:
+      verify-native:
+        description: Compile Android and iOS without release credentials
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -240,7 +245,7 @@ jobs:
 
   android-build:
     name: Build Android app
-    if: github.event_name == 'workflow_dispatch' && vars.EXAMPLE_APP_ENABLE_ANDROID_BUILD == 'true'
+    if: github.event_name == 'workflow_dispatch' && (inputs.verify-native || vars.EXAMPLE_APP_ENABLE_ANDROID_BUILD == 'true')
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     concurrency:
@@ -276,12 +281,22 @@ jobs:
         run: bash scripts/run-with-budget-warning.sh 60 "Example app dependency install" npm ci --prefix examples/universal-app --no-audit --no-fund
 
       - name: Add Android project
-        run: npm --prefix examples/universal-app run mobile:android:add
+        working-directory: examples/universal-app
+        run: |
+          npm run build
+          npm run mobile:android:add
 
       - name: Build Android project
+        if: '!inputs.verify-native'
         run: npm --prefix examples/universal-app run mobile:android:build
 
+      - name: Compile Android debug APK
+        if: inputs.verify-native
+        working-directory: examples/universal-app/android
+        run: ./gradlew --no-daemon assembleDebug
+
       - name: Upload Android output
+        if: '!inputs.verify-native'
         uses: ./.github/actions/artifact-transport
         with:
           name: universal-example-android
@@ -292,7 +307,7 @@ jobs:
 
   ios-build:
     name: Build iOS app
-    if: github.event_name == 'workflow_dispatch' && vars.EXAMPLE_APP_ENABLE_IOS_BUILD == 'true'
+    if: github.event_name == 'workflow_dispatch' && (inputs.verify-native || vars.EXAMPLE_APP_ENABLE_IOS_BUILD == 'true')
     runs-on: xcode-27
     timeout-minutes: 30
     concurrency:
@@ -316,10 +331,19 @@ jobs:
         run: bash scripts/run-with-budget-warning.sh 60 "Example app dependency install" npm ci --prefix examples/universal-app --no-audit --no-fund
 
       - name: Add iOS project
-        run: npm --prefix examples/universal-app run mobile:ios:add
+        working-directory: examples/universal-app
+        run: |
+          npm run build
+          npm run mobile:ios:add
 
       - name: Build iOS project
+        if: '!inputs.verify-native'
         run: npm --prefix examples/universal-app run mobile:ios:build
+
+      - name: Compile iOS simulator app
+        if: inputs.verify-native
+        working-directory: examples/universal-app/ios/App
+        run: xcodebuild -project App.xcodeproj -scheme App -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 
   # Exercise the same publishing environment on PRs, where the writer is skipped.
   preview-tools:

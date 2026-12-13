@@ -94,6 +94,9 @@ describe('universal React example app', () => {
     );
     expect(workflow).toContain('EXAMPLE_APP_ENABLE_ANDROID_BUILD');
     expect(workflow).toContain('EXAMPLE_APP_ENABLE_IOS_BUILD');
+    expect(workflow).toContain('inputs.verify-native');
+    expect(workflow).toContain('./gradlew --no-daemon assembleDebug');
+    expect(workflow).toContain('CODE_SIGNING_ALLOWED=NO build');
   });
 
   it('documents local validation without store credentials', () => {
