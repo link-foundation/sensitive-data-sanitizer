@@ -32,7 +32,7 @@ Android SDK,SDK action default,API 37.2,API 37.0,.github/workflows/example-app.y
 Android Build Tools,SDK action default,37.0.0,37.0.0,.github/workflows/example-app.yml,Current SDK tooling,https://dl.google.com/android/repository/repository2-3.xml
 Gradle,9.8.2,9.9.4,9.8.2,Capacitor 9.2.0 generated Android project,Wrapper is maintained and released by Capacitor with the matching Android Gradle Plugin,https://github.com/gradle/gradle/releases/tag/v9.9.4
 Android Gradle Plugin,9.4.1,9.5.3,9.4.1,Capacitor 9.2.0 generated Android project,Generated wrapper and plugin are upstream-tested together,https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/maven-metadata.xml
-Xcode,macos-26-intel default,27,xcode-27,.github/workflows/example-app.yml,Published Capacitor 9 runner floor,https://github.blog/changelog/2026-10-15-xcode-27-runner-image-generally-available/
+Xcode,macos-26-intel default,27.2,27.2,.github/workflows/example-app.yml,Explicitly selects the current stable release installed on xcode-27; the runner defaults to 27.1,https://developer.apple.com/documentation/xcode-release-notes/xcode-27_2-release-notes
 Linux hosted runner,ubuntu-26.04,ubuntu-26.04,ubuntu-26.04,.github/workflows,Current explicit runner family,https://github.com/actions/runner-images
 Windows hosted runner,windows-2025,windows-2025,windows-2025,.github/workflows,Current explicit runner family,https://github.com/actions/runner-images
 Intel macOS hosted runner,macos-26-intel,macos-26-intel,macos-26-intel,.github/workflows,Current matching Intel lane for desktop and runtime coverage,https://github.com/actions/runner-images

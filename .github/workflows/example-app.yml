@@ -313,6 +313,8 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && (inputs.verify-native || vars.EXAMPLE_APP_ENABLE_IOS_BUILD == 'true')
     runs-on: xcode-27
     timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     concurrency:
       group: check-${{ github.workflow }}-${{ github.ref }}-ios-build-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || github.run_id }}
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
