@@ -24,6 +24,12 @@ export function numericNoise(text, start) {
     before
   );
 }
+export function numericMeasurement(text, start, end) {
+  return (
+    /\d\.$/.test(text.slice(Math.max(0, start - 2), start)) ||
+    /^[ \t]*(?:ns|ms|µs|us|seconds?|bytes?|kb|mb|gb)\b/iu.test(text.slice(end))
+  );
+}
 export function epochNumber(value) {
   const digits = value.replace(/\D/g, '');
   const seconds = digits.length === 13 ? Number(digits) / 1000 : Number(digits);

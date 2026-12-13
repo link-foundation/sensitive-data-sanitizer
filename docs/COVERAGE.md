@@ -22,9 +22,10 @@ profiles, preserving credential/log fixture behavior and avoiding extra company
 name redactions in stack traces. Existing contextual organization detection
 remains available under those profiles.
 
-Russian mobile detection in documents covers a standalone ten-digit national
-number beginning with `9`, including `9123456789` in prose. Letter, mark, digit,
-and underscore boundaries keep compact numbers inside longer tokens intact.
+Russian mobile detection in documents covers a ten-digit national number
+beginning with `9` as a standalone token in prose. Letter, mark, digit, and
+underscore boundaries keep compact numbers inside longer tokens intact. The
+prose rule preserves numbers on otherwise empty lines and measurements.
 
 | Type           | Coverage                                                                                                                              | Confidence |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ---------- |

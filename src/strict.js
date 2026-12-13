@@ -4,6 +4,7 @@ import { isDocumentTechnology } from './document-experience.js';
 import { placeholderValues } from './placeholders.js';
 import { generatedValues } from './fake-memory.js';
 import { detectStrictAttributes } from './strict-attributes.js';
+import { numericMeasurement } from './confidence.js';
 
 const boundary = '[\\p{L}\\p{N}_]';
 
@@ -95,10 +96,7 @@ export function detectStrict(text, emit, options, numeric) {
       { type, rule: 'strict-number', category: 'personal', confidence: 0.9 },
       0,
       (value, match) =>
-        !/\d\.$/.test(text.slice(Math.max(0, match.index - 2), match.index)) &&
-        !/^[ \t]*(?:ns|ms|µs|us|seconds?|bytes?|kb|mb|gb)\b/iu.test(
-          text.slice(match.index + value.length)
-        )
+        !numericMeasurement(text, match.index, match.index + value.length)
     );
   }
 }

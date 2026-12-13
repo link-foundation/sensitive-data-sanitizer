@@ -14,6 +14,8 @@ describe('Russian mobiles in documents (#274)', () => {
     });
     for (const [input, expected] of [
       [`звонить ${phone} вечером`, 'звонить Phone-1 вечером'],
+      [`${phone} — звонить вечером`, 'Phone-1 — звонить вечером'],
+      [`вечером звонить ${phone}`, 'вечером звонить Phone-1'],
       [`моб. ${phone}`, 'моб. Phone-1'],
       [`звонить +7${phone}`, 'звонить Phone-1'],
       [`Телефоны: 7${phone}`, 'Телефоны: Phone-1'],
@@ -23,9 +25,13 @@ describe('Russian mobiles in documents (#274)', () => {
     }
   });
 
-  it('keeps longer tokens intact, with Unicode boundaries on both sides', () => {
+  it('keeps longer tokens, isolated numbers, and measurements intact', () => {
     const sanitizer = createSyncSanitizer(documents);
     for (const input of [
+      phone,
+      `предыдущая строка\n${phone}\nследующая строка`,
+      `request took ${phone} ns`,
+      `duration: ${phone}`,
       `sha256:${phone}ab`,
       `я${phone}`,
       `${phone}я`,
