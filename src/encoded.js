@@ -9,13 +9,14 @@ const WINDOW = 65536;
 const WINDOW_CANDIDATES = 4096;
 const MAX_EMBEDDING_DEPTH = 8;
 const MAX_EMBEDDED_VIEWS = 128;
+const MAX_TEXT_RUN = 8192;
 // Inspect a complete bounded binary payload, including any embedded text.
 // Ordinary text detection retains its 8 KiB cap.
 const WRAPPED_BINARY_LIMIT = 256 * 1024;
 
 // Wrapped runs are `[A-Za-z0-9_+/-]{16,128}(?:\r?\n[A-Za-z0-9_+/-]{1,128})+`
 // followed by up to two `=`, and percent-encoded runs are
-// `(?:[^\s"'<>?=&:/]{0,128}%[\da-fA-F]{2})+[^\s"'<>?=&:/]{0,128}`. Both are
+// chained actual `%XX` escapes. Both are
 // matched line by line and escape by escape: as one regular expression, the
 // outer loop pushes a backtracking entry per line or escape, so a long run
 // overflowed V8's regular-expression stack and failed sanitization closed
@@ -27,7 +28,8 @@ const WRAPPED_HEAD =
 const WRAPPED_LINE = /\r?\n[A-Za-z0-9_+/-]{1,128}(?![A-Za-z0-9_+/-])/y;
 const WRAPPED_PADDING = /={1,2}(?![A-Za-z0-9_+/-])/y;
 const PERCENT_ESCAPE = /%[\da-fA-F]{2}/g;
-const PERCENT_STOP = /[\s"'<>?=&:/]/;
+// Leave JSON escape syntax outside percent-run replacements.
+const PERCENT_STOP = /[\s"'<>?=&:/\\]/;
 const PERCENT_GAP = 128;
 
 export function* decodedRuns(text) {
@@ -93,7 +95,7 @@ function* immediateRuns(text) {
     const inWrappedRun = coverage(scan.covered);
     for (const match of candidateMatches(text, pattern)) {
       if (index !== 1 || !inWrappedRun(match.index)) {
-        yield* matchRuns(match, index === 0, scan);
+        yield* matchRuns(match, pattern, scan);
       }
     }
   }
@@ -110,14 +112,15 @@ function coverage(covered) {
   };
 }
 
-function* matchRuns(match, wrapped, scan) {
+function* matchRuns(match, pattern, scan) {
   const raw = match[0];
   const start = match.index;
   const end = start + raw.length;
-  const limited = { start, end, limited: true };
+  const wrapped = pattern === WRAPPED;
   const candidates = runCandidates(raw, wrapped);
   if (!candidates) {
-    if (isLimitedTextRun(raw, wrapped)) {
+    if (pattern === PERCENT || isLimitedTextRun(raw, wrapped)) {
+      const limited = { start, end, limited: true };
       scan.covered.push(limited);
       yield limited;
     }
@@ -133,17 +136,17 @@ function* matchRuns(match, wrapped, scan) {
     scan.seen.add(key);
     const count = (scan.counts.get(window) ?? 0) + 1;
     scan.counts.set(window, count);
+    const inset = encoding === 'json-content' ? 1 : 0;
+    const span = { start: start + inset, end: end - inset };
     if (count > WINDOW_CANDIDATES) {
-      yield limited;
+      yield { ...span, limited: true };
       return;
     }
     if (wrapped && scan.covered.at(-1)?.start !== start) {
       scan.covered.push({ start, end });
     }
-    const inset = encoding === 'json-content' ? 1 : 0;
     yield {
-      start: start + inset,
-      end: end - inset,
+      ...span,
       text: decoded,
       encoding,
       ...(candidate.layout && { layout: candidate.layout }),
@@ -152,7 +155,7 @@ function* matchRuns(match, wrapped, scan) {
 }
 
 function runCandidates(raw, wrapped) {
-  if (raw.length <= 8192) {
+  if (raw.length <= MAX_TEXT_RUN) {
     return decodeCandidates(raw);
   }
   const binary = wrapped && boundedWrappedBinary(raw);
@@ -193,7 +196,7 @@ function candidateMatches(text, pattern) {
   if (pattern === PERCENT) {
     return percentMatches(text);
   }
-  return pattern ? text.matchAll(pattern) : jsonStringRuns(text);
+  return pattern ? text.matchAll(pattern) : jsonStringRuns(text, MAX_TEXT_RUN);
 }
 
 // The next wrapped run at or after `from`: a head line of 16 to 128 characters
@@ -268,7 +271,7 @@ function* wrappedMatches(text) {
     // newline to keep the decoded payload intact.
     // Only ordinary, bounded text is retried; large runs use their normal
     // binary inspection and fail-closed limits.
-    if (raw.length <= 8192 && !hasTextCandidate(raw)) {
+    if (raw.length <= MAX_TEXT_RUN && !hasTextCandidate(raw)) {
       let end = raw.lastIndexOf('\n');
       while (end >= 0) {
         const prefix = raw.slice(0, raw[end - 1] === '\r' ? end - 1 : end);
@@ -304,14 +307,11 @@ function decodedText(raw, decoded) {
 
 function isLimitedTextRun(raw, wrapped) {
   // Bare opaque identifiers may share the base64 alphabet. Require a
-  // textual decode, an explicit percent encoding, or the uniform layout of
+  // textual decode or the uniform layout of
   // wrapped base64 (`base64 -w`, PEM bodies). Lists of identifiers or commit
   // hashes are ordinary lines and are scanned one by one.
-  if (raw.includes('%')) {
-    return true;
-  }
   const head = wrapped
-    ? raw.slice(0, 8192).replace(/\s/g, '').slice(0, 4096)
+    ? raw.slice(0, MAX_TEXT_RUN).replace(/\s/g, '').slice(0, 4096)
     : raw.slice(0, 4096);
   const probe = decodeCandidates(head, true);
   return (

@@ -30,6 +30,12 @@ export function detectDocumentExtras(text, emit, range, debug, options) {
     ['PHONE', 'document-mobile-bare', /^[ \t]*([78]9\d{9})[ \t]*\r?$/gm, 1],
     [
       'PHONE',
+      'document-mobile-bare',
+      /(?<![\p{L}\p{M}\p{N}_+])9\d{9}(?![\p{L}\p{M}\p{N}_])/gu,
+      0,
+    ],
+    [
+      'PHONE',
       'document-mobile-comma',
       /,[ \t]*([78]9\d{9})(?![\p{L}\p{N}_])/gu,
       1,

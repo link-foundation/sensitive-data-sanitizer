@@ -84,7 +84,7 @@ export function detectStrict(text, emit, options, numeric) {
     ],
     [
       'PHONE',
-      /(?<![\p{L}\p{N}_])(?:[78][ \t-]?)?9\d{2}[ \t-]?\d{3}[ \t-]?\d{2}[ \t-]?\d{2}(?![\p{L}\p{N}_])/gu,
+      /(?<![\p{L}\p{M}\p{N}_])(?:[78][ \t-]?)?9\d{2}[ \t-]?\d{3}[ \t-]?\d{2}[ \t-]?\d{2}(?![\p{L}\p{M}\p{N}_])/gu,
     ],
     ['POSTAL_CODE', /(?<![\p{L}\p{N}_])\d{6}(?![\p{L}\p{N}_])/gu],
   ]) {

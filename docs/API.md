@@ -796,8 +796,9 @@ unless the transformation sets `existing: 'keep'`.
 Capitalized words that identify nobody stay readable, so placeholder output keeps
 its sentence: pronouns (`Вас`, `Я`), role and label cues (`Кандидат`, `Сотрудник`,
 the default and configured `roles` and `personalLabels`) anywhere, and greetings,
-function words and verbs (past tense `Звонила`, `Перенёс`, `Работал` before a
-lowercase word; present `Работаю`, `Рекомендует`) at the start of a sentence:
+function words, verbs (`Звонила`, `Перенёс`, `Работал` before a lowercase word,
+`Работаю`, `Рекомендует`) and common Russian deverbal nouns (`Управление`,
+`Руководство`, `Участие`) at the start of a sentence, line, or list item.
 
 ```js
 sanitize('Кандидат Петров Иван Сергеевич. Звонила Анна Смирнова', {

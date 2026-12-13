@@ -22,6 +22,10 @@ profiles, preserving credential/log fixture behavior and avoiding extra company
 name redactions in stack traces. Existing contextual organization detection
 remains available under those profiles.
 
+Russian mobile detection in documents covers a standalone ten-digit national
+number beginning with `9`, including `9123456789` in prose. Letter, mark, digit,
+and underscore boundaries keep compact numbers inside longer tokens intact.
+
 | Type           | Coverage                                                                                                                              | Confidence |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
 | `ORGANIZATION` | Proper names next to legal forms in either order, optionally quoted: Inc, LLC, Ltd, GmbH, AG, S.A., ООО, АО, ПАО, ИП and locale forms | 0.70       |
