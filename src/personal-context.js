@@ -1,4 +1,5 @@
 import { collectMatches } from './detection.js';
+import { detectTelephoneUris } from './grammar-detection.js';
 
 const birth =
   /(?<![\p{L}\p{N}_])(?:born|birth[ _-]?date|date[ _-]of[ _-]birth|DOB|дата рождения|д\.р\.|родился|родилась|Geburtsdatum|fecha de nacimiento|date de naissance)(?![\p{L}\p{N}_])/giu;
@@ -22,13 +23,7 @@ export function detectPersonalContext(text, emit) {
     rule: 'phone-context',
     confidence: 0.9,
   };
-  collectMatches(
-    text,
-    /(?<![\p{L}\p{N}_])tel:[ \t]*(\+?\d[\d(). -]{0,38}\d|\d)(?![\p{L}\p{N}_])/giu,
-    emit,
-    { ...phone, rule: 'tel-uri' },
-    1
-  );
+  detectTelephoneUris(text, emit);
   collectMatches(
     text,
     /(?<![\p{L}\p{N}_])(?:(?:phone|fax|ĐT|điện thoại)(?:[ \t]*[:：][ \t]*|[ \t]+)|(?:telephone|tel|mobile|mob|cell|desk|ph)\.?[ \t]*[:：][ \t]*)(\+?\(?\d[\d() .-]{5,38}\d)(?![\p{L}\p{N}_])/giu,

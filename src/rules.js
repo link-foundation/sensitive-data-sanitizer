@@ -4,73 +4,10 @@ import { localeVocabulary, personalFieldTypes } from './locales.js';
 // Lengths are intentionally conservative: suspicious prefixes are redacted
 // even when a pasted credential is truncated. No online verification occurs.
 export const serviceRules = [
-  ['gitlab-runner', /GR1348941[A-Za-z0-9_-]{16}[A-Za-z0-9_-]*/g],
-  [
-    'firebase',
-    /(?<![A-Za-z0-9_-])AAAA[A-Za-z0-9_-]{6}[A-Za-z0-9_-]*:APA91b[A-Za-z0-9_-]{32}[A-Za-z0-9_-]*/g,
-  ],
-  ['github', /(?:github_pat_|gh[pousr]_)[A-Za-z0-9_]{16}[A-Za-z0-9_]*/g],
-  [
-    'gitlab',
-    /(?:glpat|gloas|gldt|glrt|glrtr|glcbt|glptt|glft|glimt|glagent|glwt|glsoat|glffct)-[A-Za-z0-9_-]{16}[A-Za-z0-9_-]*/g,
-  ],
-  [
-    'openai',
-    /(?<![A-Za-z0-9_])sk-(?:proj-|svcacct-|admin-)?[A-Za-z0-9_-]{16}[A-Za-z0-9_-]*/g,
-  ],
-  [
-    'anthropic',
-    /(?<![A-Za-z0-9_])sk-ant-(?:api\d{2}-)?[A-Za-z0-9_-]{16}[A-Za-z0-9_-]*/g,
-  ],
-  // Yandex Cloud provider prefixes work without an assignment or auth label.
-  [
-    'yandex',
-    /(?<![A-Za-z0-9_-])(?:AQVN[A-Za-z0-9_-]{35,38}|YCAJE[A-Za-z0-9_-]{20}|YC[A-Za-z0-9_-]{38}|t1\.[A-Za-z0-9_-]+={0,2}\.[A-Za-z0-9_-]{86}={0,2})(?![A-Za-z0-9_=-])/g,
-  ],
-  ['aws', /(?:AKIA|ASIA|A3T[A-Z0-9])[A-Z0-9]{16}/g],
-  [
-    'google',
-    /(?:AIza[A-Za-z0-9_-]{35}|GOCSPX-[A-Za-z0-9_-]{16}[A-Za-z0-9_-]*|ya29\.[A-Za-z0-9_-]{20}[A-Za-z0-9_-]*)/g,
-  ],
-  ['slack', /(?:xox[a-z]|xapp|xwfp)-[A-Za-z0-9-]{16}[A-Za-z0-9-]*/g],
-  [
-    'stripe',
-    /(?:[sr]k_(?:live|test)_[A-Za-z0-9]{16}[A-Za-z0-9]*|whsec_[A-Za-z0-9]{16}[A-Za-z0-9]*)/g,
-  ],
-  [
-    'sendgrid',
-    /SG\.[A-Za-z0-9_-]{10}[A-Za-z0-9_-]*\.[A-Za-z0-9_-]{20}[A-Za-z0-9_-]*/g,
-  ],
-  ['twilio', /SK[a-fA-F0-9]{32}/g],
-  ['npm', /npm_[A-Za-z0-9]{20}[A-Za-z0-9]*/g],
-  ['pypi', /pypi-[A-Za-z0-9_-]{30}[A-Za-z0-9_-]*/g],
-  ['telegram', /\d{8,12}:[A-Za-z0-9_-]{30}[A-Za-z0-9_-]*/g],
-  [
-    'discord',
-    /[MN][A-Za-z0-9_-]{23}[A-Za-z0-9_-]*\.[A-Za-z0-9_-]{6}\.[A-Za-z0-9_-]{20}[A-Za-z0-9_-]*/g,
-  ],
-  ['huggingface', /hf_[A-Za-z0-9]{20}[A-Za-z0-9]*/g],
-  // All-caps CI/test credentials (`SYNTHETIC_TOKEN_ALPHA_123456`) carry only
-  // a semantic marker. A digit separates them from constant names
-  // (`KNOWN_LOCAL_TOKEN_ENV_VARS`); a key (`NAME_TOKEN_2=`) or a reference
-  // (`$NAME_TOKEN_2`, `secrets.NAME_TOKEN_2`) is a name, not a value.
+  // All-caps credential values require assignment and reference context.
   [
     'marker-token',
     /(?<![A-Za-z0-9_$.{%-])(?=[A-Z_-]{0,200}\d)(?:[A-Z0-9]{1,32}[_-]){1,8}(?:TOKEN|SECRET|PASSWORD|CREDENTIAL|API[_-]?KEY)(?:[_-][A-Z0-9]{1,32}){1,8}(?![A-Za-z0-9_$-])(?![ \t]*(?:[:=]|\}))/g,
-  ],
-  ['shopify', /shp(?:at|ss|ca|pa)_[a-fA-F0-9]{32}/g],
-  ['databricks', /dapi[a-fA-F0-9]{32}/g],
-  ['square', /sq0(?:atp|csp)-[A-Za-z0-9_-]{20}[A-Za-z0-9_-]*/g],
-  ['mailchimp', /(?<![a-fA-F0-9])[a-fA-F0-9]{32}-us\d{1,2}/g],
-  ['digitalocean', /do(?:pat|o|r)_v1_[a-fA-F0-9]{64}/g],
-  ['vault', /(?:hvs|hvb|hvr)\.[A-Za-z0-9_-]{16}[A-Za-z0-9_-]*/g],
-  ['grafana', /(?:glc_|glsa_)[A-Za-z0-9_-]{20}[A-Za-z0-9_-]*/g],
-  ['linear', /lin_api_[A-Za-z0-9]{20}[A-Za-z0-9]*/g],
-  ['notion', /(?:secret_|ntn_)[A-Za-z0-9]{32}[A-Za-z0-9]*/g],
-  ['vercel', /vercel_[A-Za-z0-9_-]{20}[A-Za-z0-9_-]*/g],
-  [
-    'jwt',
-    /eyJ[A-Za-z0-9_-]{8}[A-Za-z0-9_-]*\.eyJ[A-Za-z0-9_-]{8}[A-Za-z0-9_-]*\.[A-Za-z0-9_-]{8}[A-Za-z0-9_-]*/g,
   ],
 ];
 

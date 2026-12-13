@@ -180,11 +180,11 @@ function encodedDetect(text, options, emit) {
     detectSync(view, options, (f) =>
       found.push(sanitizeFinding(f, view.length))
     );
-    // The known-value view decodes percent and HTML references itself and
-    // reports a listed name as that person, so the run is not reported again
-    // for it, unless the caller asked to keep the encoding.
+    // The known-value view projects one layer of percent and HTML references.
+    // It already reports direct matches unless the caller keeps the encoding.
     const knownDecoded =
       !options.preserveEncoding &&
+      run.depth === 0 &&
       /^(?:percent|html-)/u.test(run.encoding ?? '');
     const sensitive = reviewFindings(view, found, options).filter(
       (f) => actionable(f, options) && !(knownDecoded && exactRules.has(f.rule))

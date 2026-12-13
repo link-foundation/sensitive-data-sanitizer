@@ -1,6 +1,7 @@
 import { it, expect } from 'test-anywhere';
 import { RE2 } from 're2-wasm';
 import { performance } from 'node:perf_hooks';
+import { cpuUsage } from 'node:process';
 import { detectGitleaks } from '../src/gitleaks.js';
 import { sanitize, createSanitizer } from '../src/index.js';
 import { denseTokens } from './fixtures/dense-tokens.mjs';
@@ -51,14 +52,24 @@ it('sanitizes 256 KiB of dense tokens with linear throughput', () => {
   // An absolute 8-second limit measured the runner, not the scanner: earlier
   // CI runs took 0.34 s to 5.3 s, and a macOS Intel runner needed more than
   // 8 s under Deno (issue 208). Compare 8x more tokens on the same machine
-  // instead: linear scans grow 5-8x, and the unbounded WASM copies that
+  // instead. Measure process CPU so concurrent shards do not inflate samples
+  // while this synchronous scanner is waiting to run. Batch calls to cover
+  // several Windows CPU clock ticks, which can be about 16 ms each.
+  // Linear scans grow 5-8x, and the unbounded WASM copies that
   // issue 51 removed grow 40-49x (experiments/issue-208/dense-token-growth.mjs).
   // The test timeout still bounds the whole run, and the failure message
   // shows the measurements.
   const time = (text) => {
-    const begin = performance.now();
-    sanitize(text, { credentialsOnly: true });
-    return performance.now() - begin;
+    const begin = cpuUsage();
+    let runs = 0;
+    let elapsed;
+    do {
+      sanitize(text, { credentialsOnly: true });
+      const { user, system } = cpuUsage(begin);
+      elapsed = user + system;
+      runs++;
+    } while (elapsed < 64_000 && runs < 128);
+    return elapsed / runs;
   };
   const growth = measureGrowth(
     time,
