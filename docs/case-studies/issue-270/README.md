@@ -27,6 +27,14 @@ The sanitizer must locate sensitive values in a mixed document, preserve source 
 
 **Ontology and interoperability.** The release archive `meta-ontology-kernel-0.19.0` contains 113 catalog concepts. Its checksum was verified against `SHA256SUMS`. There is no npm registry release under `meta-ontology-kernel` at intake. Local Links Notation classifications avoid a runtime download and can be verified against the available official artifact. The upstream report requests reusable mappings to Schema.org `ContactPoint` and FOAF `mbox`, with contextual sensitivity as separate policy evidence. [Meta-ontology release v0.19.0](https://github.com/link-foundation/meta-ontology/releases/tag/v0.19.0) · [Schema.org ContactPoint](https://schema.org/ContactPoint) · [FOAF mbox](http://xmlns.com/foaf/spec/#term_mbox)
 
+## Runtime follow-up
+
+- The first full run on `2133cc8` failed the async sanitizer regression on Node.js 22 and 24 across Linux, macOS, and Windows. The Ubuntu Node.js 22 job log at lines 17825–17843 shows `ERR_SANITIZATION`. Running the existing async test and the recovered 15.7-million-character fixture on Node.js 22.23.5 exposed the underlying `RangeError` in the grammar prefix interpreter. The trailing emoji makes the entire fixture a two-byte V8 string, and the Firebase production reaches an unbounded Unicode character class even though the fixture contains no credential. Sticky matches now consume up to 4096 characters per call and resume at the previous UTF-16 end. Both regressions pass with the same input and heap bound. [Failed Node.js 22 job](https://github.com/link-foundation/sensitive-data-sanitizer/actions/runs/47894887369/job/146908584889)
+- A direct percent or HTML reference view shares the known-value projection, which supplies the precise source span for a declared value. Deeper views need their own findings. A regression now verifies that both public sanitizer modes apply a declared personal value found across two encodings.
+- On macOS Intel with Node.js 26, the dense-token growth test's individual wall-clock samples varied more than sixfold at the larger input size. The job log at lines 1130–1136 records a 28.18× ratio against the existing 24× threshold. The synchronous growth measurement now uses process CPU time, with the same input sizes, correctness checks, and growth threshold. [Failed throughput job](https://github.com/link-foundation/sensitive-data-sanitizer/actions/runs/47894887369/job/146908584555)
+- The upstream grammar-search implementation merged on December 7. As of December 13, npm still listed only `meta-language@0.46.0`. The v2.5.0 JavaScript release run failed two test groups and skipped publication because its package gate requires every group. The tag has no downloadable JavaScript package. The shared sensitive productions and ontology concept requests both remain open. [Merged search implementation](https://github.com/link-foundation/meta-language/pull/266) · [JavaScript release run](https://github.com/link-foundation/meta-language/actions/runs/48425409449) · [Registry package](https://www.npmjs.com/package/meta-language) · [Shared grammars](https://github.com/link-foundation/meta-language/issues/267) · [Ontology concepts](https://github.com/link-foundation/meta-ontology/issues/29)
+- The interrupted development session was reported as a possible Codex false positive. The recovered test change is covered by the same before-and-after Node.js 22 check. [Codex report](https://github.com/openai/codex/issues/67733)
+
 ## Completion gates
 
 1. Publish usable structural parsing, bounded fragment search, and the missing shared productions upstream. Run package-level fixtures against the released artifact. Test unknown parents, errors in children, and byte-to-UTF-16 conversion after astral text. [Meta-language #230](https://github.com/link-foundation/meta-language/issues/230) · [Meta-language #235](https://github.com/link-foundation/meta-language/issues/235) · [Meta-language #267](https://github.com/link-foundation/meta-language/issues/267)
@@ -37,7 +45,7 @@ The sanitizer must locate sensitive values in a mixed document, preserve source 
 ## Reproduce the checks
 
 ```sh
-node --test --test-concurrency=1 tests/sanitizer-issue-270.test.js
+node --test --test-concurrency=1 tests/sanitizer-issue-270.test.js tests/sanitizer-long-logs.test.js tests/sanitizer-issue-172-async-engine.test.js tests/sanitizer-issue-51.test.js
 gh release download v0.19.0 --repo link-foundation/meta-ontology \
   --pattern 'meta-ontology-kernel-*.tgz' --pattern SHA256SUMS --dir /tmp/ontology-270
 (cd /tmp/ontology-270 && sha256sum -c SHA256SUMS && tar -xzf meta-ontology-kernel-*.tgz)
