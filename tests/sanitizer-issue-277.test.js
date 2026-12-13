@@ -180,4 +180,15 @@ describe('source in JSON logs (#276)', () => {
       status: 'ok',
     });
   });
+
+  it('still finds partially percent-encoded credentials containing backslashes', () => {
+    const sanitizer = createCredentials({
+      ...hive,
+      knownSecrets: ['alpha\\Bravo42'],
+    });
+    const encoded = '%61lpha\\%42ravo42';
+    for (const text of [encoded, JSON.stringify({ output: encoded })]) {
+      expect(sanitizer.sanitize(text).text).not.toContain('%42ravo42');
+    }
+  });
 });

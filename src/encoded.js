@@ -28,8 +28,7 @@ const WRAPPED_HEAD =
 const WRAPPED_LINE = /\r?\n[A-Za-z0-9_+/-]{1,128}(?![A-Za-z0-9_+/-])/y;
 const WRAPPED_PADDING = /={1,2}(?![A-Za-z0-9_+/-])/y;
 const PERCENT_ESCAPE = /%[\da-fA-F]{2}/g;
-// Leave JSON escape syntax outside percent-run replacements.
-const PERCENT_STOP = /[\s"'<>?=&:/\\]/;
+const PERCENT_STOP = /[\s"'<>?=&:/]/;
 const PERCENT_GAP = 128;
 
 export function* decodedRuns(text) {
@@ -245,6 +244,13 @@ function* percentMatches(text) {
     if (runEnd <= found.index) {
       stop.lastIndex = found.index;
       runEnd = stop.exec(text)?.index ?? text.length;
+      // Preserve the backslashes that control the next JSON quote. Backslashes
+      // within a percent run may be part of a partly encoded credential.
+      if (text[runEnd] === '"') {
+        while (text[runEnd - 1] === '\\') {
+          runEnd--;
+        }
+      }
     }
     let end = escape.lastIndex;
     while (
