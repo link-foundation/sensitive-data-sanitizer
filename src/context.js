@@ -632,6 +632,47 @@ function codeValue(text, start) {
   );
 }
 
+const bindingIdentifier = '[$_\\p{ID_Start}][$\\p{ID_Continue}]{0,127}';
+const bindingName = new RegExp(`^${bindingIdentifier}$`, 'u');
+const bindingLeader =
+  '(?:^|[^\\p{ID_Continue}$]|\\\\+[nrt])(?:let|const|var)(?:[ \\t]+mut)?[ \\t]+';
+const bindingPrefix = new RegExp(`${bindingLeader}$`, 'u');
+const bindingTypePrefix = new RegExp(
+  `${bindingLeader}${bindingIdentifier}[ \\t]*:[ \\t]*$`,
+  'u'
+);
+const bindingType = new RegExp(
+  `^${bindingIdentifier}[\\p{ID_Continue}$.:<>,\\[\\] |&?\\t]{0,128}=[ \\t]*`,
+  'u'
+);
+const bindingGap = '(?:[ \\t\\r\\n]|\\\\+[nrt]){0,80}';
+const bindingExpression = new RegExp(
+  `^(?:await[ \\t]+)?${bindingIdentifier}${bindingGap}(?:` +
+    `\\(|\\[(?=[ \\t]*(?:[\\w$"']|\\\\+["']))|` +
+    `(?:\\??\\.|::)${bindingIdentifier}(?=[ \\t]*(?:[.(\\[;,?)}]|::|\\r?\\n|\\\\+[nr]|$)))`,
+  'u'
+);
+
+function bindingValueStart(text, match, start) {
+  if (!match[0].startsWith(match[1]) || !bindingName.test(match[1])) {
+    return undefined;
+  }
+  const before = text.slice(Math.max(0, match.index - 160), match.index);
+  if (
+    match[2] === '=' &&
+    (bindingPrefix.test(before) || bindingTypePrefix.test(before))
+  ) {
+    return start;
+  }
+  if (match[2] === ':' && bindingPrefix.test(before)) {
+    const annotation = bindingType.exec(text.slice(start, start + 384));
+    if (annotation) {
+      return start + annotation[0].length;
+    }
+  }
+  return undefined;
+}
+
 // Picks how far a credential value runs: to the end of a query parameter, a
 // token, a line or a prose word.
 function credentialMode(text, match) {
@@ -695,7 +736,9 @@ function credentialValueRange(text, start, mode) {
 }
 
 function credentialRange(text, match, camel) {
-  const start = match.index + match[0].length;
+  const afterLabel = match.index + match[0].length;
+  const bindingStart = bindingValueStart(text, match, afterLabel);
+  const start = bindingStart ?? afterLabel;
   if (
     sourceReference(match[1], text.slice(start)) ||
     // An unquoted `new` followed by a constructor call is source syntax.
@@ -706,14 +749,19 @@ function credentialRange(text, match, camel) {
       /^new[ \t]+[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*[ \t]*\(/u.test(
         text.slice(start, start + 256)
       )) ||
-    (camel && codeValue(text, start))
+    (camel && codeValue(text, start)) ||
+    // A code lookup has both declaration syntax and a call or member on the
+    // right. Literal initializers still go through credential detection.
+    (bindingStart !== undefined &&
+      bindingExpression.test(text.slice(start, start + 384)))
   ) {
     return undefined;
   }
   if (/^(?:proxy-)?authorization$/i.test(match[1])) {
     return authorizationRanges(text, start);
   }
-  const mode = credentialMode(text, match);
+  const mode =
+    bindingStart === undefined ? credentialMode(text, match) : 'token';
   const range = credentialValueRange(text, start, mode);
   const value = range && mode === 'prose' ? generatedWord(text, range) : range;
   if (value && /^(?:set-)?cookie$/i.test(match[1])) {

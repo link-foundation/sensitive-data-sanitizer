@@ -87,13 +87,23 @@ const firstPerson = /^[а-яе]{3,}[аеуя]ю(?:сь)?$/u;
 // Third person present (`Рекомендует`, `Работает`, `Говорит`, `Учатся`).
 const thirdPerson =
   /^[а-яе]{2,}(?:[аеиоуюя]ет|[аеиоуюя]ют|ит|ят|[аеиуя]ется|[аеиуя]ются|ится|атся|ятся)$/u;
+// Common résumé headings such as «Управление», «Руководство» and «Участие».
+// Restrict this to title case so acronyms and mixed-case names stay eligible.
+const deverbalNoun = /^[А-ЯЁ][а-яё]{2,}(?:ние|ство|тие)$/u;
 
 function sentenceStart(text, start) {
   let i = start - 1;
-  while (i >= 0 && /[ \t"'«„“(—–-]/u.test(text[i])) {
+  while (i >= 0 && /[ \t"'«„“(—–*+•-]/u.test(text[i])) {
     i--;
   }
-  return i < 0 || /[.!?…\r\n:;]/u.test(text[i]);
+  return (
+    i < 0 ||
+    /[.!?…\r\n:;]/u.test(text[i]) ||
+    (text[i] === ')' &&
+      /(?:^|[\r\n])[ \t]{0,32}\d{1,9}\)$/u.test(
+        text.slice(Math.max(0, i - 42), i + 1)
+      ))
+  );
 }
 function nextWordLowercase(text, end) {
   return /^[ \t]+\p{Ll}/u.test(text.slice(end, end + 4));
@@ -134,6 +144,7 @@ export function keepsProseWord(text, value, start, end, options) {
     sentenceWords.has(lower) ||
     numerals.has(lower) ||
     imperatives.has(lower) ||
+    deverbalNoun.test(value) ||
     pastTense.test(lower) ||
     firstPerson.test(lower) ||
     thirdPerson.test(lower) ||

@@ -420,7 +420,7 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
 
-      - name: Verify strict install of the packed npm package
+      - name: Verify strict fresh and locked installs of the packed npm package
         if: matrix.runtime == 'node' && matrix.os == 'ubuntu-26.04'
         shell: bash
         env:

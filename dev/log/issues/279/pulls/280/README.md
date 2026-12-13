@@ -20,13 +20,16 @@
 
 The snapshot was collected on 2026-12-13 UTC. The tables compare the baseline against the public npm dist-tag, PyPI package metadata, GitHub releases or tags, and the relevant vendor index. A repeated version can come from independent upstream ranges. Lock table rows identify the file or installed location and its consumer constraints. The historical benchmark lock is still referenced by security CI and is refreshed together with the primary lock.
 
+While the PR checks were running, [PR 278](https://github.com/link-foundation/sensitive-data-sanitizer/pull/278) moved main to `2869945`. Its overlapping changes synchronized Playwright at 1.65.2 and removed the packaging workaround for Lino Objects Codec at 1.3.0. The integration keeps those fixes, the newer dependency resolutions, and the incoming document, credential and package-install changes. See [the merge-check log](https://github.com/link-foundation/sensitive-data-sanitizer/actions/runs/49166807492/job/151248950408) and [the verification record](validation.md).
+
 A clean Deno resolution refreshed 19 transitive versions that the incremental update retained. The one-off resolution used `deno install --lockfile-only --minimum-dependency-age=0` against the root manifest in an empty directory to include the releases published within the past 24 hours. Frozen installation and auditing use the normal Deno configuration. [Deno dependency age](https://docs.deno.com/go/minimum-dependency-age)
 
 The reusable snapshot and table scripts are under `experiments/issue-245/`. To repeat the inventory from the repository root:
 
 ```sh
-python3 experiments/issue-245/registry-snapshot.py origin/main /tmp/dependency-registry.json
-python3 experiments/issue-245/evidence-tables.py origin/main /tmp/dependency-registry.json dev/log/issues/279/pulls/280
+baseline=99bca2b980ef2f28499bb11bf220c1eb619ef44c
+python3 experiments/issue-245/registry-snapshot.py "$baseline" /tmp/dependency-registry.json
+python3 experiments/issue-245/evidence-tables.py "$baseline" /tmp/dependency-registry.json dev/log/issues/279/pulls/280
 ```
 
 npm-check-updates reports candidates outside existing semver ranges. npm and Deno still own installation, peer selection and platform-specific resolution. uv compiles the applicable Python markers, resolves the build backend constraint and emits the install hashes. Dependabot already manages the three package-manager groups listed in the issue. Renovate's regex manager could cover inline pins in workflow inputs, and a custom post-upgrade command could synchronize Deno and the Playwright digest. That would add another updater or a self-hosted post-upgrade runner. The existing CI guards and scoped manual updates fit the current repository automation. [npm-check-updates](https://github.com/raineorshine/npm-check-updates) · [uv compile](https://docs.astral.sh/uv/pip/compile/) · [Dependabot ecosystem support](https://docs.github.com/en/code-security/dependabot/ecosystems-supported-by-dependabot/supported-ecosystems-and-repositories) · [Renovate regex manager](https://docs.renovatebot.com/modules/manager/regex/) · [Dependency update practices](https://github.com/link-assistant/hive-mind/blob/main/docs/DEPENDENCY-UPDATE-BEST-PRACTICES.md)
