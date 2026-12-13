@@ -9,9 +9,9 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-base, registry_file, js_tree, python_tree = sys.argv[1:]
+base, registry_file, *targets = sys.argv[1:]
 registry = json.loads(Path(registry_file).read_text())
-output = Path("dev/log/issues/245/pulls/246")
+output = Path(targets[0] if len(targets) == 1 else "dev/log/issues/245/pulls/246")
 output.mkdir(parents=True, exist_ok=True)
 helpers = runpy.run_path("experiments/issue-102/dependency-tables.py")
 columns = (
@@ -242,7 +242,10 @@ for path in git("ls-files", ".github").splitlines():
             repo = "/".join(name.split("/")[:2])
             release = registry["github"][repo]
             latest = (
-                "v4.39.5" if repo == "github/codeql-action" else release["tag_name"]
+                "v4.39.5"
+                if repo == "github/codeql-action"
+                and release["tag_name"].startswith("codeql-bundle-")
+                else release["tag_name"]
             )
             selected = f"{comment} ({ref})" if len(ref) == 40 else ref
             url = f"https://github.com/{repo}/releases/tag/{latest}"
@@ -263,6 +266,10 @@ for path in git("ls-files", ".github").splitlines():
             )
         )
 write("github-actions", rows)
+
+if len(targets) == 1:
+    sys.exit(0)
+js_tree, python_tree = targets
 
 
 def tree(file):

@@ -74,6 +74,21 @@ def pypi_metadata(name):
     } | {"source": source}
 
 
+def action_release(repo):
+    _, release = latest_action(repo)
+    # CodeQL publishes its CLI bundle separately from the workflow action.
+    if repo == "github/codeql-action":
+        tags = get_json(f"https://api.github.com/repos/{repo}/tags?per_page=100")
+        tag = next(
+            item["name"]
+            for item in tags
+            if re.fullmatch(r"v\d+\.\d+\.\d+", item["name"])
+        )
+        release["tag_name"] = tag
+        release["html_url"] = f"https://github.com/{repo}/releases/tag/{tag}"
+    return repo, release
+
+
 actions = set()
 for file in Path(".github").rglob("*.yml"):
     if "node_modules" not in file.parts:
@@ -107,7 +122,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=6) as executor:
     results = {
         "npm": dict(executor.map(npm_metadata, sorted(npm_names))),
         "python": dict(executor.map(pypi_metadata, sorted(python_names))),
-        "github": dict(executor.map(latest_action, sorted(actions | tool_repos))),
+        "github": dict(executor.map(action_release, sorted(actions | tool_repos))),
     }
 Path(destination).write_text(json.dumps(results, indent=2) + "\n")
 for ecosystem, data in results.items():
