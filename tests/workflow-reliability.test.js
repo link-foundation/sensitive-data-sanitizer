@@ -406,7 +406,7 @@ describe('workflow reliability policy', () => {
     const previewRegenJob = getJobBlock(exampleAppWorkflow, 'preview-regen');
     const images = [
       ...exampleAppWorkflow.matchAll(
-        /image:\s*(mcr\.microsoft\.com\/playwright@sha256:[0-9a-f]{64}) # v([0-9.]+)-noble/g
+        /image:\s*(mcr\.microsoft\.com\/playwright@sha256:[0-9a-f]{64}) # v([0-9.]+)-resolute/g
       ),
     ];
     const { devDependencies } = JSON.parse(

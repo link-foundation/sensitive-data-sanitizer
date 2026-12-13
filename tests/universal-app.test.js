@@ -126,7 +126,7 @@ describe('universal React example app', () => {
       .split('\n')
       .find((line) => line.includes('image: mcr.microsoft.com/playwright@'));
     expect(previewImage).toContain(
-      `# v${rootPackageJson.devDependencies.playwright}-noble`
+      `# v${rootPackageJson.devDependencies.playwright}-resolute`
     );
     expect(workflow).toContain('browser-commander');
     expect(workflow).not.toContain('npx playwright install');

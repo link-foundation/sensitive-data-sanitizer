@@ -18,8 +18,8 @@ pip,Interpreter bundled,26.3.1,Interpreter bundled,Python venv provisioning,Inte
 spaCy en_core_web_sm,3.8.0,3.8.0,3.8.0,security workflow and benchmark docs,Current model release for spaCy 3.8,https://github.com/explosion/spacy-models/releases/tag/en_core_web_sm-3.8.0
 GitHub CLI,2.106.0,2.107.0,2.107.0,scripts/setup-preview-gh.sh,Official Linux archive and release checksum,https://github.com/cli/cli/releases/tag/v2.107.0
 jq,Runner and image provisioned,1.8.2,Runner and image provisioned,scripts/check-preview-tools.sh,Distribution provides jq in browser smoke job,https://github.com/jqlang/jq/releases/tag/jq-1.8.2
-Playwright Noble OCI image,1.65.1,1.66.0,1.66.0,.github/workflows/example-app.yml,The same SHA256 is selected in both jobs,https://mcr.microsoft.com/v2/playwright/manifests/v1.66.0-noble
-Noble container base,24.04,26.04,24.04,Microsoft Playwright image,Microsoft publishes the tested browser images on Noble,https://playwright.dev/docs/docker
+Playwright OCI image,1.65.1-noble,1.66.0-resolute,1.66.0-resolute,.github/workflows/example-app.yml,The same SHA256 is selected in both jobs,https://mcr.microsoft.com/v2/playwright/manifests/v1.66.0-resolute
+Ubuntu container base,24.04,26.04,26.04,Microsoft Playwright image,Current Ubuntu image published by Playwright,https://mcr.microsoft.com/v2/playwright/manifests/v1.66.0-resolute
 actionlint,1.7.12,1.7.12,1.7.12,.github/workflows/workflows.yml,Current Docker image digest,https://github.com/rhysd/actionlint/releases/tag/v1.7.12
 zizmor,1.33.1,1.33.1,1.33.1,.github/workflows/workflows.yml,Current release also supported by the zizmor action,https://github.com/zizmorcore/zizmor/releases/tag/v1.33.1
 Lychee,0.24.2,0.24.2,0.24.2,.github/workflows/links.yml,Current checksum-pinned release for both architectures,https://github.com/lycheeverse/lychee/releases/tag/lychee-v0.24.2

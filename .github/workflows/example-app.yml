@@ -354,7 +354,7 @@ jobs:
     if: '!inputs.verify-native'
     runs-on: ubuntu-26.04
     container:
-      image: mcr.microsoft.com/playwright@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe # v1.66.0-noble
+      image: mcr.microsoft.com/playwright@sha256:b12142793c89073ba625e38174cb5b5b3229b67ab03748cba8e304acf352029b # v1.66.0-resolute
     timeout-minutes: 12
     concurrency:
       group: check-${{ github.workflow }}-${{ github.ref }}-preview-tools-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || github.run_id }}
@@ -401,7 +401,7 @@ jobs:
       # Pinned by digest (a mutable tag is arbitrary code execution in a job
       # that holds contents: write). Re-resolve when bumping:
       #   docker buildx imagetools inspect mcr.microsoft.com/playwright:<tag>
-      image: mcr.microsoft.com/playwright@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe # v1.66.0-noble
+      image: mcr.microsoft.com/playwright@sha256:b12142793c89073ba625e38174cb5b5b3229b67ab03748cba8e304acf352029b # v1.66.0-resolute
     timeout-minutes: 20
     concurrency:
       group: main-writer-${{ github.repository }}-main
