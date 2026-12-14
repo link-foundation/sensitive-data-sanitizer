@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.2
+
+### Patch Changes
+
+- 17eb762: Refresh sanitizer and example dependencies. Use the Lino object codec's JSON-style handling of undefined values while keeping existing `.lino` reports and restore maps readable on supported Node.js releases.
+
 ## 2.3.1
 
 ### Patch Changes
