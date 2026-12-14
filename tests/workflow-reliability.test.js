@@ -406,7 +406,7 @@ describe('workflow reliability policy', () => {
     const previewRegenJob = getJobBlock(exampleAppWorkflow, 'preview-regen');
     const images = [
       ...exampleAppWorkflow.matchAll(
-        /image:\s*(mcr\.microsoft\.com\/playwright@sha256:[0-9a-f]{64}) # v([0-9.]+)-noble/g
+        /image:\s*(mcr\.microsoft\.com\/playwright@sha256:[0-9a-f]{64}) # v([0-9.]+)-resolute/g
       ),
     ];
     const { devDependencies } = JSON.parse(
@@ -414,6 +414,9 @@ describe('workflow reliability policy', () => {
     );
 
     expect(previewRegenJob).toContain('container:');
+    expect(previewRegenJob).toContain(
+      "(github.event_name == 'workflow_dispatch' && !inputs.verify-native)"
+    );
     expect(images.length).toBe(2);
     expect(images[0][1]).toBe(images[1][1]);
     expect(images[0][2]).toBe(devDependencies.playwright);

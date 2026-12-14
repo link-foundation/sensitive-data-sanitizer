@@ -36,7 +36,7 @@ describe('upstream Buildx retries and registry fallback', () => {
   it('keeps mirror opt-out and forwards verbose and runner debug settings', () => {
     expect(action.inputs['registry-mirror'].default).toBe('mirror.gcr.io');
     expect(action.inputs['buildkit-image'].default).toBe(
-      'moby/buildkit:v0.35.1'
+      'moby/buildkit:v0.35.2'
     );
     for (const step of action.runs.steps) {
       expect(step.env.RUNNER_DEBUG).toContain("inputs.verbose == 'true'");

@@ -94,6 +94,9 @@ describe('universal React example app', () => {
     );
     expect(workflow).toContain('EXAMPLE_APP_ENABLE_ANDROID_BUILD');
     expect(workflow).toContain('EXAMPLE_APP_ENABLE_IOS_BUILD');
+    expect(workflow).toContain('inputs.verify-native');
+    expect(workflow).toContain('./gradlew --no-daemon assembleDebug');
+    expect(workflow).toContain('CODE_SIGNING_ALLOWED=NO build');
   });
 
   it('documents local validation without store credentials', () => {
@@ -123,7 +126,7 @@ describe('universal React example app', () => {
       .split('\n')
       .find((line) => line.includes('image: mcr.microsoft.com/playwright@'));
     expect(previewImage).toContain(
-      `# v${rootPackageJson.devDependencies.playwright}-noble`
+      `# v${rootPackageJson.devDependencies.playwright}-resolute`
     );
     expect(workflow).toContain('browser-commander');
     expect(workflow).not.toContain('npx playwright install');

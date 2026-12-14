@@ -10,8 +10,8 @@ if [[ "$(uname -s)/$(uname -m)" != Linux/x86_64 ]]; then
   exit 1
 fi
 
-version=2.106.0
-checksum=a476449fa9625413c54a3734eded62e9e480e49f421ff08e7f3b3879c059a033
+version=2.107.0
+checksum=3ff57ee1d323cf8ccb836f8fa4e59b9490aec0ebf596478e90f2ddd796bbb270
 install_dir="$(mktemp -d "$RUNNER_TEMP/preview-gh.XXXXXX")"
 archive="$install_dir/gh.tar.gz"
 trap 'rm -f "$archive"' EXIT

@@ -61,6 +61,11 @@ on:
       - 'scripts/artifact-transport.mjs'
       - 'scripts/artifact-files.mjs'
   workflow_dispatch:
+    inputs:
+      verify-native:
+        description: Compile Android and iOS without release credentials
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -75,6 +80,7 @@ env:
 jobs:
   web-build:
     name: Build web app
+    if: '!inputs.verify-native'
     runs-on: ubuntu-26.04
     timeout-minutes: 18
     concurrency:
@@ -183,7 +189,8 @@ jobs:
         run: node --throw-deprecation scripts/deploy-pages.mjs
 
   desktop-package:
-    name: Package desktop app (${{ matrix.os }})
+    name: Package desktop app
+    if: '!inputs.verify-native'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     concurrency:
@@ -240,7 +247,7 @@ jobs:
 
   android-build:
     name: Build Android app
-    if: github.event_name == 'workflow_dispatch' && vars.EXAMPLE_APP_ENABLE_ANDROID_BUILD == 'true'
+    if: github.event_name == 'workflow_dispatch' && (inputs.verify-native || vars.EXAMPLE_APP_ENABLE_ANDROID_BUILD == 'true')
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     concurrency:
@@ -261,11 +268,14 @@ jobs:
         uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin
-          java-version: '21.0.13+2.1'
+          java-version: '27.0.1.1+4'
           problem-matcher: true
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          cmdline-tools-version: '17093898'
+          packages: 'platform-tools platforms;android-37.0 build-tools;37.0.0'
 
       - name: Install app dependencies
         shell: bash
@@ -274,12 +284,22 @@ jobs:
         run: bash scripts/run-with-budget-warning.sh 60 "Example app dependency install" npm ci --prefix examples/universal-app --no-audit --no-fund
 
       - name: Add Android project
-        run: npm --prefix examples/universal-app run mobile:android:add
+        working-directory: examples/universal-app
+        run: |
+          npm run build
+          npm run mobile:android:add
 
       - name: Build Android project
+        if: '!inputs.verify-native'
         run: npm --prefix examples/universal-app run mobile:android:build
 
+      - name: Compile Android debug APK
+        if: inputs.verify-native
+        working-directory: examples/universal-app/android
+        run: ./gradlew --no-daemon assembleDebug
+
       - name: Upload Android output
+        if: '!inputs.verify-native'
         uses: ./.github/actions/artifact-transport
         with:
           name: universal-example-android
@@ -290,9 +310,11 @@ jobs:
 
   ios-build:
     name: Build iOS app
-    if: github.event_name == 'workflow_dispatch' && vars.EXAMPLE_APP_ENABLE_IOS_BUILD == 'true'
-    runs-on: macos-26-intel
+    if: github.event_name == 'workflow_dispatch' && (inputs.verify-native || vars.EXAMPLE_APP_ENABLE_IOS_BUILD == 'true')
+    runs-on: xcode-27
     timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     concurrency:
       group: check-${{ github.workflow }}-${{ github.ref }}-ios-build-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || github.run_id }}
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
@@ -314,17 +336,27 @@ jobs:
         run: bash scripts/run-with-budget-warning.sh 60 "Example app dependency install" npm ci --prefix examples/universal-app --no-audit --no-fund
 
       - name: Add iOS project
-        run: npm --prefix examples/universal-app run mobile:ios:add
+        working-directory: examples/universal-app
+        run: |
+          npm run build
+          npm run mobile:ios:add
 
       - name: Build iOS project
+        if: '!inputs.verify-native'
         run: npm --prefix examples/universal-app run mobile:ios:build
+
+      - name: Compile iOS simulator app
+        if: inputs.verify-native
+        working-directory: examples/universal-app/ios/App
+        run: xcodebuild -project App.xcodeproj -scheme App -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 
   # Exercise the same publishing environment on PRs, where the writer is skipped.
   preview-tools:
     name: Verify preview container tools
+    if: '!inputs.verify-native'
     runs-on: ubuntu-26.04
     container:
-      image: mcr.microsoft.com/playwright@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5 # v1.65.2-noble
+      image: mcr.microsoft.com/playwright@sha256:b12142793c89073ba625e38174cb5b5b3229b67ab03748cba8e304acf352029b # v1.66.0-resolute
     timeout-minutes: 12
     concurrency:
       group: check-${{ github.workflow }}-${{ github.ref }}-preview-tools-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || github.run_id }}
@@ -371,7 +403,7 @@ jobs:
       # Pinned by digest (a mutable tag is arbitrary code execution in a job
       # that holds contents: write). Re-resolve when bumping:
       #   docker buildx imagetools inspect mcr.microsoft.com/playwright:<tag>
-      image: mcr.microsoft.com/playwright@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5 # v1.65.2-noble
+      image: mcr.microsoft.com/playwright@sha256:b12142793c89073ba625e38174cb5b5b3229b67ab03748cba8e304acf352029b # v1.66.0-resolute
     timeout-minutes: 20
     concurrency:
       group: main-writer-${{ github.repository }}-main
@@ -379,7 +411,7 @@ jobs:
       queue: max
     if: |
       (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
-      github.event_name == 'workflow_dispatch'
+      (github.event_name == 'workflow_dispatch' && !inputs.verify-native)
     permissions:
       contents: write
     env:

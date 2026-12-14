@@ -6,7 +6,7 @@ inputs:
   buildkit-image:
     description: 'Pinned BuildKit image used by the docker-container driver.'
     required: false
-    default: 'moby/buildkit:v0.35.1'
+    default: 'moby/buildkit:v0.35.2'
   registry-mirror:
     description: 'Fallback Docker Hub mirror host; empty disables fallback.'
     required: false
