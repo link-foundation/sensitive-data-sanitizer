@@ -29,7 +29,11 @@ describe('bundled upstream rules and decoders', () => {
       )
     );
     expect(betterleaksRules.length).toBe(provenance.rules);
-    expect(betterleaksRules.length).toBe(203);
+    expect(betterleaksRules.length).toBe(240);
+    expect(
+      betterleaksRules.find((rule) => rule.id === 'discord-webhook-url')
+        .secretGroup
+    ).toBe(2);
     const ids = new Set(gitleaksRules.map((rule) => rule.id));
     for (const rule of betterleaksRules) {
       expect(ids.has(rule.id) || rule.id.startsWith('generic-')).toBe(false);

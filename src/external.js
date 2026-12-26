@@ -10,7 +10,7 @@ function run(
   command,
   args,
   input,
-  { timeoutMs = 30000, maxOutputBytes = 10 * 1024 * 1024 } = {}
+  { timeoutMs = 30000, maxOutputBytes = 10 * 1024 * 1024, env } = {}
 ) {
   if (
     typeof command !== 'string' ||
@@ -29,6 +29,7 @@ function run(
       stdio: ['pipe', 'pipe', 'pipe'],
       shell: false,
       windowsHide: true,
+      env,
     });
     const chunks = [];
     let size = 0,
@@ -65,45 +66,76 @@ function run(
   });
 }
 
-export function createGitleaksDetector(options = {}) {
-  return createLeakScanner('gitleaks', options);
-}
-
-// Use the upstream rule engine for filters/components omitted by native imports.
-export function createBetterleaksDetector(options = {}) {
-  return createLeakScanner('betterleaks', options, ['--validation=false']);
-}
-
-function createLeakScanner(
-  id,
-  { command = id, timeoutMs, maxOutputBytes } = {},
-  flags = []
-) {
+// Betterleaks 2 can read provider flags, config and ignore lists from the
+// environment. Use its embedded rules and require a complete offline scan.
+export function createBetterleaksDetector({
+  command = 'betterleaks',
+  timeoutMs,
+  maxOutputBytes,
+} = {}) {
+  const id = 'betterleaks';
   return {
     id,
+    async detect(text) {
+      try {
+        const env = Object.fromEntries(
+          Object.entries(process.env).filter(
+            ([key]) => !key.toUpperCase().startsWith('BETTERLEAKS_')
+          )
+        );
+        const json = await run(
+          command,
+          [
+            'stdin',
+            '--validate=false',
+            '--analyze=false',
+            '--no-allow-signatures',
+            '--exit-code',
+            '0',
+            '--output',
+            '-',
+          ],
+          text,
+          { timeoutMs, maxOutputBytes, env }
+        );
+        const report = JSON.parse(json);
+        if (
+          report.schema_version !== '1' ||
+          report.scan?.state !== 'complete' ||
+          !Array.isArray(report.findings) ||
+          report.scan.num_findings !== report.findings.length
+        ) {
+          throw failure('ERR_REPORT');
+        }
+        const entries = report.findings.map(({ match }) => ({
+          Secret: match.value,
+        }));
+        return fromGitleaks(text, entries).map((finding) => ({
+          ...finding,
+          rule: id,
+        }));
+      } catch {
+        throw failure('ERR_ENGINE');
+      }
+    },
+  };
+}
+
+export function createGitleaksDetector({
+  command = 'gitleaks',
+  timeoutMs,
+  maxOutputBytes,
+} = {}) {
+  return {
+    id: 'gitleaks',
     async detect(text) {
       const directory = await mkdtemp(join(tmpdir(), 'sanitizer-gitleaks-'));
       const report = join(directory, 'report.json');
       try {
-        const configuration = [];
-        if (id === 'betterleaks') {
-          const config = join(directory, 'config.toml');
-          await writeFile(config, '[extend]\nuseDefault = true\n', {
-            mode: 0o600,
-          });
-          configuration.push(
-            '--config',
-            config,
-            '--gitleaks-ignore-path',
-            directory
-          );
-        }
         await run(
           command,
           [
             'stdin',
-            ...flags,
-            ...configuration,
             '--no-banner',
             '--log-level',
             'error',
@@ -122,10 +154,7 @@ function createLeakScanner(
           report,
           maxOutputBytes ?? 10 * 1024 * 1024
         );
-        return fromGitleaks(text, JSON.parse(json)).map((finding) => ({
-          ...finding,
-          rule: id,
-        }));
+        return fromGitleaks(text, JSON.parse(json));
       } catch {
         throw failure('ERR_ENGINE');
       } finally {

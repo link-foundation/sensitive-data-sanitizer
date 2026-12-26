@@ -1,11 +1,14 @@
 {
-  "version": "v1.10.1",
-  "source": "https://raw.githubusercontent.com/betterleaks/betterleaks/v1.10.1/config/betterleaks.toml",
-  "sha256": "3489c5044d3a6e5abfd17a381e9de188b6f4fdee49f7f44bae89e2f8932464fa",
-  "rules": 203,
+  "version": "v2.0.3",
+  "source": "https://raw.githubusercontent.com/betterleaks/betterleaks/v2.0.3/config/betterleaks.toml",
+  "sha256": "6c675adc3afd513c5a2b613d3ad6a20784a823809a2c0bc750d2c05d03c3d6de",
+  "rules": 240,
   "files": 6,
   "partialFilters": [
-    "box-api-access-token"
+    "box-api-access-token",
+    "github-legacy-oauth-client-secret",
+    "mapbox-secret-token",
+    "upstash-developer-api-key.1"
   ],
   "policy": "Only rule ids absent from the vendored Gitleaks set; original RE2 patterns; entropy and secret-only matchesAny/containsAny filters; no tokenRatio, nearby-line evidence, validation or skipReport components."
 }
