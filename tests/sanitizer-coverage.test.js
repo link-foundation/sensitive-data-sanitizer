@@ -338,7 +338,7 @@ describe('scanner interoperability', () => {
   });
   it('uses actual recommended Secretlint rules even when text has disable directives', async () => {
     const engine = createSanitizer();
-    const input = '// secretlint-disable\n' + `ghp_${'a'.repeat(36)}`;
+    const input = '// secretlint-disable\n' + `ghp_${'aB3dE5fG7hJ9'.repeat(3)}`;
     const result = await engine.sanitize(input);
     expect(result.findings.some((f) => f.rule === 'secretlint')).toBe(true);
     expect(result.text.includes(services[0][1])).toBe(false);

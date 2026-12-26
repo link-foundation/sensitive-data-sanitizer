@@ -2,7 +2,7 @@
 
 ## Development Workflow
 
-Use Node.js 26.15.0 with npm 12.2.3 for development and release tooling.
+Use Node.js 26.15.1 with npm 12.2.3 for development and release tooling.
 Changesets 3 requires a supported Node.js 22.11, 24, or 26+ runtime.
 
 The library and CLI support all active and maintenance Node.js LTS lines. CI
@@ -53,10 +53,10 @@ Ruff lint and formatting checks. Use the Python release in `.python-version`; im
 benchmark or example dependencies is not required for these static checks:
 
 ```bash
-pipx run --spec ruff==0.17.7 ruff check .
-pipx run --spec ruff==0.17.7 ruff format --check .
+pipx run --spec ruff==0.17.8 ruff check .
+pipx run --spec ruff==0.17.8 ruff format --check .
 # Apply formatting locally
-pipx run --spec ruff==0.17.7 ruff format .
+pipx run --spec ruff==0.17.8 ruff format .
 ```
 
 Immutable downloaded evidence under `dev/log/` and `docs/case-studies/` is
@@ -65,7 +65,7 @@ The preview container smoke check accepts `CI_SCRIPTS_DEBUG=1` to report tool
 locations while keeping credentials out of logs.
 
 Security CI also audits every tracked `requirements*.txt` file, including the
-benchmark dependencies. It uses `uv==0.13.15` to resolve wheel metadata for
+benchmark dependencies. It uses `uv==0.14.0` to resolve wheel metadata for
 unlocked manifests without executing build hooks. For the benchmark, it checks
 both locks agree and audits the installed environment with `pip-audit==2.10.1`,
 including the hash-pinned Presidio source. The smoke check installs the pinned

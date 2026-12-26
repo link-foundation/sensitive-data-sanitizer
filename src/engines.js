@@ -70,7 +70,17 @@ async function secretlintDetect(text) {
     options: {
       noPhysicFilePath: true,
       maskSecrets: true,
-      config: { rules: rules.map((rule) => ({ id: rule.meta.id, rule })) },
+      config: {
+        rules: rules.map((rule) => ({
+          id: rule.meta.id,
+          rule,
+          // Keep masking malformed tokens in logs after Secretlint 15.
+          options:
+            rule.meta.id === '@secretlint/secretlint-rule-github'
+              ? { checkChecksum: false }
+              : undefined,
+        })),
+      },
     },
   });
   return result.messages.map((message) => ({
