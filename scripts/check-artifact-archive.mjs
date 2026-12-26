@@ -70,6 +70,11 @@ try {
       .map((name) => join(source, name))
       .sort()
   );
+  const filtered = artifactSearch(`${source}\n!${source}/nested`);
+  assert.deepEqual((await filtered.glob()).sort(), [
+    join(source, 'empty.txt'),
+    join(source, 'report.txt'),
+  ]);
   const archivePath = join(root, 'evidence.zip');
   const output = createWriteStream(archivePath);
   const closed = once(output, 'close');
