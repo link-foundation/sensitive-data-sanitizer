@@ -26,6 +26,10 @@ The registry snapshot on 2026-12-26 follows the [maintenance guide](https://gith
 | Weekly coverage | Keep [Dependabot](https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file) for npm, pip and GitHub Actions. Include the local adapter even without a lock. Compare tracked manifests in `tests/dependency-updates.test.js`. [Renovate](https://docs.renovatebot.com/) offers grouped updates too. A second bot would duplicate the existing weekly groups. |
 | Build, test, lint, audit and release | Verify the JS runtime suites, app build, npm package size, actual archive SDK, offline scanner smoke tests, workflow checks and Python environments. Keep strict audit gates. The patch changeset triggers the existing release process. Hosted checks and the main-branch recheck are tracked on the PR. A branch build cannot certify a future main merge. |
 
+## Follow-up on runtime coverage
+
+[The maintainer requested temporary Ubuntu and Bun coverage](https://github.com/link-foundation/sensitive-data-sanitizer/pull/285#issuecomment-8103906106) after the first full matrix started. [All 48 runtime jobs passed](https://github.com/link-foundation/sensitive-data-sanitizer/actions/runs/51990361578) on bf78250, but the Intel macOS queue extended the run beyond five hours. Keep both Ubuntu Bun shards for automatic runs, including weekly checks. Run package installation and history integration on the first shard. Manual dispatch retains the full compatibility matrix. Desktop packaging follows the same platform split. The matrix and workflow reliability tests cover this selection. The library still supports all three runtimes.
+
 ## Migration decisions
 
 - [Secretlint 15](https://github.com/secretlint/secretlint/blob/HEAD/docs/migrations/v14-to-v15.md) adds recommended scanners and ignores dummy values. The sanitizer masks malformed tokens too. Set the documented checksum option for both API and CLI, keep embedded suppression off for untrusted logs and exercise varied synthetic examples through gzip, tar and ignored tracked paths.

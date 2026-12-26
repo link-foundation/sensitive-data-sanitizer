@@ -47,7 +47,7 @@ Catch bugs and enforce patterns before code reaches review:
 
 ### 4. Comprehensive Testing
 
-Tests run across multiple dimensions:
+Automatic checks run Bun on Ubuntu. Manual checks cover the full matrix.
 
 - **Cross-runtime**: Node.js, Bun, and Deno
 - **Cross-platform**: Ubuntu, macOS, and Windows

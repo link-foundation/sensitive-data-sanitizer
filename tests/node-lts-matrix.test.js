@@ -1,8 +1,8 @@
 /* eslint local/no-changelog-comments: ["warn", { "allowDatesInStrings": true }] */
 import { describe, expect, it } from 'test-anywhere';
 import {
-  createTestMatrix,
   selectLtsVersions,
+  workflowMatrix,
 } from '../scripts/node-lts-matrix.mjs';
 
 const schedule = {
@@ -63,11 +63,26 @@ describe('supported Node.js LTS selection', () => {
     ).toThrow(/Invalid Node.js LTS dates/);
   });
 
-  it('runs the same Node.js legs on scheduled checks without repeating Bun or Deno', () => {
-    const versions = ['28.10.1', '29.2.0'];
-    const all = createTestMatrix(versions);
-    expect(createTestMatrix(versions, { nodeOnly: true }).include).toEqual(
-      all.include.filter(({ runtime }) => runtime === 'node')
-    );
+  it('uses both Ubuntu Bun shards for automatic checks without fetching Node releases', async () => {
+    for (const event of ['pull_request', 'push', 'schedule']) {
+      expect(await workflowMatrix(event)).toEqual({
+        include: [
+          {
+            os: 'ubuntu-26.04',
+            runtime: 'bun',
+            shard: '1/2',
+            node: '',
+            primary: true,
+          },
+          {
+            os: 'ubuntu-26.04',
+            runtime: 'bun',
+            shard: '2/2',
+            node: '',
+            primary: false,
+          },
+        ],
+      });
+    }
   });
 });

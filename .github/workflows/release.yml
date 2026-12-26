@@ -328,11 +328,11 @@ jobs:
         run: npm run check:duplication
 
   # Test every main revision, including evidence-only merges over an unhealthy
-  # parent. Drafts get the fast checks; ready PRs run the full matrix whenever
+  # parent. Drafts get the fast checks; ready PRs run the Bun suite whenever
   # they touch testable files, including on later pushes to the PR.
-  # Resolve current Node LTS lines on each test run and weekly.
+  # Manual runs retain the full cross-platform compatibility matrix.
   test-matrix:
-    name: Resolve Node.js LTS matrix
+    name: Resolve runtime test matrix
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     concurrency:
@@ -356,11 +356,11 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - name: Read the official Node.js schedule and release index
+      - name: Select Ubuntu Bun shards or the manual compatibility matrix
         id: matrix
         run: node scripts/node-lts-matrix.mjs
 
-  # Test each supported Node LTS, Bun and Deno on Ubuntu, macOS and Windows.
+  # Automatic checks run Bun on Ubuntu. Dispatch manually for all runtimes.
   # IMPORTANT: Tests must validate the ACTUAL merge result, not a stale merge preview.
   # See docs/case-studies/issue-23 for why this is critical.
   # Fast-fail: slow test matrix only runs after fast checks pass (hive-mind principle #5)
@@ -432,7 +432,7 @@ jobs:
           node-version: ${{ matrix.node }}
 
       - name: Verify strict fresh and locked installs of the packed npm package
-        if: matrix.runtime == 'node' && matrix.os == 'ubuntu-26.04'
+        if: matrix.os == 'ubuntu-26.04' && matrix.runtime != 'deno' && matrix.primary
         shell: bash
         env:
           npm_config_engine_strict: 'true'
@@ -450,7 +450,7 @@ jobs:
         run: bash scripts/run-with-budget-warning.sh 300 "Node.js test suite" node scripts/run-test-shard.mjs node "$TEST_SHARD"
 
       - name: Verify clone-only history rewrite with git-filter-repo
-        if: matrix.runtime == 'node' && matrix.os == 'ubuntu-26.04'
+        if: matrix.os == 'ubuntu-26.04' && matrix.runtime != 'deno' && matrix.primary
         shell: bash
         run: |
           python3 -m venv "$RUNNER_TEMP/history-tools"

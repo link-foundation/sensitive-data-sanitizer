@@ -5,15 +5,15 @@
 Use Node.js 26.15.1 with npm 12.2.3 for development and release tooling.
 Changesets 3 requires a supported Node.js 22.11, 24, or 26+ runtime.
 
-The library and CLI support all active and maintenance Node.js LTS lines. CI
-resolves their latest patches from the official release schedule and download
-index for code changes in ready pull requests, every push to main, and manual
-and weekly checks. Every main revision also runs lint, syntax, size, session
-publication, and documentation checks. Drafts run fast checks for their changes.
-Mark a draft ready to start the full checks for that revision. In **Checks and
-release**, the default manual mode, **check**, runs validation without publishing.
-Scheduled runs test Node.js on Ubuntu, macOS and Windows. Changes to the LTS
-lineup require no workflow edits. If you use an older LTS line for development, the reviewed npm
+The library and CLI support all active and maintenance Node.js LTS lines.
+Automatic runtime tests temporarily use Bun on Ubuntu for ready pull requests
+with code changes, pushes to main and weekly checks. Drafts run fast checks.
+Every main revision also runs lint, syntax, size, session publication and
+documentation checks. To run Bun, Deno and all supported Node.js LTS lines on
+Ubuntu, macOS and Windows, manually dispatch **Checks and release** in **check**
+mode. It resolves current LTS patches without publishing. The **Example app**
+workflow also reserves macOS and Windows desktop packaging for manual runs.
+If you use an older LTS line for development, the reviewed npm
 requires Node.js 22.22.2+ on 22.x or 24.15.0+ on 24.x.
 
 1. **Fork the repository** and clone your fork

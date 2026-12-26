@@ -497,6 +497,9 @@ describe('workflow artifact and writer reliability', () => {
       exampleAppWorkflow,
       'desktop-package'
     );
+    expect(desktopPackageJob).toContain(
+      `fromJSON(github.event_name == 'workflow_dispatch' && '["ubuntu-26.04","macos-26-intel","windows-2025"]' || '["ubuntu-26.04"]')`
+    );
     const packageStepIndex = desktopPackageJob.indexOf(
       'name: Package Electron app'
     );
