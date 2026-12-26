@@ -210,7 +210,7 @@ jobs:
           uv venv --python "$(cat experiments/benchmark/.python-version)" "$RUNNER_TEMP/research"
           export UV_PYTHON="$RUNNER_TEMP/research/bin/python"
           lock=dev/log/issues/102/pulls/103/research/requirements-python314.txt
-          uv pip install --require-hashes --build-constraint "$lock" -r "$lock"
+          bash scripts/run-with-budget-warning.sh 60 "Research dependency install" uv pip install --require-hashes --build-constraint "$lock" -r "$lock"
           uv pip check
           "$UV_PYTHON" - <<'PY'
           import srsly
