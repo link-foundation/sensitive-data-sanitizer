@@ -295,13 +295,24 @@ jobs:
       - name: Check for secrets
         run: npm run check:secrets
 
+      - name: Identify pending releases for the dry run
+        if: github.event_name == 'pull_request'
+        id: pending
+        run: node scripts/check-changesets.mjs
+
       - name: Dry-run release versioning (PR only)
         if: github.event_name == 'pull_request'
         env:
           npm_config_offline: 'true'
           npm_config_ignore_scripts: 'true'
+          HAS_CHANGESETS: ${{ steps.pending.outputs.has_changesets }}
         run: |
           trap 'git restore --source=HEAD --staged --worktree -- .' EXIT
+          # Changesets 3 exits with an error on an empty queue. Exercise a
+          # disposable patch for dependency-only PRs without a release note.
+          if [[ "$HAS_CHANGESETS" == false ]]; then
+            node scripts/create-manual-changeset.mjs --bump-type patch --description "Check release versioning."
+          fi
           npm run changeset:version
           git status --short
 

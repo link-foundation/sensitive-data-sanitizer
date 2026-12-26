@@ -201,7 +201,10 @@ describe('credential-free PR release versioning', () => {
     const lint = workflow.split('\n  lint:')[1].split('\n  test:')[0];
     expect(lint).toContain('needs: [detect-changes]');
     expect(lint).toContain('Dry-run release versioning');
-    expect(lint).toContain('npm run changeset:version');
+    expect(lint).toContain('steps.pending.outputs.has_changesets');
+    expect(lint).toMatch(
+      /if \[\[ "\$HAS_CHANGESETS" == false \]\]; then\s+node scripts\/create-manual-changeset\.mjs --bump-type patch .*\s+fi\s+npm run changeset:version/
+    );
     expect(lint).toContain(
       "trap 'git restore --source=HEAD --staged --worktree -- .' EXIT"
     );
