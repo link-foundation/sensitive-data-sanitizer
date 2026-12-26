@@ -154,7 +154,7 @@ describe('security workflow', () => {
 
   it('audits the hash-locked benchmark install alongside Python build dependencies', () => {
     const audit = getJobBlock('python-audit');
-    expect(audit).toContain('pipx install uv==0.13.15');
+    expect(audit).toContain('pipx install uv==0.14.0');
     expect(audit).toContain('pipx install pip-audit==2.10.1');
     expect(audit).toContain('--require-hashes --build-constraint');
     expect(audit).toContain(

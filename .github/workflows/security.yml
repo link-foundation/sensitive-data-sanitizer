@@ -193,7 +193,7 @@ jobs:
           python-version-file: experiments/benchmark/.python-version
       - name: Install pinned metadata resolver and auditor
         run: |
-          bash scripts/run-with-budget-warning.sh 60 "uv install" pipx install uv==0.13.15
+          bash scripts/run-with-budget-warning.sh 60 "uv install" pipx install uv==0.14.0
           bash scripts/run-with-budget-warning.sh 60 "pip-audit install" pipx install pip-audit==2.10.1
       # The reviewed Presidio snapshot still declares Python <3.15.
       - name: Verify locked benchmark dependencies on current Python
