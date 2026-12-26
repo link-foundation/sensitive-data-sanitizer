@@ -203,8 +203,26 @@ jobs:
           bash scripts/run-with-budget-warning.sh 90 "Benchmark dependency install" uv pip install --require-hashes --build-constraint experiments/benchmark/requirements-build.txt -r experiments/benchmark/requirements.lock -c experiments/benchmark/requirements.txt
           uv pip check
           "$UV_PYTHON" -c 'import detect_secrets, presidio_analyzer, scrubadub, spacy'
+      # The latest srsly and TextBlob cannot share an environment with
+      # spaCy 3.8 and Scrubadub 2. Exercise the research pins separately.
+      - name: Check current Python research dependencies
+        run: |
+          uv venv --python "$(cat experiments/benchmark/.python-version)" "$RUNNER_TEMP/research"
+          export UV_PYTHON="$RUNNER_TEMP/research/bin/python"
+          lock=dev/log/issues/102/pulls/103/research/requirements-python314.txt
+          uv pip install --require-hashes --build-constraint "$lock" -r "$lock"
+          uv pip check
+          "$UV_PYTHON" - <<'PY'
+          import srsly
+          from textblob import TextBlob
+          assert srsly.json_loads(srsly.json_dumps({"a": 1})) == {"a": 1}
+          assert str(TextBlob("Hello").lower()) == "hello"
+          PY
       - name: Audit every tracked Python requirements file
-        run: bash scripts/run-with-budget-warning.sh 90 "Python requirements audit" "$RUNNER_TEMP/benchmark/bin/python" scripts/audit-python-dependencies.py
+        run: |
+          RESEARCH_SITE_PACKAGES=$("$RUNNER_TEMP/research/bin/python" -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
+          export RESEARCH_SITE_PACKAGES
+          bash scripts/run-with-budget-warning.sh 90 "Python requirements audit" "$RUNNER_TEMP/benchmark/bin/python" scripts/audit-python-dependencies.py
       - name: Exercise the pinned offline benchmark scanners
         run: |
           export UV_PYTHON="$RUNNER_TEMP/benchmark/bin/python"
