@@ -39,7 +39,8 @@ describe('bundled upstream rules and decoders', () => {
       expect(ids.has(rule.id) || rule.id.startsWith('generic-')).toBe(false);
       const pattern = compiledRule(`betterleaks/${rule.id}`, rule.regex);
       expect(typeof pattern.test).toBe('function');
-      expect(typeof RE2JS.compile(rule.regex).matchAll).toBe('function');
+      expect(pattern instanceof RE2JS).toBe(true);
+      expect(typeof pattern.matchAll).toBe('function');
       for (const source of [...(rule.require ?? []), ...(rule.reject ?? [])]) {
         expect(typeof RE2JS.compile(source).test).toBe('function');
       }

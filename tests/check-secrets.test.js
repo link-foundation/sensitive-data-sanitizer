@@ -10,6 +10,7 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
+import { URL } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { describe, it } from 'test-anywhere';
 import {
