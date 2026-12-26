@@ -5,16 +5,16 @@
   "dependencies": {
     "@actions/artifact": "6.3.1",
     "@actions/core": "3.0.1",
-    "@actions/glob": "0.7.0",
-    "@zip.js/zip.js": "2.25.1"
+    "glob": "15.0.15",
+    "@zip.js/zip.js": "2.29.0"
   },
   "overrides": {
     "archiver-utils": {
-      "glob": "15.0.3"
+      "glob": "15.0.15"
     },
     "@actions/artifact": {
       "unzip-stream": "0.4.0"
     },
-    "minimatch@>=7": "^11.0.13"
+    "minimatch@>=7": "^11.0.27"
   }
 }

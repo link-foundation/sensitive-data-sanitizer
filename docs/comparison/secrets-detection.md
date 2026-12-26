@@ -25,7 +25,7 @@ unverified.
 | GitHub secret scanning | closed           | —                  | about 500 provider + 10 generic + AI                                                             | Active                                 |
 | GitGuardian / ggshield | closed / MIT CLI | ggshield 1.56.1    | 500+ (?)                                                                                         | Active; needs an API key               |
 
-The Betterleaks rules vendored here are the 203 whose ids are not in the
+The current Betterleaks 2.0.3 import contains 240 rules whose ids are not in the
 Gitleaks set. They keep their original RE2 patterns, keywords, entropy
 thresholds and secret-only filters; their `tokenRatio` filters, components and
 validation are not ported ([provenance](../../src/vendor/betterleaks/provenance.json)).

@@ -338,10 +338,17 @@ describe('scanner interoperability', () => {
   });
   it('uses actual recommended Secretlint rules even when text has disable directives', async () => {
     const engine = createSanitizer();
-    const input = '// secretlint-disable\n' + `ghp_${'a'.repeat(36)}`;
-    const result = await engine.sanitize(input);
+    const token = `ghp_${'aB3dE5fG7hJ9'.repeat(3)}`;
+    const result = await engine.sanitize(`// secretlint-disable\n${token}`);
     expect(result.findings.some((f) => f.rule === 'secretlint')).toBe(true);
-    expect(result.text.includes(services[0][1])).toBe(false);
+    expect(result.text.includes(token)).toBe(false);
+  });
+  it('still masks repeated values filtered as dummy data by Secretlint 15', async () => {
+    const token = `ghp_${'a'.repeat(36)}`;
+    const result = await createSanitizer().sanitize(
+      `// secretlint-disable\n${token}`
+    );
+    expect(result.text.includes(token)).toBe(false);
   });
   it('redacts all occurrences from Gitleaks and TruffleHog without copying report metadata', () => {
     const input = 'opaque opaque';

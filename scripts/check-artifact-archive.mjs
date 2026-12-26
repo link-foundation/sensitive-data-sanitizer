@@ -1,6 +1,8 @@
 // Exercise the actual SDK archive dependencies; mocks cannot prove overrides
 // preserve ZIP contents. Run with node --throw-deprecation after
 // `npm ci --prefix .github/actions/artifact-transport --ignore-scripts`.
+import { artifactSearch } from '../.github/actions/artifact-transport/search.mjs';
+import { collectArtifactFiles } from './artifact-files.mjs';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { createWriteStream } from 'node:fs';
@@ -54,6 +56,25 @@ try {
     file.expand({ cwd: source, nodir: true }, ['**/*', '!report.txt']).sort(),
     ['empty.txt', 'nested/bytes.bin', 'nested/данные.txt']
   );
+  const mobile = `${source}/**/*.bin\n${source}/**/*.apk`;
+  assert.deepEqual(await collectArtifactFiles(artifactSearch(mobile), mobile), {
+    root: source,
+    files: [join(source, 'nested/bytes.bin')],
+  });
+  const all = await collectArtifactFiles(artifactSearch(source), source);
+  assert.equal(all.root, source);
+  assert.deepEqual(
+    all.files.sort(),
+    [...fixtures.keys()]
+      .filter((name) => !name.startsWith('.'))
+      .map((name) => join(source, name))
+      .sort()
+  );
+  const filtered = artifactSearch(`${source}\n!${source}/nested`);
+  assert.deepEqual((await filtered.glob()).sort(), [
+    join(source, 'empty.txt'),
+    join(source, 'report.txt'),
+  ]);
   const archivePath = join(root, 'evidence.zip');
   const output = createWriteStream(archivePath);
   const closed = once(output, 'close');
@@ -204,6 +225,13 @@ try {
   await rm(join(linkDestination, 'nested'));
   await rm(join(linkDestination, 'empty.txt'));
   await symlink(join(source, 'empty.txt'), join(linkDestination, 'empty.txt'));
+  await symlink(join(source, 'missing'), join(linkDestination, 'broken'));
+  const linked = await collectArtifactFiles(
+    artifactSearch(linkDestination),
+    linkDestination
+  );
+  assert.ok(linked.files.includes(join(linkDestination, 'empty.txt')));
+  assert.ok(!linked.files.includes(join(linkDestination, 'broken')));
   await assert.rejects(
     extractArchive(archivePath, linkDestination),
     /regular file/

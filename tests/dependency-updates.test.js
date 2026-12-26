@@ -18,7 +18,7 @@ it('keeps weekly dependency updates aligned with every tracked manifest', () => 
   const directory = (path) =>
     dirname(path) === '.' ? '/' : `/${dirname(path)}`;
   for (const [ecosystem, filename] of [
-    ['npm', /^package-lock\.json$/u],
+    ['npm', /^package(?:-lock)?\.json$/u],
     ['pip', /^requirements.*\.txt$/u],
   ]) {
     const update = config.updates.find(

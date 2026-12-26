@@ -2,7 +2,7 @@
 
 ## Development Workflow
 
-Use Node.js 26.15.0 with npm 12.2.3 for development and release tooling.
+Use Node.js 26.15.1 with npm 12.2.3 for development and release tooling.
 Changesets 3 requires a supported Node.js 22.11, 24, or 26+ runtime.
 
 The library and CLI support all active and maintenance Node.js LTS lines. CI
@@ -53,10 +53,10 @@ Ruff lint and formatting checks. Use the Python release in `.python-version`; im
 benchmark or example dependencies is not required for these static checks:
 
 ```bash
-pipx run --spec ruff==0.17.7 ruff check .
-pipx run --spec ruff==0.17.7 ruff format --check .
+pipx run --spec ruff==0.17.8 ruff check .
+pipx run --spec ruff==0.17.8 ruff format --check .
 # Apply formatting locally
-pipx run --spec ruff==0.17.7 ruff format .
+pipx run --spec ruff==0.17.8 ruff format .
 ```
 
 Immutable downloaded evidence under `dev/log/` and `docs/case-studies/` is
@@ -65,14 +65,30 @@ The preview container smoke check accepts `CI_SCRIPTS_DEBUG=1` to report tool
 locations while keeping credentials out of logs.
 
 Security CI also audits every tracked `requirements*.txt` file, including the
-benchmark dependencies. It uses `uv==0.13.15` to resolve wheel metadata for
+benchmark dependencies. It uses `uv==0.14.0` to resolve wheel metadata for
 unlocked manifests without executing build hooks. For the benchmark, it checks
-both locks agree and audits the installed environment with `pip-audit==2.10.1`,
-including the hash-pinned Presidio source. The smoke check installs the pinned
+the lock against direct requirements and installed packages, then audits the environment with `pip-audit==2.10.1`,
+including the hash-pinned Presidio source. The [Python 3.14 research lock](../dev/log/issues/102/pulls/103/research/requirements-python314.txt)
+has its own install, smoke test and audit. Its header regenerates current versions
+of the six packages from Dependabot PR #283. Keep it separate because spaCy
+requires srsly below 3 and Scrubadub pins TextBlob 0.15.3. The benchmark smoke check installs the pinned
 model in the same environment and exercises the offline scanners. New Python
 manifest formats require an explicit audit mapping. To reproduce, install the
-locked benchmark graph and run `"$UV_PYTHON" scripts/audit-python-dependencies.py`
-with both tools on PATH before installing the spaCy model. See the [benchmark setup](../experiments/benchmark/README.md).
+[locked benchmark graph](../experiments/benchmark/README.md) and run the following
+with both tools on PATH before installing the spaCy model. The research build uses
+[the srsly 3.0.1 patch for ujson 6](https://github.com/explosion/srsly/pull/132)
+to avoid CVE-2026-145573.
+
+```sh
+lock=dev/log/issues/102/pulls/103/research/requirements-python314.txt
+research=$(mktemp -d)
+uv venv --python "$(cat experiments/benchmark/.python-version)" "$research"
+uv pip install --python "$research/bin/python" --require-hashes --build-constraint "$lock" -r "$lock"
+uv pip check --python "$research/bin/python"
+RESEARCH_SITE_PACKAGES=$("$research/bin/python" -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
+export RESEARCH_SITE_PACKAGES
+"$UV_PYTHON" scripts/audit-python-dependencies.py
+```
 
 The pre-commit hook runs automatically, but you can also manually format and fix:
 
