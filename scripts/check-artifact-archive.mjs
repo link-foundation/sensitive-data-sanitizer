@@ -220,6 +220,13 @@ try {
   await rm(join(linkDestination, 'nested'));
   await rm(join(linkDestination, 'empty.txt'));
   await symlink(join(source, 'empty.txt'), join(linkDestination, 'empty.txt'));
+  await symlink(join(source, 'missing'), join(linkDestination, 'broken'));
+  const linked = await collectArtifactFiles(
+    artifactSearch(linkDestination),
+    linkDestination
+  );
+  assert.ok(linked.files.includes(join(linkDestination, 'empty.txt')));
+  assert.ok(!linked.files.includes(join(linkDestination, 'broken')));
   await assert.rejects(
     extractArchive(archivePath, linkDestination),
     /regular file/
