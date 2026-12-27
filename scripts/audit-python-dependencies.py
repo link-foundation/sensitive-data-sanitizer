@@ -2,8 +2,8 @@
 """Audit every tracked Python requirements file.
 
 Committed locks are audited directly. For unlocked manifests uv resolves wheel
-metadata without running build hooks. For the benchmark, pip-audit reads the
-hash-locked install so the reviewed Presidio source is included in the audit.
+metadata without running build hooks. For the benchmark and research environments,
+pip-audit reads each hash-locked install to include source distributions.
 Set CI_SCRIPTS_DEBUG=1 to print the commands and discovered dependency surfaces.
 """
 
@@ -17,16 +17,14 @@ from importlib.metadata import distributions
 from pathlib import Path
 
 BENCHMARK_INPUT = Path("experiments/benchmark/requirements.txt")
-BENCHMARK_RESOLUTION = (
-    "dev/log/issues/102/pulls/103/research/requirements-python314.txt"
-)
+RESEARCH_LOCK = "dev/log/issues/102/pulls/103/research/requirements-python314.txt"
 
 
 def discover():
     paths = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")
     manifests = []
     for path in filter(None, paths):
-        if path != BENCHMARK_RESOLUTION and path.startswith(
+        if path != RESEARCH_LOCK and path.startswith(
             ("dev/log/", "docs/case-studies/")
         ):
             continue
@@ -44,24 +42,29 @@ def discover():
     return sorted(manifests)
 
 
-def benchmark_audit_command():
+def installed_audit_command(manifest):
     # pip-audit skips direct URLs in --requirement mode. Read installed
-    # distribution metadata from the dedicated benchmark environment instead.
-    site_packages = sysconfig.get_path("purelib")
-    lock = BENCHMARK_INPUT.with_suffix(".lock").read_text().splitlines()[2:]
-    archive = Path(BENCHMARK_RESOLUTION).read_text().splitlines()[2:]
-    if lock != archive:
-        raise ValueError("Regenerate both benchmark locks from requirements.txt")
-    direct_requirements = {
-        line
-        for line in BENCHMARK_INPUT.read_text().splitlines()
-        if line and not line.startswith("#")
-    }
-    locked_requirements = {line.removesuffix(" \\") for line in lock}
-    if missing := direct_requirements - locked_requirements:
-        raise ValueError(
-            f"Missing benchmark lock entries: {', '.join(sorted(missing))}"
-        )
+    # distribution metadata from the matching isolated environment instead.
+    if manifest == RESEARCH_LOCK:
+        site_packages = os.environ.get("RESEARCH_SITE_PACKAGES")
+        if not site_packages:
+            raise ValueError(
+                "Set RESEARCH_SITE_PACKAGES to the research environment purelib"
+            )
+        lock = Path(RESEARCH_LOCK).read_text().splitlines()
+    else:
+        site_packages = sysconfig.get_path("purelib")
+        lock = BENCHMARK_INPUT.with_suffix(".lock").read_text().splitlines()
+        direct_requirements = {
+            line
+            for line in BENCHMARK_INPUT.read_text().splitlines()
+            if line and not line.startswith("#")
+        }
+        locked_requirements = {line.removesuffix(" \\") for line in lock}
+        if missing := direct_requirements - locked_requirements:
+            raise ValueError(
+                f"Missing benchmark lock entries: {', '.join(sorted(missing))}"
+            )
     installed = {
         re.sub(r"[-_.]+", "-", dist.metadata["Name"].lower()): dist
         for dist in distributions(path=[site_packages])
@@ -73,7 +76,7 @@ def benchmark_audit_command():
         name, version, source = match.groups()
         dist = installed.get(name)
         if dist is None or (version and dist.version != version):
-            raise ValueError(f"Install the locked benchmark package {name} first")
+            raise ValueError(f"Install the locked package {name} first")
         if source:
             url, _, subdirectory = source.partition("#subdirectory=")
             direct = json.loads(dist.read_text("direct_url.json") or "{}")
@@ -97,19 +100,18 @@ def audit(manifests):
     python_version = (
         (Path(__file__).resolve().parents[1] / ".python-version").read_text().strip()
     )
-    benchmark_checked = False
     with tempfile.TemporaryDirectory(prefix="python-audit-") as directory:
         for index, manifest in enumerate(manifests):
-            if manifest in {str(BENCHMARK_INPUT), BENCHMARK_RESOLUTION}:
-                if not benchmark_checked:
-                    print("Auditing the hash-locked benchmark install", flush=True)
-                    try:
-                        result = subprocess.run(benchmark_audit_command(), check=False)
-                        status |= int(result.returncode != 0)
-                    except (OSError, ValueError) as error:
-                        print(f"::error::{error}", flush=True)
-                        status = 1
-                    benchmark_checked = True
+            if manifest in {str(BENCHMARK_INPUT), RESEARCH_LOCK}:
+                print(f"Auditing the hash-locked install for {manifest}", flush=True)
+                try:
+                    result = subprocess.run(
+                        installed_audit_command(manifest), check=False
+                    )
+                    status |= int(result.returncode != 0)
+                except (OSError, ValueError) as error:
+                    print(f"::error::{error}", flush=True)
+                    status = 1
                 continue
             print(f"Auditing resolved Python dependencies: {manifest}", flush=True)
             resolved = str(Path(directory) / f"resolved-{index}.txt")

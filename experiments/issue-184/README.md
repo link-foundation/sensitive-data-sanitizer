@@ -52,7 +52,7 @@ of the credential. Both token values and unquoted auth-param values share this
 rule; assignments retain their stricter boundaries. PR 179 provides the shared
 parsing and regression-test conventions; PR 183 provides boundary-preservation
 checks. The downstream workaround was also inspected in
-[hive-mind's sanitizer](https://github.com/link-assistant/hive-mind/blob/main/src/sensitive-data-sanitizer.lib.mjs).
+[hive-mind's sanitizer](https://github.com/link-assistant/hive-mind/blob/984ec870abd0397dd1f316ece223ad5081887efe/src/sensitive-data-sanitizer.lib.mjs).
 
 ### JavaScriptCore timing
 

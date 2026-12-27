@@ -1,3 +1,4 @@
+import { rejects } from 'node:assert/strict';
 import { describe, it, expect } from 'test-anywhere';
 import { resolve } from 'node:path';
 import { createBetterleaksDetector, createSanitizer } from '../src/index.js';
@@ -12,6 +13,7 @@ describe('full upstream Betterleaks detector', () => {
     'runs read-only scanner flags and verifies publication',
     async () => {
       const detector = createBetterleaksDetector({ command: fixture });
+      await rejects(detector.detect('incomplete'), { code: 'ERR_ENGINE' });
       const findings = await detector.detect('external-private-value');
       expect(findings[0].rule).toBe('betterleaks');
       const engine = createSanitizer({

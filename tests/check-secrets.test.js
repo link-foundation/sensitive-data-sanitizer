@@ -1,9 +1,16 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
+import { URL } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { describe, it } from 'test-anywhere';
 import {
@@ -29,7 +36,7 @@ function tarEntry(name, content, type = '0') {
   ]);
 }
 const tar = (...entries) => Buffer.concat([...entries, Buffer.alloc(1024)]);
-const token = `gh${'p_'}${'A'.repeat(36)}`;
+const token = `gh${'p_'}${'aB3dE5fG7hJ9'.repeat(3)}`;
 const refuseToken = (_name, input) => {
   if (input.includes(token)) {
     throw new Error('secret detected');
@@ -156,8 +163,9 @@ async function scanRepository(files, check = checkSecrets) {
   try {
     git(cwd, 'init', '-q');
     const tree = {
-      '.secretlintrc.json':
-        '{"rules":[{"id":"@secretlint/secretlint-rule-preset-recommend"}]}\n',
+      '.secretlintrc.json': readFileSync(
+        new URL('../.secretlintrc.json', import.meta.url)
+      ),
       ...files,
     };
     for (const [name, content] of Object.entries(tree)) {

@@ -28,9 +28,12 @@ rules = [
     }
     for rule in config["rules"]
 ]
+version = json.loads(Path("src/vendor/betterleaks/provenance.json").read_text())[
+    "version"
+]
 result = {
-    "release": "v1.10.0",
-    "source": "https://github.com/betterleaks/betterleaks/releases/tag/v1.10.0",
+    "release": version,
+    "source": f"https://github.com/betterleaks/betterleaks/releases/tag/{version}",
     "sha256": hashlib.sha256(raw).hexdigest(),
     "rules": rules,
 }

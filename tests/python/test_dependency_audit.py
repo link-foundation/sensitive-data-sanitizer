@@ -26,14 +26,14 @@ class DependencyAuditTests(unittest.TestCase):
         files = (
             b"experiments/benchmark/requirements.txt\0examples/my app/requirements-dev.txt\0"
             b"dev/log/requirements.txt\0docs/case-studies/x/requirements.txt\0ruff.toml\0"
-            + audit.BENCHMARK_RESOLUTION.encode()
+            + audit.RESEARCH_LOCK.encode()
             + b"\0"
         )
         with patch.object(audit.subprocess, "check_output", return_value=files):
             self.assertEqual(
                 audit.discover(),
                 [
-                    audit.BENCHMARK_RESOLUTION,
+                    audit.RESEARCH_LOCK,
                     "examples/my app/requirements-dev.txt",
                     "experiments/benchmark/requirements.txt",
                 ],
@@ -109,7 +109,7 @@ class DependencyAuditTests(unittest.TestCase):
         self.assertIn("--require-hashes", command)
         self.assertEqual(command[-1], "requirements.lock")
 
-    def test_audits_the_installed_source_packages_for_both_benchmark_locks(self):
+    def test_audits_the_research_lock_and_installed_benchmark_independently(self):
         source = "https://example.test/presidio.tar.gz"
         lock = (
             f"# source\n# command\npresidio-analyzer @ {source}#subdirectory=analyzer\n"
@@ -120,19 +120,31 @@ class DependencyAuditTests(unittest.TestCase):
         )
         with (
             patch.object(audit.Path, "read_text", return_value=lock),
+            patch.dict(audit.os.environ, RESEARCH_SITE_PACKAGES="research-site"),
             patch.object(audit.sysconfig, "get_path", return_value="site-packages"),
             patch.object(audit, "distributions", return_value=[dist]),
             patch.object(
                 audit.subprocess, "run", return_value=subprocess.CompletedProcess([], 0)
             ) as run,
         ):
-            manifests = [audit.BENCHMARK_RESOLUTION, str(audit.BENCHMARK_INPUT)]
+            manifests = [audit.RESEARCH_LOCK, str(audit.BENCHMARK_INPUT)]
             self.assertEqual(audit.audit(manifests), 0)
-        run.assert_called_once()
-        command = run.call_args.args[0]
+        research, command = [call.args[0] for call in run.call_args_list]
+        self.assertEqual(research[0], "pip-audit")
+        self.assertIn("--strict", research)
+        self.assertEqual(research[-2:], ["--path", "research-site"])
         self.assertEqual(command[0], "pip-audit")
         self.assertIn("--strict", command)
         self.assertEqual(command[-2:], ["--path", "site-packages"])
+
+    def test_missing_research_environment_does_not_skip_its_audit(self):
+        with (
+            patch.dict(audit.os.environ, RESEARCH_SITE_PACKAGES=""),
+            patch.object(audit.subprocess, "run") as run,
+        ):
+            self.assertEqual(audit.audit([audit.RESEARCH_LOCK]), 1)
+        run.assert_not_called()
+        self.assertIn("RESEARCH_SITE_PACKAGES", self.output.getvalue())
 
     def test_fails_if_the_benchmark_isnt_installed_from_the_locked_source(self):
         lock = "# source\n# command\npresidio-analyzer @ https://example.test/source.tar.gz\n"
@@ -143,7 +155,7 @@ class DependencyAuditTests(unittest.TestCase):
             patch.object(audit, "distributions", return_value=[dist]),
             patch.object(audit.subprocess, "run") as run,
         ):
-            self.assertEqual(audit.audit([audit.BENCHMARK_RESOLUTION]), 1)
+            self.assertEqual(audit.audit([str(audit.BENCHMARK_INPUT)]), 1)
         run.assert_not_called()
         self.assertIn(
             "Install presidio-analyzer from the locked source", self.output.getvalue()

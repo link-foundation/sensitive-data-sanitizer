@@ -1320,10 +1320,10 @@ const result = await sanitizer.sanitize(privateText);
 ```
 
 CLI: `sensitive-data-sanitizer redact input.txt --betterleaks`. Install and pin
-Betterleaks separately; v1.10.1 is the tested CLI contract. The adapter uses its
-default upstream config in a private temporary directory, overrides environment
+Betterleaks separately; v2.0.3 is the tested CLI contract. The adapter uses its
+embedded upstream config, ignores environment
 config and local ignore files, ignores inline allow directives and explicitly
-passes `--validation=false`. It delegates upstream filters and component rules
+passes `--validate=false --analyze=false`. It delegates upstream filters and component rules
 to the actual engine rather than approximating them in JavaScript. Rules that
 only supply components do not independently emit findings, per upstream behavior.
 This does not promise parity with every scanner or native JavaScript coverage

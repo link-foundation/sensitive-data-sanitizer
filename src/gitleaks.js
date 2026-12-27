@@ -39,7 +39,7 @@ const keywordIndex = keywordMatcher(
 const confidence = { high: 0.95, medium: 0.85, low: 0.75 };
 // re2-wasm has a fixed 16 MiB heap shared by every compiled rule and every
 // subject copy, and an allocation failure aborts the module for the rest of
-// the process. All bundled rules compiled take about 7 MiB, and each exec
+// the process. Betterleaks 2 pushes the combined rule set past that limit. Each exec
 // copies its subject, so keep subjects well below the remaining space and
 // scan larger texts with RE2JS (experiments/issue-128/re2-big-input.mjs).
 export const WASM_SUBJECT_LIMIT = 1024 * 1024;
@@ -297,10 +297,11 @@ function ruleConfidence(rule, secret) {
 }
 
 function* ruleMatches(text, name, rule, large) {
-  if (large) {
+  const pattern = compiledRule(name, rule.regex, large);
+  if (pattern instanceof RE2JS) {
     // RE2JS implements the same linear-time syntax without copying the input
     // into WASM. Its indices are UTF-16.
-    yield* linearMatches(text, name, rule.regex);
+    yield* linearMatches(text, pattern);
     return;
   }
   // re2-wasm 1.0.2 returns codepoint indices despite its RegExp-like API.
@@ -314,7 +315,6 @@ function* ruleMatches(text, name, rule, large) {
       offsets.push(offset);
     }
   }
-  const pattern = compiledRule(name, rule.regex);
   pattern.lastIndex = 0;
   for (let attempts = 0; attempts < 8; attempts++) {
     const match = pattern.exec(text);
@@ -330,13 +330,16 @@ function* ruleMatches(text, name, rule, large) {
   // Keep the original subject: slicing would change anchors and boundaries.
   const resume = offsets ? offsets[pattern.lastIndex] : pattern.lastIndex;
   if (resume !== undefined && resume <= text.length) {
-    yield* linearMatches(text, name, rule.regex, resume);
+    yield* linearMatches(text, linearPattern(name, rule.regex), resume);
   }
 }
 
 // One cached re2-wasm object per rule name. re2-wasm objects are never freed,
 // so every caller, tests included, shares this cache.
-export function compiledRule(name, source) {
+export function compiledRule(name, source, large = false) {
+  if (large || name.startsWith('betterleaks/')) {
+    return linearPattern(name, source);
+  }
   let pattern = compiled.get(name);
   if (!pattern) {
     pattern = new RE2(source, 'gu');
@@ -354,8 +357,7 @@ function linearPattern(key, source) {
   return linear;
 }
 
-function* linearMatches(text, name, source, resume = 0) {
-  const linear = linearPattern(name, source);
+function* linearMatches(text, linear, resume = 0) {
   if (linear.test(text)) {
     for (const match of linear.matchAll(text)) {
       if (match.index >= resume) {

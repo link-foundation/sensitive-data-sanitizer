@@ -1,19 +1,100 @@
 [
   {
+    "id": "cockroachlabs-cloud-api-key",
+    "description": "Detected a CockroachDB Cloud service account API key, which may allow unauthorized access to CockroachDB Cloud resources.",
+    "regex": "\\b(CCDB1_[A-Za-z0-9]{22}_[A-Za-z0-9]{40})\\b",
+    "keywords": [
+      "ccdb1_"
+    ],
+    "confidence": "high",
+    "filter": "entropy(finding[\"secret\"]) < 3.5\n",
+    "entropy": 3.5
+  },
+  {
+    "id": "composio-api-key",
+    "description": "Detected a Composio API key, which may allow unauthorized access to AI agent integrations and external connected services.",
+    "regex": "(?:(?i:(?:composio)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3})(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}|(?i:(?:(?:(?:(?m:^)|[^=!\\s\"'\\x60]|[^=!]=)[ \\t]*[\"'\\x60]?\\b(?:new|create|make|init|configure|setup|async)?_?(?:composio)[^\\n(){}\\[\\];,]*(?:\\r?\\n[ \\t]*(?:\\.|::)[^\\n(){}\\[\\];,]*)?[({\\[]|(?m:^)[ \\t]*\\[\\[?[^\\]\\n]*?\\b(?:composio)[\\w-]*[\"']?(?:\\.(?:(?:client[ _.-]?)?(?:options|config|settings|credentials|auth)|client))?[ \\t]*\\]\\]?[ \\t]*(?:#[^\\n]*)?\\r?\\n)(?:(?:[^\\n()\\]}\"'\\x60]|\"[^\"\\n]*\"|'[^'\\n]*'|\\x60[^\\x60\\n]*\\x60|\\([^()\\n]*\\)|\\{[^{}\\n]*\\}|[^\\n()\\]}\"'\\x60]\\[[^\\[\\]\\n]*\\])*?\\(?\\r?\\n){0,8}?(?:(?:[^\\n()\\]}\"'\\x60]|\"[^\"\\n]*\"|'[^'\\n]*'|\\x60[^\\x60\\n]*\\x60|\\([^()\\n]*\\)|\\{[^{}\\n]*\\}|[^\\n()\\]}\"'\\x60]\\[[^\\[\\]\\n]*\\])*?(?:[^\\w\\n\"'\\x60()\\]}.-]|(?:options|config(?:uration)?|settings|credentials|auth|dict)\\())??(?:(?:self|this|config|options|opts)\\.)?|(?m:^)[ \\t]*[\"']?(?:composio)[\\w-]*[\"']?[ \\t]*:[ \\t]*(?:#[^\\n]*)?\\r?\\n(?:[ \\t]+[\"']?(?:(?:client[ _.-]?)?(?:options|config|settings|credentials|auth)|client)[\"']?[ \\t]*:[ \\t]*(?:#[^\\n]*)?\\r?\\n)?(?:(?:[ \\t]+[\"']?[\\w.-]+[\"']?[ \\t]*:[ \\t]+[^\\s#][^\\n]*)?[ \\t]*(?:#[^\\n]*)?\\r?\\n){0,8}?[ \\t]+)[\"'\\x60]?(?:(?:x[ _.-]?)?(?:(?:api|access|auth|client|app|private|secret|consumer)[ _.-]?)*(?:key|token|secret)|secret[ _.-]?value|(?:bearer|oauth2[_.-]?access)[_.-]?token)[\"'\\x60]?[ \\t]*(?:=>|[:=])[ \\t]*(?:\\r?\\n[ \\t]*)?[\"'\\x60]?|\\b(?:name|key)[\"']?[ \\t]*(?:=>|[:=])[ \\t]*[\"']?(?:composio)(?:[\\w.-]|:\\w)*[\"']?(?:[ \\t]*,[ \\t]*|[ \\t]*\\r?\\n[ \\t]*|[ \\t]+)[\"']?value[\"']?[ \\t]*(?:=>|[:=])[ \\t]*[\"']?))(ak_[A-Za-z0-9]{20})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
+    "keywords": [
+      "composio"
+    ],
+    "confidence": "high",
+    "filter": "entropy(finding[\"secret\"]) <= 3.5\n",
+    "entropy": 3.5,
+    "entropyInclusive": true
+  },
+  {
+    "id": "configcat-sdk-key",
+    "description": "Detected a ConfigCat SDK key, which may allow access to feature flag configuration data.",
+    "regex": "(?i)(?:(?i:(?:configcat)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3})(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}|(?i:(?:(?:(?:(?m:^)|[^=!\\s\"'\\x60]|[^=!]=)[ \\t]*[\"'\\x60]?\\b(?:new|create|make|init|configure|setup|async)?_?(?:configcat)[^\\n(){}\\[\\];,]*(?:\\r?\\n[ \\t]*(?:\\.|::)[^\\n(){}\\[\\];,]*)?[({\\[]|(?m:^)[ \\t]*\\[\\[?[^\\]\\n]*?\\b(?:configcat)[\\w-]*[\"']?(?:\\.(?:(?:client[ _.-]?)?(?:options|config|settings|credentials|auth)|client))?[ \\t]*\\]\\]?[ \\t]*(?:#[^\\n]*)?\\r?\\n)(?:(?:[^\\n()\\]}\"'\\x60]|\"[^\"\\n]*\"|'[^'\\n]*'|\\x60[^\\x60\\n]*\\x60|\\([^()\\n]*\\)|\\{[^{}\\n]*\\}|[^\\n()\\]}\"'\\x60]\\[[^\\[\\]\\n]*\\])*?\\(?\\r?\\n){0,8}?(?:(?:[^\\n()\\]}\"'\\x60]|\"[^\"\\n]*\"|'[^'\\n]*'|\\x60[^\\x60\\n]*\\x60|\\([^()\\n]*\\)|\\{[^{}\\n]*\\}|[^\\n()\\]}\"'\\x60]\\[[^\\[\\]\\n]*\\])*?(?:[^\\w\\n\"'\\x60()\\]}.-]|(?:options|config(?:uration)?|settings|credentials|auth|dict)\\())??(?:(?:self|this|config|options|opts)\\.)?|(?m:^)[ \\t]*[\"']?(?:configcat)[\\w-]*[\"']?[ \\t]*:[ \\t]*(?:#[^\\n]*)?\\r?\\n(?:[ \\t]+[\"']?(?:(?:client[ _.-]?)?(?:options|config|settings|credentials|auth)|client)[\"']?[ \\t]*:[ \\t]*(?:#[^\\n]*)?\\r?\\n)?(?:(?:[ \\t]+[\"']?[\\w.-]+[\"']?[ \\t]*:[ \\t]+[^\\s#][^\\n]*)?[ \\t]*(?:#[^\\n]*)?\\r?\\n){0,8}?[ \\t]+)[\"'\\x60]?(?:(?:x[ _.-]?)?(?:(?:api|access|auth|client|app|private|secret|consumer)[ _.-]?)*(?:key|token|secret)|secret[ _.-]?value|(?:bearer|oauth2[_.-]?access)[_.-]?token)[\"'\\x60]?[ \\t]*(?:=>|[:=])[ \\t]*(?:\\r?\\n[ \\t]*)?[\"'\\x60]?|\\b(?:name|key)[\"']?[ \\t]*(?:=>|[:=])[ \\t]*[\"']?(?:configcat)(?:[\\w.-]|:\\w)*[\"']?(?:[ \\t]*,[ \\t]*|[ \\t]*\\r?\\n[ \\t]*|[ \\t]+)[\"']?value[\"']?[ \\t]*(?:=>|[:=])[ \\t]*[\"']?))([A-Za-z0-9_-]{22}/[A-Za-z0-9_-]{22})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
+    "keywords": [
+      "configcat"
+    ],
+    "confidence": "high",
+    "filter": "entropy(finding[\"secret\"]) < 3.5\n",
+    "entropy": 3.5
+  },
+  {
+    "id": "configcat-sdk-key-extended",
+    "description": "Detected an extended ConfigCat SDK key, which may allow access to feature flag configuration data.",
+    "regex": "\\b(configcat-sdk-1/[A-Za-z0-9_-]{22}/[A-Za-z0-9_-]{22})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
+    "keywords": [
+      "configcat-sdk-1"
+    ],
+    "confidence": "high",
+    "filter": "entropy(finding[\"secret\"]) < 3.5\n",
+    "entropy": 3.5
+  },
+  {
+    "id": "couchbase-capella-api-key",
+    "description": "Detected a Couchbase Capella API key secret, which may allow unauthorized access to Couchbase Capella management APIs.",
+    "regex": "(?i)\\b(?:couchbase|capella)(?:.|[\\n\\r]){0,32}?(?:api(?:.|[\\n\\r]){0,12}?(?:key|secret)|key(?:.|[\\n\\r]){0,12}?secret)(?:.|[\\n\\r]){0,32}?\\b([A-Za-z0-9+/]{60,120}={0,2})\\b",
+    "keywords": [
+      "couchbase",
+      "capella"
+    ],
+    "confidence": "high",
+    "filter": "entropy(finding[\"secret\"]) < 4.0\n",
+    "entropy": 4.0
+  },
+  {
     "id": "coveralls-personal-api-token",
     "description": "Detected a Coveralls personal API token, which may expose repository coverage data.",
-    "regex": "(?i)(?:coveralls)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([A-Za-z0-9-]{37})(?:\\\\?['\"\\x60]|[\\s;]|\\\\[nr]|$)",
+    "regex": "(?i)(?:(?i:(?:coveralls)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3})(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}|(?i:(?:(?:(?:(?m:^)|[^=!\\s\"'\\x60]|[^=!]=)[ \\t]*[\"'\\x60]?\\b(?:new|create|make|init|configure|setup|async)?_?(?:coveralls)[^\\n(){}\\[\\];,]*(?:\\r?\\n[ \\t]*(?:\\.|::)[^\\n(){}\\[\\];,]*)?[({\\[]|(?m:^)[ \\t]*\\[\\[?[^\\]\\n]*?\\b(?:coveralls)[\\w-]*[\"']?(?:\\.(?:(?:client[ _.-]?)?(?:options|config|settings|credentials|auth)|client))?[ \\t]*\\]\\]?[ \\t]*(?:#[^\\n]*)?\\r?\\n)(?:(?:[^\\n()\\]}\"'\\x60]|\"[^\"\\n]*\"|'[^'\\n]*'|\\x60[^\\x60\\n]*\\x60|\\([^()\\n]*\\)|\\{[^{}\\n]*\\}|[^\\n()\\]}\"'\\x60]\\[[^\\[\\]\\n]*\\])*?\\(?\\r?\\n){0,8}?(?:(?:[^\\n()\\]}\"'\\x60]|\"[^\"\\n]*\"|'[^'\\n]*'|\\x60[^\\x60\\n]*\\x60|\\([^()\\n]*\\)|\\{[^{}\\n]*\\}|[^\\n()\\]}\"'\\x60]\\[[^\\[\\]\\n]*\\])*?(?:[^\\w\\n\"'\\x60()\\]}.-]|(?:options|config(?:uration)?|settings|credentials|auth|dict)\\())??(?:(?:self|this|config|options|opts)\\.)?|(?m:^)[ \\t]*[\"']?(?:coveralls)[\\w-]*[\"']?[ \\t]*:[ \\t]*(?:#[^\\n]*)?\\r?\\n(?:[ \\t]+[\"']?(?:(?:client[ _.-]?)?(?:options|config|settings|credentials|auth)|client)[\"']?[ \\t]*:[ \\t]*(?:#[^\\n]*)?\\r?\\n)?(?:(?:[ \\t]+[\"']?[\\w.-]+[\"']?[ \\t]*:[ \\t]+[^\\s#][^\\n]*)?[ \\t]*(?:#[^\\n]*)?\\r?\\n){0,8}?[ \\t]+)[\"'\\x60]?(?:(?:x[ _.-]?)?(?:(?:api|access|auth|client|app|private|secret|consumer)[ _.-]?)*(?:key|token|secret)|secret[ _.-]?value|(?:bearer|oauth2[_.-]?access)[_.-]?token)[\"'\\x60]?[ \\t]*(?:=>|[:=])[ \\t]*(?:\\r?\\n[ \\t]*)?[\"'\\x60]?|\\b(?:name|key)[\"']?[ \\t]*(?:=>|[:=])[ \\t]*[\"']?(?:coveralls)(?:[\\w.-]|:\\w)*[\"']?(?:[ \\t]*,[ \\t]*|[ \\t]*\\r?\\n[ \\t]*|[ \\t]+)[\"']?value[\"']?[ \\t]*(?:=>|[:=])[ \\t]*[\"']?))([A-Za-z0-9-]{36,37})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
     "keywords": [
       "coveralls"
     ],
     "confidence": "medium",
-    "filter": "filter.entropy(finding[\"secret\"]) < 3.5 || filter.tokenRatio(finding[\"secret\"]) >= 2.5\n",
+    "filter": "entropy(finding[\"secret\"]) < 3.5 || tokenRatio(finding[\"secret\"]) >= 2.5\n",
     "entropy": 3.5
+  },
+  {
+    "id": "coveralls-repo-token",
+    "description": "Detected a Coveralls repository token, which may allow uploading coverage reports or viewing private repository coverage data.",
+    "regex": "(?:(?i:(?:coveralls)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3})(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}|(?i:(?:(?:(?:(?m:^)|[^=!\\s\"'\\x60]|[^=!]=)[ \\t]*[\"'\\x60]?\\b(?:new|create|make|init|configure|setup|async)?_?(?:coveralls)[^\\n(){}\\[\\];,]*(?:\\r?\\n[ \\t]*(?:\\.|::)[^\\n(){}\\[\\];,]*)?[({\\[]|(?m:^)[ \\t]*\\[\\[?[^\\]\\n]*?\\b(?:coveralls)[\\w-]*[\"']?(?:\\.(?:(?:client[ _.-]?)?(?:options|config|settings|credentials|auth)|client))?[ \\t]*\\]\\]?[ \\t]*(?:#[^\\n]*)?\\r?\\n)(?:(?:[^\\n()\\]}\"'\\x60]|\"[^\"\\n]*\"|'[^'\\n]*'|\\x60[^\\x60\\n]*\\x60|\\([^()\\n]*\\)|\\{[^{}\\n]*\\}|[^\\n()\\]}\"'\\x60]\\[[^\\[\\]\\n]*\\])*?\\(?\\r?\\n){0,8}?(?:(?:[^\\n()\\]}\"'\\x60]|\"[^\"\\n]*\"|'[^'\\n]*'|\\x60[^\\x60\\n]*\\x60|\\([^()\\n]*\\)|\\{[^{}\\n]*\\}|[^\\n()\\]}\"'\\x60]\\[[^\\[\\]\\n]*\\])*?(?:[^\\w\\n\"'\\x60()\\]}.-]|(?:options|config(?:uration)?|settings|credentials|auth|dict)\\())??(?:(?:self|this|config|options|opts)\\.)?|(?m:^)[ \\t]*[\"']?(?:coveralls)[\\w-]*[\"']?[ \\t]*:[ \\t]*(?:#[^\\n]*)?\\r?\\n(?:[ \\t]+[\"']?(?:(?:client[ _.-]?)?(?:options|config|settings|credentials|auth)|client)[\"']?[ \\t]*:[ \\t]*(?:#[^\\n]*)?\\r?\\n)?(?:(?:[ \\t]+[\"']?[\\w.-]+[\"']?[ \\t]*:[ \\t]+[^\\s#][^\\n]*)?[ \\t]*(?:#[^\\n]*)?\\r?\\n){0,8}?[ \\t]+)[\"'\\x60]?(?:(?:x[ _.-]?)?(?:(?:api|access|auth|client|app|private|secret|consumer)[ _.-]?)*(?:key|token|secret)|secret[ _.-]?value|(?:bearer|oauth2[_.-]?access)[_.-]?token)[\"'\\x60]?[ \\t]*(?:=>|[:=])[ \\t]*(?:\\r?\\n[ \\t]*)?[\"'\\x60]?|\\b(?:name|key)[\"']?[ \\t]*(?:=>|[:=])[ \\t]*[\"']?(?:coveralls)(?:[\\w.-]|:\\w)*[\"']?(?:[ \\t]*,[ \\t]*|[ \\t]*\\r?\\n[ \\t]*|[ \\t]+)[\"']?value[\"']?[ \\t]*(?:=>|[:=])[ \\t]*[\"']?))([A-Za-z0-9]{33})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
+    "keywords": [
+      "coveralls"
+    ],
+    "confidence": "medium",
+    "filter": "entropy(finding[\"secret\"]) <= 3.5\n",
+    "entropy": 3.5,
+    "entropyInclusive": true
+  },
+  {
+    "id": "coveralls-repo-token-coveralls-yml",
+    "description": "Detected a Coveralls repository token, which may allow uploading coverage reports or viewing private repository coverage data.",
+    "regex": "\\b(?i:(?:repo_token)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3})(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([A-Za-z0-9]{33})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
+    "keywords": [
+      "repo_token"
+    ],
+    "confidence": "medium",
+    "filter": "entropy(finding[\"secret\"]) <= 3.5\n",
+    "entropy": 3.5,
+    "entropyInclusive": true
   },
   {
     "id": "crates-io-api-key",
     "description": "crates.io API key.",
-    "regex": "(?i)(?:crates(?:[_.-]?io)?)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(cio[A-Za-z0-9]{32})(?:\\\\?['\"\\x60]|[\\s;]|\\\\[nr]|$)",
+    "regex": "(?i)(?:(?i:(?:crates(?:[_.-]?io)?)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3})(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}|(?i:(?:(?:(?:(?m:^)|[^=!\\s\"'\\x60]|[^=!]=)[ \\t]*[\"'\\x60]?\\b(?:new|create|make|init|configure|setup|async)?_?(?:crates(?:[_.-]?io)?)[^\\n(){}\\[\\];,]*(?:\\r?\\n[ \\t]*(?:\\.|::)[^\\n(){}\\[\\];,]*)?[({\\[]|(?m:^)[ \\t]*\\[\\[?[^\\]\\n]*?\\b(?:crates(?:[_.-]?io)?)[\\w-]*[\"']?(?:\\.(?:(?:client[ _.-]?)?(?:options|config|settings|credentials|auth)|client))?[ \\t]*\\]\\]?[ \\t]*(?:#[^\\n]*)?\\r?\\n)(?:(?:[^\\n()\\]}\"'\\x60]|\"[^\"\\n]*\"|'[^'\\n]*'|\\x60[^\\x60\\n]*\\x60|\\([^()\\n]*\\)|\\{[^{}\\n]*\\}|[^\\n()\\]}\"'\\x60]\\[[^\\[\\]\\n]*\\])*?\\(?\\r?\\n){0,8}?(?:(?:[^\\n()\\]}\"'\\x60]|\"[^\"\\n]*\"|'[^'\\n]*'|\\x60[^\\x60\\n]*\\x60|\\([^()\\n]*\\)|\\{[^{}\\n]*\\}|[^\\n()\\]}\"'\\x60]\\[[^\\[\\]\\n]*\\])*?(?:[^\\w\\n\"'\\x60()\\]}.-]|(?:options|config(?:uration)?|settings|credentials|auth|dict)\\())??(?:(?:self|this|config|options|opts)\\.)?|(?m:^)[ \\t]*[\"']?(?:crates(?:[_.-]?io)?)[\\w-]*[\"']?[ \\t]*:[ \\t]*(?:#[^\\n]*)?\\r?\\n(?:[ \\t]+[\"']?(?:(?:client[ _.-]?)?(?:options|config|settings|credentials|auth)|client)[\"']?[ \\t]*:[ \\t]*(?:#[^\\n]*)?\\r?\\n)?(?:(?:[ \\t]+[\"']?[\\w.-]+[\"']?[ \\t]*:[ \\t]+[^\\s#][^\\n]*)?[ \\t]*(?:#[^\\n]*)?\\r?\\n){0,8}?[ \\t]+)[\"'\\x60]?(?:(?:x[ _.-]?)?(?:(?:api|access|auth|client|app|private|secret|consumer)[ _.-]?)*(?:key|token|secret)|secret[ _.-]?value|(?:bearer|oauth2[_.-]?access)[_.-]?token)[\"'\\x60]?[ \\t]*(?:=>|[:=])[ \\t]*(?:\\r?\\n[ \\t]*)?[\"'\\x60]?|\\b(?:name|key)[\"']?[ \\t]*(?:=>|[:=])[ \\t]*[\"']?(?:crates(?:[_.-]?io)?)(?:[\\w.-]|:\\w)*[\"']?(?:[ \\t]*,[ \\t]*|[ \\t]*\\r?\\n[ \\t]*|[ \\t]+)[\"']?value[\"']?[ \\t]*(?:=>|[:=])[ \\t]*[\"']?))(cio[A-Za-z0-9]{32})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
     "keywords": [
       "crates"
     ],
@@ -22,7 +103,7 @@
   {
     "id": "cursor-api-key",
     "description": "Detected a Cursor Integrations API Key, which may expose AI-assisted development services to unauthorized access.",
-    "regex": "(?i)(?:cursor)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(key_[0-9a-f]{64})(?:\\\\?['\"\\x60]|[\\s;]|\\\\[nr]|$)",
+    "regex": "(?i)(?:(?i:(?:cursor)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3})(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}|(?i:(?:(?:(?:(?m:^)|[^=!\\s\"'\\x60]|[^=!]=)[ \\t]*[\"'\\x60]?\\b(?:new|create|make|init|configure|setup|async)?_?(?:cursor)[^\\n(){}\\[\\];,]*(?:\\r?\\n[ \\t]*(?:\\.|::)[^\\n(){}\\[\\];,]*)?[({\\[]|(?m:^)[ \\t]*\\[\\[?[^\\]\\n]*?\\b(?:cursor)[\\w-]*[\"']?(?:\\.(?:(?:client[ _.-]?)?(?:options|config|settings|credentials|auth)|client))?[ \\t]*\\]\\]?[ \\t]*(?:#[^\\n]*)?\\r?\\n)(?:(?:[^\\n()\\]}\"'\\x60]|\"[^\"\\n]*\"|'[^'\\n]*'|\\x60[^\\x60\\n]*\\x60|\\([^()\\n]*\\)|\\{[^{}\\n]*\\}|[^\\n()\\]}\"'\\x60]\\[[^\\[\\]\\n]*\\])*?\\(?\\r?\\n){0,8}?(?:(?:[^\\n()\\]}\"'\\x60]|\"[^\"\\n]*\"|'[^'\\n]*'|\\x60[^\\x60\\n]*\\x60|\\([^()\\n]*\\)|\\{[^{}\\n]*\\}|[^\\n()\\]}\"'\\x60]\\[[^\\[\\]\\n]*\\])*?(?:[^\\w\\n\"'\\x60()\\]}.-]|(?:options|config(?:uration)?|settings|credentials|auth|dict)\\())??(?:(?:self|this|config|options|opts)\\.)?|(?m:^)[ \\t]*[\"']?(?:cursor)[\\w-]*[\"']?[ \\t]*:[ \\t]*(?:#[^\\n]*)?\\r?\\n(?:[ \\t]+[\"']?(?:(?:client[ _.-]?)?(?:options|config|settings|credentials|auth)|client)[\"']?[ \\t]*:[ \\t]*(?:#[^\\n]*)?\\r?\\n)?(?:(?:[ \\t]+[\"']?[\\w.-]+[\"']?[ \\t]*:[ \\t]+[^\\s#][^\\n]*)?[ \\t]*(?:#[^\\n]*)?\\r?\\n){0,8}?[ \\t]+)[\"'\\x60]?(?:(?:x[ _.-]?)?(?:(?:api|access|auth|client|app|private|secret|consumer)[ _.-]?)*(?:key|token|secret)|secret[ _.-]?value|(?:bearer|oauth2[_.-]?access)[_.-]?token)[\"'\\x60]?[ \\t]*(?:=>|[:=])[ \\t]*(?:\\r?\\n[ \\t]*)?[\"'\\x60]?|\\b(?:name|key)[\"']?[ \\t]*(?:=>|[:=])[ \\t]*[\"']?(?:cursor)(?:[\\w.-]|:\\w)*[\"']?(?:[ \\t]*,[ \\t]*|[ \\t]*\\r?\\n[ \\t]*|[ \\t]+)[\"']?value[\"']?[ \\t]*(?:=>|[:=])[ \\t]*[\"']?))(key_[0-9a-f]{64})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
     "keywords": [
       "cursor"
     ],
@@ -32,9 +113,21 @@
     "entropyInclusive": true
   },
   {
+    "id": "cypress-record-key",
+    "description": "Detected a Cypress record key, which may allow unauthorized recording and cancellation of test runs in Cypress Cloud.",
+    "regex": "(?i:(?:cypress)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3})(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
+    "keywords": [
+      "cypress"
+    ],
+    "confidence": "medium",
+    "filter": "entropy(finding[\"secret\"]) <= 3.0\n",
+    "entropy": 3.0,
+    "entropyInclusive": true
+  },
+  {
     "id": "databento-api-key",
     "description": "Databento API key.",
-    "regex": "(?i)(?:databento)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(db-[A-Za-z0-9]{29})(?:\\\\?['\"\\x60]|[\\s;]|\\\\[nr]|$)",
+    "regex": "(?i)(?:(?i:(?:databento)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3})(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}|(?i:(?:(?:(?:(?m:^)|[^=!\\s\"'\\x60]|[^=!]=)[ \\t]*[\"'\\x60]?\\b(?:new|create|make|init|configure|setup|async)?_?(?:databento)[^\\n(){}\\[\\];,]*(?:\\r?\\n[ \\t]*(?:\\.|::)[^\\n(){}\\[\\];,]*)?[({\\[]|(?m:^)[ \\t]*\\[\\[?[^\\]\\n]*?\\b(?:databento)[\\w-]*[\"']?(?:\\.(?:(?:client[ _.-]?)?(?:options|config|settings|credentials|auth)|client))?[ \\t]*\\]\\]?[ \\t]*(?:#[^\\n]*)?\\r?\\n)(?:(?:[^\\n()\\]}\"'\\x60]|\"[^\"\\n]*\"|'[^'\\n]*'|\\x60[^\\x60\\n]*\\x60|\\([^()\\n]*\\)|\\{[^{}\\n]*\\}|[^\\n()\\]}\"'\\x60]\\[[^\\[\\]\\n]*\\])*?\\(?\\r?\\n){0,8}?(?:(?:[^\\n()\\]}\"'\\x60]|\"[^\"\\n]*\"|'[^'\\n]*'|\\x60[^\\x60\\n]*\\x60|\\([^()\\n]*\\)|\\{[^{}\\n]*\\}|[^\\n()\\]}\"'\\x60]\\[[^\\[\\]\\n]*\\])*?(?:[^\\w\\n\"'\\x60()\\]}.-]|(?:options|config(?:uration)?|settings|credentials|auth|dict)\\())??(?:(?:self|this|config|options|opts)\\.)?|(?m:^)[ \\t]*[\"']?(?:databento)[\\w-]*[\"']?[ \\t]*:[ \\t]*(?:#[^\\n]*)?\\r?\\n(?:[ \\t]+[\"']?(?:(?:client[ _.-]?)?(?:options|config|settings|credentials|auth)|client)[\"']?[ \\t]*:[ \\t]*(?:#[^\\n]*)?\\r?\\n)?(?:(?:[ \\t]+[\"']?[\\w.-]+[\"']?[ \\t]*:[ \\t]+[^\\s#][^\\n]*)?[ \\t]*(?:#[^\\n]*)?\\r?\\n){0,8}?[ \\t]+)[\"'\\x60]?(?:(?:x[ _.-]?)?(?:(?:api|access|auth|client|app|private|secret|consumer)[ _.-]?)*(?:key|token|secret)|secret[ _.-]?value|(?:bearer|oauth2[_.-]?access)[_.-]?token)[\"'\\x60]?[ \\t]*(?:=>|[:=])[ \\t]*(?:\\r?\\n[ \\t]*)?[\"'\\x60]?|\\b(?:name|key)[\"']?[ \\t]*(?:=>|[:=])[ \\t]*[\"']?(?:databento)(?:[\\w.-]|:\\w)*[\"']?(?:[ \\t]*,[ \\t]*|[ \\t]*\\r?\\n[ \\t]*|[ \\t]+)[\"']?value[\"']?[ \\t]*(?:=>|[:=])[ \\t]*[\"']?))(db-[A-Za-z0-9]{29})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
     "keywords": [
       "databento"
     ],
@@ -43,7 +136,7 @@
   {
     "id": "datadog-api-key",
     "description": "Detected a Datadog API key, potentially risking monitoring and analytics data exposure and manipulation.",
-    "regex": "(?i)(?:datadog)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{32})(?:\\\\?['\"\\x60]|[\\s;]|\\\\[nr]|$)",
+    "regex": "(?i)(?:(?i:(?:datadog)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3})(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}|(?i:(?:(?:(?:(?m:^)|[^=!\\s\"'\\x60]|[^=!]=)[ \\t]*[\"'\\x60]?\\b(?:new|create|make|init|configure|setup|async)?_?(?:datadog)[^\\n(){}\\[\\];,]*(?:\\r?\\n[ \\t]*(?:\\.|::)[^\\n(){}\\[\\];,]*)?[({\\[]|(?m:^)[ \\t]*\\[\\[?[^\\]\\n]*?\\b(?:datadog)[\\w-]*[\"']?(?:\\.(?:(?:client[ _.-]?)?(?:options|config|settings|credentials|auth)|client))?[ \\t]*\\]\\]?[ \\t]*(?:#[^\\n]*)?\\r?\\n)(?:(?:[^\\n()\\]}\"'\\x60]|\"[^\"\\n]*\"|'[^'\\n]*'|\\x60[^\\x60\\n]*\\x60|\\([^()\\n]*\\)|\\{[^{}\\n]*\\}|[^\\n()\\]}\"'\\x60]\\[[^\\[\\]\\n]*\\])*?\\(?\\r?\\n){0,8}?(?:(?:[^\\n()\\]}\"'\\x60]|\"[^\"\\n]*\"|'[^'\\n]*'|\\x60[^\\x60\\n]*\\x60|\\([^()\\n]*\\)|\\{[^{}\\n]*\\}|[^\\n()\\]}\"'\\x60]\\[[^\\[\\]\\n]*\\])*?(?:[^\\w\\n\"'\\x60()\\]}.-]|(?:options|config(?:uration)?|settings|credentials|auth|dict)\\())??(?:(?:self|this|config|options|opts)\\.)?|(?m:^)[ \\t]*[\"']?(?:datadog)[\\w-]*[\"']?[ \\t]*:[ \\t]*(?:#[^\\n]*)?\\r?\\n(?:[ \\t]+[\"']?(?:(?:client[ _.-]?)?(?:options|config|settings|credentials|auth)|client)[\"']?[ \\t]*:[ \\t]*(?:#[^\\n]*)?\\r?\\n)?(?:(?:[ \\t]+[\"']?[\\w.-]+[\"']?[ \\t]*:[ \\t]+[^\\s#][^\\n]*)?[ \\t]*(?:#[^\\n]*)?\\r?\\n){0,8}?[ \\t]+)[\"'\\x60]?(?:(?:x[ _.-]?)?(?:(?:api|access|auth|client|app|private|secret|consumer)[ _.-]?)*(?:key|token|secret)|secret[ _.-]?value|(?:bearer|oauth2[_.-]?access)[_.-]?token)[\"'\\x60]?[ \\t]*(?:=>|[:=])[ \\t]*(?:\\r?\\n[ \\t]*)?[\"'\\x60]?|\\b(?:name|key)[\"']?[ \\t]*(?:=>|[:=])[ \\t]*[\"']?(?:datadog)(?:[\\w.-]|:\\w)*[\"']?(?:[ \\t]*,[ \\t]*|[ \\t]*\\r?\\n[ \\t]*|[ \\t]+)[\"']?value[\"']?[ \\t]*(?:=>|[:=])[ \\t]*[\"']?))([a-z0-9]{32})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
     "keywords": [
       "datadog"
     ],
@@ -54,7 +147,7 @@
   {
     "id": "datadog-application-key",
     "description": "Detected a Datadog application key, which may expose Datadog account and monitoring data when paired with an API key.",
-    "regex": "(?i)(?:datadog)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([A-Za-z0-9-]{40})(?:\\\\?['\"\\x60]|[\\s;]|\\\\[nr]|$)",
+    "regex": "(?i)(?:(?i:(?:datadog)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3})(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}|(?i:(?:(?:(?:(?m:^)|[^=!\\s\"'\\x60]|[^=!]=)[ \\t]*[\"'\\x60]?\\b(?:new|create|make|init|configure|setup|async)?_?(?:datadog)[^\\n(){}\\[\\];,]*(?:\\r?\\n[ \\t]*(?:\\.|::)[^\\n(){}\\[\\];,]*)?[({\\[]|(?m:^)[ \\t]*\\[\\[?[^\\]\\n]*?\\b(?:datadog)[\\w-]*[\"']?(?:\\.(?:(?:client[ _.-]?)?(?:options|config|settings|credentials|auth)|client))?[ \\t]*\\]\\]?[ \\t]*(?:#[^\\n]*)?\\r?\\n)(?:(?:[^\\n()\\]}\"'\\x60]|\"[^\"\\n]*\"|'[^'\\n]*'|\\x60[^\\x60\\n]*\\x60|\\([^()\\n]*\\)|\\{[^{}\\n]*\\}|[^\\n()\\]}\"'\\x60]\\[[^\\[\\]\\n]*\\])*?\\(?\\r?\\n){0,8}?(?:(?:[^\\n()\\]}\"'\\x60]|\"[^\"\\n]*\"|'[^'\\n]*'|\\x60[^\\x60\\n]*\\x60|\\([^()\\n]*\\)|\\{[^{}\\n]*\\}|[^\\n()\\]}\"'\\x60]\\[[^\\[\\]\\n]*\\])*?(?:[^\\w\\n\"'\\x60()\\]}.-]|(?:options|config(?:uration)?|settings|credentials|auth|dict)\\())??(?:(?:self|this|config|options|opts)\\.)?|(?m:^)[ \\t]*[\"']?(?:datadog)[\\w-]*[\"']?[ \\t]*:[ \\t]*(?:#[^\\n]*)?\\r?\\n(?:[ \\t]+[\"']?(?:(?:client[ _.-]?)?(?:options|config|settings|credentials|auth)|client)[\"']?[ \\t]*:[ \\t]*(?:#[^\\n]*)?\\r?\\n)?(?:(?:[ \\t]+[\"']?[\\w.-]+[\"']?[ \\t]*:[ \\t]+[^\\s#][^\\n]*)?[ \\t]*(?:#[^\\n]*)?\\r?\\n){0,8}?[ \\t]+)[\"'\\x60]?(?:(?:x[ _.-]?)?(?:(?:api|access|auth|client|app|private|secret|consumer)[ _.-]?)*(?:key|token|secret)|secret[ _.-]?value|(?:bearer|oauth2[_.-]?access)[_.-]?token)[\"'\\x60]?[ \\t]*(?:=>|[:=])[ \\t]*(?:\\r?\\n[ \\t]*)?[\"'\\x60]?|\\b(?:name|key)[\"']?[ \\t]*(?:=>|[:=])[ \\t]*[\"']?(?:datadog)(?:[\\w.-]|:\\w)*[\"']?(?:[ \\t]*,[ \\t]*|[ \\t]*\\r?\\n[ \\t]*|[ \\t]+)[\"']?value[\"']?[ \\t]*(?:=>|[:=])[ \\t]*[\"']?))([A-Za-z0-9-]{40})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
     "keywords": [
       "datadog"
     ],
@@ -65,12 +158,12 @@
   {
     "id": "datagov-api-key",
     "description": "Detected a Data.gov API key, which may expose usage of Data.gov-backed APIs.",
-    "regex": "(?i)(?:data\\.gov)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{40})(?:\\\\?['\"\\x60]|[\\s;]|\\\\[nr]|$)",
+    "regex": "(?i)(?:data\\.gov)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{40})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
     "keywords": [
       "data.gov"
     ],
     "confidence": "high",
-    "filter": "filter.entropy(finding[\"secret\"]) < 3.5 || filter.tokenRatio(finding[\"secret\"]) >= 2.5\n",
+    "filter": "entropy(finding[\"secret\"]) < 3.5 || tokenRatio(finding[\"secret\"]) >= 2.5\n",
     "entropy": 3.5
   },
   {
@@ -85,20 +178,32 @@
     "entropy": 4.0
   },
   {
+    "id": "daytona-api-key",
+    "description": "Detected a Daytona API key, which may allow access to Daytona workspace management and development environment orchestration.",
+    "regex": "\\b(dtn_[a-f0-9]{64})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
+    "keywords": [
+      "dtn_"
+    ],
+    "confidence": "high",
+    "filter": "entropy(finding[\"secret\"]) <= 3.5\n",
+    "entropy": 3.5,
+    "entropyInclusive": true
+  },
+  {
     "id": "deepgram-api-key",
     "description": "Detected a Deepgram API Key, which may expose speech recognition services and audio data to unauthorized access.",
-    "regex": "(?i)(?:deepgram)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-f0-9]{40})(?:\\\\?['\"\\x60]|[\\s;]|\\\\[nr]|$)",
+    "regex": "(?i)(?:(?i:(?:deepgram)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3})(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}|(?i:(?:(?:(?:(?m:^)|[^=!\\s\"'\\x60]|[^=!]=)[ \\t]*[\"'\\x60]?\\b(?:new|create|make|init|configure|setup|async)?_?(?:deepgram)[^\\n(){}\\[\\];,]*(?:\\r?\\n[ \\t]*(?:\\.|::)[^\\n(){}\\[\\];,]*)?[({\\[]|(?m:^)[ \\t]*\\[\\[?[^\\]\\n]*?\\b(?:deepgram)[\\w-]*[\"']?(?:\\.(?:(?:client[ _.-]?)?(?:options|config|settings|credentials|auth)|client))?[ \\t]*\\]\\]?[ \\t]*(?:#[^\\n]*)?\\r?\\n)(?:(?:[^\\n()\\]}\"'\\x60]|\"[^\"\\n]*\"|'[^'\\n]*'|\\x60[^\\x60\\n]*\\x60|\\([^()\\n]*\\)|\\{[^{}\\n]*\\}|[^\\n()\\]}\"'\\x60]\\[[^\\[\\]\\n]*\\])*?\\(?\\r?\\n){0,8}?(?:(?:[^\\n()\\]}\"'\\x60]|\"[^\"\\n]*\"|'[^'\\n]*'|\\x60[^\\x60\\n]*\\x60|\\([^()\\n]*\\)|\\{[^{}\\n]*\\}|[^\\n()\\]}\"'\\x60]\\[[^\\[\\]\\n]*\\])*?(?:[^\\w\\n\"'\\x60()\\]}.-]|(?:options|config(?:uration)?|settings|credentials|auth|dict)\\())??(?:(?:self|this|config|options|opts)\\.)?|(?m:^)[ \\t]*[\"']?(?:deepgram)[\\w-]*[\"']?[ \\t]*:[ \\t]*(?:#[^\\n]*)?\\r?\\n(?:[ \\t]+[\"']?(?:(?:client[ _.-]?)?(?:options|config|settings|credentials|auth)|client)[\"']?[ \\t]*:[ \\t]*(?:#[^\\n]*)?\\r?\\n)?(?:(?:[ \\t]+[\"']?[\\w.-]+[\"']?[ \\t]*:[ \\t]+[^\\s#][^\\n]*)?[ \\t]*(?:#[^\\n]*)?\\r?\\n){0,8}?[ \\t]+)[\"'\\x60]?(?:(?:x[ _.-]?)?(?:(?:api|access|auth|client|app|private|secret|consumer)[ _.-]?)*(?:key|token|secret)|secret[ _.-]?value|(?:bearer|oauth2[_.-]?access)[_.-]?token)[\"'\\x60]?[ \\t]*(?:=>|[:=])[ \\t]*(?:\\r?\\n[ \\t]*)?[\"'\\x60]?|\\b(?:name|key)[\"']?[ \\t]*(?:=>|[:=])[ \\t]*[\"']?(?:deepgram)(?:[\\w.-]|:\\w)*[\"']?(?:[ \\t]*,[ \\t]*|[ \\t]*\\r?\\n[ \\t]*|[ \\t]+)[\"']?value[\"']?[ \\t]*(?:=>|[:=])[ \\t]*[\"']?))([a-f0-9]{40})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
     "keywords": [
       "deepgram"
     ],
     "confidence": "high",
-    "filter": "filter.entropy(finding[\"secret\"]) < 3.3 || filter.tokenRatio(finding[\"secret\"]) >= 2.5\n",
+    "filter": "entropy(finding[\"secret\"]) < 3.3 || tokenRatio(finding[\"secret\"]) >= 2.5\n",
     "entropy": 3.3
   },
   {
     "id": "deepseek-api-key",
     "description": "Detected a DeepSeek API Key, which may expose AI model access and associated usage to unauthorized parties.",
-    "regex": "(?i)(?:deepseek)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(sk-[a-f0-9]{32})(?:\\\\?['\"\\x60]|[\\s;]|\\\\[nr]|$)",
+    "regex": "(?i)(?:(?i:(?:deepseek)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3})(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}|(?i:(?:(?:(?:(?m:^)|[^=!\\s\"'\\x60]|[^=!]=)[ \\t]*[\"'\\x60]?\\b(?:new|create|make|init|configure|setup|async)?_?(?:deepseek)[^\\n(){}\\[\\];,]*(?:\\r?\\n[ \\t]*(?:\\.|::)[^\\n(){}\\[\\];,]*)?[({\\[]|(?m:^)[ \\t]*\\[\\[?[^\\]\\n]*?\\b(?:deepseek)[\\w-]*[\"']?(?:\\.(?:(?:client[ _.-]?)?(?:options|config|settings|credentials|auth)|client))?[ \\t]*\\]\\]?[ \\t]*(?:#[^\\n]*)?\\r?\\n)(?:(?:[^\\n()\\]}\"'\\x60]|\"[^\"\\n]*\"|'[^'\\n]*'|\\x60[^\\x60\\n]*\\x60|\\([^()\\n]*\\)|\\{[^{}\\n]*\\}|[^\\n()\\]}\"'\\x60]\\[[^\\[\\]\\n]*\\])*?\\(?\\r?\\n){0,8}?(?:(?:[^\\n()\\]}\"'\\x60]|\"[^\"\\n]*\"|'[^'\\n]*'|\\x60[^\\x60\\n]*\\x60|\\([^()\\n]*\\)|\\{[^{}\\n]*\\}|[^\\n()\\]}\"'\\x60]\\[[^\\[\\]\\n]*\\])*?(?:[^\\w\\n\"'\\x60()\\]}.-]|(?:options|config(?:uration)?|settings|credentials|auth|dict)\\())??(?:(?:self|this|config|options|opts)\\.)?|(?m:^)[ \\t]*[\"']?(?:deepseek)[\\w-]*[\"']?[ \\t]*:[ \\t]*(?:#[^\\n]*)?\\r?\\n(?:[ \\t]+[\"']?(?:(?:client[ _.-]?)?(?:options|config|settings|credentials|auth)|client)[\"']?[ \\t]*:[ \\t]*(?:#[^\\n]*)?\\r?\\n)?(?:(?:[ \\t]+[\"']?[\\w.-]+[\"']?[ \\t]*:[ \\t]+[^\\s#][^\\n]*)?[ \\t]*(?:#[^\\n]*)?\\r?\\n){0,8}?[ \\t]+)[\"'\\x60]?(?:(?:x[ _.-]?)?(?:(?:api|access|auth|client|app|private|secret|consumer)[ _.-]?)*(?:key|token|secret)|secret[ _.-]?value|(?:bearer|oauth2[_.-]?access)[_.-]?token)[\"'\\x60]?[ \\t]*(?:=>|[:=])[ \\t]*(?:\\r?\\n[ \\t]*)?[\"'\\x60]?|\\b(?:name|key)[\"']?[ \\t]*(?:=>|[:=])[ \\t]*[\"']?(?:deepseek)(?:[\\w.-]|:\\w)*[\"']?(?:[ \\t]*,[ \\t]*|[ \\t]*\\r?\\n[ \\t]*|[ \\t]+)[\"']?value[\"']?[ \\t]*(?:=>|[:=])[ \\t]*[\"']?))(sk-[a-f0-9]{32})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
     "keywords": [
       "deepseek"
     ],
@@ -110,35 +215,13 @@
   {
     "id": "deno-account-token",
     "description": "Detected a Deno account token, which may expose Deno Deploy account access.",
-    "regex": "\\b(ddp_[A-Za-z0-9]{36})(?:\\\\?['\"\\x60]|[\\s;]|\\\\[nr]|$)",
+    "regex": "\\b(ddp_[A-Za-z0-9]{36})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
     "keywords": [
       "ddp_"
     ],
     "confidence": "high",
     "filter": "entropy(finding[\"secret\"]) < 3.5\n",
     "entropy": 3.5
-  },
-  {
-    "id": "devcycle-client-sdk-key",
-    "description": "DevCycle client SDK key.",
-    "regex": "\\b(dvc_client_[A-Za-z0-9]{8,32})",
-    "keywords": [
-      "dvc_client_"
-    ],
-    "confidence": "high",
-    "filter": "entropy(finding[\"secret\"]) < 3.0\n",
-    "entropy": 3.0
-  },
-  {
-    "id": "devcycle-mobile-sdk-key",
-    "description": "DevCycle mobile SDK key.",
-    "regex": "\\b(dvc_mobile_[A-Za-z0-9]{8,32})",
-    "keywords": [
-      "dvc_mobile_"
-    ],
-    "confidence": "high",
-    "filter": "entropy(finding[\"secret\"]) < 3.0\n",
-    "entropy": 3.0
   },
   {
     "id": "devcycle-server-sdk-key",
@@ -154,7 +237,7 @@
   {
     "id": "devin-personal-api-key",
     "description": "Detected a Cognition Devin personal API key, which may expose Devin sessions and user data.",
-    "regex": "\\b(apk_user_[A-Za-z0-9+/]{120,180}={0,2})(?:\\\\?['\"\\x60]|[\\s;]|\\\\[nr]|$)",
+    "regex": "\\b(apk_user_[A-Za-z0-9+/]{120,180}={0,2})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
     "keywords": [
       "apk_user_"
     ],
@@ -165,7 +248,7 @@
   {
     "id": "devin-service-api-key",
     "description": "Detected a Cognition Devin service API key, which may expose Devin sessions and organization access.",
-    "regex": "\\b(apk_[A-Za-z0-9+/]{80,100}={0,2})(?:\\\\?['\"\\x60]|[\\s;]|\\\\[nr]|$)",
+    "regex": "\\b(apk_[A-Za-z0-9+/]{80,100}={0,2})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
     "keywords": [
       "apk_"
     ],
@@ -176,7 +259,7 @@
   {
     "id": "devin-service-user-token",
     "description": "Detected a Cognition Devin service user token, which may expose Devin service user access.",
-    "regex": "\\b(cog_[a-z2-7]{52})(?:\\\\?['\"\\x60]|[\\s;]|\\\\[nr]|$)",
+    "regex": "\\b(cog_[a-z2-7]{52})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
     "keywords": [
       "cog_"
     ],
@@ -185,14 +268,28 @@
     "entropy": 3.5
   },
   {
+    "id": "discord-webhook-url",
+    "description": "Detected a Discord webhook URL. Anyone who holds it can post messages to the channel it belongs to.",
+    "regex": "(?i)https?://(?:(?:canary|ptb)\\.)?discord(?:app)?\\.com/api(?:/v[0-9]{1,2})?/webhooks/(?P<discord_webhook_id>[0-9]{17,19})/([a-z0-9_\\-]{68})(?:[^a-z0-9_\\-]|$)",
+    "keywords": [
+      "discord.com",
+      "discordapp.com"
+    ],
+    "confidence": "high",
+    "filter": "entropy(finding[\"secret\"]) <= 3.5\n",
+    "secretGroup": 2,
+    "entropy": 3.5,
+    "entropyInclusive": true
+  },
+  {
     "id": "disqus-api-key",
     "description": "Detected a Disqus API key, which may expose Disqus thread and account data.",
-    "regex": "(?i)(?:disqus)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{64})(?:\\\\?['\"\\x60]|[\\s;]|\\\\[nr]|$)",
+    "regex": "(?i)(?:(?i:(?:disqus)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3})(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}|(?i:(?:(?:(?:(?m:^)|[^=!\\s\"'\\x60]|[^=!]=)[ \\t]*[\"'\\x60]?\\b(?:new|create|make|init|configure|setup|async)?_?(?:disqus)[^\\n(){}\\[\\];,]*(?:\\r?\\n[ \\t]*(?:\\.|::)[^\\n(){}\\[\\];,]*)?[({\\[]|(?m:^)[ \\t]*\\[\\[?[^\\]\\n]*?\\b(?:disqus)[\\w-]*[\"']?(?:\\.(?:(?:client[ _.-]?)?(?:options|config|settings|credentials|auth)|client))?[ \\t]*\\]\\]?[ \\t]*(?:#[^\\n]*)?\\r?\\n)(?:(?:[^\\n()\\]}\"'\\x60]|\"[^\"\\n]*\"|'[^'\\n]*'|\\x60[^\\x60\\n]*\\x60|\\([^()\\n]*\\)|\\{[^{}\\n]*\\}|[^\\n()\\]}\"'\\x60]\\[[^\\[\\]\\n]*\\])*?\\(?\\r?\\n){0,8}?(?:(?:[^\\n()\\]}\"'\\x60]|\"[^\"\\n]*\"|'[^'\\n]*'|\\x60[^\\x60\\n]*\\x60|\\([^()\\n]*\\)|\\{[^{}\\n]*\\}|[^\\n()\\]}\"'\\x60]\\[[^\\[\\]\\n]*\\])*?(?:[^\\w\\n\"'\\x60()\\]}.-]|(?:options|config(?:uration)?|settings|credentials|auth|dict)\\())??(?:(?:self|this|config|options|opts)\\.)?|(?m:^)[ \\t]*[\"']?(?:disqus)[\\w-]*[\"']?[ \\t]*:[ \\t]*(?:#[^\\n]*)?\\r?\\n(?:[ \\t]+[\"']?(?:(?:client[ _.-]?)?(?:options|config|settings|credentials|auth)|client)[\"']?[ \\t]*:[ \\t]*(?:#[^\\n]*)?\\r?\\n)?(?:(?:[ \\t]+[\"']?[\\w.-]+[\"']?[ \\t]*:[ \\t]+[^\\s#][^\\n]*)?[ \\t]*(?:#[^\\n]*)?\\r?\\n){0,8}?[ \\t]+)[\"'\\x60]?(?:(?:x[ _.-]?)?(?:(?:api|access|auth|client|app|private|secret|consumer)[ _.-]?)*(?:key|token|secret)|secret[ _.-]?value|(?:bearer|oauth2[_.-]?access)[_.-]?token)[\"'\\x60]?[ \\t]*(?:=>|[:=])[ \\t]*(?:\\r?\\n[ \\t]*)?[\"'\\x60]?|\\b(?:name|key)[\"']?[ \\t]*(?:=>|[:=])[ \\t]*[\"']?(?:disqus)(?:[\\w.-]|:\\w)*[\"']?(?:[ \\t]*,[ \\t]*|[ \\t]*\\r?\\n[ \\t]*|[ \\t]+)[\"']?value[\"']?[ \\t]*(?:=>|[:=])[ \\t]*[\"']?))([a-z0-9]{64})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
     "keywords": [
       "disqus"
     ],
     "confidence": "high",
-    "filter": "filter.entropy(finding[\"secret\"]) < 3.5 || filter.tokenRatio(finding[\"secret\"]) >= 2.5\n",
+    "filter": "entropy(finding[\"secret\"]) < 3.5 || tokenRatio(finding[\"secret\"]) >= 2.5\n",
     "entropy": 3.5
   },
   {
@@ -220,7 +317,7 @@
   {
     "id": "dockerhub-organization-access-token",
     "description": "Detected a Docker Hub organization access token, which may expose organization repositories.",
-    "regex": "\\b(dckr_oat_[A-Za-z0-9_-]{32})(?:\\\\?['\"\\x60]|[\\s;]|\\\\[nr]|$)",
+    "regex": "\\b(dckr_oat_[A-Za-z0-9_-]{32})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
     "keywords": [
       "dckr_oat_"
     ],
@@ -231,7 +328,7 @@
   {
     "id": "dockerhub-personal-access-token",
     "description": "Detected a Docker Hub personal access token, which may expose Docker Hub account access.",
-    "regex": "\\b(dckr_pat_[A-Za-z0-9_-]{27})(?:\\\\?['\"\\x60]|[\\s;]|\\\\[nr]|$)",
+    "regex": "\\b(dckr_pat_[A-Za-z0-9_-]{27})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
     "keywords": [
       "dckr_pat_"
     ],
@@ -240,9 +337,32 @@
     "entropy": 3.5
   },
   {
+    "id": "dropbox-short-lived-api-token.2",
+    "description": "Discovered a Dropbox short-lived API token (sl.u. format), posing a risk of temporary but potentially harmful data access and manipulation.",
+    "regex": "\\b(sl\\.u\\.A[A-Za-z0-9_-]{999}[A-Za-z0-9_-]{0,1000})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
+    "keywords": [
+      "sl.u.a"
+    ],
+    "confidence": "high",
+    "filter": "entropy(finding[\"secret\"]) < 3.5\n",
+    "entropy": 3.5
+  },
+  {
+    "id": "e2b-api-key",
+    "description": "Detected an E2B API key, which may allow unauthorized provisioning and management of E2B sandboxes.",
+    "regex": "\\b(e2b_[a-f0-9]{40})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
+    "keywords": [
+      "e2b_"
+    ],
+    "confidence": "high",
+    "filter": "entropy(finding[\"secret\"]) <= 3.0\n",
+    "entropy": 3.0,
+    "entropyInclusive": true
+  },
+  {
     "id": "ebay-client-secret",
     "description": "eBay client secret.",
-    "regex": "(?i:(?:ebay(?:[_. -]*(?:client|api))?[_. -]*(?:secret|key))(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3})(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(PRD-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4,12})(?:\\\\?['\"\\x60]|[\\s;]|\\\\[nr]|$)",
+    "regex": "(?i:(?:ebay(?:[_. -]*(?:client|api))?[_. -]*(?:secret|key))(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3})(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(PRD-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4,12})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
     "keywords": [
       "ebay"
     ],
@@ -253,7 +373,7 @@
   {
     "id": "elastic-cloud-api-key",
     "description": "Identified an Elastic Cloud Serverless API key, which may expose Elasticsearch and Kibana resources to unauthorized access.",
-    "regex": "\\b(essu_[A-Za-z0-9_\\-]{60,200}={0,2})(?:\\\\?['\"\\x60]|[\\s;]|\\\\[nr]|$)",
+    "regex": "\\b(essu_[A-Za-z0-9_\\-]{60,200}={0,2})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
     "keywords": [
       "essu_"
     ],
@@ -264,7 +384,7 @@
   {
     "id": "elevenlabs-api-key",
     "description": "Detected an ElevenLabs API Key, which may expose AI voice synthesis services to unauthorized access.",
-    "regex": "(?i)(?:elevenlabs)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(sk_[0-9a-f]{48})(?:\\\\?['\"\\x60]|[\\s;]|\\\\[nr]|$)",
+    "regex": "(?i)(?:(?i:(?:elevenlabs)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3})(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}|(?i:(?:(?:(?:(?m:^)|[^=!\\s\"'\\x60]|[^=!]=)[ \\t]*[\"'\\x60]?\\b(?:new|create|make|init|configure|setup|async)?_?(?:elevenlabs)[^\\n(){}\\[\\];,]*(?:\\r?\\n[ \\t]*(?:\\.|::)[^\\n(){}\\[\\];,]*)?[({\\[]|(?m:^)[ \\t]*\\[\\[?[^\\]\\n]*?\\b(?:elevenlabs)[\\w-]*[\"']?(?:\\.(?:(?:client[ _.-]?)?(?:options|config|settings|credentials|auth)|client))?[ \\t]*\\]\\]?[ \\t]*(?:#[^\\n]*)?\\r?\\n)(?:(?:[^\\n()\\]}\"'\\x60]|\"[^\"\\n]*\"|'[^'\\n]*'|\\x60[^\\x60\\n]*\\x60|\\([^()\\n]*\\)|\\{[^{}\\n]*\\}|[^\\n()\\]}\"'\\x60]\\[[^\\[\\]\\n]*\\])*?\\(?\\r?\\n){0,8}?(?:(?:[^\\n()\\]}\"'\\x60]|\"[^\"\\n]*\"|'[^'\\n]*'|\\x60[^\\x60\\n]*\\x60|\\([^()\\n]*\\)|\\{[^{}\\n]*\\}|[^\\n()\\]}\"'\\x60]\\[[^\\[\\]\\n]*\\])*?(?:[^\\w\\n\"'\\x60()\\]}.-]|(?:options|config(?:uration)?|settings|credentials|auth|dict)\\())??(?:(?:self|this|config|options|opts)\\.)?|(?m:^)[ \\t]*[\"']?(?:elevenlabs)[\\w-]*[\"']?[ \\t]*:[ \\t]*(?:#[^\\n]*)?\\r?\\n(?:[ \\t]+[\"']?(?:(?:client[ _.-]?)?(?:options|config|settings|credentials|auth)|client)[\"']?[ \\t]*:[ \\t]*(?:#[^\\n]*)?\\r?\\n)?(?:(?:[ \\t]+[\"']?[\\w.-]+[\"']?[ \\t]*:[ \\t]+[^\\s#][^\\n]*)?[ \\t]*(?:#[^\\n]*)?\\r?\\n){0,8}?[ \\t]+)[\"'\\x60]?(?:(?:x[ _.-]?)?(?:(?:api|access|auth|client|app|private|secret|consumer)[ _.-]?)*(?:key|token|secret)|secret[ _.-]?value|(?:bearer|oauth2[_.-]?access)[_.-]?token)[\"'\\x60]?[ \\t]*(?:=>|[:=])[ \\t]*(?:\\r?\\n[ \\t]*)?[\"'\\x60]?|\\b(?:name|key)[\"']?[ \\t]*(?:=>|[:=])[ \\t]*[\"']?(?:elevenlabs)(?:[\\w.-]|:\\w)*[\"']?(?:[ \\t]*,[ \\t]*|[ \\t]*\\r?\\n[ \\t]*|[ \\t]+)[\"']?value[\"']?[ \\t]*(?:=>|[:=])[ \\t]*[\"']?))(sk_[0-9a-f]{48})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
     "keywords": [
       "elevenlabs"
     ],
@@ -276,7 +396,7 @@
   {
     "id": "endorlabs-api-key",
     "description": "Detected an Endor Labs API Key, which may compromise supply chain security scanning and software composition analysis.",
-    "regex": "(?i)(?:endor(?:labs)?|key)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(endr\\+[A-Za-z0-9-]{16})(?:\\\\?['\"\\x60]|[\\s;]|\\\\[nr]|$)",
+    "regex": "(?i)(?:endor(?:labs)?[\\w.-]{0,20}?key|key)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(endr\\+[A-Za-z0-9-]{16})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
     "keywords": [
       "endr+"
     ],
@@ -287,7 +407,7 @@
   {
     "id": "endorlabs-api-secret",
     "description": "Detected an Endor Labs API Secret, which together with an API key grants full access to Endor Labs supply chain security services.",
-    "regex": "(?i)(?:endor(?:labs)?|secret)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(endr\\+[A-Za-z0-9-]{16})(?:\\\\?['\"\\x60]|[\\s;]|\\\\[nr]|$)",
+    "regex": "(?i)(?:endor(?:labs)?[\\w.-]{0,20}?secret|secret)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(endr\\+[A-Za-z0-9-]{16})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
     "keywords": [
       "endr+"
     ],
@@ -298,7 +418,7 @@
   {
     "id": "etsy-open-api-key",
     "description": "Found an Etsy Open API key, potentially compromising Etsy app access and shop integrations.",
-    "regex": "(?i)(?:etsy|x-api-key)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{24}:[a-z0-9]{10,64})(?:\\\\?['\"\\x60]|[\\s;]|\\\\[nr]|$)",
+    "regex": "(?i)(?:etsy|x-api-key)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{24}:[a-z0-9]{10,64})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
     "keywords": [
       "etsy",
       "x-api-key"
@@ -310,7 +430,7 @@
   {
     "id": "exoscale-api-key",
     "description": "Identified an Exoscale API key paired with a secret, which together grant programmatic access to Exoscale cloud resources.",
-    "regex": "\\b(EXO[a-zA-Z0-9]{24,30})(?:\\\\?['\"\\x60]|[\\s;]|\\\\[nr]|$)",
+    "regex": "\\b(EXO[a-zA-Z0-9]{24,30})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
     "keywords": [
       "exo"
     ],
@@ -321,7 +441,7 @@
   {
     "id": "fal-api-key.1",
     "description": "Fal.ai API key, which may allow access to model execution, billing, and platform APIs.",
-    "regex": "(?i:(?:falai|fal_ai|fal-ai|fal.ai|fal-api|fal_api|fal_key|fal-key)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3})(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}:[a-f0-9]{32})(?:\\\\?['\"\\x60]|[\\s;]|\\\\[nr]|$)",
+    "regex": "(?i:(?:falai|fal_ai|fal-ai|fal.ai|fal-api|fal_api|fal_key|fal-key)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3})(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}:[a-f0-9]{32})(?:\\\\?['\"\\x60]|[\\s;)]|\\\\[nr]|$)",
     "keywords": [
       "falai",
       "fal_ai",
@@ -334,121 +454,6 @@
     ],
     "confidence": "high",
     "filter": "entropy(finding[\"secret\"]) < 3.5\n",
-    "entropy": 3.5
-  },
-  {
-    "id": "figma-personal-access-header-token",
-    "description": "Uncovered a Figma Personal Access Token in a header, which may compromise design assets and team collaboration.",
-    "regex": "(?i)(?:x-figma-token|xfigmatoken|x_figma_token)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([0-9A-F]{4}-[0-9A-F]{8}(?:-[0-9A-F]{4}){3}-[0-9A-F]{12})(?:\\\\?['\"\\x60]|[\\s;]|\\\\[nr]|$)",
-    "keywords": [
-      "x-figma-token",
-      "xfigmatoken",
-      "x_figma_token"
-    ],
-    "confidence": "high"
-  },
-  {
-    "id": "figma-personal-access-token",
-    "description": "Uncovered a Figma Personal Access Token, which may compromise design assets and team collaboration.",
-    "regex": "(?i)\\b(figd_[A-Z0-9_-]{38,42})(?:\\\\?['\"\\x60]|[\\s;]|\\\\[nr]|$)",
-    "keywords": [
-      "figd_"
-    ],
-    "confidence": "high",
-    "filter": "entropy(finding[\"secret\"]) <= 3.5\n",
-    "entropy": 3.5,
-    "entropyInclusive": true
-  },
-  {
-    "id": "fullstory-api-key",
-    "description": "FullStory API key.",
-    "regex": "(?i)(?:(?:fullstory|fs_api|fullstory_api))(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}((?:na1|eu1)\\.[A-Za-z0-9]{20,})(?:\\\\?['\"\\x60]|[\\s;]|\\\\[nr]|$)",
-    "keywords": [
-      "fullstory",
-      "fs_api"
-    ],
-    "confidence": "medium",
-    "filter": "entropy(finding[\"secret\"]) < 3.3\n",
-    "entropy": 3.3
-  },
-  {
-    "id": "gcp-application-default-credentials",
-    "description": "Google (GCP) Application Default Credentials",
-    "regex": "\\{[^{]+(?:(?:\"client_secret\"\\s*:\\s*\"[^\"]+\"[^}]+\"refresh_token\"\\s*:\\s*\"[^\"]+\")|(?:\"refresh_token\"\\s*:\\s*\"[^\"]+\"[^}]+\"client_secret\"\\s*:\\s*\"[^\"]+\"))[^}]+\\}",
-    "keywords": [
-      ".apps.googleusercontent.com"
-    ],
-    "confidence": "high"
-  },
-  {
-    "id": "gcp-gemini-api",
-    "description": "Detected a Google Gemini API key, which may expose Gemini model access and usage to unauthorized parties.",
-    "regex": "\\b(AQ\\.Ab8RN6[A-Za-z0-9_-]{44})(?:\\\\?['\"\\x60]|[\\s;]|\\\\[nr]|$)",
-    "keywords": [
-      "aq.ab8rn6"
-    ],
-    "confidence": "high",
-    "filter": "entropy(finding[\"secret\"]) <= 4.0\n",
-    "entropy": 4.0,
-    "entropyInclusive": true
-  },
-  {
-    "id": "gcp-service-account",
-    "description": "Google (GCP) Service-account",
-    "regex": "\\{[^{]+(?:(?:\"private_key\"\\s*:\\s*\"-----BEGIN (?:RSA )?PRIVATE KEY-----[^}]+auth_provider_x509_cert_url)|(?:auth_provider_x509_cert_url[^}]+\"private_key\"\\s*:\\s*\"-----BEGIN (?:RSA )?PRIVATE KEY-----))[^}]+\\}",
-    "keywords": [
-      "provider_x509"
-    ],
-    "confidence": "high",
-    "filter": "containsAny(finding[\"secret\"], [\"image-pulling@authenticated-image-pulling.iam.gserviceaccount.com\"])\n",
-    "reject": [
-      "image\\-pulling@authenticated\\-image\\-pulling\\.iam\\.gserviceaccount\\.com"
-    ]
-  },
-  {
-    "id": "gitea-access-token",
-    "description": "Detected a Gitea Access Token, which may expose self-hosted Git repositories and associated code to unauthorized access.",
-    "regex": "(?i)(?:gitea[_.-]?(?:token|key|secret|access))(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-f0-9]{40})(?:\\\\?['\"\\x60]|[\\s;]|\\\\[nr]|$)",
-    "keywords": [
-      "gitea"
-    ],
-    "confidence": "high",
-    "filter": "filter.entropy(finding[\"secret\"]) < 3.3 || filter.tokenRatio(finding[\"secret\"]) >= 2.5\n",
-    "entropy": 3.3
-  },
-  {
-    "id": "gitlab-incoming-mail-address-token",
-    "description": "Identified a GitLab incoming mail token embedded in an email address, risking manipulation of data sent by mail.",
-    "regex": "incoming\\+(?:[A-Za-z0-9._-]+-)?\\d+-([A-Za-z0-9_-]+)-(?:issue(?:-\\d+)?|merge-request)@",
-    "keywords": [
-      "incoming+"
-    ],
-    "confidence": "high",
-    "filter": "entropy(finding[\"secret\"]) <= 3.0\n",
-    "entropy": 3.0,
-    "entropyInclusive": true
-  },
-  {
-    "id": "gitlab-pat-routable-versioned",
-    "description": "Identified a GitLab Personal Access Token (routable, versioned), risking unauthorized access to GitLab repositories and codebase exposure.",
-    "regex": "\\bglpat-[0-9a-zA-Z_-]{27,300}\\.[0-9a-z]{2}\\.[0-9a-z]{9}\\b",
-    "keywords": [
-      "glpat-"
-    ],
-    "confidence": "high",
-    "filter": "entropy(finding[\"secret\"]) <= 4.0\n",
-    "entropy": 4.0,
-    "entropyInclusive": true
-  },
-  {
-    "id": "greptile-api-key",
-    "description": "Detected a Greptile API Key, which may expose AI-powered code search and analysis services to unauthorized access.",
-    "regex": "(?i)(?:greptile)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-zA-Z0-9+/]{48})(?:\\\\?['\"\\x60]|[\\s;]|\\\\[nr]|$)",
-    "keywords": [
-      "greptile"
-    ],
-    "confidence": "high",
-    "filter": "filter.entropy(finding[\"secret\"]) < 3.5 || filter.tokenRatio(finding[\"secret\"]) >= 2.5\n",
     "entropy": 3.5
   }
 ]

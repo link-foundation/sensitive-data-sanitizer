@@ -77,14 +77,21 @@ export function selectLtsVersions(schedule, releases, today) {
   return versions.sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
 }
 
-export function createTestMatrix(versions, { nodeOnly = false } = {}) {
+export function createTestMatrix(versions, platforms = shards) {
   const include = [];
-  for (const [os, runtimes] of Object.entries(shards)) {
+  for (const [os, runtimes] of Object.entries(platforms)) {
     for (const [runtime, count] of Object.entries(runtimes)) {
-      const nodeVersions = runtime === 'node' ? versions : nodeOnly ? [] : [''];
+      const nodeVersions = runtime === 'node' ? versions : [''];
       for (const node of nodeVersions) {
         for (let index = 1; index <= count; index++) {
-          include.push({ os, runtime, shard: `${index}/${count}`, node });
+          include.push({
+            os,
+            runtime,
+            shard: `${index}/${count}`,
+            node,
+            primary:
+              index === 1 && (versions.length === 0 || runtime === 'node'),
+          });
         }
       }
     }
@@ -100,20 +107,27 @@ async function fetchJson(url) {
   return response.json();
 }
 
-if (
-  process.argv[1] &&
-  import.meta.url === pathToFileURL(resolve(process.argv[1])).href
-) {
+export async function workflowMatrix(event) {
+  if (event !== 'workflow_dispatch') {
+    return createTestMatrix([], {
+      'ubuntu-26.04': { bun: shards['ubuntu-26.04'].bun },
+    });
+  }
   const [schedule, releases] = await Promise.all([
     fetchJson(scheduleUrl),
     fetchJson(releasesUrl),
   ]);
   const today = new Date().toISOString().slice(0, 10);
   const versions = selectLtsVersions(schedule, releases, today);
-  const matrix = createTestMatrix(versions, {
-    nodeOnly: process.env.GITHUB_EVENT_NAME === 'schedule',
-  });
   console.log(`Supported Node.js LTS releases: ${versions.join(', ')}`);
+  return createTestMatrix(versions);
+}
+
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(resolve(process.argv[1])).href
+) {
+  const matrix = await workflowMatrix(process.env.GITHUB_EVENT_NAME);
   if (process.env.GITHUB_OUTPUT) {
     appendFileSync(
       process.env.GITHUB_OUTPUT,

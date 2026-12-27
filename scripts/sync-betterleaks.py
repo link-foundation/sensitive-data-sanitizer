@@ -27,7 +27,7 @@ import urllib.request
 from pathlib import Path
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--version", default="v1.10.1")
+parser.add_argument("--version", default="v2.0.3")
 parser.add_argument("--source", type=Path, help="Use an already-downloaded TOML")
 parser.add_argument("--license", type=Path, help="Use an already-downloaded LICENSE")
 args = parser.parse_args()
@@ -101,13 +101,14 @@ for rule in tomllib.loads(raw.decode())["rules"]:
             "id",
             "description",
             "regex",
-            "secretGroup",
             "keywords",
             "confidence",
             "filter",
         )
         if key in rule
     }
+    if "valueGroup" in rule:
+        entry["secretGroup"] = rule["valueGroup"]
     rules.append({**entry, **fields})
 
 target = root / "src/vendor/betterleaks"

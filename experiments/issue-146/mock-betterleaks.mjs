@@ -1,23 +1,26 @@
 #!/usr/bin/env node
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 const args = process.argv.slice(2);
 if (
   args[0] !== 'stdin' ||
-  !args.includes('--validation=false') ||
-  !args.includes('--ignore-gitleaks-allow') ||
-  !args.includes('--config') ||
-  !args.includes('--gitleaks-ignore-path')
+  !args.includes('--validate=false') ||
+  !args.includes('--analyze=false') ||
+  !args.includes('--no-allow-signatures') ||
+  args[args.indexOf('--output') + 1] !== '-' ||
+  Object.keys(process.env).some((key) => key.startsWith('BETTERLEAKS_'))
 ) {
   process.exit(3);
 }
-const config = readFileSync(args[args.indexOf('--config') + 1], 'utf8');
-if (config !== '[extend]\nuseDefault = true\n') {
-  process.exit(4);
-}
-const output = args[args.indexOf('--report-path') + 1];
 const text = readFileSync(0, 'utf8');
 const value = 'external-private-value';
-writeFileSync(
-  output,
-  JSON.stringify(text.includes(value) ? [{ Secret: value }] : [])
+const findings = text.includes(value) ? [{ match: { value } }] : [];
+process.stdout.write(
+  JSON.stringify({
+    schema_version: '1',
+    findings,
+    scan: {
+      state: text === 'incomplete' ? 'partial' : 'complete',
+      num_findings: findings.length,
+    },
+  })
 );

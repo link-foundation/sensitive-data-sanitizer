@@ -99,7 +99,7 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/shellcheck"
           bash scripts/run-with-budget-warning.sh 60 "shellcheck install" \
-            "$RUNNER_TEMP/shellcheck/bin/pip" install --quiet --disable-pip-version-check shellcheck-py==0.11.0.1
+            "$RUNNER_TEMP/shellcheck/bin/pip" install --quiet --disable-pip-version-check shellcheck-py==0.12.0.1
           git ls-files -z '*.sh' '.husky/*' | xargs -0 "$RUNNER_TEMP/shellcheck/bin/shellcheck"
 
   python-check:
@@ -117,9 +117,9 @@ jobs:
         with:
           python-version-file: .python-version
       - name: Lint every maintained Python helper
-        run: pipx run --spec ruff==0.17.7 ruff check --output-format=github .
+        run: pipx run --spec ruff==0.17.8 ruff check --output-format=github .
       - name: Check Python formatting
-        run: pipx run --spec ruff==0.17.7 ruff format --check .
+        run: pipx run --spec ruff==0.17.8 ruff format --check .
       - name: Test Python dependency audit failures and discovery
         run: python3 -m unittest discover -s tests/python -v
 

@@ -75,7 +75,7 @@ detection cannot be turned off without `allowCredentialDisable`.
 - `createIdentifierDetector` and `identifierChecks` (national rules can be
   added or replaced).
 - `tokenChecksum` and `tokenWithChecksum` (Kingfisher checksum filters).
-- 203 Betterleaks rules vendored with a sync script
+- 240 Betterleaks rules vendored with a sync script
   (`scripts/sync-betterleaks.py`), next to the Gitleaks sync.
 
 ## Remaining gaps

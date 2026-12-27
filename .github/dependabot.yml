@@ -17,6 +17,7 @@ updates:
       - /
       - /.github/actions/artifact-transport
       - /examples/universal-app
+      - /examples/universal-app/compat/temp-rimraf
     schedule:
       interval: weekly
     cooldown:
