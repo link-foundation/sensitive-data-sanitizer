@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.3
+
+### Patch Changes
+
+- 6d9b3a4: Refresh runtime and development dependencies, update the bundled scanner rules and support offline detection with Betterleaks 2.
+
 ## 2.3.2
 
 ### Patch Changes
