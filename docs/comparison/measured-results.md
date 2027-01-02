@@ -22,6 +22,13 @@ probe cannot express, such as a caller-supplied custom rule or a binary file.
 Credential-shaped inputs in the case files are stored in split form and
 rebuilt at run time, so the repository never contains a literal token.
 
+## Ranked open reports
+
+A [separate paired comparison](ranked-open-issues.md) covers 57 open reports
+from 20 projects. The original source passed 34 of 65 tests. The issue 286
+implementation passed all 65, including false-positive controls. The tables
+below describe the earlier fixture corpus.
+
 ## Totals
 
 Run on the final branch state (`node experiments/issue-128/probe-summary.mjs`):

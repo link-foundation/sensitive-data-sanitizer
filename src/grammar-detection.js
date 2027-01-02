@@ -7,10 +7,10 @@ import { grammarFinding } from './sensitive-ontology.js';
 
 const tokenSegment = sensitivePrefixes.get('jwt_segment');
 const segmentedCredentials = [
-  ['jwt', /eyJ/g],
-  ['discord', /[MN][A-Za-z0-9_-]{23}/g],
-].map(([rule, marker]) => ({
-  marker,
+  ['jwt', ['eyJ']],
+  ['discord', ['M', 'N']],
+].map(([rule, markers]) => ({
+  markers,
   match: sensitivePrefixes.get(`${rule}_token`),
   finding: grammarFinding(`${rule}_token`, rule),
 }));
@@ -89,15 +89,27 @@ function detectProviderCredentials(text, emit) {
 }
 
 function detectSegmentedCredentials(text, emit) {
-  for (const { marker, match, finding } of segmentedCredentials) {
-    const candidates = new RegExp(marker);
-    let candidate;
-    while ((candidate = candidates.exec(text))) {
-      const start = candidate.index;
+  if (!text.includes('.')) {
+    return;
+  }
+  for (const { markers, match, finding } of segmentedCredentials) {
+    const positions = markers.map(() => -1);
+    let next = 0;
+    while (next < text.length) {
+      for (const [i, marker] of markers.entries()) {
+        if (positions[i] < next) {
+          const at = text.indexOf(marker, next);
+          positions[i] = at < 0 ? text.length : at;
+        }
+      }
+      const start = Math.min(...positions);
+      if (start === text.length) {
+        break;
+      }
       const end = match(text, start);
       // Another prefix inside a failed segment has the same following
       // segments and fewer characters before the first separator.
-      candidates.lastIndex = end > start ? end : tokenSegment(text, start);
+      next = end > start ? end : tokenSegment(text, start);
       if (end > start) {
         emit({ ...finding, start, end });
       }
@@ -106,8 +118,8 @@ function detectSegmentedCredentials(text, emit) {
 }
 
 const MAX_PROTECTED_HEADER = 4096;
-const base64url = /[A-Za-z0-9_-]/;
-const headerPrefix = /[eICD]/;
+const base64url = sensitivePrefixes.get('jwt_unit');
+const headerPrefix = sensitivePrefixes.get('jose_start');
 const signedCompact = sensitivePrefixes.get('jws_compact');
 const encryptedCompact = sensitivePrefixes.get('jwe_compact');
 const signedFinding = grammarFinding('jws_compact', 'jwt');
@@ -134,14 +146,15 @@ function protectedHeaderStart(text, dot) {
   let start = dot;
   while (
     dot - start <= MAX_PROTECTED_HEADER &&
-    base64url.test(text[start - 1] ?? '')
+    start > 0 &&
+    base64url(text, start - 1) === start
   ) {
     start--;
   }
   // JSON starts with a brace or ASCII whitespace, even before decoding.
   return dot - start >= 12 &&
     dot - start <= MAX_PROTECTED_HEADER &&
-    headerPrefix.test(text[start])
+    headerPrefix(text, start) > start
     ? start
     : -1;
 }

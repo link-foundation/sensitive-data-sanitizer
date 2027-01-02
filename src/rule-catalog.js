@@ -522,7 +522,9 @@ export const builtInRules = Object.freeze([
   'jwt',
   'known-personal',
   'known-secret',
+  'kubernetes-secret',
   'label',
+  'launchdarkly-sdk-key',
   'linear',
   'location-gazetteer',
   'location-label',
@@ -612,6 +614,7 @@ export const builtInRules = Object.freeze([
   'vocabulary-role',
   'webhook',
   'wordpress',
+  'yaml-password',
   'yandex',
 ]);
 export const credentialRules = new Set([
@@ -1066,6 +1069,8 @@ export const credentialRules = new Set([
   'huggingface',
   'jwt',
   'known-secret',
+  'kubernetes-secret',
+  'launchdarkly-sdk-key',
   'linear',
   'login-call',
   'mailchimp',
@@ -1094,5 +1099,6 @@ export const credentialRules = new Set([
   'vercel',
   'webhook',
   'wordpress',
+  'yaml-password',
   'yandex',
 ]);

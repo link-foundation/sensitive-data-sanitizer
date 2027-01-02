@@ -114,7 +114,7 @@ export interface SanitizerOptions {
   structured?: 'json' | 'jsonl';
   /** Property names whose metadata heuristics may be suppressed. */
   structuralFields?: string[];
-  /** Normalized property names or dotted paths with *; entire JSON/JSONL values redact. */
+  /** Normalized property names or dotted paths with * (one segment) and ** (zero or more); entire JSON/JSONL values redact. */
   sensitiveFields?: string[];
   /** Match sensitiveFields/allowedFields with exact case and punctuation. */
   exactFields?: boolean;
@@ -171,6 +171,7 @@ export interface SanitizerOptions {
 }
 /** Value-free diagnostics; enabled only when a debug callback is supplied. */
 export type DebugEvent =
+  | { event: 'mixed-grammar'; encoding: string; depth: number; length: number }
   | { event: 'strict-attributes'; detected: number; suppressed: number }
   | { event: 'detected'; count: number }
   | { event: 'document-experience' | 'proper-name-prose'; count: number }
@@ -577,6 +578,18 @@ export declare function decrypt(
   key: string,
   options?: { json?: boolean }
 ): string;
+export interface GrammarSpec {
+  grammar:
+    import('meta-language').Grammar | import('meta-language').NormalizedGrammar;
+  options?: import('meta-language').GrammarParserOptions;
+  capture?: string;
+  type: string;
+  category?: Category;
+  rule?: string;
+  confidence?: number;
+  accept?: (value: string, tree: unknown) => boolean;
+}
+export declare function createGrammarDetector(spec: GrammarSpec): Detector;
 export interface PatternSpec {
   type: string;
   category?: Category;

@@ -1,0 +1,1 @@
+[[4,0,0,"PEM private keys in tool results bypass redaction and the outbound guard"],[6,0,0,"Streamed web search is cut off on the first input_json_delta of a server_tool_use"],[7,0,0,"Outbound guard lets a seeded username/last name suppress a wider email match, leaking the rest of the address"]]

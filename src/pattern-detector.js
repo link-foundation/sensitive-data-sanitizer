@@ -72,12 +72,17 @@ function window(value) {
   return { before: shape.before ?? 0, after: shape.after ?? 0 };
 }
 
-const specChecks = [
+const findingChecks = [
   (spec) => typePattern.test(spec.type ?? ''),
   (spec) =>
     optional(spec.category, (c) => ['personal', 'credential'].includes(c)),
   (spec) => optional(spec.rule, (rule) => rulePattern.test(rule)),
   (spec) => optional(spec.confidence, score),
+];
+export const validFindingSpec = (spec) =>
+  findingChecks.every((check) => check(spec));
+const specChecks = [
+  validFindingSpec,
   (spec) => optional(spec.denyListConfidence, score),
   (spec) =>
     optional(

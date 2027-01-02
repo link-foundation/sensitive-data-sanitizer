@@ -15,6 +15,7 @@ const LOCKFILES = [
   'package-lock.json',
   '.github/actions/artifact-transport/package-lock.json',
   'examples/universal-app/package-lock.json',
+  'experiments/issue-286/package-lock.json',
 ];
 
 function deprecatedPackages(lockfile) {

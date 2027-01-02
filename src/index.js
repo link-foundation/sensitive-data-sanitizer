@@ -70,3 +70,5 @@ export {
   createCredentialVerifier,
   credentialProviders,
 } from './credential-verifier.js';
+
+export { createGrammarDetector } from './grammar-detector.js';

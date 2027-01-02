@@ -1,5 +1,7 @@
 # Competitor comparison
 
+The [ranked open issue comparison](comparison/ranked-open-issues.md) measures 57 reports from 20 projects, including Veil, Privacy Filter, OpenTelemetry, Titus and PasteGuard.
+
 General comparison reviewed on 2026-11-10. Live gateway comparison reviewed on 2026-11-20. The research, sources and collected test cases are in
 [the issue 128 case study](case-studies/issue-128/README.md),
 [the live LLM gateway audit](case-studies/issue-218/README.md), and

@@ -105,3 +105,40 @@ export function fieldMatches(patterns, field, path, exact = false) {
     );
   });
 }
+
+// Only destructive field selection accepts recursive wildcards. In particular,
+// an existing allowedFields entry must never acquire wider disclosure rights.
+export function sensitiveFieldMatches(patterns, field, path, exact) {
+  const normalize = exact ? (s) => s : normalizeFieldName;
+  return patterns?.some((pattern) => {
+    const parts = pattern.split('.');
+    if (!parts.includes('**')) {
+      return fieldMatches([pattern], field, path, exact);
+    }
+    // Remember the last globstar and grow just its match on failure. No
+    // recursive backtracking across combinations of nested wildcards.
+    let part = 0,
+      segment = 0,
+      wildcard = -1,
+      resume = 0;
+    while (segment < path.length) {
+      if (parts[part] === '**') {
+        wildcard = part++;
+        resume = segment;
+      } else if (
+        parts[part] === '*' ||
+        (part < parts.length &&
+          normalize(parts[part]) === normalize(path[segment]))
+      ) {
+        part++;
+        segment++;
+      } else if (wildcard >= 0) {
+        part = wildcard + 1;
+        segment = ++resume;
+      } else {
+        return false;
+      }
+    }
+    return parts.slice(part).every((value) => value === '**');
+  });
+}

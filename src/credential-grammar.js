@@ -1,4 +1,4 @@
-import { GrammarBuilder } from 'meta-language';
+import { GrammarBuilder } from './meta-language.js';
 
 const { literal, charClass, seq, choice, repeat0, repeat1, optional } =
   GrammarBuilder;
@@ -62,6 +62,18 @@ function telegramStart(text, colon) {
 // describe the credential structure, without validating issuer or activity.
 export const providerCredentials = [
   credential('github', [
+    variant(
+      ['ghs_'],
+      seq(
+        repeat1(charClass('0-9')),
+        literal('_ey'),
+        characters(urlSafe, 10),
+        literal('.ey'),
+        characters(urlSafe, 10),
+        literal('.'),
+        characters(urlSafe, 20)
+      )
+    ),
     token(
       ['github_pat_', 'ghp_', 'gho_', 'ghu_', 'ghs_', 'ghr_'],
       `${alphanumeric}_`,
@@ -215,6 +227,21 @@ export const providerCredentials = [
   ]),
   credential('vault', [token(['hvs.', 'hvb.', 'hvr.'], urlSafe, 16)]),
   credential('grafana', [token(['glc_', 'glsa_'], urlSafe, 20)]),
+  credential(
+    'launchdarkly-sdk-key',
+    [
+      variant(
+        ['sdk-'],
+        seq(
+          characters(hex, 8, true),
+          ...[4, 4, 4, 12].map((n) =>
+            seq(literal('-'), characters(hex, n, true))
+          )
+        )
+      ),
+    ],
+    { leftBoundary: providerBoundary, rightBoundary: providerBoundary }
+  ),
   credential('linear', [token(['lin_api_'], urlSafe, 20)]),
   credential('notion', [token(['secret_', 'ntn_'], urlSafe, 32)]),
   credential('vercel', [token(['vercel_'], urlSafe, 20)]),

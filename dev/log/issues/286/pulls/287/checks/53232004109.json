@@ -1,0 +1,407 @@
+{
+  "run": 53232004109,
+  "sha256": "cd7f65452e96b140e7721db42d9146e89a37b38806cba5d65cf727df0a0b2dc7",
+  "lines": 9633,
+  "steps_count_first_last": {
+    "Audit resolved Python requirements": {
+      "Set up job": [
+        33,
+        1,
+        33
+      ],
+      "Run actions/checkout@v7.0.1": [
+        117,
+        34,
+        150
+      ],
+      "Run actions/setup-python@v7.1.0": [
+        18,
+        151,
+        168
+      ],
+      "Install pinned metadata resolver and auditor": [
+        32,
+        169,
+        200
+      ],
+      "Verify locked benchmark dependencies on current Python": [
+        126,
+        201,
+        326
+      ],
+      "Check current Python research dependencies": [
+        54,
+        327,
+        380
+      ],
+      "Audit every tracked Python requirements file": [
+        24,
+        381,
+        404
+      ],
+      "Exercise the pinned offline benchmark scanners": [
+        38,
+        405,
+        442
+      ],
+      "Post Run actions/setup-python@v7.1.0": [
+        1,
+        443,
+        443
+      ],
+      "Post Run actions/checkout@v7.0.1": [
+        15,
+        444,
+        458
+      ],
+      "Complete job": [
+        1,
+        459,
+        459
+      ]
+    },
+    "Audit npm lock (.)": {
+      "Set up job": [
+        32,
+        460,
+        491
+      ],
+      "Run actions/checkout@v7.0.1": [
+        117,
+        492,
+        608
+      ],
+      "Run ./.github/actions/setup-node": [
+        58,
+        609,
+        666
+      ],
+      "Audit current lock": [
+        15,
+        667,
+        681
+      ],
+      "Check live deprecations": [
+        12,
+        682,
+        693
+      ],
+      "Post Run ./.github/actions/setup-node": [
+        4,
+        694,
+        697
+      ],
+      "Post Run actions/checkout@v7.0.1": [
+        15,
+        698,
+        712
+      ],
+      "Complete job": [
+        1,
+        713,
+        713
+      ]
+    },
+    "Dependency Graph Prerequisite": {
+      "Set up job": [
+        32,
+        714,
+        745
+      ],
+      "Run actions/checkout@v7.0.1": [
+        117,
+        746,
+        862
+      ],
+      "Check dependency graph availability": [
+        16,
+        863,
+        878
+      ],
+      "Post Run actions/checkout@v7.0.1": [
+        15,
+        879,
+        893
+      ],
+      "Complete job": [
+        3,
+        894,
+        896
+      ]
+    },
+    "CodeQL (actions)": {
+      "Set up job": [
+        36,
+        897,
+        932
+      ],
+      "Run actions/checkout@v7.0.1": [
+        120,
+        933,
+        1052
+      ],
+      "Initialize CodeQL": [
+        1283,
+        1053,
+        2335
+      ],
+      "Autobuild": [
+        28,
+        2336,
+        2363
+      ],
+      "Analyze": [
+        220,
+        2364,
+        2583
+      ],
+      "Require clean CodeQL results": [
+        28,
+        2584,
+        2611
+      ],
+      "Preserve CodeQL reports": [
+        225,
+        2612,
+        2836
+      ],
+      "Post Preserve CodeQL reports": [
+        4,
+        2837,
+        2840
+      ],
+      "Post Analyze": [
+        1,
+        2841,
+        2841
+      ],
+      "Post Initialize CodeQL": [
+        5,
+        2842,
+        2846
+      ],
+      "Post Run actions/checkout@v7.0.1": [
+        15,
+        2847,
+        2861
+      ],
+      "Complete job": [
+        1,
+        2862,
+        2862
+      ]
+    },
+    "Audit npm lock (examples/universal-app)": {
+      "UNKNOWN STEP": [
+        255,
+        2863,
+        3117
+      ]
+    },
+    "CodeQL (python)": {
+      "Set up job": [
+        36,
+        3118,
+        3153
+      ],
+      "Run actions/checkout@v7.0.1": [
+        120,
+        3154,
+        3273
+      ],
+      "Set up Python for CodeQL": [
+        21,
+        3274,
+        3294
+      ],
+      "Initialize CodeQL": [
+        1290,
+        3295,
+        4584
+      ],
+      "Autobuild": [
+        34,
+        4585,
+        4618
+      ],
+      "Analyze": [
+        424,
+        4619,
+        5042
+      ],
+      "Require clean CodeQL results": [
+        34,
+        5043,
+        5076
+      ],
+      "Preserve CodeQL reports": [
+        261,
+        5077,
+        5337
+      ],
+      "Post Preserve CodeQL reports": [
+        4,
+        5338,
+        5341
+      ],
+      "Post Analyze": [
+        1,
+        5342,
+        5342
+      ],
+      "Post Initialize CodeQL": [
+        5,
+        5343,
+        5347
+      ],
+      "Post Set up Python for CodeQL": [
+        1,
+        5348,
+        5348
+      ],
+      "Post Run actions/checkout@v7.0.1": [
+        15,
+        5349,
+        5363
+      ],
+      "Complete job": [
+        1,
+        5364,
+        5364
+      ]
+    },
+    "CodeQL (javascript-typescript)": {
+      "Set up job": [
+        36,
+        5365,
+        5400
+      ],
+      "Run actions/checkout@v7.0.1": [
+        120,
+        5401,
+        5520
+      ],
+      "Initialize CodeQL": [
+        1285,
+        5521,
+        6805
+      ],
+      "Autobuild": [
+        28,
+        6806,
+        6833
+      ],
+      "Analyze": [
+        1817,
+        6834,
+        8650
+      ],
+      "Require clean CodeQL results": [
+        28,
+        8651,
+        8678
+      ],
+      "Preserve CodeQL reports": [
+        225,
+        8679,
+        8903
+      ],
+      "Post Preserve CodeQL reports": [
+        4,
+        8904,
+        8907
+      ],
+      "Post Analyze": [
+        1,
+        8908,
+        8908
+      ],
+      "Post Initialize CodeQL": [
+        5,
+        8909,
+        8913
+      ],
+      "Post Run actions/checkout@v7.0.1": [
+        15,
+        8914,
+        8928
+      ],
+      "Complete job": [
+        1,
+        8929,
+        8929
+      ]
+    },
+    "Audit npm lock (.github/actions/artifact-transport)": {
+      "UNKNOWN STEP": [
+        250,
+        8930,
+        9179
+      ]
+    },
+    "Dependency Review": {
+      "Set up job": [
+        34,
+        9180,
+        9213
+      ],
+      "Run actions/checkout@v7.0.1": [
+        117,
+        9214,
+        9330
+      ],
+      "Review dependency changes": [
+        24,
+        9331,
+        9354
+      ],
+      "Post Run actions/checkout@v7.0.1": [
+        15,
+        9355,
+        9369
+      ],
+      "Complete job": [
+        1,
+        9370,
+        9370
+      ]
+    },
+    "Pipeline Status": {
+      "Set up job": [
+        33,
+        9371,
+        9403
+      ],
+      "Run actions/checkout@v7.0.1": [
+        117,
+        9404,
+        9520
+      ],
+      "Setup Node.js": [
+        54,
+        9521,
+        9574
+      ],
+      "Fail the run when a required job was cancelled or failed": [
+        39,
+        9575,
+        9613
+      ],
+      "Post Setup Node.js": [
+        4,
+        9614,
+        9617
+      ],
+      "Post Run actions/checkout@v7.0.1": [
+        15,
+        9618,
+        9632
+      ],
+      "Complete job": [
+        1,
+        9633,
+        9633
+      ]
+    }
+  }
+}

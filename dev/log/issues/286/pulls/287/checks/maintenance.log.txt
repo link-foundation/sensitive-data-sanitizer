@@ -1,0 +1,31 @@
+bun test v1.5.0 (9749a871a)
+
+tests/security-workflow.test.js:
+(pass) security workflow > runs on main pushes, pull requests, weekly schedules, and manual dispatches [0.06ms]
+(pass) security workflow > analyzes JavaScript, GitHub Actions, and shipped Python helpers with CodeQL [0.28ms]
+(pass) security workflow > uses the pinned, CodeQL-supported Python runtime for Python extraction [0.16ms]
+(pass) security workflow > rejects high-severity dependency changes only on pull requests [0.10ms]
+(pass) security workflow > probes the graph on every event, requiring it outside PRs [0.06ms]
+(pass) security workflow > fails closed on high-severity advisories in every npm lock [2.25ms]
+(pass) security workflow > audits the hash-locked benchmark install alongside Python build dependencies [0.06ms]
+(pass) security workflow > reports advisories below the gate and fails fixable ones weekly [0.05ms]
+(pass) excludes historical experiments while scanning shipped examples [0.04ms]
+
+tests/dependency-updates.test.js:
+(pass) keeps weekly dependency updates aligned with every tracked manifest [8.71ms]
+
+tests/deprecated-packages.test.js:
+(pass) deprecated packages > package-lock.json has no deprecated packages [0.52ms]
+(pass) deprecated packages > .github/actions/artifact-transport/package-lock.json has no deprecated packages [0.15ms]
+(pass) deprecated packages > examples/universal-app/package-lock.json has no deprecated packages [0.40ms]
+(pass) deprecated packages > experiments/issue-286/package-lock.json has no deprecated packages [0.01ms]
+(pass) deprecated packages > covers every committed npm lockfile [1.02ms]
+
+ 15 pass
+ 0 fail
+Ran 15 tests across 3 files. [24.00ms]
+### npm audit: `experiments/issue-286`
+
+No advisories. This job fails at high.
+
+experiments/issue-286/package-lock.json: 2 checked, 0 deprecated, 0 unanswered

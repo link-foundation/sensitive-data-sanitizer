@@ -1,4 +1,4 @@
-import { GrammarBuilder } from 'meta-language';
+import { GrammarBuilder } from './meta-language.js';
 import { compilePrefixes } from './grammar-prefix.js';
 import { characters, providerCredentials } from './credential-grammar.js';
 
@@ -118,6 +118,8 @@ const grammar = new GrammarBuilder('sensitive_value')
     )
   )
   .nonterminal('jwt_object', seq(literal('eyJ'), characters(jwtAlphabet, 8)))
+  .terminal('jwt_unit', charClass(jwtAlphabet))
+  .terminal('jose_start', charClass('eICD'))
   .nonterminal('jwt_segment', repeat1(charClass(jwtAlphabet)))
   // RFC 7515 and RFC 7516 encode each compact component as base64url.
   // The caller distinguishes the layouts by decoding the protected header.

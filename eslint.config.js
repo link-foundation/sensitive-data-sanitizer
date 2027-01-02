@@ -1,3 +1,4 @@
+import grammarPolicy from './eslint-rules/grammar-policy.js';
 import js from '@eslint/js';
 import prettierConfig from 'eslint-config-prettier';
 import prettierPlugin from 'eslint-plugin-prettier';
@@ -6,6 +7,7 @@ import noChangelogCommentsRule from './eslint-rules/no-changelog-comments.js';
 const localPlugin = {
   rules: {
     'no-changelog-comments': noChangelogCommentsRule,
+    'grammar-policy': grammarPolicy,
   },
 };
 
@@ -93,6 +95,10 @@ export default [
       'max-statements': ['warn', 60], // Maximum statements per function - reasonable limit for orchestration functions
       'max-lines': ['error', 1500], // Maximum lines per file - counts all lines including blank lines and comments
     },
+  },
+  {
+    files: ['src/**/*.{js,mjs,cjs}', 'bin/**/*.{js,mjs,cjs}'],
+    rules: { 'local/grammar-policy': 'error' },
   },
   {
     files: ['examples/universal-app/src/**/*.js'],

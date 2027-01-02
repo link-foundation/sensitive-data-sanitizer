@@ -1,0 +1,576 @@
+[
+  {
+    "url": "https://github.com/awslabs/git-secrets/issues/194",
+    "number": 194,
+    "title": "Request to add custom providers like Azure, GCP, etc",
+    "commentCount": 2,
+    "reactions": [
+      {
+        "content": "THUMBS_UP",
+        "count": 24
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/betterleaks/betterleaks/issues/107",
+    "number": 107,
+    "title": "Support new format for GitHub App installation tokens",
+    "commentCount": 7,
+    "reactions": [
+      {
+        "content": "HEART",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/betterleaks/betterleaks/issues/221",
+    "number": 221,
+    "title": "Betterleaks not correctly scanning UTF-16 encoded files",
+    "commentCount": 1,
+    "reactions": [
+      {
+        "content": "THUMBS_UP",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/betterleaks/betterleaks/issues/290",
+    "number": 290,
+    "title": "microsoft-teams-webhook misses Power Automate / Logic Apps webhook URLs",
+    "commentCount": 4,
+    "reactions": [
+      {
+        "content": "THUMBS_UP",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/betterleaks/betterleaks/issues/503",
+    "number": 503,
+    "title": "Add a rule for LaunchDarkly server-side SDK keys",
+    "commentCount": 0,
+    "reactions": [
+      {
+        "content": "THUMBS_UP",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/data-privacy-stack/presidio/issues/1063",
+    "number": 1063,
+    "title": "US Driver license recognizer not working properly. ",
+    "commentCount": 7,
+    "reactions": [
+      {
+        "content": "THUMBS_UP",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/data-privacy-stack/presidio/issues/1262",
+    "number": 1262,
+    "title": "Some spans are being skipped by spacy-huggingface-pipelines, resulting in poor anonymisation",
+    "commentCount": 20,
+    "reactions": [
+      {
+        "content": "THUMBS_UP",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/data-privacy-stack/presidio/issues/2392",
+    "number": 2392,
+    "title": "Add Portugal country-specific recognizers (PT_NIF, PT_CC)",
+    "commentCount": 1,
+    "reactions": [
+      {
+        "content": "THUMBS_UP",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/data-privacy-stack/presidio/issues/2616",
+    "number": 2616,
+    "title": "Add Italian recognizers: health card, INPS company number, INAIL PAT",
+    "commentCount": 0,
+    "reactions": [
+      {
+        "content": "THUMBS_UP",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/DataFog/datafog-python/issues/158",
+    "number": 158,
+    "title": "False positives: numeric IDs in structured tool output flagged as SSN/PHONE",
+    "commentCount": 0,
+    "reactions": []
+  },
+  {
+    "url": "https://github.com/davidmarkclements/fast-redact/issues/27",
+    "number": 27,
+    "title": "Support multiple wildcards",
+    "commentCount": 6,
+    "reactions": [
+      {
+        "content": "THUMBS_UP",
+        "count": 6
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/davidmarkclements/fast-redact/issues/5",
+    "number": 5,
+    "title": "Support ** for arbitrary depth",
+    "commentCount": 4,
+    "reactions": [
+      {
+        "content": "THUMBS_UP",
+        "count": 59
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/davidmarkclements/fast-redact/issues/52",
+    "number": 52,
+    "title": "Value of object in nested array gets overwritten to the array last index value",
+    "commentCount": 1,
+    "reactions": [
+      {
+        "content": "THUMBS_UP",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/davidmarkclements/fast-redact/issues/65",
+    "number": 65,
+    "title": "Support for deep-wildcard object redaction",
+    "commentCount": 2,
+    "reactions": [
+      {
+        "content": "THUMBS_UP",
+        "count": 20
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/gitleaks/gitleaks/issues/1052",
+    "number": 1052,
+    "title": "In generic-api-key rule, ignore PublicKey and PublicKeyToken",
+    "commentCount": 2,
+    "reactions": [
+      {
+        "content": "THUMBS_UP",
+        "count": 6
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/gitleaks/gitleaks/issues/1073",
+    "number": 1073,
+    "title": "Public Keys being identified as secrets",
+    "commentCount": 4,
+    "reactions": [
+      {
+        "content": "THUMBS_UP",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/gitleaks/gitleaks/issues/1728",
+    "number": 1728,
+    "title": "K8s Sealed Secrets detected as Generic-Api-Key in v8.23.2",
+    "commentCount": 6,
+    "reactions": [
+      {
+        "content": "THUMBS_UP",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/gitleaks/gitleaks/issues/1833",
+    "number": 1833,
+    "title": "Gitleaks does not detect passwords if they contain special chars?",
+    "commentCount": 2,
+    "reactions": [
+      {
+        "content": "THUMBS_UP",
+        "count": 5
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/gitleaks/gitleaks/issues/539",
+    "number": 539,
+    "title": "Gitleaks misses quite a few Azure rules.",
+    "commentCount": 13,
+    "reactions": [
+      {
+        "content": "THUMBS_UP",
+        "count": 7
+      },
+      {
+        "content": "HEART",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/LeapBeyond/scrubadub/issues/5",
+    "number": 5,
+    "title": "do not sanitize dates",
+    "commentCount": 0,
+    "reactions": []
+  },
+  {
+    "url": "https://github.com/LeapBeyond/scrubadub/issues/7",
+    "number": 7,
+    "title": "proper noun identification bug with \"cheers,Evan\"",
+    "commentCount": 0,
+    "reactions": []
+  },
+  {
+    "url": "https://github.com/lemonadesaltbagel/veil/issues/4",
+    "number": 4,
+    "title": "PEM private keys in tool results bypass redaction and the outbound guard",
+    "commentCount": 0,
+    "reactions": []
+  },
+  {
+    "url": "https://github.com/lemonadesaltbagel/veil/issues/7",
+    "number": 7,
+    "title": "Outbound guard lets a seeded username/last name suppress a wider email match, leaking the rest of the address",
+    "commentCount": 0,
+    "reactions": []
+  },
+  {
+    "url": "https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/52050",
+    "number": 52050,
+    "title": "[processor/redaction] db_sanitizer ignores attributes for opensearch and es",
+    "commentCount": 2,
+    "reactions": []
+  },
+  {
+    "url": "https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/53356",
+    "number": 53356,
+    "title": "[processor/redaction] Span link attributes are not redacted",
+    "commentCount": 1,
+    "reactions": []
+  },
+  {
+    "url": "https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/53778",
+    "number": 53778,
+    "title": "[processor/redaction] Scan bytesValue attributes and log bodies as decoded text (redact_all_types matches base64 today)",
+    "commentCount": 8,
+    "reactions": []
+  },
+  {
+    "url": "https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/54696",
+    "number": 54696,
+    "title": "[processor/redaction] Mask only a capture group of a blocked_values match",
+    "commentCount": 4,
+    "reactions": []
+  },
+  {
+    "url": "https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/55128",
+    "number": 55128,
+    "title": "[processor/redaction] blocked_values and blocked_key_patterns are not applied inside map and slice attribute values",
+    "commentCount": 3,
+    "reactions": []
+  },
+  {
+    "url": "https://github.com/openai/privacy-filter/issues/11",
+    "number": 11,
+    "title": "Japanese dates are not anonymized",
+    "commentCount": 0,
+    "reactions": []
+  },
+  {
+    "url": "https://github.com/openai/privacy-filter/issues/13",
+    "number": 13,
+    "title": "Adding last name breaks secret detection",
+    "commentCount": 2,
+    "reactions": []
+  },
+  {
+    "url": "https://github.com/philterd/phileas/issues/76",
+    "number": 76,
+    "title": "Do not redact a place name that is part of a court's name",
+    "commentCount": 0,
+    "reactions": []
+  },
+  {
+    "url": "https://github.com/pinojs/redact/issues/24",
+    "number": 24,
+    "title": "redact() fails due to property with only a getter",
+    "commentCount": 1,
+    "reactions": []
+  },
+  {
+    "url": "https://github.com/pinojs/redact/issues/25",
+    "number": 25,
+    "title": "Path pattern *[*].samples.*.runId doesn't work correctly for nested arrays",
+    "commentCount": 1,
+    "reactions": []
+  },
+  {
+    "url": "https://github.com/pinojs/redact/issues/33",
+    "number": 33,
+    "title": "selectiveClone crashes on objects with Symbol-keyed internal state + prototype getters (e.g., node-fetch Response)",
+    "commentCount": 0,
+    "reactions": [
+      {
+        "content": "HEART",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/pinojs/redact/issues/36",
+    "number": 36,
+    "title": "Input object is mutated when a wildcard path overlaps a literal path's leading key (selectiveClone drops the '*' branch)",
+    "commentCount": 0,
+    "reactions": [
+      {
+        "content": "THUMBS_UP",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/praetorian-inc/titus/issues/403",
+    "number": 403,
+    "title": "AWS rules miss credentials written as environment-variable fallbacks (`process.env.X || '…'`, `os.environ.get('X', '…')`)",
+    "commentCount": 2,
+    "reactions": []
+  },
+  {
+    "url": "https://github.com/praetorian-inc/titus/issues/430",
+    "number": 430,
+    "title": "Default ruleset excludes np.aws.1: standalone AWS access key IDs are not flagged by default scans",
+    "commentCount": 0,
+    "reactions": []
+  },
+  {
+    "url": "https://github.com/secretlint/secretlint/issues/19",
+    "number": 19,
+    "title": "Rule: decode Base64 ",
+    "commentCount": 6,
+    "reactions": []
+  },
+  {
+    "url": "https://github.com/sgasser/pasteguard/issues/283",
+    "number": 283,
+    "title": "Anthropic streaming: restored tool_use input can split an emoji across input_json_delta events (Python SDK raises UnicodeEncodeError)",
+    "commentCount": 0,
+    "reactions": []
+  },
+  {
+    "url": "https://github.com/sirwart/ripsecrets/issues/118",
+    "number": 118,
+    "title": "pure-ftpd passwords in configs",
+    "commentCount": 0,
+    "reactions": []
+  },
+  {
+    "url": "https://github.com/sirwart/ripsecrets/issues/38",
+    "number": 38,
+    "title": "Consider supporting BIND9 config format",
+    "commentCount": 0,
+    "reactions": []
+  },
+  {
+    "url": "https://github.com/Skyscanner/whispers/issues/108",
+    "number": 108,
+    "title": "Values starting with $ are not detected",
+    "commentCount": 4,
+    "reactions": []
+  },
+  {
+    "url": "https://github.com/solvvy/redact-pii/issues/34",
+    "number": 34,
+    "title": "Customize replacement values does not work.",
+    "commentCount": 2,
+    "reactions": [
+      {
+        "content": "THUMBS_UP",
+        "count": 6
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/solvvy/redact-pii/issues/36",
+    "number": 36,
+    "title": "Certain names are not redacted properly",
+    "commentCount": 1,
+    "reactions": []
+  },
+  {
+    "url": "https://github.com/solvvy/redact-pii/issues/39",
+    "number": 39,
+    "title": "regex are not working very good",
+    "commentCount": 0,
+    "reactions": []
+  },
+  {
+    "url": "https://github.com/solvvy/redact-pii/issues/40",
+    "number": 40,
+    "title": "How can i get redacted parts of text into separate array?",
+    "commentCount": 1,
+    "reactions": [
+      {
+        "content": "THUMBS_UP",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/solvvy/redact-pii/issues/44",
+    "number": 44,
+    "title": "Docs are mendacious and library doesn't work properly ",
+    "commentCount": 1,
+    "reactions": [
+      {
+        "content": "THUMBS_DOWN",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/solvvy/redact-pii/issues/70",
+    "number": 70,
+    "title": "Example from documentation doesn't work",
+    "commentCount": 1,
+    "reactions": [
+      {
+        "content": "CONFUSED",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/solvvy/redact-pii/issues/71",
+    "number": 71,
+    "title": "Digits regex masks uuids",
+    "commentCount": 1,
+    "reactions": []
+  },
+  {
+    "url": "https://github.com/solvvy/redact-pii/issues/72",
+    "number": 72,
+    "title": "URL regex matches surrounding quotes",
+    "commentCount": 0,
+    "reactions": []
+  },
+  {
+    "url": "https://github.com/trufflesecurity/trufflehog/issues/4908",
+    "number": 4908,
+    "title": "Add detector for Adobe IMS OAuth2 tokens",
+    "commentCount": 0,
+    "reactions": [
+      {
+        "content": "THUMBS_UP",
+        "count": 7
+      },
+      {
+        "content": "HEART",
+        "count": 3
+      },
+      {
+        "content": "ROCKET",
+        "count": 5
+      },
+      {
+        "content": "EYES",
+        "count": 5
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/trufflesecurity/trufflehog/issues/849",
+    "number": 849,
+    "title": "Detection of Kubernetes Secrets",
+    "commentCount": 2,
+    "reactions": [
+      {
+        "content": "THUMBS_UP",
+        "count": 5
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/Yelp/detect-secrets/issues/384",
+    "number": 384,
+    "title": "Embedded images in Jupyter notebooks trigger false positive Base64 High Entropy",
+    "commentCount": 1,
+    "reactions": [
+      {
+        "content": "THUMBS_UP",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/Yelp/detect-secrets/issues/458",
+    "number": 458,
+    "title": "Most secrets are not detected",
+    "commentCount": 3,
+    "reactions": [
+      {
+        "content": "THUMBS_UP",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/Yelp/detect-secrets/issues/595",
+    "number": 595,
+    "title": "Improved Kubernetes experience",
+    "commentCount": 1,
+    "reactions": [
+      {
+        "content": "THUMBS_UP",
+        "count": 5
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/Yelp/detect-secrets/issues/868",
+    "number": 868,
+    "title": "very slow processing speed for lines with a large number of consecutive spaces",
+    "commentCount": 0,
+    "reactions": [
+      {
+        "content": "THUMBS_UP",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/Yelp/detect-secrets/issues/896",
+    "number": 896,
+    "title": ":bug: scan result has off-by-one line number, audit errors with another totally off line number",
+    "commentCount": 1,
+    "reactions": [
+      {
+        "content": "THUMBS_UP",
+        "count": 5
+      },
+      {
+        "content": "EYES",
+        "count": 3
+      }
+    ]
+  }
+]

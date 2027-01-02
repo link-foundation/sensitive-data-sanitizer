@@ -17,6 +17,7 @@ Import the root entry with `import` or `require`; complete declarations are in `
 | `compileKnown(...lists)`               | Copy, freeze, merge and precompile caller-known personal values                                              |
 | `auditGitHistory(repository, options)` | Read-only audit of local reachable text objects                                                              |
 | `decrypt(text, key, options)`          | Restore values from `[ENCRYPTED:TYPE:…]` tokens written by the `encrypt` transformation                      |
+| `createGrammarDetector(spec)`          | Recursive meta-language productions, optional captures and semantic checks                                   |
 | `createPatternDetector(specs, opts)`   | Declarative regex, deny-list, hotword and validator detector                                                 |
 | `createIdentifierDetector(rules)`      | Detector for caller-supplied national identifier rules (`nationalRules` shape)                               |
 | `toSarif(report, options)`             | Convert a scan report or findings to SARIF 2.1.0 without values                                              |
@@ -731,10 +732,12 @@ In structured JSON/JSONL, `sensitiveFields: string[]` ignores case and removes
 underscores and hyphens at any depth, like built-in document fields. For example,
 `fooBar` also matches `foo_bar`, `FooBar` and `foo-bar`. The complete property value becomes
 `"[REDACTED]"`, including empty strings, numbers, booleans, null, arrays and
-objects. `exactFields: true` preserves exact case and punctuation in selectors. A single name matches at any depth; dotted paths such as `a.b` match from the root, and `items.*.name` matches array elements (or one object segment). This deliberate schema policy can change value types. It takes
+objects. `exactFields: true` preserves exact case and punctuation in selectors. A single name matches at any depth; dotted paths such as `a.b` match from the root, and `items.*.name` matches array elements (or one object segment). In `sensitiveFields`, `**` consumes zero or more object or array segments.
+For example, `**.samples.*.runId` includes root samples and deeply nested samples.
+This deliberate schema policy can change value types. It takes
 priority over `structuralFields` and transformations, preserves property names
 and surrounding whitespace, and works in both `sanitize` and `createSanitizer`.
-`allowedFields: ['msg', 'level']` instead replaces every unlisted **string leaf**, including empty strings, while retaining keys, numeric/boolean/null primitives and containers. Listed strings still undergo normal detection. It supports the same paths, wildcard and exact matching; `sensitiveFields` takes priority on overlap. These selectors have no effect without `structured`. The personal-data switch
+`allowedFields: ['msg', 'level']` instead replaces every unlisted **string leaf**, including empty strings, while retaining keys, numeric/boolean/null primitives and containers. Listed strings still undergo normal detection. It supports dotted paths, single-segment `*` and exact matching. Recursive `**` applies only to redaction. `sensitiveFields` takes priority on overlap. These selectors have no effect without `structured`. The personal-data switch
 `credentialsOnly` still suppresses personal findings.
 
 ```js
@@ -1214,6 +1217,62 @@ literals. A token that fails authentication throws `ERR_MAP`; a non-string text
 throws `ERR_INPUT`. Credentials are still fully redacted and never encrypted.
 Anyone holding the key can recover the values, so treat encrypted output as
 pseudonymised, not anonymous.
+
+## Recursive grammar detectors
+
+Use a trusted [meta-language](https://github.com/link-foundation/meta-language)
+grammar to search arbitrary text, including decoded log fragments. This example
+masks the inner value in any number of nested boxes within the parser budget.
+
+```js
+import { GrammarBuilder as G } from 'meta-language';
+import {
+  createGrammarDetector,
+  sanitize,
+} from '@link-foundation/sensitive-data-sanitizer';
+
+const grammar = new G('box')
+  .rule(
+    'box',
+    G.seq(
+      G.literal('box('),
+      G.choice(G.ref('box'), G.ref('item')),
+      G.literal(')')
+    )
+  )
+  .terminal('item', G.repeat1(G.charClass('a-z')))
+  .build();
+const detector = createGrammarDetector({
+  grammar,
+  type: 'INTERNAL',
+  capture: 'item',
+  accept: (value) => value !== 'public',
+});
+sanitize('box(box(quiet))', { detectors: [detector] }).text;
+// box(box([REDACTED]))
+```
+
+Without `capture`, matches cover the full production. Empty spans are skipped.
+Defaults are `category: 'personal'`, `confidence: 1` and `rule: 'custom-grammar'`.
+Set the category to `credential` for secrets. Both exports accept `options`
+for the grammar runtime, including `resolveGrammar`, `stepLimit`, `memoryLimit`
+and `maxDepth`. The optional synchronous `accept(value, tree)` program returns
+a boolean. It runs as trusted application code. Only load grammars and
+callbacks you trust. An invalid production or capture fails configuration.
+Execution errors fail the detector and prevent publication.
+
+With decoding enabled, the scanner also processes escaped JSON strings,
+static JavaScript string joins and escapes, and escaped Markdown link
+destinations. A decoded value can introduce another host in any order.
+The scanner never evaluates source code. Dynamic interpolation and computed
+expressions require a caller-supplied detector. Offsets refer to the original
+UTF-16 envelope. A joined expression can be replaced as a whole, including
+any non-sensitive words within that expression. JSON content has a reversible
+codec. Lossy expressions fall back to masking even with `preserveEncoding`.
+Use `debug` to receive value-free `mixed-grammar` events with `depth`,
+`encoding` and decoded `length`. Set `decode: false` to disable these views.
+A Kubernetes Secret document also protects values in its `data` and
+`stringData` maps, independent of base64 content detection.
 
 ## Declarative pattern detectors
 

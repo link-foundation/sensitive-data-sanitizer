@@ -1,0 +1,125 @@
+{
+  "run": 53232004110,
+  "sha256": "2d10dac14eb6ffb63608aecbd417a65500a0dcd3345f8a5bdc76ad965e11bba5",
+  "lines": 1116,
+  "steps_count_first_last": {
+    "Release Preflight": {
+      "Set up job": [
+        32,
+        1,
+        32
+      ],
+      "Run actions/checkout@v7.0.1": [
+        117,
+        33,
+        149
+      ],
+      "Probe every release credential": [
+        20,
+        150,
+        169
+      ],
+      "Post Run actions/checkout@v7.0.1": [
+        15,
+        170,
+        184
+      ],
+      "Complete job": [
+        1,
+        185,
+        185
+      ]
+    },
+    "Detect Changes": {
+      "Set up job": [
+        32,
+        186,
+        217
+      ],
+      "Run actions/checkout@v7.0.1": [
+        236,
+        218,
+        453
+      ],
+      "Detect changes": [
+        24,
+        454,
+        477
+      ],
+      "Post Run actions/checkout@v7.0.1": [
+        15,
+        478,
+        492
+      ],
+      "Complete job": [
+        5,
+        493,
+        497
+      ]
+    },
+    "Check for Manual Version Changes": {
+      "Set up job": [
+        32,
+        498,
+        529
+      ],
+      "Run actions/checkout@v7.0.1": [
+        236,
+        530,
+        765
+      ],
+      "Check for version changes in package.json": [
+        15,
+        766,
+        780
+      ],
+      "Post Run actions/checkout@v7.0.1": [
+        15,
+        781,
+        795
+      ],
+      "Complete job": [
+        1,
+        796,
+        796
+      ]
+    },
+    "Pipeline Status": {
+      "Set up job": [
+        33,
+        797,
+        829
+      ],
+      "Run actions/checkout@v7.0.1": [
+        117,
+        830,
+        946
+      ],
+      "Setup Node.js": [
+        54,
+        947,
+        1000
+      ],
+      "Fail the run when a required job was cancelled or failed": [
+        96,
+        1001,
+        1096
+      ],
+      "Post Setup Node.js": [
+        4,
+        1097,
+        1100
+      ],
+      "Post Run actions/checkout@v7.0.1": [
+        15,
+        1101,
+        1115
+      ],
+      "Complete job": [
+        1,
+        1116,
+        1116
+      ]
+    }
+  }
+}

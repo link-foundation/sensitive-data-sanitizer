@@ -1,4 +1,9 @@
 import {
+  detectConfig,
+  publicKeyMetadata,
+  resourceReference,
+} from './context-grammar.js';
+import {
   cardNetwork,
   cardEvidence,
   cardContext,
@@ -318,7 +323,11 @@ export function nativeDetect(text, options, emit) {
   const found = [];
   detectNative(text, options, (finding) => found.push(finding));
   for (const finding of refineCredentialSpans(text, found)) {
-    if (builtInEnabled(finding, options)) {
+    if (
+      builtInEnabled(finding, options) &&
+      !publicKeyMetadata(text, finding) &&
+      !resourceReference(text, finding)
+    ) {
       emit(finding);
     }
   }
@@ -465,6 +474,7 @@ function detectNative(text, options, emit) {
     collectMatches(text, pattern, checked, { ...credential, rule });
   }
   detectCredentialGrammar(text, checked);
+  detectConfig(text, emit);
   detectContext(text, emit, options.credentialsOnly);
   if (!options.credentialsOnly) {
     feature('detectPersonalData')(text, emit, options);

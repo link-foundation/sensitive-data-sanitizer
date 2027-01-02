@@ -1,3 +1,4 @@
+import { mixedRuns } from './mixed-grammar.js';
 import { TextDecoder } from 'node:util';
 import { Buffer } from 'node:buffer';
 import { jsonStringRuns } from './json-string-runs.js';
@@ -31,46 +32,64 @@ const PERCENT_ESCAPE = /%[\da-fA-F]{2}/g;
 const PERCENT_STOP = /[\s"'<>?=&:/]/;
 const PERCENT_GAP = 128;
 
-export function* decodedRuns(text) {
+function structural(run) {
+  return ['json-content', 'markdown', 'javascript'].includes(run.encoding);
+}
+
+export function* decodedRuns(text, debug) {
   for (const root of immediateRuns(text)) {
     yield { ...root, depth: 0 };
     if (root.limited) {
       continue;
     }
-    const budget = {
-      views: MAX_EMBEDDED_VIEWS,
-      units: Math.max(4096, root.text.length * 4),
-      exhausted: false,
-    };
-    for (const run of nestedRuns(root.text, 1, budget)) {
-      yield run.limited
-        ? { start: root.start, end: root.end, limited: true, depth: run.depth }
-        : { ...root, text: run.text, depth: run.depth };
-    }
+    trace(debug, root, 0);
+    yield* nestedRuns(root, debug);
   }
 }
 
-// Keep a single source envelope across decoding layers. Branches share a
-// budget so ambiguous encodings cannot multiply the amount of rescanning.
-function* nestedRuns(text, depth, budget) {
-  for (const run of immediateRuns(text)) {
+function trace(debug, run, depth) {
+  if (debug && structural(run)) {
+    debug({
+      event: 'mixed-grammar',
+      encoding: run.encoding,
+      depth,
+      length: run.text.length,
+    });
+  }
+}
+
+// Every structural projection re-enters the same mixed grammar. Charge
+// decoded units and views across branches. Keep the independent depth
+// bound for opaque codecs. The work list consumes no JS call stack per host.
+function* nestedRuns(root, debug) {
+  let views = MAX_EMBEDDED_VIEWS;
+  let units = Math.max(4096, root.text.length * 4);
+  const stack = [
+    { runs: immediateRuns(root.text), opaque: Number(!structural(root)) },
+  ];
+  while (stack.length) {
+    const frame = stack.at(-1);
+    const { value: run, done } = frame.runs.next();
+    if (done) {
+      stack.pop();
+      continue;
+    }
+    const depth = stack.length;
+    const opaque = frame.opaque + Number(!structural(run));
     if (
       run.limited ||
-      depth >= MAX_EMBEDDING_DEPTH ||
-      budget.views === 0 ||
-      run.text.length > budget.units
+      opaque > MAX_EMBEDDING_DEPTH ||
+      !views ||
+      run.text.length > units
     ) {
-      budget.exhausted = true;
-      yield { limited: true, depth };
+      yield { start: root.start, end: root.end, limited: true, depth };
       return;
     }
-    budget.views--;
-    budget.units -= run.text.length;
-    yield { ...run, depth };
-    yield* nestedRuns(run.text, depth + 1, budget);
-    if (budget.exhausted) {
-      return;
-    }
+    views--;
+    units -= run.text.length;
+    trace(debug, run, depth);
+    yield { ...root, text: run.text, depth };
+    stack.push({ runs: immediateRuns(run.text), opaque });
   }
 }
 
@@ -97,6 +116,14 @@ function* immediateRuns(text) {
         yield* matchRuns(match, pattern, scan);
       }
     }
+  }
+  for (const run of mixedRuns(text)) {
+    const window = Math.floor(run.start / WINDOW);
+    const count = (scan.counts.get(window) ?? 0) + 1;
+    scan.counts.set(window, count);
+    yield count > WINDOW_CANDIDATES || run.text.length > MAX_TEXT_RUN
+      ? { start: run.start, end: run.end, limited: true }
+      : run;
   }
 }
 
@@ -453,7 +480,7 @@ function base64Bytes(compact) {
 }
 
 export function encodeRun(run, text) {
-  if (run.encoding === 'binary') {
+  if (['binary', 'javascript', 'markdown'].includes(run.encoding)) {
     return undefined;
   }
   const bytes = Buffer.from(text, 'utf8');

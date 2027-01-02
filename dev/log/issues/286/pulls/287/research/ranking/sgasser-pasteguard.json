@@ -1,0 +1,1 @@
+[[283,0,0,"Anthropic streaming: restored tool_use input can split an emoji across input_json_delta events (Python SDK raises UnicodeEncodeError)"]]

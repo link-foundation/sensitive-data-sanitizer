@@ -1,3 +1,4 @@
+import { beforeJapaneseBirth } from './context-grammar.js';
 import { collectMatches } from './detection.js';
 import { escapePattern } from './escape-pattern.js';
 import { firstNames } from './names.js';
@@ -197,8 +198,15 @@ const russianFull =
 // matches the Slavic surname shape but carries no name evidence.
 const possessiveWord =
   /^(?:my|our|your|his|her|their|its|the|this|that|мой|моя|наш|наша|ваш|ваша)$/iu;
-function slavicPairEvidence(value) {
+function slavicPairEvidence(value, text, after) {
   const words = value.split(/[ \t]+/);
+  if (
+    ['Supreme', 'Superior', 'District'].includes(words.at(-1)) &&
+    text.startsWith(' Court', after) &&
+    (!text[after + 6]?.trim() || '.,'.includes(text[after + 6]))
+  ) {
+    return false;
+  }
   return !words.some(
     (word) =>
       possessiveWord.test(word) ||
@@ -216,7 +224,7 @@ function detectSlavicPairs(text, emit) {
     if (
       value !== 'REDACTED' &&
       !placeWord.test(value.split(/[ \t]+/).at(-1)) &&
-      slavicPairEvidence(value)
+      slavicPairEvidence(value, text, match.index + value.length)
     ) {
       emit({
         start: match.index,
@@ -249,7 +257,15 @@ export function detectPersonal(text, emit) {
     collectMatches(
       text,
       pattern,
-      emit,
+      (finding) => {
+        if (
+          text[finding.end - 1] === 'は' &&
+          beforeJapaneseBirth(text, finding.end)
+        ) {
+          finding.end--;
+        }
+        emit(finding);
+      },
       details('PERSON', 'name-gazetteer', 0.7),
       0,
       (value) =>
