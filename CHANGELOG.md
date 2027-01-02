@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4.0
+
+### Minor Changes
+
+- 1b6f876: Recognize sensitive spans in mixed-language logs, support recursive JSON field paths and classify grammar captures using the meta-ontology redaction catalog.
+
 ## 2.3.3
 
 ### Patch Changes
