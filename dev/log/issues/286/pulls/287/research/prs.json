@@ -1,0 +1,34 @@
+[
+  {
+    "number": 271,
+    "title": "Use composable grammars for sensitive data detection"
+  },
+  {
+    "number": 129,
+    "title": "feat: match competitor detection, configuration and reporting features"
+  },
+  {
+    "number": 2,
+    "title": "feat: sanitize multilingual sensitive data and add safe publication tools"
+  },
+  {
+    "number": 255,
+    "title": "Fix placeholder verification, name boundaries, and known matcher reuse"
+  },
+  {
+    "number": 127,
+    "title": "fix: recognize strict category forms and preserve operational attributes"
+  },
+  {
+    "number": 230,
+    "title": "Fix Russian surname matching and strict document prose"
+  },
+  {
+    "number": 147,
+    "title": "feat: add provider verification and audit rule parity"
+  },
+  {
+    "number": 121,
+    "title": "fix: protect strict document values and preserve work durations"
+  }
+]

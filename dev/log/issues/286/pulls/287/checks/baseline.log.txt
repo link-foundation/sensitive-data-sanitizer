@@ -1,0 +1,131 @@
+▶ ranked open text reports
+  ✔ Presidio 1063 (72.280667ms)
+  ✔ DataFog 158 (11.146125ms)
+  ✖ Phileas 76 (46.248916ms)
+  ✖ Gitleaks 1052 (77.100209ms)
+  ✔ Gitleaks 1833 (10.37475ms)
+  ✔ Gitleaks 539 / git-secrets 194 (61.033875ms)
+  ✔ TruffleHog 4908 (5.436625ms)
+  ✔ Titus 430 (1.956667ms)
+  ✔ Titus 403 (55.592667ms)
+  ✔ Titus 403 Python (3.487708ms)
+  ✔ privacy-filter 11 birth label (208.187166ms)
+  ✖ privacy-filter 11 birthday (0.490958ms)
+  ✖ scrubadub 7 (0.319541ms)
+  ✖ ripsecrets 38 (0.474625ms)
+  ✖ ripsecrets 118 (1.324208ms)
+  ✖ whispers 108 (1.069417ms)
+  ✔ Veil 7 (5.71325ms)
+  ✔ OpenTelemetry 54696 (2.500791ms)
+  ✔ Betterleaks 290 variant 0 (4.288458ms)
+  ✔ Betterleaks 290 variant 1 (1.223042ms)
+  ✖ Presidio 2392 variant 0 (2.458209ms)
+  ✖ Presidio 2392 variant 1 (0.378542ms)
+  ✖ Presidio 2616 variant 2 (0.505125ms)
+  ✖ Presidio 2616 variant 3 (0.284459ms)
+  ✖ Presidio 2616 variant 4 (0.286583ms)
+  ✖ Presidio 2616 variant 5 (0.649292ms)
+  ✖ Presidio 2616 variant 6 (0.333459ms)
+  ✖ privacy-filter 11 and 13 preserve protection across name contexts (4.993ms)
+  ✔ Veil 4 protects PEM bodies at line, quote and whitespace boundaries (30.857125ms)
+  ✔ Secretlint 19 and OpenTelemetry 53778 scan byte values (11.087709ms)
+  ✔ Betterleaks 221 retains both UTF-16 byte orders (3.099541ms)
+  ✔ detect-secrets 896 reports the actual YAML block line (1.692542ms)
+  ✖ detect-secrets 458 scans each YAML value independently (61.945875ms)
+  ✔ redact-pii 34 replaces even private IPs with the requested marker (1.677375ms)
+  ✔ PasteGuard 283 keeps each streamed JSON fragment well formed (1.64025ms)
+✖ ranked open text reports (693.464417ms)
+▶ recursive path reports
+  ✖ fast-redact 5, 65 and 27 include root and nested arrays (11.876208ms)
+  ✖ pino 25 covers every samples array, leaving unrelated IDs alone (2.420167ms)
+  ✖ OpenTelemetry 53356 and 55128 reach span links, maps and slices (2.581417ms)
+✖ recursive path reports (17.024958ms)
+▶ context and path boundaries
+  ✖ retains explicit secrets, uppercase substitutions and real names (3.792833ms)
+  ✖ identifies AWS fallback credentials by provider (0.438875ms)
+  ✖ keeps exact paths in JSONL and does not widen allow lists (3.487292ms)
+✖ context and path boundaries (7.794458ms)
+▶ additional ranked reproductions
+  ✔ privacy-filter 13 keeps passwords protected across all chart surnames (45.090833ms)
+  ✔ Presidio 1262 keeps whitespace outside French names (0.618583ms)
+  ✔ scrubadub 5 retains dates that describe a meeting (0.261959ms)
+  ✖ Betterleaks 107 covers the entire GitHub installation token (1.107583ms)
+  ✖ Betterleaks 503 distinguishes server SDK and mobile keys (0.245959ms)
+  ✖ TruffleHog 849 treats both Secret maps as sensitive (5.709042ms)
+  ✖ Gitleaks 1073 distinguishes assembly metadata from private assignments (13.823042ms)
+  ✔ Gitleaks 1728 keeps only a reviewed sealed value at its declared position (64.271667ms)
+  ✔ OpenTelemetry 52050 covers OpenSearch and ES attribute strings (10.265751ms)
+  ✔ pino 36 leaves the source object intact under overlapping paths (1.90725ms)
+  ✖ Titus 403 handles shell substitution defaults (3.068333ms)
+✖ additional ranked reproductions (146.588667ms)
+▶ identifier and envelope controls
+  ✖ validates Portuguese checksums before assigning national types (0.303792ms)
+  ✖ preserves JSON quoting and YAML block boundaries on Kubernetes secrets (0.494166ms)
+✖ identifier and envelope controls (0.849959ms)
+ℹ tests 54
+ℹ suites 5
+ℹ pass 25
+ℹ fail 29
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1130.321376
+✖ failing tests:
+test at node_modules/test-anywhere/src/index.js:174:12
+✖ Phileas 76 (46.248916ms)
+test at node_modules/test-anywhere/src/index.js:174:12
+✖ Gitleaks 1052 (77.100209ms)
+test at node_modules/test-anywhere/src/index.js:174:12
+✖ privacy-filter 11 birthday (0.490958ms)
+test at node_modules/test-anywhere/src/index.js:174:12
+✖ scrubadub 7 (0.319541ms)
+test at node_modules/test-anywhere/src/index.js:174:12
+✖ ripsecrets 38 (0.474625ms)
+test at node_modules/test-anywhere/src/index.js:174:12
+✖ ripsecrets 118 (1.324208ms)
+test at node_modules/test-anywhere/src/index.js:174:12
+✖ whispers 108 (1.069417ms)
+test at node_modules/test-anywhere/src/index.js:174:12
+✖ Presidio 2392 variant 0 (2.458209ms)
+test at node_modules/test-anywhere/src/index.js:174:12
+✖ Presidio 2392 variant 1 (0.378542ms)
+test at node_modules/test-anywhere/src/index.js:174:12
+✖ Presidio 2616 variant 2 (0.505125ms)
+test at node_modules/test-anywhere/src/index.js:174:12
+✖ Presidio 2616 variant 3 (0.284459ms)
+test at node_modules/test-anywhere/src/index.js:174:12
+✖ Presidio 2616 variant 4 (0.286583ms)
+test at node_modules/test-anywhere/src/index.js:174:12
+✖ Presidio 2616 variant 5 (0.649292ms)
+test at node_modules/test-anywhere/src/index.js:174:12
+✖ Presidio 2616 variant 6 (0.333459ms)
+test at node_modules/test-anywhere/src/index.js:174:12
+✖ privacy-filter 11 and 13 preserve protection across name contexts (4.993ms)
+test at node_modules/test-anywhere/src/index.js:174:12
+✖ detect-secrets 458 scans each YAML value independently (61.945875ms)
+test at node_modules/test-anywhere/src/index.js:174:12
+✖ fast-redact 5, 65 and 27 include root and nested arrays (11.876208ms)
+test at node_modules/test-anywhere/src/index.js:174:12
+✖ pino 25 covers every samples array, leaving unrelated IDs alone (2.420167ms)
+test at node_modules/test-anywhere/src/index.js:174:12
+✖ OpenTelemetry 53356 and 55128 reach span links, maps and slices (2.581417ms)
+test at node_modules/test-anywhere/src/index.js:174:12
+✖ retains explicit secrets, uppercase substitutions and real names (3.792833ms)
+test at node_modules/test-anywhere/src/index.js:174:12
+✖ identifies AWS fallback credentials by provider (0.438875ms)
+test at node_modules/test-anywhere/src/index.js:174:12
+✖ keeps exact paths in JSONL and does not widen allow lists (3.487292ms)
+test at node_modules/test-anywhere/src/index.js:174:12
+✖ Betterleaks 107 covers the entire GitHub installation token (1.107583ms)
+test at node_modules/test-anywhere/src/index.js:174:12
+✖ Betterleaks 503 distinguishes server SDK and mobile keys (0.245959ms)
+test at node_modules/test-anywhere/src/index.js:174:12
+✖ TruffleHog 849 treats both Secret maps as sensitive (5.709042ms)
+test at node_modules/test-anywhere/src/index.js:174:12
+✖ Gitleaks 1073 distinguishes assembly metadata from private assignments (13.823042ms)
+test at node_modules/test-anywhere/src/index.js:174:12
+✖ Titus 403 handles shell substitution defaults (3.068333ms)
+test at node_modules/test-anywhere/src/index.js:174:12
+✖ validates Portuguese checksums before assigning national types (0.303792ms)
+test at node_modules/test-anywhere/src/index.js:174:12
+✖ preserves JSON quoting and YAML block boundaries on Kubernetes secrets (0.494166ms)

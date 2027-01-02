@@ -1,0 +1,72 @@
+▶ ranked open text reports
+  ✔ Presidio 1063 (68.590459ms)
+  ✔ DataFog 158 (14.078417ms)
+  ✔ Phileas 76 (48.812958ms)
+  ✔ Gitleaks 1052 (74.2175ms)
+  ✔ Gitleaks 1833 (12.450125ms)
+  ✔ Gitleaks 539 / git-secrets 194 (59.694459ms)
+  ✔ TruffleHog 4908 (5.222583ms)
+  ✔ Titus 430 (1.972291ms)
+  ✔ Titus 403 (56.487292ms)
+  ✔ Titus 403 Python (3.50675ms)
+  ✔ privacy-filter 11 birth label (215.094625ms)
+  ✔ privacy-filter 11 birthday (1.002208ms)
+  ✔ scrubadub 7 (0.986167ms)
+  ✔ ripsecrets 38 (0.858ms)
+  ✔ ripsecrets 118 (1.645417ms)
+  ✔ whispers 108 (1.447125ms)
+  ✔ Veil 7 (5.6345ms)
+  ✔ OpenTelemetry 54696 (2.499958ms)
+  ✔ Betterleaks 290 variant 0 (4.517125ms)
+  ✔ Betterleaks 290 variant 1 (1.484ms)
+  ✔ Presidio 2392 variant 0 (2.3485ms)
+  ✔ Presidio 2392 variant 1 (0.57075ms)
+  ✔ Presidio 2616 variant 2 (0.6815ms)
+  ✔ Presidio 2616 variant 3 (0.450875ms)
+  ✔ Presidio 2616 variant 4 (0.493417ms)
+  ✔ Presidio 2616 variant 5 (0.865ms)
+  ✔ Presidio 2616 variant 6 (0.518ms)
+  ✔ privacy-filter 11 and 13 preserve protection across name contexts (6.020792ms)
+  ✔ Veil 4 protects PEM bodies at line, quote and whitespace boundaries (28.81325ms)
+  ✔ Secretlint 19 and OpenTelemetry 53778 scan byte values (11.343ms)
+  ✔ Betterleaks 221 retains both UTF-16 byte orders (4.481667ms)
+  ✔ detect-secrets 896 reports the actual YAML block line (2.15075ms)
+  ✔ detect-secrets 458 scans each YAML value independently (64.575709ms)
+  ✔ redact-pii 34 replaces even private IPs with the requested marker (1.570459ms)
+  ✔ PasteGuard 283 keeps each streamed JSON fragment well formed (1.342542ms)
+✔ ranked open text reports (707.584083ms)
+▶ recursive path reports
+  ✔ fast-redact 5, 65 and 27 include root and nested arrays (8.684958ms)
+  ✔ pino 25 covers every samples array, leaving unrelated IDs alone (2.501792ms)
+  ✔ OpenTelemetry 53356 and 55128 reach span links, maps and slices (1.825292ms)
+✔ recursive path reports (13.095875ms)
+▶ context and path boundaries
+  ✔ retains explicit secrets, uppercase substitutions and real names (2.607167ms)
+  ✔ identifies AWS fallback credentials by provider (0.496958ms)
+  ✔ keeps exact paths in JSONL and does not widen allow lists (4.600125ms)
+✔ context and path boundaries (7.764375ms)
+▶ additional ranked reproductions
+  ✔ privacy-filter 13 keeps passwords protected across all chart surnames (41.981958ms)
+  ✔ Presidio 1262 keeps whitespace outside French names (0.623875ms)
+  ✔ scrubadub 5 retains dates that describe a meeting (0.274917ms)
+  ✔ Betterleaks 107 covers the entire GitHub installation token (2.386666ms)
+  ✔ Betterleaks 503 distinguishes server SDK and mobile keys (0.492916ms)
+  ✔ TruffleHog 849 treats both Secret maps as sensitive (18.486708ms)
+  ✔ Gitleaks 1073 distinguishes assembly metadata from private assignments (19.209542ms)
+  ✔ Gitleaks 1728 keeps only a reviewed sealed value at its declared position (63.961959ms)
+  ✔ OpenTelemetry 52050 covers OpenSearch and ES attribute strings (11.096042ms)
+  ✔ pino 36 leaves the source object intact under overlapping paths (1.971791ms)
+  ✔ Titus 403 handles shell substitution defaults (3.422125ms)
+✔ additional ranked reproductions (164.145875ms)
+▶ identifier and envelope controls
+  ✔ validates Portuguese checksums before assigning national types (0.978ms)
+  ✔ preserves JSON quoting and YAML block boundaries on Kubernetes secrets (6.899625ms)
+✔ identifier and envelope controls (7.928042ms)
+ℹ tests 54
+ℹ suites 5
+ℹ pass 54
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1160.332667
