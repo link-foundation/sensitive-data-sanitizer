@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4.1
+
+### Patch Changes
+
+- a158783: Update command-stream to 4.1.2 so fresh npm installs no longer pull in semver 7.7.4 through Peggy.
+
 ## 2.4.0
 
 ### Minor Changes
