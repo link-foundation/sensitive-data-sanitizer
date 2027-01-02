@@ -129,6 +129,10 @@ describe('meta-language detectors', () => {
     expect(() =>
       createGrammarDetector({ ...spec, capture: 'missing' })
     ).toThrow();
+    for (const accept of [() => undefined, async () => true]) {
+      const detector = createGrammarDetector({ ...spec, accept });
+      expect(() => sanitize('box(quiet)', { detectors: [detector] })).toThrow();
+    }
     const reject = createGrammarDetector({
       ...spec,
       accept: () => {
