@@ -1,3 +1,4 @@
+import { secretEntry } from './kubernetes.js';
 import { structuredInspection } from './structured-memo.js';
 import { failure } from './detection.js';
 import { documentFieldType } from './document-fields.js';
@@ -89,20 +90,27 @@ function tokens(text, offset = 0) {
 }
 export function structuredBatches(text, options) {
   const leaves = [];
+  function append(record, offset) {
+    const secret = JSON.parse(record)?.kind === 'Secret';
+    for (const leaf of tokens(record, offset)) {
+      if (
+        secret &&
+        leaf.path.length === 2 &&
+        ['data', 'stringData'].includes(leaf.path[0])
+      ) {
+        leaf.kubernetes = true;
+      }
+      leaves.push(leaf);
+    }
+  }
   try {
     if (options.structured === 'json') {
-      JSON.parse(text);
-      for (const leaf of tokens(text)) {
-        leaves.push(leaf);
-      }
+      append(text, 0);
     } else {
       let offset = 0;
       for (const line of text.split('\n')) {
         if (line.trim()) {
-          JSON.parse(line);
-          for (const leaf of tokens(line, offset)) {
-            leaves.push(leaf);
-          }
+          append(line, offset);
         }
         offset += line.length + 1;
       }
@@ -153,8 +161,28 @@ function configuredFieldType(field, options) {
   }
   return personal === false && builtin === 'PERSON' ? undefined : builtin;
 }
+function kubernetesFinding(entry, options) {
+  if (
+    entry.kubernetes &&
+    !entry.key &&
+    entry.raw.length > 2 &&
+    JSON.parse(entry.raw) !== redactionMarker(options)
+  ) {
+    const finding = secretEntry(
+      entry.start + 1,
+      entry.start + entry.raw.length - 1
+    );
+    if (builtInEnabled(finding, options)) {
+      return finding;
+    }
+  }
+}
 export function structuredFieldFindings(batch, options) {
   return batch.entries.flatMap((entry) => {
+    const credential = kubernetesFinding(entry, options);
+    if (credential) {
+      return [credential];
+    }
     const type = configuredFieldType(entry.field, options);
     const denied =
       options.allowedFields !== undefined &&

@@ -1,3 +1,4 @@
+import { providerCredentials } from '../../src/credential-grammar.js';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 const rules = new Set();
 const files = readdirSync('src').filter(
@@ -28,6 +29,9 @@ const credential = new Set(
   [...service.matchAll(/\[\s*'([a-z][a-z0-9-]+)',/g)].map((m) => m[1])
 );
 for (const id of [
+  ...providerCredentials.map(({ rule }) => rule),
+  'kubernetes-secret',
+  'yaml-password',
   'context',
   'cli-password',
   'authorization',

@@ -530,7 +530,9 @@ Regenerate with `node experiments/issue-118/generate-rule-catalog.mjs`.
 - `jwt`
 - `known-personal`
 - `known-secret`
+- `kubernetes-secret`
 - `label`
+- `launchdarkly-sdk-key`
 - `linear`
 - `location-gazetteer`
 - `location-label`

@@ -1,3 +1,4 @@
+import { detectKubernetes } from './kubernetes.js';
 import { GrammarBuilder } from './meta-language.js';
 import { compilePrefixes } from './grammar-prefix.js';
 import { characters } from './credential-grammar.js';
@@ -39,6 +40,7 @@ const compiler = new GrammarBuilder('word')
       charClass('\'"')
     )
   )
+  .terminal('shellDefault', literal(':-'))
   .terminal('awsKey', characters('a-zA-Z0-9/+=', 40, true))
   .terminal('yaml', seq(gap, literal(':'), gap))
   .terminal(
@@ -49,7 +51,18 @@ const compiler = new GrammarBuilder('word')
   .terminal('name', seq(charClass('A-Z'), repeat1(charClass('a-z'))))
   .terminal('date', japaneseDate)
   .terminal('PT_NIF', digits(9))
-  .terminal('PT_CC', seq(digits(8), gap, digit, gap, letters(2), gap, digit))
+  .terminal(
+    'PT_CC',
+    seq(
+      digits(8),
+      gap,
+      digit,
+      gap,
+      characters('A-Za-z0-9', 2, true),
+      gap,
+      digit
+    )
+  )
   .terminal('IT_HEALTH_CARD', seq(literal('80380'), digits(15)))
   .terminal(
     'IT_INPS_COMPANY_NUMBER',
@@ -61,9 +74,26 @@ const rules = compilePrefixes(compiler.build());
 const match = (rule, text, start) => rules.get(rule)(text, start);
 const boundary = (text, index) => index < 0 || match('word', text, index) < 0;
 
-// Scan literal anchors without lowercasing the input. Unicode case folding
+// Use a folded search only when offsets are stable. Unicode case folding
 // can change the number of UTF-16 units ahead of a match.
-function* anchors(text, names) {
+function* anchors(text, names, folded = text.toLowerCase()) {
+  if (folded.length !== text.length) {
+    yield* originalAnchors(text, names);
+    return;
+  }
+  for (const name of names) {
+    for (
+      let at = folded.indexOf(name);
+      at >= 0;
+      at = folded.indexOf(name, at + 1)
+    ) {
+      if (boundary(text, at - 1)) {
+        yield at + name.length;
+      }
+    }
+  }
+}
+function* originalAnchors(text, names) {
   for (const name of names) {
     for (const first of new Set([
       name[0].toUpperCase(),
@@ -91,12 +121,15 @@ const configFields = [
   [['secret'], 'quoted', 'config'],
   [['okta_client_id'], 'separator', 'config'],
   [['password', 'passwd'], 'yaml', 'dollar', 'yaml-password'],
+  [['aws_secret_access_key'], 'shellDefault', 'awsKey', 'aws'],
   [['aws_secret_access_key'], 'fallback', 'awsKey', 'aws'],
 ];
 
 export function detectConfig(text, emit) {
+  detectKubernetes(text, emit);
+  const folded = text.toLowerCase();
   for (const [names, prefix, value, rule = 'context'] of configFields) {
-    for (const at of anchors(text, names)) {
+    for (const at of anchors(text, names, folded)) {
       const start = match(prefix, text, at);
       if (start <= at) {
         continue;
@@ -115,7 +148,10 @@ export function detectConfig(text, emit) {
       if (value === 'dollar' && end < text.length && text[end].trim()) {
         continue;
       }
-      if (value === 'awsKey' && text[end] !== text[start - 1]) {
+      if (
+        value === 'awsKey' &&
+        text[end] !== (prefix === 'shellDefault' ? '}' : text[start - 1])
+      ) {
         continue;
       }
       emit({ start, end, category: 'credential', type: 'SECRET', rule });
@@ -152,12 +188,44 @@ function birth(text, at, emit) {
   return end;
 }
 
+// Portuguese tax identifiers use mod 11. A citizen card uses a base-36
+// alphabet with alternating weights, including the two version characters.
+function validIdentifier(type, value) {
+  if (type === 'PT_NIF') {
+    const sum = [...value.slice(0, 8)].reduce(
+      (n, c, i) => n + Number(c) * (9 - i),
+      0
+    );
+    return ((11 - (sum % 11)) % 11) % 10 === Number(value[8]);
+  }
+  if (type === 'PT_CC') {
+    let total = 0;
+    let double = true;
+    for (const char of value) {
+      if (!char.trim()) {
+        continue;
+      }
+      const n = Number.parseInt(char, 36);
+      total += double ? 2 * n - Number(n >= 5) * 9 : n;
+      double = !double;
+    }
+    return total % 10 === 0;
+  }
+  return true;
+}
+
 export function detectPersonalGrammar(text, emit) {
+  const folded = text.toLowerCase();
   for (const [names, type] of nationalFields) {
-    for (const at of anchors(text, names)) {
+    for (const at of anchors(text, names, folded)) {
       const start = match('separator', text, at);
       const end = match(type, text, start);
-      if (start > at && end > start && boundary(text, end)) {
+      if (
+        start > at &&
+        end > start &&
+        boundary(text, end) &&
+        validIdentifier(type, text.slice(start, end))
+      ) {
         emit({
           start,
           end,
@@ -169,7 +237,7 @@ export function detectPersonalGrammar(text, emit) {
       }
     }
   }
-  for (const at of anchors(text, ['cheers', 'regards', 'thanks'])) {
+  for (const at of anchors(text, ['cheers', 'regards', 'thanks'], folded)) {
     const start = match('signoff', text, at);
     const end = start > at ? match('name', text, start) : -1;
     if (end > start && boundary(text, end)) {
@@ -183,7 +251,7 @@ export function detectPersonalGrammar(text, emit) {
       });
     }
   }
-  for (const at of anchors(text, ['誕生日は', '生年月日'])) {
+  for (const at of anchors(text, ['誕生日は', '生年月日'], text)) {
     birth(text, match('separator', text, at), emit);
   }
   for (
@@ -202,7 +270,6 @@ export function detectPersonalGrammar(text, emit) {
 // exemption applies only to generic guesses, never to declared or typed secrets.
 export function publicKeyMetadata(text, { start, end, rule }) {
   if (
-    end - start !== 16 ||
     ![
       'context',
       'gitleaks/generic-api-key',
@@ -216,6 +283,25 @@ export function publicKeyMetadata(text, { start, end, rule }) {
     return false;
   }
   const key = prefix.slice(0, -1).trimEnd().toLowerCase();
+  if (
+    text[end] === '"' &&
+    ['publickey', 'publictoken', 'publickeytoken'].some((label) =>
+      key.endsWith(`, ${label}`)
+    )
+  ) {
+    const ref = text.slice(Math.max(0, start - 512), start);
+    const open = ref.lastIndexOf('<Reference Include="');
+    if (
+      open >= 0 &&
+      !ref.slice(open + 20).includes('"') &&
+      ref.slice(open).includes(', Version=')
+    ) {
+      return true;
+    }
+  }
+  if (end - start !== 16) {
+    return false;
+  }
   return (
     ['publickeytoken', 'publickey'].some(
       (label) =>

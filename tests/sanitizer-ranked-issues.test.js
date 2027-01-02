@@ -4,6 +4,7 @@ import {
   sanitize,
   inspect,
   createSanitizer,
+  sanitizePayload,
   createStreamingRestorer,
   createRestoreMap,
 } from '../src/index.js';
@@ -300,5 +301,140 @@ describe('context and path boundaries', () => {
         allowedFields: ['**.mail'],
       }).text.includes('quiet')
     ).toBe(false);
+  });
+});
+
+describe('additional ranked reproductions', () => {
+  it('privacy-filter 13 keeps passwords protected across all chart surnames', () => {
+    const surnames = [
+      'Bernard Richard Dubois Simon Laurent Arnault Durand Michel Moreau Robert Martin Macron',
+      'Müller Weber Becker Hoffmann Merkel Schmidt Fischer Wagner Schulz Schneider Meyer Scholz',
+      'Russo Ferrari Gallo Bianchi Romano Meloni Rossi Ricci Dal Esposito Berlusconi Colombo',
+      'Garcia Sanchez Gonzalez Gomez Fernandez Lopez Rodriguez Martinez Iglesias Martin Perez',
+      'Smith Johnson Williams Brown Anderson Wilson Garcia Musk Davis Jones Miller Zuckerberg Bezos Trump',
+    ];
+    for (const surname of new Set(surnames.join(' ').split(' '))) {
+      expect(
+        sanitize(`Alice ${surname} password is ${secret}`).text.endsWith(mask)
+      ).toBe(true);
+    }
+  });
+  it('Presidio 1262 keeps whitespace outside French names', () => {
+    expect(sanitize("Je m'appelle Thomas Moulin").text).toBe(
+      `Je m'appelle ${mask}`
+    );
+  });
+  it('scrubadub 5 retains dates that describe a meeting', () => {
+    const text = 'Meet on May 31, 2026 at 14:00.';
+    expect(sanitize(text).text).toBe(text);
+  });
+  it('Betterleaks 107 covers the entire GitHub installation token', () => {
+    const part = `ey${'a_b-0'.repeat(6)}`;
+    const token = `ghs_12345_${part}.${part}.${'b-9_'.repeat(8)}`;
+    expect(sanitize(token).text).toBe(mask);
+    expect(
+      sanitize(`https://${token}@github.com/demo/repo`).text.includes(part)
+    ).toBe(false);
+  });
+  it('Betterleaks 503 distinguishes server SDK and mobile keys', () => {
+    const uuid = ['9ab36539', 'beec', '493d', '8fac', 'ac00833cbc5a'].join('-');
+    expect(sanitize(`sdk-${uuid} mob-${uuid}`).text).toBe(
+      `${mask} mob-${uuid}`
+    );
+  });
+  it('TruffleHog 849 treats both Secret maps as sensitive', () => {
+    const doc = (a, b) =>
+      `apiVersion: v1\nkind: Secret\nmetadata:\n  name: demo\nstringData:\n  user: ${a}\ndata:\n  label: ${b}\n---\nkind: ConfigMap\ndata:\n  label: quiet`;
+    expect(sanitize(doc('quiet', 'YWRtaW4=')).text).toBe(doc(mask, mask));
+  });
+  it('Gitleaks 1073 distinguishes assembly metadata from private assignments', () => {
+    const value = secret.repeat(3);
+    for (const label of [
+      'Key',
+      'Token',
+      'KeyToken',
+      'PublicKey',
+      'PublicToken',
+      'PublicKeyToken',
+    ]) {
+      const ref = (v) =>
+        `<Reference Include="Demo.Core, Version=1.2.34, ${label}=${v}">`;
+      expect(sanitize(ref(value)).text).toBe(
+        ref(label.startsWith('Public') ? value : mask)
+      );
+    }
+  });
+  it('Gitleaks 1728 keeps only a reviewed sealed value at its declared position', () => {
+    const ciphertext = Buffer.from('synthetic-ciphertext'.repeat(20)).toString(
+      'base64'
+    );
+    const doc = `kind: SealedSecret\nspec:\n  encryptedData:\n    password: ${ciphertext}\n`;
+    const input = `${doc}---\npassword: ${secret}`;
+    const exempt = (f) =>
+      f.start === doc.indexOf(ciphertext) && f.value === ciphertext;
+    expect(sanitize(input, { exempt }).text).toBe(
+      `${doc}---\npassword: ${mask}`
+    );
+  });
+  it('OpenTelemetry 52050 covers OpenSearch and ES attribute strings', () => {
+    for (const engine of ['opensearch', 'elasticsearch']) {
+      const row = (value) =>
+        JSON.stringify({
+          'db.system.name': engine,
+          'db.statement': value,
+          'db.query.text': JSON.stringify({
+            query: { term: { email: value } },
+          }),
+        });
+      expect(sanitize(row(mail), { structured: 'json' }).text).toBe(row(mask));
+    }
+  });
+  it('pino 36 leaves the source object intact under overlapping paths', async () => {
+    const doc = (v) => ({ a: { b: { token: v }, x: v } });
+    const input = doc('quiet');
+    const output = await sanitizePayload(input, {
+      sanitizerOptions: {
+        structured: 'json',
+        secretlint: false,
+        publicKnowledge: false,
+        sensitiveFields: ['*.*.token', 'a.x'],
+      },
+    });
+    expect(output).toEqual(doc(mask));
+    expect(input).toEqual(doc('quiet'));
+  });
+  it('Titus 403 handles shell substitution defaults', () => {
+    const value = secret.repeat(3).slice(0, 40);
+    const input = `export AWS_SECRET_ACCESS_KEY=\${AWS_SECRET_ACCESS_KEY:-${value}}`;
+    expect(
+      inspect(input).some(
+        (f) => f.rule === 'aws' && input.slice(f.start, f.end) === value
+      )
+    ).toBe(true);
+  });
+});
+
+describe('identifier and envelope controls', () => {
+  it('validates Portuguese checksums before assigning national types', () => {
+    for (const [type, value] of [
+      ['PT_NIF', 'NIF 123456789'],
+      ['PT_CC', 'CC 00000000 0 ZZ 4'],
+    ]) {
+      expect(inspect(value).some((f) => f.type === type)).toBe(true);
+      expect(
+        inspect(`${value.slice(0, -1)}3`).some((f) => f.type === type)
+      ).toBe(false);
+    }
+  });
+  it('preserves JSON quoting and YAML block boundaries on Kubernetes secrets', () => {
+    const doc = (v) => JSON.stringify({ kind: 'Secret', data: { user: v } });
+    for (const structured of [undefined, 'json', 'jsonl']) {
+      expect(sanitize(doc('quiet'), { structured }).text).toBe(doc(mask));
+    }
+    const block =
+      'kind: Secret\nstringData:\n  code: |\n    quiet\n  second: "quiet"\n';
+    expect(sanitize(block).text).toBe(
+      `kind: Secret\nstringData:\n  code: ${mask}\n  second: "${mask}"\n`
+    );
   });
 });
