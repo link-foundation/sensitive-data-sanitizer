@@ -13,7 +13,7 @@ import {
   resolveBinShim,
   smokeTestPackage,
 } from '../scripts/smoke-test-package.mjs';
-import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 
 describe('smoke-test-package.mjs', () => {
@@ -171,7 +171,7 @@ describe('smoke-test-package entry point checks', () => {
     expect(sleeps).toEqual([2]);
   });
 
-  it('uses the consumer lock before checking an installed artifact', async () => {
+  it('audits the fresh consumer without overrides before reinstalling from its lock', async () => {
     const calls = [];
     const workspace = mkdtempSync(join(tmpdir(), 'locked-consumer-'));
     await smokeTestPackage({
@@ -190,13 +190,20 @@ describe('smoke-test-package entry point checks', () => {
           const path = join(cwd, 'node_modules', 'pkg');
           mkdirSync(path, { recursive: true });
           writeFileSync(join(path, 'package.json'), '{}');
+        } else if (args[0] === 'audit') {
+          expect(args).toEqual(['audit', '--omit=dev', '--audit-level=low']);
         } else {
           expect(args).toContain('--package-lock');
+          const consumer = JSON.parse(
+            readFileSync(join(cwd, 'package.json'), 'utf8')
+          );
+          expect(consumer.overrides).toBeUndefined();
         }
       },
     });
     expect(calls).toEqual([
       ['npm', 'install'],
+      ['npm', 'audit'],
       ['npm', 'ci'],
     ]);
   });
