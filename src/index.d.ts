@@ -114,7 +114,7 @@ export interface SanitizerOptions {
   structured?: 'json' | 'jsonl';
   /** Property names whose metadata heuristics may be suppressed. */
   structuralFields?: string[];
-  /** Normalized property names or dotted paths with *; entire JSON/JSONL values redact. */
+  /** Normalized property names or dotted paths with * (one segment) and ** (zero or more); entire JSON/JSONL values redact. */
   sensitiveFields?: string[];
   /** Match sensitiveFields/allowedFields with exact case and punctuation. */
   exactFields?: boolean;

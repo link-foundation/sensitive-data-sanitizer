@@ -1,3 +1,4 @@
+import { detectPersonalGrammar } from './context-grammar.js';
 // Registers the personal-data detectors and fake generators. The main entry
 // imports this module for its side effect; the `./credentials` entry does not,
 // which keeps faker, libphonenumber and these detectors out of its start-up.
@@ -47,6 +48,7 @@ function detectPersonalData(text, emit, options) {
   detectCatalog(text, emit);
   detectIdentity(text, emit);
   detectNational(text, emit);
+  detectPersonalGrammar(numeric, emit);
   detectPersonalContext(numeric, emit);
   detectPersonalEvidence(text, emit);
   detectStrict(text, emit, options, numeric);

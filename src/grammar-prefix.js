@@ -21,7 +21,7 @@ export function compilePrefixes(grammar) {
             ? start + expression.value.length
             : -1;
       case 'charClass':
-        return characterTerminal(expression.value);
+        return characterTerminal(alphabetOf(expression));
       case 'seq': {
         const parts = expression.items.map(compile);
         return (text, start) => {
@@ -54,7 +54,7 @@ export function compilePrefixes(grammar) {
       case 'repeat1': {
         const required = expression.kind === 'repeat1';
         if (expression.item.kind === 'charClass') {
-          return characterRun(expression.item.value, required);
+          return characterRun(alphabetOf(expression.item), required);
         }
         const match = compile(expression.item);
         return (text, start) => {
@@ -72,6 +72,10 @@ export function compilePrefixes(grammar) {
         );
     }
   }
+}
+
+function alphabetOf({ value, negated }) {
+  return negated ? `^${value}` : value;
 }
 
 function characterTerminal(alphabet) {

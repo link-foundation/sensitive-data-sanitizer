@@ -1,0 +1,304 @@
+import { Buffer } from 'node:buffer';
+import { describe, expect, it } from 'test-anywhere';
+import {
+  sanitize,
+  inspect,
+  createSanitizer,
+  createStreamingRestorer,
+  createRestoreMap,
+} from '../src/index.js';
+import { decodeTextInput, encodeTextOutput } from '../src/files.js';
+
+// Synthetic analogues. Each row names the upstream report and preserves
+// surrounding text unless the report only constrains a sensitive span.
+const mask = '[REDACTED]';
+const secret = 'GlassRiver' + '123x';
+const key = `AKIA${'X2Q4'.repeat(4)}`;
+const gcp = `AIza${'F9aX2'.repeat(7)}`;
+const azure = Buffer.from(
+  'synthetic storage bucket material '.repeat(2)
+).toString('base64');
+const encode = (s) => Buffer.from(s).toString('base64url');
+const jwt = [
+  encode('{"alg":"RS256"}'),
+  encode('{"as":"ims-na1","exp":0}'),
+  encode('example-only'),
+].join('.');
+const mail = 'alice.jones@corp.example';
+const tab =
+  '{"availableTabs":[{"tabId":123456789,"title":"New Tab"}],"tabGroupId":2025550148}';
+const cases = [
+  [
+    'Presidio 1063',
+    'BIOMARKERS IN CANCER: AN INTRODUCTORY GUIDE FOR ADVOCATES\nINTERVENTION D3 H1 A1 B43',
+    [],
+  ],
+  ['DataFog 158', tab, [], { structured: 'json' }],
+  [
+    'Phileas 76',
+    'Filed in the District Court of Baltimore City on Monday. Appeal to the Supreme Court of West Virginia. Filed in the Wisconsin Supreme Court. United States District Court for the Eastern District of Wisconsin. Superior Court of California, County of Los Angeles. Before the Supreme Court of the United States.',
+    [],
+  ],
+  ['Gitleaks 1052', 'PublicKeyToken=a88a5c672034fd89', []],
+  ['Gitleaks 1833', `password='${secret}%'`, [`${secret}%`]],
+  [
+    'Gitleaks 539 / git-secrets 194',
+    `AccountKey=${azure}; key=${gcp}`,
+    [azure, gcp],
+  ],
+  ['TruffleHog 4908', `token ${jwt} end`, [jwt]],
+  ['Titus 430', key, [key]],
+  [
+    'Titus 403',
+    `process.env.AWS_SECRET_ACCESS_KEY || '${secret.repeat(3).slice(0, 40)}'`,
+    [secret.repeat(3).slice(0, 40)],
+  ],
+  [
+    'Titus 403 Python',
+    `os.environ.get('AWS_SECRET_ACCESS_KEY', '${secret.repeat(3).slice(0, 40)}')`,
+    [secret.repeat(3).slice(0, 40)],
+  ],
+  [
+    'privacy-filter 11 birth label',
+    '生年月日：1989年4月23日',
+    ['1989年4月23日'],
+  ],
+  [
+    'privacy-filter 11 birthday',
+    '私の誕生日は1989年4月23日です。',
+    ['1989年4月23日'],
+  ],
+  ['scrubadub 7', 'cheers,Evan', ['Evan']],
+  [
+    'ripsecrets 38',
+    `key "transfer" { algorithm hmac-sha256; secret "${secret}"; };`,
+    [secret],
+  ],
+  [
+    'ripsecrets 118',
+    'PGSQLPassword rootpw\nLDAPBindPW r00tPaSsw0rD\nMYSQLPassword rootpw',
+    ['rootpw', 'r00tPaSsw0rD'],
+  ],
+  ['whispers 108', 'password: $ecret', ['$ecret']],
+  [
+    'Veil 7',
+    `Please email ${mail} about it`,
+    [mail],
+    { knownPersonal: [{ value: 'alice', type: 'PERSON' }] },
+  ],
+  [
+    'OpenTelemetry 54696',
+    `https://api.example.org/path?password=${secret}&count=3`,
+    [secret],
+  ],
+  ...[
+    'prod-01.west.logic.azure.com:443',
+    'env.01.environment.api.powerplatform.com/powerautomate/automations/direct/cu/1',
+  ].map((host, i) => [
+    `Betterleaks 290 variant ${i}`,
+    `https://${host}/workflows/${'a'.repeat(32)}/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=${secret}`,
+    [secret],
+  ]),
+  ...[
+    'NIF 123456789',
+    'Cartão de Cidadão 00000000 0 ZZ 4',
+    'INPS 1234567890',
+    'INPS 12345678AB',
+    'INAIL 12345678',
+    'C.I. n. AB1234567',
+    'Tessera Sanitaria 80380000123456789012',
+  ].map((s, i) => [
+    `Presidio ${i < 2 ? 2392 : 2616} variant ${i}`,
+    s,
+    [s.slice(s.search(/(?:\d|AB)/u))],
+  ]),
+];
+describe('ranked open text reports', () => {
+  for (const [id, input, values, options] of cases) {
+    it(id, () => {
+      const expected = values.reduce(
+        (s, value) => s.replaceAll(value, mask),
+        input
+      );
+      expect(sanitize(input, options).text).toBe(expected);
+    });
+  }
+  it('privacy-filter 11 and 13 preserve protection across name contexts', () => {
+    for (const s of ['Alice', 'Alice Trump']) {
+      expect(
+        sanitize(`${s} password is ${secret}`).text.endsWith(
+          `password is ${mask}`
+        )
+      ).toBe(true);
+    }
+    const birth = sanitize('山田太郎は1990年1月2日生まれです。').text;
+    expect(birth).toBe(`${mask}は${mask}生まれです。`);
+    expect(
+      sanitize('Alice was born on 1990-01-02.').text.includes('1990-01-02')
+    ).toBe(false);
+  });
+  it('Veil 4 protects PEM bodies at line, quote and whitespace boundaries', () => {
+    const body = Buffer.from(secret.repeat(6)).toString('base64');
+    for (const prefix of ['', 'tool\n', ' ', '"']) {
+      const label = 'PRIVATE' + ' KEY';
+      const input = `${prefix}-----BEGIN ${label}-----\n${body}\n-----END ${label}-----`;
+      expect(sanitize(input).text.includes(body)).toBe(false);
+    }
+  });
+  it('Secretlint 19 and OpenTelemetry 53778 scan byte values', () => {
+    const payload = Buffer.from(`password=${secret}`).toString('base64');
+    const input = JSON.stringify({
+      bytesValue: payload,
+      body: { bytesValue: payload },
+    });
+    expect(sanitize(input, { structured: 'json' }).text).toBe(
+      input.replaceAll(payload, mask)
+    );
+  });
+  it('Betterleaks 221 retains both UTF-16 byte orders', () => {
+    for (const endian of ['utf-16le', 'utf-16be']) {
+      const bytes = encodeTextOutput(`\uFEFF${key}`, endian);
+      const { text, encoding } = decodeTextInput(bytes);
+      expect(encoding).toBe(endian);
+      expect(encodeTextOutput(sanitize(text).text, encoding)).toEqual(
+        encodeTextOutput(`\uFEFF${mask}`, endian)
+      );
+    }
+  });
+  it('detect-secrets 896 reports the actual YAML block line', () => {
+    const input = `${'\n'.repeat(36)}inlineScript: |\n  echo ok\n  password=${secret}`;
+    expect(
+      inspect(input).find((f) => f.start === input.indexOf(secret))?.line
+    ).toBe(39);
+  });
+  it('detect-secrets 458 scans each YAML value independently', () => {
+    const guid = ['9ab36539', 'beec', '493d', '8fac', 'ac00833cbc5a'].join('-');
+    const fields = {
+      PASSWORD: secret,
+      OPSGENIE_API_KEY: guid,
+      OPSGENIE_API_KEY_URL: `https://api.example.org/path?apiKey=${guid}`,
+      SLACK_WEBHOOK: [
+        'https://hooks.slack.com',
+        'services',
+        'T00000000',
+        'B00000000',
+        secret.repeat(2),
+      ].join('/'),
+      SLACK_API_KEY: `xoxb-${secret.repeat(3)}`,
+      OKTA_CLIENT_ID: secret.repeat(2),
+      ANODOT_TOKEN: secret.repeat(2),
+      GITHUB_TOKEN: secret.repeat(3),
+    };
+    for (const [label, value] of Object.entries(fields)) {
+      const output = sanitize(`env:\n  ${label}: ${value}`).text;
+      expect([secret, guid].some((v) => output.includes(v))).toBe(false);
+    }
+  });
+  it('redact-pii 34 replaces even private IPs with the requested marker', async () => {
+    const engine = createSanitizer({
+      secretlint: false,
+      publicKnowledge: false,
+      transformation: () => '{{IP_ADDRESS}}',
+    });
+    expect((await engine.sanitize('192.168.0.1')).text).toBe('{{IP_ADDRESS}}');
+  });
+  it('PasteGuard 283 keeps each streamed JSON fragment well formed', () => {
+    const cursor = createStreamingRestorer(createRestoreMap()).open();
+    const parts = [
+      cursor.write('asap 🚀\uD83D'),
+      cursor.write('\uDE80"}'),
+      cursor.finish(),
+    ];
+    expect(
+      parts.every((s) =>
+        Array.from(s).every(
+          (c) =>
+            c.length > 1 || c.charCodeAt(0) < 0xd800 || c.charCodeAt(0) > 0xdfff
+        )
+      )
+    ).toBe(true);
+    expect(parts.join('')).toBe('asap 🚀🚀"}');
+  });
+});
+
+describe('recursive path reports', () => {
+  const check = (input, paths, expected) => {
+    const options = { structured: 'json', sensitiveFields: paths };
+    expect(JSON.parse(sanitize(JSON.stringify(input), options).text)).toEqual(
+      expected
+    );
+  };
+  it('fast-redact 5, 65 and 27 include root and nested arrays', () => {
+    const record = (value) => ({
+      authorization: value,
+      x: { firstName: value },
+      y: { a: { firstName: value } },
+      z: { c: { h: { firstName: value } } },
+      creditcards: [{ tokens: [{ tokenValue: value, lastFour: 'tail' }] }],
+    });
+    check(
+      record('quiet'),
+      ['**.authorization', '**.firstName', 'creditcards.*.tokens.*.tokenValue'],
+      record(mask)
+    );
+  });
+  it('pino 25 covers every samples array, leaving unrelated IDs alone', () => {
+    const sample = (runId) => ({ samples: [{ runId, a: '123' }] });
+    const doc = (id) => ({
+      ...sample(id),
+      a: { b: { c: sample(id) }, array: [sample(id)] },
+      rows: [sample(id)],
+      runId: 2,
+    });
+    check(doc(2), ['**.samples.*.runId'], doc(mask));
+  });
+  it('OpenTelemetry 53356 and 55128 reach span links, maps and slices', () => {
+    const span = (v) => ({
+      links: [{ attributes: { private: v, items: [{ private: v }] } }],
+      private: 'public',
+    });
+    check(span('quiet'), ['links.**.private'], span(mask));
+  });
+});
+
+describe('context and path boundaries', () => {
+  it('retains explicit secrets, uppercase substitutions and real names', () => {
+    const token = 'a88a5c672034fd89';
+    expect(
+      sanitize(`PublicKeyToken=${token}`, { knownSecrets: [token] }).text
+    ).toBe(`PublicKeyToken=${mask}`);
+    expect(sanitize('password: $PASSWORD').text).toBe('password: $PASSWORD');
+    expect(
+      sanitize('John Smith appeared in the Wisconsin Supreme Court.').text
+    ).toBe(`${mask} appeared in the Wisconsin Supreme Court.`);
+  });
+  it('identifies AWS fallback credentials by provider', () => {
+    const value = secret.repeat(3).slice(0, 40);
+    expect(
+      inspect(`process.env.AWS_SECRET_ACCESS_KEY ?? "${value}"`).some(
+        (f) => f.rule === 'aws'
+      )
+    ).toBe(true);
+  });
+  it('keeps exact paths in JSONL and does not widen allow lists', () => {
+    const row = JSON.stringify({
+      a: { b: [{ TagItem: 'safe', tagItem: 'quiet', mail }] },
+      other: { tagItem: 'safe' },
+    });
+    const input = [row, row].join('\n');
+    const options = {
+      structured: 'jsonl',
+      sensitiveFields: ['**.a.**.tagItem'],
+      exactFields: true,
+    };
+    expect(sanitize(input, options).text).toBe(
+      input.replaceAll('quiet', mask).replaceAll(mail, mask)
+    );
+    expect(
+      sanitize('{"wrapper":{"mail":"quiet"}}', {
+        structured: 'json',
+        allowedFields: ['**.mail'],
+      }).text.includes('quiet')
+    ).toBe(false);
+  });
+});

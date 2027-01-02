@@ -612,6 +612,7 @@ export const builtInRules = Object.freeze([
   'vocabulary-role',
   'webhook',
   'wordpress',
+  'yaml-password',
   'yandex',
 ]);
 export const credentialRules = new Set([
@@ -1094,5 +1095,6 @@ export const credentialRules = new Set([
   'vercel',
   'webhook',
   'wordpress',
+  'yaml-password',
   'yandex',
 ]);

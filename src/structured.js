@@ -3,7 +3,12 @@ import { failure } from './detection.js';
 import { documentFieldType } from './document-fields.js';
 import { hasPlaceholders } from './placeholders.js';
 import { redactionMarker } from './transforms.js';
-import { scanField, fieldMatches, builtInEnabled } from './policy.js';
+import {
+  scanField,
+  fieldMatches,
+  sensitiveFieldMatches,
+  builtInEnabled,
+} from './policy.js';
 import { vocabularyField } from './vocabulary.js';
 
 // Session metadata is opt-in at the CLI; library callers choose their own
@@ -490,7 +495,7 @@ export function declaredFieldFindings(text, options) {
   return findings;
 }
 function declaredValueFinding(text, token, options) {
-  const declared = fieldMatches(
+  const declared = sensitiveFieldMatches(
     options.sensitiveFields,
     token.property,
     [...token.path.slice(0, -1), token.property],

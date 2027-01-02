@@ -620,4 +620,5 @@ Regenerate with `node experiments/issue-118/generate-rule-catalog.mjs`.
 - `vocabulary-role`
 - `webhook`
 - `wordpress`
+- `yaml-password`
 - `yandex`

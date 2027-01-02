@@ -58,7 +58,11 @@ function templatedValue(value) {
 // Detectors stop at whitespace or brackets, so `<API token>` or `[PASSWORD]`
 // can arrive truncated; complete them from the following text first.
 export function templatedCredential(text, finding) {
-  if (finding.category !== 'credential' || finding.rule === 'known-secret') {
+  if (
+    finding.category !== 'credential' ||
+    finding.rule === 'known-secret' ||
+    finding.rule === 'yaml-password'
+  ) {
     return false;
   }
   let value = text.slice(finding.start, finding.end);
