@@ -9,7 +9,7 @@
     "npm:@secretlint/profiler@15.3.0": "15.3.0",
     "npm:browser-commander@0.37.2": "0.37.2_playwright@1.66.1",
     "npm:cmd-shim@^9.0.2": "9.0.2",
-    "npm:command-stream@4.0.2": "4.0.2",
+    "npm:command-stream@4.1.2": "4.1.2",
     "npm:eslint-config-prettier@^10.2.0": "10.2.0_eslint@10.17.0",
     "npm:eslint-plugin-prettier@^5.5.7": "5.5.7_eslint@10.17.0_eslint-config-prettier@10.2.0_prettier@3.10.3",
     "npm:eslint@^10.17.0": "10.17.0",
@@ -677,13 +677,13 @@
       ],
       "bin": true
     },
-    "command-stream@4.0.2": {
-      "integrity": "sha512-HyRnS2q0tQuT6JJDkrmWjtv7qhmxsilcFOLHBFPJB4MWYq8tConh/HVdv3MsY4f+W6v264NCkzUhLXGmWV6KdQ==",
+    "command-stream@4.1.2": {
+      "integrity": "sha512-wzdDO6nOy8pnXAZQjivL6CEHsrVz3GhX180fDKqwfbcBrqLYcKCPhgkv+wvR6aSB+x0vl3yxVeREj0goJq7g1w==",
       "dependencies": [
         "acorn",
         "cross-spawn@8.0.0",
         "execa",
-        "meta-language@0.46.0"
+        "meta-language@3.5.1"
       ],
       "optionalDependencies": [
         "node-pty"
@@ -1578,7 +1578,7 @@
         "npm:@secretlint/profiler@15.3.0",
         "npm:browser-commander@0.37.2",
         "npm:cmd-shim@^9.0.2",
-        "npm:command-stream@4.0.2",
+        "npm:command-stream@4.1.2",
         "npm:eslint-config-prettier@^10.2.0",
         "npm:eslint-plugin-prettier@^5.5.7",
         "npm:eslint@^10.17.0",

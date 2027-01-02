@@ -474,6 +474,13 @@ export async function smokeTestPackage({
       stdout,
     });
 
+    // Only the consumer's overrides apply, so auditing the repository lock
+    // can miss advisories in the dependency tree that users actually install.
+    runCommandFn('npm', ['audit', '--omit=dev', '--audit-level=low'], {
+      cwd: workspace,
+      stdio: 'inherit',
+    });
+
     runCommandFn(
       'npm',
       ['ci', '--engine-strict', '--ignore-scripts', '--no-audit', '--no-fund'],

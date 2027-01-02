@@ -161,7 +161,7 @@
     "@faker-js/faker": "^10.6.0",
     "@secretlint/core": "15.3.0",
     "@secretlint/profiler": "15.3.0",
-    "command-stream": "4.0.2",
+    "command-stream": "4.1.2",
     "libphonenumber-js": "1.13.19",
     "links-notation": "0.34.0",
     "lino-arguments": "0.4.1",
