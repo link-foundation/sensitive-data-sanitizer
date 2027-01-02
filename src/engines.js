@@ -127,7 +127,7 @@ async function engineFindings(engine, projection, options, emit) {
   if (options.decode === false) {
     return;
   }
-  for (const run of decodedRuns(projection.text)) {
+  for (const run of decodedRuns(projection.text, options.debug)) {
     if (run.limited) {
       continue;
     }

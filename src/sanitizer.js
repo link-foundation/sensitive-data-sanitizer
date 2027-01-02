@@ -160,7 +160,7 @@ function encodedDetect(text, options, emit) {
   if (options.decode === false) {
     return;
   }
-  for (const run of decodedRuns(text)) {
+  for (const run of decodedRuns(text, options.debug)) {
     if (run.limited) {
       emit({
         start: run.start,

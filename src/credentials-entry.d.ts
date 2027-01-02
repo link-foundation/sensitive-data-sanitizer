@@ -5,6 +5,7 @@
  */
 export type * from './index.js';
 export {
+  createGrammarDetector,
   inspect,
   sanitize,
   redact,

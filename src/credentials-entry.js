@@ -62,3 +62,5 @@ export function createSyncSanitizer(options) {
 }
 
 export { decodeUtf8Log } from './log-bytes.js';
+
+export { createGrammarDetector } from './grammar-detector.js';
