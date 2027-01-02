@@ -33,6 +33,7 @@ describe('grammar migration guard', () => {
       for (const [input, id] of cases) {
         expect(await lint(input)).toEqual([id]);
       }
+      expect(await lint("match('terminal', text, start);")).toEqual([]);
       expect(await lint("grammar.terminal('unit',charClass('a-z'));")).toEqual(
         []
       );

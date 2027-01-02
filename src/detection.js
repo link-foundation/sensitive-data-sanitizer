@@ -1,4 +1,8 @@
-import { detectConfig, publicKeyMetadata } from './context-grammar.js';
+import {
+  detectConfig,
+  publicKeyMetadata,
+  resourceReference,
+} from './context-grammar.js';
 import {
   cardNetwork,
   cardEvidence,
@@ -319,7 +323,11 @@ export function nativeDetect(text, options, emit) {
   const found = [];
   detectNative(text, options, (finding) => found.push(finding));
   for (const finding of refineCredentialSpans(text, found)) {
-    if (builtInEnabled(finding, options) && !publicKeyMetadata(text, finding)) {
+    if (
+      builtInEnabled(finding, options) &&
+      !publicKeyMetadata(text, finding) &&
+      !resourceReference(text, finding)
+    ) {
       emit(finding);
     }
   }

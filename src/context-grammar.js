@@ -23,6 +23,7 @@ const japaneseDate = seq(
 const word = charClass('A-Za-z0-9_');
 const compiler = new GrammarBuilder('word')
   .terminal('word', word)
+  .terminal('resourceName', repeat1(charClass('a-z0-9.-')))
   .terminal('separator', separator)
   .terminal('space', repeat1(space))
   .terminal('quoted', seq(repeat1(space), literal('"')))
@@ -311,5 +312,29 @@ export function publicKeyMetadata(text, { start, end, rule }) {
       '0123456789abcdefABCDEF'.includes(c)
     ) &&
     (end === text.length || ', \t\r\n'.includes(text[end]))
+  );
+}
+
+// Ignore only generic guesses on complete Kubernetes resource references.
+// Direct Secret map findings, provider tokens and known values remain active.
+export function resourceReference(text, { start, end, rule }) {
+  if (rule !== 'context' || end - start > 253) {
+    return false;
+  }
+  const before = text.slice(Math.max(0, start - 80), start);
+  const field = before.slice(before.lastIndexOf('\n') + 1).trim();
+  if (
+    !['existingSecret:', 'nginx.ingress.kubernetes.io/auth-secret:'].includes(
+      field
+    ) ||
+    (start > 80 && !before.includes('\n'))
+  ) {
+    return false;
+  }
+  return (
+    match('resourceName', text, start) === end &&
+    !'.-'.includes(text[start]) &&
+    !'.-'.includes(text[end - 1]) &&
+    !text[end]?.trim()
   );
 }

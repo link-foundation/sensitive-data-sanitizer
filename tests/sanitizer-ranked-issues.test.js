@@ -438,3 +438,143 @@ describe('identifier and envelope controls', () => {
     );
   });
 });
+
+describe('serialization and metadata reports', () => {
+  const payload = (input, sensitiveFields) =>
+    sanitizePayload(input, {
+      sanitizerOptions: {
+        structured: 'json',
+        secretlint: false,
+        publicKnowledge: false,
+        sensitiveFields,
+      },
+    });
+  it('fast-redact 52 keeps distinct source values in nested arrays', async () => {
+    const doc = (...values) => ({ a: [{ b: values.map((c) => ({ c })) }] });
+    const input = doc(1, 2, 3);
+    expect(await payload(input, ['a.*.b.*.c'])).toEqual(doc(mask, mask, mask));
+    expect(input).toEqual(doc(1, 2, 3));
+  });
+  it('pino 24 and 33 serialize getter-only and symbol-backed responses without writes', async () => {
+    const state = Symbol('internal');
+    class Response {
+      constructor() {
+        this[state] = { authorization: secret };
+      }
+      get headers() {
+        return this[state];
+      }
+    }
+    const response = new Response();
+    Object.defineProperty(response, 'data', {
+      get: () => 'quiet',
+      enumerable: true,
+    });
+    const input = { message: 'failed', response };
+    expect(
+      await payload(input, ['*.headers.authorization', 'response.data'])
+    ).toEqual({
+      message: 'failed',
+      response: { data: mask },
+    });
+    expect(response.data).toBe('quiet');
+    expect(response.headers.authorization).toBe(secret);
+  });
+  it('detect-secrets 595 keeps Kubernetes references and masks Secret values', () => {
+    const yaml = (v) =>
+      [
+        'kind: Ingress',
+        'metadata:',
+        '  annotations:',
+        '    nginx.ingress.kubernetes.io/auth-secret: basic-auth',
+        'spec:',
+        '  tls:',
+        '    - secretName: ingress-tls',
+        '---',
+        'existingSecret: test-certificate',
+        '---',
+        'kind: Secret',
+        'stringData:',
+        `  existingSecret: ${v}`,
+      ].join('\n');
+    expect(sanitize(yaml('quiet')).text).toBe(yaml(mask));
+    expect(sanitize(`existingSecret: ${key}`).text).toBe(
+      `existingSecret: ${mask}`
+    );
+  });
+  it('detect-secrets 384 keeps notebook image attachments while scanning adjacent fields', () => {
+    const png =
+      'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=';
+    const notebook = (v) =>
+      JSON.stringify({
+        attachments: { 'image.png': { 'image/png': png } },
+        cell_type: 'markdown',
+        source: [
+          '![image.png](attachment:image.png)',
+          `data:image/png;base64,${png}`,
+        ],
+        password: v,
+      });
+    expect(sanitize(notebook(secret), { structured: 'json' }).text).toBe(
+      notebook(mask)
+    );
+  });
+  it('detect-secrets 868 handles notebook padding through 1,000 spaces', () => {
+    const row = (v) =>
+      `${Array.from(
+        { length: 10 },
+        (_, i) => `${' '.repeat(100 * (i + 1))}"value",`
+      ).join('\n')}\npassword=${v}`;
+    expect(sanitize(row(secret)).text).toBe(row(mask));
+  });
+});
+
+describe('redact-pii report controls', () => {
+  it('36 covers complete surnames with unusual capitalization', () => {
+    for (const name of [
+      'Herbert Hoover',
+      'Herbert Williams',
+      'Tim TImmons',
+      'Jim Timmons',
+      'John Smith',
+      'Jane Smith',
+    ]) {
+      expect(sanitize(name).text).toBe(mask);
+    }
+  });
+  it('39 and 71 retain decimal fractions and UUIDs', () => {
+    const text =
+      'RE-HRN-BTW-13,male,age41_59,eldery_male,14,no,0.250750683890174\nID: 12345678-1234-4123-8456-123456789012';
+    expect(sanitize(text).text).toBe(text);
+  });
+  it('40 separates phone ranges from sanitized text', () => {
+    const input = 'Call +1 202 555 0148';
+    expect(
+      inspect(input).map(({ start, end }) => input.slice(start, end))
+    ).toEqual(['+1 202 555 0148']);
+    expect(sanitize(input).text).toBe(`Call ${mask}`);
+  });
+  it('44 masks street, unit, declared locality and ZIP code', () => {
+    const input = 'I live at 123 Park Ave Apt 123 New York City, NY 10002';
+    const knownPersonal = [{ type: 'LOCATION', value: 'New York City, NY' }];
+    expect(sanitize(input, { knownPersonal }).text).toBe(
+      `I live at ${[mask, mask, mask].join(' ')}`
+    );
+  });
+  it('70 applies the requested name replacement', async () => {
+    const engine = createSanitizer({
+      secretlint: false,
+      publicKnowledge: false,
+      transformations: { PERSON: () => 'ANONYMOUS_PERSON' },
+    });
+    expect((await engine.sanitize('Dear David Johnson')).text).toBe(
+      'Dear ANONYMOUS_PERSON'
+    );
+  });
+  it('72 keeps surrounding quotes when removing a URL', () => {
+    const input = '{"url":"https://corp.example/private"}';
+    expect(
+      sanitize(input, { structured: 'json', sensitiveFields: ['url'] }).text
+    ).toBe('{"url":"[REDACTED]"}');
+  });
+});

@@ -70,6 +70,7 @@ export function grammarPolicy(inventory = baseline, record) {
           check(node, 'regex');
         }
         if (
+          node.callee.type === 'MemberExpression' &&
           ['search', 'match', 'matchAll'].includes(name) &&
           literal(node.arguments[0])
         ) {
