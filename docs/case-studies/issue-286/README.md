@@ -29,18 +29,19 @@
    findings at intake.
 5. We searched GitHub issues, retrieved examples and replies, inspected the
    attachments, ran a synthetic replay and compared the same tests on both
-   revisions. The 54 tests include controls, subcases and multi-report
-   regressions. The starting source failed 29. Five extra failures became
+   revisions. The 65 tests include controls, subcases and multi-report
+   regressions. The starting source failed 31. Five extra failures became
    apparent after checking token format updates, SDK keys, assembly
-   references, Kubernetes maps and shell fallbacks. The final comparison
-   passed all 54. The initial implementation push at 02:21 included both
-   the fixes and their tests.
+   references, Kubernetes maps and shell fallbacks. The initial implementation
+   push at 02:21 covered 44 reports. A second review of ranked cases added
+   13 reports. Two more tests exposed missing given names and Kubernetes
+   reference false positives. The final comparison passed all 65.
 
 ## Requirements and evidence
 
 | Request                                                                               | Decision and verification                                                                                                                                                                                                                                                                                            |
 | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Expand the competition and cover highly rated open cases in tests and docs            | Survey 40 repositories. Map 44 reproducible reports across 20 projects to [the comparison suite](../../../tests/sanitizer-ranked-issues.test.js). Archive both runs.                                                                                                                                                 |
+| Expand the competition and cover highly rated open cases in tests and docs            | Survey 40 repositories. Map 57 reproducible reports across 20 projects to [the comparison suite](../../../tests/sanitizer-ranked-issues.test.js). Archive both runs.                                                                                                                                                 |
 | Parse arbitrary mixed log text with current meta-language                             | Pin 3.5.1, execute native recursive searches with captures, and scan built-in host transitions even in incomplete logs. [Mixed tests](../../../tests/sanitizer-mixed-grammar.test.js) exercise arbitrary prefixes, UTF-16 positions, escaped syntax and both engines.                                                |
 | Use meta-ontology to infer the meaning of parsed text                                 | Consume the 0.22.0 catalog and kernel as a locked build dependency. Derive the shipped hierarchy, traverse parents with cycle detection and verify the exported relationships and grammar network with the kernel.                                                                                                   |
 | Adopt readable Links Notation                                                         | Use the [translator's parsed rules](https://github.com/link-foundation/universal-translator/blob/e948e157e9113407e99c2aa8aca24317e142b77c/docs/api.md#rules-on-meta-nodes) as the model for grouped productions. Parse the policy with links-notation. Preserve the flat exported links for kernel interoperability. |
@@ -78,6 +79,12 @@ card version. We checked the arithmetic against
 [python-stdnum](https://github.com/arthurdejong/python-stdnum/blob/master/stdnum/pt/cc.py).
 The weaker Italian shapes require labels.
 
+The repeated name examples in redact-pii 36 exposed gaps in the English
+given-name gazetteer. The existing surname production already supports
+mixed capitalization. The vocabulary now lives in a data file. Additional
+controls check a precise caller-supplied replacement, separate phone spans,
+and a declared locality alongside the built-in street and ZIP recognizers.
+
 **Object traversal.** Matching a fixed number of path segments misses fields
 behind additional objects or arrays. A greedy globstar can retry at the last
 wildcard without recursively enumerating every possible partition. Restrict
@@ -86,7 +93,11 @@ payloads retain their original input object. Kubernetes also needs document
 scope. The existing YAML dependency supplies source ranges without expanding
 aliases. Structured JSON and JSONL retain the Secret kind on each applicable
 leaf before batching, so a ConfigMap in the next record cannot inherit it.
-A reviewed sealed value uses an exact exemption. Blanket exemption by field
+The generic credential detector also treated Helm's `existingSecret` and
+an Ingress authentication annotation as actual secrets. Only bare resource
+names in these specific YAML fields bypass that guess. Independent Secret
+map and typed credential findings still apply. A reviewed sealed value uses
+an exact exemption. Blanket exemption by field
 name would expose plaintext.
 
 **Mixed languages.** A join divides a value across source spans. Independent

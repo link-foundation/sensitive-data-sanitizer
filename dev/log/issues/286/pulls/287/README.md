@@ -22,13 +22,16 @@ and [comparison](../../../../../docs/comparison/ranked-open-issues.md).
   no returned issues for that query. Empty results do not imply perfect
   coverage. Successful queries replace invalid or redirected repository
   names, including Presidio's transfer to data-privacy-stack.
-- `research/reports.json` lists the 44 selected sources, reaction breakdowns
+- `research/reports.json` lists the 57 selected sources, reaction breakdowns
   and numbers of replies. Use `gh issue view URL --comments` to revisit
   them. Reproductions use synthetic inputs in the regression suite. Raw
   screenshots and posted secrets are kept out of the public repository.
   Privacy Filter 13's five charts are transcribed as surname controls.
   Presidio 1262's two screenshots show a left offset of 12 and an omitted
-  name. The source text places the first name at offset 13.
+  name. The source text places the first name at offset 13. The notebook
+  screenshot from detect-secrets
+  384 shows a PNG attachment in a Markdown cell. Its synthetic equivalent
+  uses a one-pixel PNG alongside a password field.
 - `research/meta-*.json` and `research/universal-translator.json` identify
   the upstream snapshots. `language-probe.txt` and `regions.txt` show the
   startup and embedding probes. The three report links point to full
@@ -63,8 +66,8 @@ bun test tests/sanitizer-ranked-issues.test.js tests/sanitizer-mixed-grammar.tes
 deno test --frozen -A tests/sanitizer-mixed-grammar.test.js tests/sanitizer-ranked-issues.test.js
 ```
 
-`verified.log.txt` contains the 91 focused Node results. Bun 1.5.0 ran 63.
-Deno 2.9.8 ran 61, first without type checking and then with checks
+`verified.log.txt` contains the 102 focused Node results. Bun 1.5.0 ran 74.
+Deno 2.9.8 ran 72, first without type checking and then with checks
 after providing temporary Node 22 types for manual node_modules resolution.
 The regular Deno command above uses the repository's automatic resolution.
 

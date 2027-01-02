@@ -24,9 +24,9 @@ rebuilt at run time, so the repository never contains a literal token.
 
 ## Ranked open reports
 
-A [separate paired comparison](ranked-open-issues.md) covers 44 open reports
-from 20 projects. The original source passed 25 of 54 tests. The issue 286
-implementation passed all 54, including false-positive controls. The tables
+A [separate paired comparison](ranked-open-issues.md) covers 57 open reports
+from 20 projects. The original source passed 34 of 65 tests. The issue 286
+implementation passed all 65, including false-positive controls. The tables
 below describe the earlier fixture corpus.
 
 ## Totals
