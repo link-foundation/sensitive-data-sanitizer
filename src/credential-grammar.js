@@ -1,4 +1,4 @@
-import { GrammarBuilder } from 'meta-language';
+import { GrammarBuilder } from './meta-language.js';
 
 const { literal, charClass, seq, choice, repeat0, repeat1, optional } =
   GrammarBuilder;

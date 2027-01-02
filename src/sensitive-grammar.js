@@ -1,4 +1,4 @@
-import { GrammarBuilder } from 'meta-language';
+import { GrammarBuilder } from './meta-language.js';
 import { compilePrefixes } from './grammar-prefix.js';
 import { characters, providerCredentials } from './credential-grammar.js';
 

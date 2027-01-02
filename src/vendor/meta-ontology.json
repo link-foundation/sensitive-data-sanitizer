@@ -1,0 +1,10 @@
+[
+  ["mailbox", "contact_channel"],
+  ["email_address", "contact_channel"],
+  ["telephone_number", "contact_channel"],
+  ["bearer_token", "authentication_credential"],
+  ["provider_token", "authentication_credential"],
+  ["authentication_private_key", "private_key"],
+  ["authentication_private_key", "authentication_credential"],
+  ["sensitive_personal_information", "personal_information"]
+]

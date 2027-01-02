@@ -21,7 +21,7 @@
     "npm:lino-i18n@0.6.1": "0.6.1_eslint@10.17.0",
     "npm:lino-objects-codec@1.3.2": "1.3.2",
     "npm:lint-staged@^17.7.1": "17.7.1",
-    "npm:meta-language@0.46.0": "0.46.0",
+    "npm:meta-language@3.5.1": "3.5.1",
     "npm:mrz@^5.0.2": "5.0.2",
     "npm:playwright@1.66.1": "1.66.1",
     "npm:prettier@^3.10.3": "3.10.3",
@@ -667,7 +667,7 @@
         "cross-spawn@7.1.2",
         "execa",
         "gifenc",
-        "meta-language"
+        "meta-language@0.46.0"
       ],
       "optionalDependencies": [
         "node-pty"
@@ -683,7 +683,7 @@
         "acorn",
         "cross-spawn@8.0.0",
         "execa",
-        "meta-language"
+        "meta-language@0.46.0"
       ],
       "optionalDependencies": [
         "node-pty"
@@ -1123,6 +1123,10 @@
     "links-notation@0.34.0": {
       "integrity": "sha512-VZ8Cm5vbvPzK0VhWzMs/V8TvDoQDzKZhDOaw8K0pPVaD0NueZeb2huUdQrgDkaNBQRkFUlus8ccNHWx21JP3JQ=="
     },
+    "links-notation@0.36.0": {
+      "integrity": "sha512-2EJeplguv/LBUoBMwTzjrYOU7BxZHyVV8+6izo35x+549TIspD1F9afWF8ifV5BaGOppAsmnD85BYk2zReTODA==",
+      "bin": true
+    },
     "lino-arguments@0.4.1": {
       "integrity": "sha512-ebJMxoR5RZIkCGCFIobRMjZ0JUECwIYXSE++wiQLuWhMcy1Rz2Z83no7PEF6YR/wcRbZULnvUtnPv0gShaviFQ==",
       "dependencies": [
@@ -1190,6 +1194,14 @@
         "links-notation@0.13.0",
         "peggy"
       ]
+    },
+    "meta-language@3.5.1": {
+      "integrity": "sha512-rBZ8bIBJFyk0uVp0k+jKTBUUYfjY+SS6MMWBYX7SokQt6EYe3Vc1SHYA81p78YTNQcc1zCqjA3psSp+PxhoJEg==",
+      "dependencies": [
+        "links-notation@0.36.0",
+        "web-tree-sitter"
+      ],
+      "bin": true
     },
     "minimatch@11.0.27": {
       "integrity": "sha512-HQaSFmoT5Cy7s1cXEk2XeYHHywac41rzs7TKboATQgUyaXmgEt+V+MEBknUdMkDTSaEdjUm4UPmOCrWUafR9/Q==",
@@ -1490,6 +1502,9 @@
         "punycode"
       ]
     },
+    "web-tree-sitter@0.27.3": {
+      "integrity": "sha512-SBd9kag4k16bwomKQ/vMEEAZGsgJkIGaDErvOrCPgRM9W1pPe5C3YOnmQnvEWovAEGEVccm+qgdt3rWkD8Q0pA=="
+    },
     "webp-wasm@1.0.6": {
       "integrity": "sha512-RqBXDs/pwLc4dCChFfOw9FvBULRW6o/XGKMSbkWaPuTVtQ0oQx12A/k0rtiKF9fSsb9dxzOFGT7kE2R3jxMszA=="
     },
@@ -1575,7 +1590,7 @@
         "npm:lino-i18n@0.6.1",
         "npm:lino-objects-codec@1.3.2",
         "npm:lint-staged@^17.7.1",
-        "npm:meta-language@0.46.0",
+        "npm:meta-language@3.5.1",
         "npm:mrz@^5.0.2",
         "npm:playwright@1.66.1",
         "npm:prettier@^3.10.3",
