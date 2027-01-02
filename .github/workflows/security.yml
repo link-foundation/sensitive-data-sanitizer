@@ -146,7 +146,12 @@ jobs:
       fail-fast: false
       matrix:
         directory:
-          ['.', examples/universal-app, .github/actions/artifact-transport]
+          [
+            '.',
+            examples/universal-app,
+            .github/actions/artifact-transport,
+            experiments/issue-286,
+          ]
     steps:
       - uses: actions/checkout@v7.0.1
         with:

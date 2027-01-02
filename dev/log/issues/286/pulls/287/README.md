@@ -83,3 +83,20 @@ node experiments/issue-270/check-ontology.mjs experiments/issue-286/node_modules
 The first check compares the shipped edges against the catalog and proves
 each in the kernel. The second checks the Links Notation network. Review
 the upstream checksums and catalog before regenerating with `--write`.
+
+## Dependency checks
+
+The first two full runs found three missing registrations for the isolated
+ontology package. See the log excerpts with original line numbers for
+[53236020939](checks/53236020939.txt) and [53236767133](checks/53236767133.txt).
+The npm audit matrix, weekly dependency updates and lockfile deprecation
+test now cover the importer. All 15 focused checks passed after registration.
+See [the replay output](checks/maintenance.log.txt). The live deprecation
+check queries both registry dependencies. The kernel itself comes from
+a checksum-pinned GitHub release.
+
+```sh
+bun test tests/{security-workflow,dependency-updates,deprecated-packages}.test.js
+node scripts/check-deprecated-packages.mjs experiments/issue-286/package-lock.json
+(cd experiments/issue-286 && AUDIT_DIR=experiments/issue-286 AUDIT_LEVEL=high node ../../scripts/npm-audit-report.mjs)
+```
